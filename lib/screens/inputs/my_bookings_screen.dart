@@ -1,0 +1,60 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../inputs/models.dart';
+import '../../state/app_state.dart';
+import '../../util/format.dart';
+import '../market/lot_widgets.dart';
+
+Color bookingStatusColor(BookingStatus s) => switch (s) {
+  BookingStatus.reserved => const Color(0xFF24507F),
+  BookingStatus.closed => const Color(0xFF1E5B3A),
+  BookingStatus.cancelled => const Color(0xFF9B2C2C),
+};
+
+/// Planter's input bookings.
+class MyBookingsScreen extends StatelessWidget {
+  const MyBookingsScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final app = AppScope.of(context);
+    return Scaffold(
+      appBar: AppBar(title: Text(app.t('inputs.myBookings'))),
+      body: FutureBuilder<List<Booking>>(
+        future: app.inputs.myBookings(app.profile!.id),
+        builder: (context, snap) {
+          if (snap.hasError) return Center(child: Text(app.t('error.generic')));
+          if (!snap.hasData) {
+            return const Center(child: CircularProgressIndicator());
+          }
+          if (snap.data!.isEmpty) {
+            return Center(child: Text(app.t('inputs.noBookings')));
+          }
+          return ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              for (final b in snap.data!)
+                Card(
+                  child: ListTile(
+                    title: Text(
+                      '${b.product.chemical.name} × ${b.quantity}',
+                      style: const TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    subtitle: Text(
+                      '${b.product.store.name} · ${app.t(b.mode == BookingMode.pickup ? 'inputs.pickup' : 'inputs.delivery')}\n'
+                      '${formatInr(b.billAmount ?? b.estimate)} · ${formatDate(b.createdAt)}',
+                    ),
+                    isThreeLine: true,
+                    trailing: StatusChip(
+                      label: app.t('booking.status.${b.status.name}'),
+                      color: bookingStatusColor(b.status),
+                    ),
+                  ),
+                ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}

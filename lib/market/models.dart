@@ -72,21 +72,21 @@ class Lot {
   final DateTime createdAt;
 
   Lot copyWith({LotStatus? status}) => Lot(
-        id: id,
-        code: code,
-        planterId: planterId,
-        planterName: planterName,
-        place: place,
-        quantityKg: quantityKg,
-        sizeGrade: sizeGrade,
-        colour: colour,
-        literWeight: literWeight,
-        moisturePct: moisturePct,
-        askingPrice: askingPrice,
-        photos: photos,
-        status: status ?? this.status,
-        createdAt: createdAt,
-      );
+    id: id,
+    code: code,
+    planterId: planterId,
+    planterName: planterName,
+    place: place,
+    quantityKg: quantityKg,
+    sizeGrade: sizeGrade,
+    colour: colour,
+    literWeight: literWeight,
+    moisturePct: moisturePct,
+    askingPrice: askingPrice,
+    photos: photos,
+    status: status ?? this.status,
+    createdAt: createdAt,
+  );
 }
 
 class QuoteDraft {
@@ -132,18 +132,20 @@ class Quote {
 
   /// A pending quote past its validity counts as expired.
   QuoteStatus effectiveStatus(DateTime now) =>
-      status == QuoteStatus.pending && now.isAfter(validUntil) ? QuoteStatus.expired : status;
+      status == QuoteStatus.pending && now.isAfter(validUntil)
+      ? QuoteStatus.expired
+      : status;
 
   Quote copyWith({QuoteStatus? status}) => Quote(
-        id: id,
-        lotId: lotId,
-        lotCode: lotCode,
-        buyerId: buyerId,
-        buyerName: buyerName,
-        pricePerKg: pricePerKg,
-        quantityKg: quantityKg,
-        pickupDate: pickupDate,
-        validUntil: validUntil,
-        status: status ?? this.status,
-      );
+    id: id,
+    lotId: lotId,
+    lotCode: lotCode,
+    buyerId: buyerId,
+    buyerName: buyerName,
+    pricePerKg: pricePerKg,
+    quantityKg: quantityKg,
+    pickupDate: pickupDate,
+    validUntil: validUntil,
+    status: status ?? this.status,
+  );
 }

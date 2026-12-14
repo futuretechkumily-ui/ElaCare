@@ -15,7 +15,9 @@ class FarmProfile {
   final Place place;
   final Map<Crop, CropPlot> crops;
 
-  Map<Crop, int> get cropAges => {for (final e in crops.entries) e.key: e.value.ageYears};
+  Map<Crop, int> get cropAges => {
+    for (final e in crops.entries) e.key: e.value.ageYears,
+  };
 }
 
 abstract class FarmRepository {
@@ -30,7 +32,8 @@ class DemoFarmRepository implements FarmRepository {
   Future<FarmProfile?> load(String ownerId) async => _farms[ownerId];
 
   @override
-  Future<void> save(String ownerId, FarmProfile farm) async => _farms[ownerId] = farm;
+  Future<void> save(String ownerId, FarmProfile farm) async =>
+      _farms[ownerId] = farm;
 }
 
 /// Stores the farm in `farms` and one row per crop in `plots`.
@@ -40,7 +43,11 @@ class SupabaseFarmRepository implements FarmRepository {
 
   @override
   Future<FarmProfile?> load(String ownerId) async {
-    final farm = await _db.from('farms').select('id, panchayat, plots(crop, planted_year, acres)').eq('owner_id', ownerId).maybeSingle();
+    final farm = await _db
+        .from('farms')
+        .select('id, panchayat, plots(crop, planted_year, acres)')
+        .eq('owner_id', ownerId)
+        .maybeSingle();
     if (farm == null) return null;
     final year = DateTime.now().year;
     final crops = <Crop, CropPlot>{};
@@ -50,12 +57,19 @@ class SupabaseFarmRepository implements FarmRepository {
         acres: ((p['acres'] as num?) ?? 0).toDouble(),
       );
     }
-    return FarmProfile(place: placeByName(farm['panchayat'] as String? ?? ''), crops: crops);
+    return FarmProfile(
+      place: placeByName(farm['panchayat'] as String? ?? ''),
+      crops: crops,
+    );
   }
 
   @override
   Future<void> save(String ownerId, FarmProfile farm) async {
-    final existing = await _db.from('farms').select('id').eq('owner_id', ownerId).maybeSingle();
+    final existing = await _db
+        .from('farms')
+        .select('id')
+        .eq('owner_id', ownerId)
+        .maybeSingle();
     final row = {
       'owner_id': ownerId,
       'name': farm.place.name,
@@ -64,7 +78,9 @@ class SupabaseFarmRepository implements FarmRepository {
     };
     final String farmId;
     if (existing == null) {
-      farmId = (await _db.from('farms').insert(row).select('id').single())['id'] as String;
+      farmId =
+          (await _db.from('farms').insert(row).select('id').single())['id']
+              as String;
     } else {
       farmId = existing['id'] as String;
       await _db.from('farms').update(row).eq('id', farmId);
@@ -73,7 +89,13 @@ class SupabaseFarmRepository implements FarmRepository {
     final year = DateTime.now().year;
     await _db.from('plots').insert([
       for (final e in farm.crops.entries)
-        {'farm_id': farmId, 'name': e.key.name, 'crop': e.key.name, 'planted_year': year - e.value.ageYears, 'acres': e.value.acres},
+        {
+          'farm_id': farmId,
+          'name': e.key.name,
+          'crop': e.key.name,
+          'planted_year': year - e.value.ageYears,
+          'acres': e.value.acres,
+        },
     ]);
   }
 }

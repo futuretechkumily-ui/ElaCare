@@ -20,18 +20,43 @@ class LanguageScreen extends StatelessWidget {
               child: Container(
                 width: 84,
                 height: 84,
-                decoration: BoxDecoration(color: theme.colorScheme.primary, borderRadius: BorderRadius.circular(24)),
-                child: const Icon(Icons.spa_outlined, size: 44, color: Color(0xFFE7F2C9)),
+                decoration: BoxDecoration(
+                  color: theme.colorScheme.primary,
+                  borderRadius: BorderRadius.circular(24),
+                ),
+                child: const Icon(
+                  Icons.spa_outlined,
+                  size: 44,
+                  color: Color(0xFFE7F2C9),
+                ),
               ),
             ),
             const SizedBox(height: 16),
-            Text('ElaCare', textAlign: TextAlign.center, style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700)),
-            Text('ഏലകെയർ', textAlign: TextAlign.center, style: theme.textTheme.titleMedium?.copyWith(color: theme.colorScheme.primary)),
+            Text(
+              'ElaCare',
+              textAlign: TextAlign.center,
+              style: theme.textTheme.headlineSmall?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            Text(
+              'ഏലകെയർ',
+              textAlign: TextAlign.center,
+              style: theme.textTheme.titleMedium?.copyWith(
+                color: theme.colorScheme.primary,
+              ),
+            ),
             const SizedBox(height: 6),
-            Text(tr('tagline', AppLang.ml), textAlign: TextAlign.center, style: theme.textTheme.bodyMedium),
+            Text(
+              tr('tagline', AppLang.ml),
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodyMedium,
+            ),
             const SizedBox(height: 32),
-            Text('${tr('chooseLanguage', AppLang.ml)} / ${tr('chooseLanguage', AppLang.en)}',
-                style: theme.textTheme.titleSmall),
+            Text(
+              '${tr('chooseLanguage', AppLang.ml)} / ${tr('chooseLanguage', AppLang.en)}',
+              style: theme.textTheme.titleSmall,
+            ),
             const SizedBox(height: 12),
             for (final l in AppLang.values)
               Padding(
@@ -41,12 +66,20 @@ class LanguageScreen extends StatelessWidget {
                   style: OutlinedButton.styleFrom(
                     minimumSize: const Size.fromHeight(60),
                     padding: const EdgeInsets.symmetric(horizontal: 18),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
                   ),
                   onPressed: () => app.setLanguage(l),
                   child: Row(
                     children: [
-                      Text(l.nativeName, style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w600)),
+                      Text(
+                        l.nativeName,
+                        style: const TextStyle(
+                          fontSize: 19,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
                       const Spacer(),
                       Text(l.englishName, style: theme.textTheme.bodySmall),
                     ],

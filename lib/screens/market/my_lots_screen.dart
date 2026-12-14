@@ -18,13 +18,14 @@ class _MyLotsScreenState extends State<MyLotsScreen> {
   Future<List<Lot>>? _lots;
 
   void _load(AppState app) => setState(() {
-        _lots = app.market.myLots(app.profile!.id);
-      });
+    _lots = app.market.myLots(app.profile!.id);
+  });
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _lots ??= AppScope.of(context).market.myLots(AppScope.of(context).profile!.id);
+    _lots ??= AppScope.of(context).market
+        .myLots(AppScope.of(context).profile!.id);
   }
 
   @override
@@ -37,7 +38,8 @@ class _MyLotsScreenState extends State<MyLotsScreen> {
         icon: const Icon(Icons.add_a_photo_outlined),
         label: Text(app.t('sell.title')),
         onPressed: () async {
-          await Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SellLotScreen()));
+          await Navigator.of(context)
+              .push(MaterialPageRoute(builder: (_) => const SellLotScreen()));
           _load(app);
         },
       ),
@@ -45,7 +47,9 @@ class _MyLotsScreenState extends State<MyLotsScreen> {
         future: _lots,
         builder: (context, snap) {
           if (snap.hasError) return Center(child: Text(app.t('error.generic')));
-          if (!snap.hasData) return const Center(child: CircularProgressIndicator());
+          if (!snap.hasData) {
+            return const Center(child: CircularProgressIndicator());
+          }
           final lots = snap.data!;
           if (lots.isEmpty) return Center(child: Text(app.t('lots.none')));
           return RefreshIndicator(
@@ -57,7 +61,11 @@ class _MyLotsScreenState extends State<MyLotsScreen> {
                   LotCard(
                     lot: lot,
                     onTap: () async {
-                      await Navigator.of(context).push(MaterialPageRoute(builder: (_) => LotQuotesScreen(lot: lot)));
+                      await Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => LotQuotesScreen(lot: lot),
+                        ),
+                      );
                       _load(app);
                     },
                   ),

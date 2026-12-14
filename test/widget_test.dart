@@ -9,7 +9,11 @@ import 'package:material_ui/material_ui.dart';
 void main() {
   test('every string has all four languages', () {
     for (final key in allStringKeys) {
-      expect(stringEntry(key)!.keys.toSet(), AppLang.values.toSet(), reason: key);
+      expect(
+        stringEntry(key)!.keys.toSet(),
+        AppLang.values.toSet(),
+        reason: key,
+      );
     }
   });
 
@@ -23,7 +27,11 @@ void main() {
     tester.view.physicalSize = const Size(1080, 2340);
     tester.view.devicePixelRatio = 2.75;
     addTearDown(tester.view.reset);
-    final state = AppState(auth: DemoAuthService(), market: DemoMarketRepository(), isDemo: true);
+    final state = AppState(
+      auth: DemoAuthService(),
+      market: DemoMarketRepository(),
+      isDemo: true,
+    );
     await tester.pumpWidget(HighRangeApp(state: state));
 
     await tester.tap(find.byKey(const Key('lang-ml')));
@@ -39,7 +47,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('OTP തെറ്റാണ്'), findsOneWidget);
 
-    await tester.enterText(find.byKey(const Key('otp')), DemoAuthService.demoOtp);
+    await tester.enterText(
+      find.byKey(const Key('otp')),
+      DemoAuthService.demoOtp,
+    );
     await tester.tap(find.byKey(const Key('verify')));
     await tester.pumpAndSettle();
 

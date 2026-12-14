@@ -1,4 +1,5 @@
 import 'l10n/strings.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import 'screens/home/role_home.dart';
@@ -20,24 +21,38 @@ class HighRangeApp extends StatelessWidget {
           title: 'ElaCare',
           debugShowCheckedModeBanner: false,
           locale: Locale(state.lang.code),
-          supportedLocales: const [Locale('ml'), Locale('ta'), Locale('hi'), Locale('en')],
+          supportedLocales: const [
+            Locale('ml'),
+            Locale('ta'),
+            Locale('hi'),
+            Locale('en'),
+          ],
           localizationsDelegates: GlobalMaterialLocalizations.delegates,
           theme: ThemeData(
-            colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF1E5B3A), primary: const Color(0xFF1E5B3A)),
+            colorScheme: ColorScheme.fromSeed(
+              seedColor: const Color(0xFF1E5B3A),
+              primary: const Color(0xFF1E5B3A),
+            ),
             scaffoldBackgroundColor: const Color(0xFFF6F7F3),
             filledButtonTheme: FilledButtonThemeData(
               style: FilledButton.styleFrom(
                 minimumSize: const Size.fromHeight(52),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
               ),
             ),
-            inputDecorationTheme: const InputDecorationTheme(border: OutlineInputBorder(), filled: true, fillColor: Colors.white),
+            inputDecorationTheme: const InputDecorationTheme(
+              border: OutlineInputBorder(),
+              filled: true,
+              fillColor: Colors.white,
+            ),
           ),
           home: !state.hasChosenLanguage
               ? const LanguageScreen()
               : state.profile == null
-                  ? const LoginScreen()
-                  : const RoleHome(),
+              ? const LoginScreen()
+              : const RoleHome(),
         ),
       ),
     );

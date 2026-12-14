@@ -20,7 +20,8 @@ abstract class MarketRepository {
 
 /// In-memory market with sample data so every role has something to show.
 class DemoMarketRepository implements MarketRepository {
-  DemoMarketRepository({DateTime Function()? clock, bool seed = true}) : _now = clock ?? DateTime.now {
+  DemoMarketRepository({DateTime Function()? clock, bool seed = true})
+    : _now = clock ?? DateTime.now {
     if (seed) _seed();
   }
 
@@ -35,12 +36,35 @@ class DemoMarketRepository implements MarketRepository {
   void _seed() {
     final now = _now();
     _lots.addAll([
-      Lot(id: _id(), code: 'EC-1038', planterId: 'demo-selvi', planterName: 'Selvi', place: 'Cumbummettu',
-          quantityKg: 120, sizeGrade: '7–8 mm', colour: 'light_green', literWeight: 390, moisturePct: 11,
-          status: LotStatus.open, createdAt: now.subtract(const Duration(hours: 3))),
-      Lot(id: _id(), code: 'EC-1039', planterId: 'demo-estate', planterName: 'Anakkara Estate', place: 'Anakkara',
-          quantityKg: 600, sizeGrade: '8 mm bold', colour: 'dark_green', literWeight: 420, moisturePct: 9,
-          askingPrice: 2450, status: LotStatus.open, createdAt: now.subtract(const Duration(hours: 5))),
+      Lot(
+        id: _id(),
+        code: 'EC-1038',
+        planterId: 'demo-selvi',
+        planterName: 'Selvi',
+        place: 'Cumbummettu',
+        quantityKg: 120,
+        sizeGrade: '7–8 mm',
+        colour: 'light_green',
+        literWeight: 390,
+        moisturePct: 11,
+        status: LotStatus.open,
+        createdAt: now.subtract(const Duration(hours: 3)),
+      ),
+      Lot(
+        id: _id(),
+        code: 'EC-1039',
+        planterId: 'demo-estate',
+        planterName: 'Anakkara Estate',
+        place: 'Anakkara',
+        quantityKg: 600,
+        sizeGrade: '8 mm bold',
+        colour: 'dark_green',
+        literWeight: 420,
+        moisturePct: 9,
+        askingPrice: 2450,
+        status: LotStatus.open,
+        createdAt: now.subtract(const Duration(hours: 5)),
+      ),
     ]);
   }
 
@@ -48,31 +72,56 @@ class DemoMarketRepository implements MarketRepository {
   void _addSampleQuotes(Lot lot) {
     final base = lot.askingPrice ?? 2350;
     final valid = _now().add(const Duration(hours: 8));
-    final samples = [('Malanadu Spices', base + 10), ('Bodi Cardamom Traders', base - 15), ('Puttady Green Gold', base - 40)];
+    final samples = [
+      ('Malanadu Spices', base + 10),
+      ('Bodi Cardamom Traders', base - 15),
+      ('Puttady Green Gold', base - 40),
+    ];
     for (final (name, price) in samples) {
-      _quotes.add(Quote(
-        id: _id(), lotId: lot.id, lotCode: lot.code, buyerId: 'demo-$name', buyerName: name,
-        pricePerKg: price, quantityKg: lot.quantityKg, validUntil: valid, status: QuoteStatus.pending,
-        pickupDate: _now().add(const Duration(days: 2)),
-      ));
+      _quotes.add(
+        Quote(
+          id: _id(),
+          lotId: lot.id,
+          lotCode: lot.code,
+          buyerId: 'demo-$name',
+          buyerName: name,
+          pricePerKg: price,
+          quantityKg: lot.quantityKg,
+          validUntil: valid,
+          status: QuoteStatus.pending,
+          pickupDate: _now().add(const Duration(days: 2)),
+        ),
+      );
     }
   }
 
   @override
   Future<List<Lot>> myLots(String planterId) async =>
-      _lots.where((l) => l.planterId == planterId).toList()..sort((a, b) => b.createdAt.compareTo(a.createdAt));
+      _lots.where((l) => l.planterId == planterId).toList()
+        ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
 
   @override
   Future<List<Lot>> openLots() async =>
-      _lots.where((l) => l.status == LotStatus.open).toList()..sort((a, b) => b.createdAt.compareTo(a.createdAt));
+      _lots.where((l) => l.status == LotStatus.open).toList()
+        ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
 
   @override
   Future<Lot> createLot(LotDraft d, Profile planter) async {
     final lot = Lot(
-      id: _id(), code: 'EC-${_nextCode++}', planterId: planter.id, planterName: planter.name, place: d.place,
-      quantityKg: d.quantityKg, sizeGrade: d.sizeGrade, colour: d.colour, literWeight: d.literWeight,
-      moisturePct: d.moisturePct, askingPrice: d.askingPrice,
-      photos: [for (final b in d.photos) LotPhoto(bytes: b)], status: LotStatus.open, createdAt: _now(),
+      id: _id(),
+      code: 'EC-${_nextCode++}',
+      planterId: planter.id,
+      planterName: planter.name,
+      place: d.place,
+      quantityKg: d.quantityKg,
+      sizeGrade: d.sizeGrade,
+      colour: d.colour,
+      literWeight: d.literWeight,
+      moisturePct: d.moisturePct,
+      askingPrice: d.askingPrice,
+      photos: [for (final b in d.photos) LotPhoto(bytes: b)],
+      status: LotStatus.open,
+      createdAt: _now(),
     );
     _lots.add(lot);
     _addSampleQuotes(lot);
@@ -81,15 +130,25 @@ class DemoMarketRepository implements MarketRepository {
 
   @override
   Future<List<Quote>> quotesForLot(String lotId) async =>
-      _quotes.where((q) => q.lotId == lotId).toList()..sort((a, b) => b.pricePerKg.compareTo(a.pricePerKg));
+      _quotes.where((q) => q.lotId == lotId).toList()
+        ..sort((a, b) => b.pricePerKg.compareTo(a.pricePerKg));
 
   @override
   Future<Quote> submitQuote(QuoteDraft d, Profile buyer) async {
     final lot = _lots.firstWhere((l) => l.id == d.lotId);
-    _quotes.removeWhere((q) => q.lotId == d.lotId && q.buyerId == buyer.id); // one quote per buyer per lot
+    _quotes.removeWhere(
+      (q) => q.lotId == d.lotId && q.buyerId == buyer.id,
+    ); // one quote per buyer per lot
     final q = Quote(
-      id: _id(), lotId: lot.id, lotCode: lot.code, buyerId: buyer.id, buyerName: buyer.name,
-      pricePerKg: d.pricePerKg, quantityKg: d.quantityKg, pickupDate: d.pickupDate, validUntil: d.validUntil,
+      id: _id(),
+      lotId: lot.id,
+      lotCode: lot.code,
+      buyerId: buyer.id,
+      buyerName: buyer.name,
+      pricePerKg: d.pricePerKg,
+      quantityKg: d.quantityKg,
+      pickupDate: d.pickupDate,
+      validUntil: d.validUntil,
       status: QuoteStatus.pending,
     );
     _quotes.add(q);
@@ -97,7 +156,8 @@ class DemoMarketRepository implements MarketRepository {
   }
 
   @override
-  Future<List<Quote>> myQuotes(String buyerId) async => _quotes.where((q) => q.buyerId == buyerId).toList();
+  Future<List<Quote>> myQuotes(String buyerId) async =>
+      _quotes.where((q) => q.buyerId == buyerId).toList();
 
   @override
   Future<void> acceptQuote(Quote quote) async {
@@ -122,50 +182,69 @@ class SupabaseMarketRepository implements MarketRepository {
   static const _bucket = 'lot-photos';
 
   Lot _lot(Map<String, dynamic> r) => Lot(
-        id: r['id'] as String,
-        code: r['code'] as String,
-        planterId: r['planter_id'] as String,
-        planterName: (r['planter_name'] as String?) ?? '',
-        place: (r['place'] as String?) ?? '',
-        quantityKg: (r['quantity_kg'] as num).toDouble(),
-        sizeGrade: (r['size_grade'] as String?) ?? '',
-        colour: (r['colour'] as String?) ?? 'mixed',
-        literWeight: r['liter_weight_gpl'] as int?,
-        moisturePct: (r['moisture_pct'] as num?)?.toDouble(),
-        askingPrice: (r['asking_price'] as num?)?.toDouble(),
-        photos: [for (final u in (r['photos'] as List? ?? const [])) LotPhoto(url: u as String)],
-        status: LotStatus.values.byName(r['status'] as String),
-        createdAt: DateTime.parse(r['created_at'] as String),
-      );
+    id: r['id'] as String,
+    code: r['code'] as String,
+    planterId: r['planter_id'] as String,
+    planterName: (r['planter_name'] as String?) ?? '',
+    place: (r['place'] as String?) ?? '',
+    quantityKg: (r['quantity_kg'] as num).toDouble(),
+    sizeGrade: (r['size_grade'] as String?) ?? '',
+    colour: (r['colour'] as String?) ?? 'mixed',
+    literWeight: r['liter_weight_gpl'] as int?,
+    moisturePct: (r['moisture_pct'] as num?)?.toDouble(),
+    askingPrice: (r['asking_price'] as num?)?.toDouble(),
+    photos: [
+      for (final u in (r['photos'] as List? ?? const []))
+        LotPhoto(url: u as String),
+    ],
+    status: LotStatus.values.byName(r['status'] as String),
+    createdAt: DateTime.parse(r['created_at'] as String),
+  );
 
   Quote _quote(Map<String, dynamic> r) => Quote(
-        id: r['id'] as String,
-        lotId: r['lot_id'] as String,
-        lotCode: ((r['lots'] as Map?)?['code'] as String?) ?? '',
-        buyerId: r['buyer_id'] as String,
-        buyerName: (r['buyer_name'] as String?) ?? '',
-        pricePerKg: (r['price_per_kg'] as num).toDouble(),
-        quantityKg: (r['quantity_kg'] as num).toDouble(),
-        pickupDate: r['pickup_date'] == null ? null : DateTime.parse(r['pickup_date'] as String),
-        validUntil: DateTime.parse(r['valid_until'] as String),
-        status: QuoteStatus.values.byName(r['status'] as String),
-      );
+    id: r['id'] as String,
+    lotId: r['lot_id'] as String,
+    lotCode: ((r['lots'] as Map?)?['code'] as String?) ?? '',
+    buyerId: r['buyer_id'] as String,
+    buyerName: (r['buyer_name'] as String?) ?? '',
+    pricePerKg: (r['price_per_kg'] as num).toDouble(),
+    quantityKg: (r['quantity_kg'] as num).toDouble(),
+    pickupDate: r['pickup_date'] == null
+        ? null
+        : DateTime.parse(r['pickup_date'] as String),
+    validUntil: DateTime.parse(r['valid_until'] as String),
+    status: QuoteStatus.values.byName(r['status'] as String),
+  );
 
   @override
   Future<List<Lot>> myLots(String planterId) async {
-    final rows = await _db.from('lots').select().eq('planter_id', planterId).order('created_at', ascending: false);
+    final rows = await _db
+        .from('lots')
+        .select()
+        .eq('planter_id', planterId)
+        .order('created_at', ascending: false);
     return rows.map(_lot).toList();
   }
 
   @override
   Future<List<Lot>> openLots() async {
-    final rows = await _db.from('lots').select().eq('status', 'open').order('created_at', ascending: false);
+    final rows = await _db
+        .from('lots')
+        .select()
+        .eq('status', 'open')
+        .order('created_at', ascending: false);
     return rows.map(_lot).toList();
   }
 
   Future<String> _upload(String userId, Uint8List bytes, int i) async {
     final path = '$userId/${DateTime.now().millisecondsSinceEpoch}_$i.jpg';
-    await _db.storage.from(_bucket).uploadBinary(path, bytes, fileOptions: const FileOptions(contentType: 'image/jpeg'));
+    await _db.storage
+        .from(_bucket)
+        .uploadBinary(
+          path,
+          bytes,
+          fileOptions: const FileOptions(contentType: 'image/jpeg'),
+        );
     return _db.storage.from(_bucket).getPublicUrl(path);
   }
 
@@ -196,7 +275,11 @@ class SupabaseMarketRepository implements MarketRepository {
 
   @override
   Future<List<Quote>> quotesForLot(String lotId) async {
-    final rows = await _db.from('quotes').select('*, lots(code)').eq('lot_id', lotId).order('price_per_kg', ascending: false);
+    final rows = await _db
+        .from('quotes')
+        .select('*, lots(code)')
+        .eq('lot_id', lotId)
+        .order('price_per_kg', ascending: false);
     return rows.map(_quote).toList();
   }
 
@@ -221,7 +304,11 @@ class SupabaseMarketRepository implements MarketRepository {
 
   @override
   Future<List<Quote>> myQuotes(String buyerId) async {
-    final rows = await _db.from('quotes').select('*, lots(code)').eq('buyer_id', buyerId).order('created_at', ascending: false);
+    final rows = await _db
+        .from('quotes')
+        .select('*, lots(code)')
+        .eq('buyer_id', buyerId)
+        .order('created_at', ascending: false);
     return rows.map(_quote).toList();
   }
 

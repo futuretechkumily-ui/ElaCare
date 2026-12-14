@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../advisory/farm.dart';
 import '../advisory/weather.dart';
+import '../inputs/inputs_repository.dart';
 import '../l10n/strings.dart';
 import '../market/market_repository.dart';
 import '../services/auth_service.dart';
@@ -14,13 +15,16 @@ class AppState extends ChangeNotifier {
     required this.isDemo,
     FarmRepository? farms,
     WeatherSource? weather,
-  })  : farms = farms ?? DemoFarmRepository(),
-        weather = weather ?? OpenMeteoSource();
+    InputsRepository? inputs,
+  }) : farms = farms ?? DemoFarmRepository(),
+       inputs = inputs ?? DemoInputsRepository(),
+       weather = weather ?? OpenMeteoSource();
 
   final AuthService auth;
   final MarketRepository market;
   final FarmRepository farms;
   final WeatherSource weather;
+  final InputsRepository inputs;
   final bool isDemo;
 
   AppLang? _lang;
@@ -51,7 +55,8 @@ class AppState extends ChangeNotifier {
 
 /// Makes [AppState] available to every screen.
 class AppScope extends InheritedNotifier<AppState> {
-  const AppScope({super.key, required AppState state, required super.child}) : super(notifier: state);
+  const AppScope({super.key, required AppState state, required super.child})
+    : super(notifier: state);
 
   static AppState of(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<AppScope>()!.notifier!;

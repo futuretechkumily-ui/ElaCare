@@ -43,7 +43,8 @@ class OpenMeteoSource implements WeatherSource {
   OpenMeteoSource({http.Client? client}) : _client = client ?? http.Client();
   final http.Client _client;
 
-  static Uri url(double lat, double lon) => Uri.https('api.open-meteo.com', '/v1/forecast', {
+  static Uri url(double lat, double lon) =>
+      Uri.https('api.open-meteo.com', '/v1/forecast', {
         'latitude': lat.toStringAsFixed(3),
         'longitude': lon.toStringAsFixed(3),
         'hourly': 'temperature_2m,relative_humidity_2m,precipitation_probability,precipitation,wind_speed_10m',
@@ -52,9 +53,12 @@ class OpenMeteoSource implements WeatherSource {
       });
 
   static Forecast parse(String body) {
-    final hourly = (jsonDecode(body) as Map<String, dynamic>)['hourly'] as Map<String, dynamic>;
+    final hourly =
+        (jsonDecode(body) as Map<String, dynamic>)['hourly']
+            as Map<String, dynamic>;
     final times = (hourly['time'] as List).cast<String>();
-    double at(String key, int i) => ((hourly[key] as List)[i] as num?)?.toDouble() ?? 0;
+    double at(String key, int i) =>
+        ((hourly[key] as List)[i] as num?)?.toDouble() ?? 0;
     return Forecast([
       for (var i = 0; i < times.length; i++)
         WeatherHour(
@@ -70,7 +74,9 @@ class OpenMeteoSource implements WeatherSource {
 
   @override
   Future<Forecast> forecast(double lat, double lon) async {
-    final res = await _client.get(url(lat, lon)).timeout(const Duration(seconds: 15));
+    final res = await _client
+        .get(url(lat, lon))
+        .timeout(const Duration(seconds: 15));
     if (res.statusCode != 200) throw Exception('weather ${res.statusCode}');
     return parse(res.body);
   }
@@ -99,7 +105,12 @@ Forecast sampleForecast(DateTime now) {
 enum SprayStatus { go, postpone }
 
 class SprayAdvice {
-  const SprayAdvice({required this.status, this.reasonKey, this.nextWindow, this.fungalRisk = false});
+  const SprayAdvice({
+    required this.status,
+    this.reasonKey,
+    this.nextWindow,
+    this.fungalRisk = false,
+  });
   final SprayStatus status;
 
   /// String key explaining a postponement: 'spray.rainSoon' or 'spray.windy'.
@@ -118,13 +129,16 @@ const _rainMmStop = 1.0;
 const _windStop = 20.0;
 const _windowHours = 4;
 
-bool _dry(WeatherHour h) => h.rainChance < 40 && h.rainMm < 0.5 && h.windKmh < _windStop;
+bool _dry(WeatherHour h) =>
+    h.rainChance < 40 && h.rainMm < 0.5 && h.windKmh < _windStop;
 
 /// Decides whether spraying now is safe and finds the next safe window.
 SprayAdvice sprayAdvice(Forecast f, DateTime now) {
   final next6 = f.from(now, 6);
   String? reason;
-  if (next6.any((h) => h.rainChance >= _rainChanceStop || h.rainMm >= _rainMmStop)) {
+  if (next6.any(
+    (h) => h.rainChance >= _rainChanceStop || h.rainMm >= _rainMmStop,
+  )) {
     reason = 'spray.rainSoon';
   } else if (next6.any((h) => h.windKmh >= _windStop)) {
     reason = 'spray.windy';
@@ -134,18 +148,23 @@ SprayAdvice sprayAdvice(Forecast f, DateTime now) {
   final hours = f.from(now, 72);
   for (var i = 0; i + _windowHours + 2 <= hours.length; i++) {
     final h = hours[i];
-    if (h.time.hour < 6 || h.time.hour > 14) continue; // spray in daylight, leave time to dry
+    if (h.time.hour < 6 || h.time.hour > 14) {
+      continue; // spray in daylight, leave time to dry
+    }
     final block = hours.sublist(i, i + _windowHours);
     final after = hours.sublist(i + _windowHours, i + _windowHours + 2);
-    if (block.every(_dry) && after.every((a) => a.rainChance < _rainChanceStop)) {
+    if (block.every(_dry) &&
+        after.every((a) => a.rainChance < _rainChanceStop)) {
       window = h.time;
       break;
     }
   }
 
   final next48 = f.from(now, 48);
-  final fungal = next48.isNotEmpty &&
-      next48.map((h) => h.humidity).reduce((a, b) => a + b) / next48.length >= 90 &&
+  final fungal =
+      next48.isNotEmpty &&
+      next48.map((h) => h.humidity).reduce((a, b) => a + b) / next48.length >=
+          90 &&
       next48.every((h) => h.tempC >= 15 && h.tempC <= 30);
 
   return SprayAdvice(

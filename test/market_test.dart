@@ -10,8 +10,20 @@ import 'package:highrange_agri/state/user_role.dart';
 import 'package:highrange_agri/util/format.dart';
 import 'package:material_ui/material_ui.dart';
 
-const planter = Profile(id: 'p1', name: 'Joseph', phone: '+919447012345', role: UserRole.planter, lang: 'ml');
-const buyer = Profile(id: 'b1', name: 'Malanadu Spices', phone: '+919447000000', role: UserRole.buyer, lang: 'en');
+const planter = Profile(
+  id: 'p1',
+  name: 'Joseph',
+  phone: '+919447012345',
+  role: UserRole.planter,
+  lang: 'ml',
+);
+const buyer = Profile(
+  id: 'b1',
+  name: 'Malanadu Spices',
+  phone: '+919447000000',
+  role: UserRole.buyer,
+  lang: 'en',
+);
 
 void main() {
   group('formatInr', () {
@@ -32,14 +44,26 @@ void main() {
     test('accepting a quote sells the lot and rejects the others', () async {
       final repo = DemoMarketRepository(seed: false);
       final lot = await repo.createLot(
-        const LotDraft(quantityKg: 250, sizeGrade: '8 mm bold', colour: 'dark_green', place: 'Vandanmedu', askingPrice: 2400),
+        const LotDraft(
+          quantityKg: 250,
+          sizeGrade: '8 mm bold',
+          colour: 'dark_green',
+          place: 'Vandanmedu',
+          askingPrice: 2400,
+        ),
         planter,
       );
       expect(lot.code, startsWith('EC-'));
       expect(await repo.openLots(), hasLength(1));
 
       await repo.submitQuote(
-        QuoteDraft(lotId: lot.id, pricePerKg: 2500, quantityKg: 250, pickupDate: DateTime.now(), validUntil: DateTime.now().add(const Duration(hours: 4))),
+        QuoteDraft(
+          lotId: lot.id,
+          pricePerKg: 2500,
+          quantityKg: 250,
+          pickupDate: DateTime.now(),
+          validUntil: DateTime.now().add(const Duration(hours: 4)),
+        ),
         buyer,
       );
       final quotes = await repo.quotesForLot(lot.id);
@@ -48,11 +72,20 @@ void main() {
 
       await repo.acceptQuote(quotes.first);
       final after = await repo.quotesForLot(lot.id);
-      expect(after.where((q) => q.status == QuoteStatus.accepted), hasLength(1));
-      expect(after.skip(1).every((q) => q.status == QuoteStatus.rejected), isTrue);
+      expect(
+        after.where((q) => q.status == QuoteStatus.accepted),
+        hasLength(1),
+      );
+      expect(
+        after.skip(1).every((q) => q.status == QuoteStatus.rejected),
+        isTrue,
+      );
       expect((await repo.myLots(planter.id)).single.status, LotStatus.sold);
       expect(await repo.openLots(), isEmpty);
-      expect((await repo.myQuotes(buyer.id)).single.status, QuoteStatus.accepted);
+      expect(
+        (await repo.myQuotes(buyer.id)).single.status,
+        QuoteStatus.accepted,
+      );
     });
 
     test('a buyer has one quote per lot', () async {
@@ -60,7 +93,13 @@ void main() {
       final lot = (await repo.openLots()).first;
       for (final price in [2300.0, 2350.0]) {
         await repo.submitQuote(
-          QuoteDraft(lotId: lot.id, pricePerKg: price, quantityKg: 100, pickupDate: DateTime.now(), validUntil: DateTime.now().add(const Duration(hours: 1))),
+          QuoteDraft(
+            lotId: lot.id,
+            pricePerKg: price,
+            quantityKg: 100,
+            pickupDate: DateTime.now(),
+            validUntil: DateTime.now().add(const Duration(hours: 1)),
+          ),
           buyer,
         );
       }
@@ -70,20 +109,32 @@ void main() {
 
     test('pending quote past validity shows as expired', () {
       final q = Quote(
-        id: 'q', lotId: 'l', lotCode: 'EC-1', buyerId: 'b', buyerName: 'B', pricePerKg: 1, quantityKg: 1,
-        validUntil: DateTime(2026, 1, 1), status: QuoteStatus.pending,
+        id: 'q',
+        lotId: 'l',
+        lotCode: 'EC-1',
+        buyerId: 'b',
+        buyerName: 'B',
+        pricePerKg: 1,
+        quantityKg: 1,
+        validUntil: DateTime(2026, 1, 1),
+        status: QuoteStatus.pending,
       );
       expect(q.effectiveStatus(DateTime(2026, 1, 2)), QuoteStatus.expired);
     });
   });
 
-  Future<AppState> pumpAs(WidgetTester tester, Profile p, MarketRepository market) async {
+  Future<AppState> pumpAs(
+    WidgetTester tester,
+    Profile p,
+    MarketRepository market,
+  ) async {
     tester.view.physicalSize = const Size(1080, 2340);
     tester.view.devicePixelRatio = 2.75;
     addTearDown(tester.view.reset);
-    final state = AppState(auth: DemoAuthService(), market: market, isDemo: true)
-      ..setLanguage(p.role == UserRole.buyer ? AppLang.en : AppLang.ml)
-      ..setProfile(p);
+    final state =
+        AppState(auth: DemoAuthService(), market: market, isDemo: true)
+          ..setLanguage(p.role == UserRole.buyer ? AppLang.en : AppLang.ml)
+          ..setProfile(p);
     await tester.pumpWidget(HighRangeApp(state: state));
     await tester.pumpAndSettle();
     return state;
@@ -101,7 +152,10 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('post-lot')));
     await tester.pumpAndSettle();
-    expect(find.text('ഈ വിവരം ആവശ്യമാണ്'), findsNWidgets(2)); // quantity + place
+    expect(
+      find.text('ഈ വിവരം ആവശ്യമാണ്'),
+      findsNWidgets(2),
+    ); // quantity + place
 
     await tester.enterText(find.byKey(const Key('qty')), '250');
     await tester.enterText(find.byKey(const Key('lw')), '415');
@@ -116,7 +170,9 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('ഏറ്റവും ഉയർന്നത്'), findsOneWidget);
-    final best = (await market.quotesForLot((await market.myLots(planter.id)).single.id)).first;
+    final best = (await market.quotesForLot(
+      (await market.myLots(planter.id)).single.id,
+    )).first;
     await tester.tap(find.byKey(Key('accept-${best.id}')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('confirm-accept')));

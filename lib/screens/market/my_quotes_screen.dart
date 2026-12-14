@@ -19,7 +19,9 @@ class MyQuotesScreen extends StatelessWidget {
         future: app.market.myQuotes(app.profile!.id),
         builder: (context, snap) {
           if (snap.hasError) return Center(child: Text(app.t('error.generic')));
-          if (!snap.hasData) return const Center(child: CircularProgressIndicator());
+          if (!snap.hasData) {
+            return const Center(child: CircularProgressIndicator());
+          }
           final quotes = snap.data!;
           if (quotes.isEmpty) return Center(child: Text(app.t('quotes.none')));
           return ListView(
@@ -28,10 +30,17 @@ class MyQuotesScreen extends StatelessWidget {
               for (final q in quotes)
                 Card(
                   child: ListTile(
-                    title: Text('${q.lotCode} · ${formatKg(q.quantityKg)}', style: const TextStyle(fontWeight: FontWeight.w700)),
-                    subtitle: Text('${formatInr(q.pricePerKg)}${app.t('perKg')} · ${formatInr(q.total)}'),
+                    title: Text(
+                      '${q.lotCode} · ${formatKg(q.quantityKg)}',
+                      style: const TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    subtitle: Text(
+                      '${formatInr(q.pricePerKg)}${app.t('perKg')} · ${formatInr(q.total)}',
+                    ),
                     trailing: StatusChip(
-                      label: app.t('quote.status.${q.effectiveStatus(now).name}'),
+                      label: app.t(
+                        'quote.status.${q.effectiveStatus(now).name}',
+                      ),
                       color: quoteStatusColor(q.effectiveStatus(now)),
                     ),
                   ),

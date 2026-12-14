@@ -1,4 +1,5 @@
 import 'advisory_strings.dart';
+import 'inputs_strings.dart';
 import 'market_strings.dart';
 
 /// Simple string table for the four app languages.
@@ -10,23 +11,24 @@ extension AppLangX on AppLang {
 
   /// Name of the language written in its own script.
   String get nativeName => switch (this) {
-        AppLang.ml => 'മലയാളം',
-        AppLang.ta => 'தமிழ்',
-        AppLang.hi => 'हिन्दी',
-        AppLang.en => 'English',
-      };
+    AppLang.ml => 'മലയാളം',
+    AppLang.ta => 'தமிழ்',
+    AppLang.hi => 'हिन्दी',
+    AppLang.en => 'English',
+  };
 
   String get englishName => switch (this) {
-        AppLang.ml => 'Malayalam',
-        AppLang.ta => 'Tamil',
-        AppLang.hi => 'Hindi',
-        AppLang.en => 'English',
-      };
+    AppLang.ml => 'Malayalam',
+    AppLang.ta => 'Tamil',
+    AppLang.hi => 'Hindi',
+    AppLang.en => 'English',
+  };
 }
 
 const Map<String, Map<AppLang, String>> _strings = {
   ...marketStrings,
   ...advisoryStrings,
+  ...inputsStrings,
   'tagline': {
     AppLang.ml: 'ഏലം, കുരുമുളക് കർഷകർക്കായി',
     AppLang.ta: 'ஏலக்காய், மிளகு விவசாயிகளுக்காக',

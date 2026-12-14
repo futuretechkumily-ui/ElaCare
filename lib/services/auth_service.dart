@@ -4,7 +4,13 @@ import '../state/user_role.dart';
 
 /// Profile data the app needs after login.
 class Profile {
-  const Profile({required this.id, required this.name, required this.phone, required this.role, required this.lang});
+  const Profile({
+    required this.id,
+    required this.name,
+    required this.phone,
+    required this.role,
+    required this.lang,
+  });
   final String id;
   final String name;
   final String phone;
@@ -23,7 +29,11 @@ abstract class AuthService {
   /// Loads the signed-in user's profile, or null if they haven't picked a role yet.
   Future<Profile?> loadProfile();
 
-  Future<Profile> saveProfile({required String name, required UserRole role, required String lang});
+  Future<Profile> saveProfile({
+    required String name,
+    required UserRole role,
+    required String lang,
+  });
 
   Future<void> signOut();
 
@@ -59,7 +69,11 @@ class SupabaseAuthService implements AuthService {
   Future<Profile?> loadProfile() async {
     final user = _client.auth.currentUser;
     if (user == null) return null;
-    final row = await _client.from('profiles').select().eq('id', user.id).maybeSingle();
+    final row = await _client
+        .from('profiles')
+        .select()
+        .eq('id', user.id)
+        .maybeSingle();
     if (row == null) return null;
     final role = UserRoleX.fromDb(row['role'] as String?);
     if (role == null) return null;
@@ -73,7 +87,11 @@ class SupabaseAuthService implements AuthService {
   }
 
   @override
-  Future<Profile> saveProfile({required String name, required UserRole role, required String lang}) async {
+  Future<Profile> saveProfile({
+    required String name,
+    required UserRole role,
+    required String lang,
+  }) async {
     final user = _client.auth.currentUser!;
     final phone = user.phone ?? '';
     await _client.from('profiles').upsert({
@@ -83,7 +101,13 @@ class SupabaseAuthService implements AuthService {
       'role': role.dbValue,
       'language': lang,
     });
-    return Profile(id: user.id, name: name, phone: phone, role: role, lang: lang);
+    return Profile(
+      id: user.id,
+      name: name,
+      phone: phone,
+      role: role,
+      lang: lang,
+    );
   }
 
   @override
@@ -111,8 +135,18 @@ class DemoAuthService implements AuthService {
   Future<Profile?> loadProfile() async => _signedIn ? _profile : null;
 
   @override
-  Future<Profile> saveProfile({required String name, required UserRole role, required String lang}) async {
-    _profile = Profile(id: 'demo', name: name, phone: AuthService.toE164(_phone ?? ''), role: role, lang: lang);
+  Future<Profile> saveProfile({
+    required String name,
+    required UserRole role,
+    required String lang,
+  }) async {
+    _profile = Profile(
+      id: 'demo',
+      name: name,
+      phone: AuthService.toE164(_phone ?? ''),
+      role: role,
+      lang: lang,
+    );
     return _profile!;
   }
 

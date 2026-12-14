@@ -18,12 +18,21 @@ class FarmSetupScreen extends StatefulWidget {
 class _FarmSetupScreenState extends State<FarmSetupScreen> {
   final _form = GlobalKey<FormState>();
   late String _place = widget.initial?.place.name ?? idukkiPlaces.first.name;
-  late final Map<Crop, bool> _on = {for (final c in Crop.values) c: widget.initial?.crops.containsKey(c) ?? c == Crop.cardamom};
+  late final Map<Crop, bool> _on = {
+    for (final c in Crop.values)
+      c: widget.initial?.crops.containsKey(c) ?? c == Crop.cardamom,
+  };
   late final Map<Crop, TextEditingController> _age = {
-    for (final c in Crop.values) c: TextEditingController(text: widget.initial?.crops[c]?.ageYears.toString() ?? ''),
+    for (final c in Crop.values)
+      c: TextEditingController(
+        text: widget.initial?.crops[c]?.ageYears.toString() ?? '',
+      ),
   };
   late final Map<Crop, TextEditingController> _acres = {
-    for (final c in Crop.values) c: TextEditingController(text: widget.initial?.crops[c]?.acres.toString() ?? ''),
+    for (final c in Crop.values)
+      c: TextEditingController(
+        text: widget.initial?.crops[c]?.acres.toString() ?? '',
+      ),
   };
   String? _error;
 
@@ -45,7 +54,11 @@ class _FarmSetupScreenState extends State<FarmSetupScreen> {
       place: placeByName(_place),
       crops: {
         for (final c in Crop.values)
-          if (_on[c]!) c: CropPlot(ageYears: parseNumber(_age[c]!.text)!.round(), acres: parseNumber(_acres[c]!.text) ?? 0),
+          if (_on[c]!)
+            c: CropPlot(
+              ageYears: parseNumber(_age[c]!.text)!.round(),
+              acres: parseNumber(_acres[c]!.text) ?? 0,
+            ),
       },
     );
     final nav = Navigator.of(context);
@@ -74,7 +87,10 @@ class _FarmSetupScreenState extends State<FarmSetupScreen> {
               isExpanded: true,
               initialValue: _place,
               decoration: InputDecoration(labelText: app.t('farm.place')),
-              items: [for (final p in idukkiPlaces) DropdownMenuItem(value: p.name, child: Text(p.name))],
+              items: [
+                for (final p in idukkiPlaces)
+                  DropdownMenuItem(value: p.name, child: Text(p.name)),
+              ],
               onChanged: (v) => setState(() => _place = v!),
             ),
             const SizedBox(height: 16),
@@ -83,38 +99,57 @@ class _FarmSetupScreenState extends State<FarmSetupScreen> {
                 key: Key('crop-${c.name}'),
                 contentPadding: EdgeInsets.zero,
                 value: _on[c],
-                title: Text(app.t('crop.${c.name}'), style: const TextStyle(fontWeight: FontWeight.w700)),
+                title: Text(
+                  app.t('crop.${c.name}'),
+                  style: const TextStyle(fontWeight: FontWeight.w700),
+                ),
                 onChanged: (v) => setState(() {
                   _on[c] = v!;
                   _error = null;
                 }),
               ),
               if (_on[c]!)
-                Row(children: [
-                  Expanded(
-                    child: TextFormField(
-                      key: Key('age-${c.name}'),
-                      controller: _age[c],
-                      keyboardType: TextInputType.number,
-                      decoration: InputDecoration(labelText: app.t('farm.age')),
-                      validator: ageCheck,
+                Row(
+                  children: [
+                    Expanded(
+                      child: TextFormField(
+                        key: Key('age-${c.name}'),
+                        controller: _age[c],
+                        keyboardType: TextInputType.number,
+                        decoration: InputDecoration(
+                          labelText: app.t('farm.age'),
+                        ),
+                        validator: ageCheck,
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: TextFormField(
-                      key: Key('acres-${c.name}'),
-                      controller: _acres[c],
-                      keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                      decoration: InputDecoration(labelText: app.t('farm.acres')),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: TextFormField(
+                        key: Key('acres-${c.name}'),
+                        controller: _acres[c],
+                        keyboardType: const TextInputType.numberWithOptions(
+                          decimal: true,
+                        ),
+                        decoration: InputDecoration(
+                          labelText: app.t('farm.acres'),
+                        ),
+                      ),
                     ),
-                  ),
-                ]),
+                  ],
+                ),
               const SizedBox(height: 8),
             ],
-            if (_error != null) Text(_error!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
+            if (_error != null)
+              Text(
+                _error!,
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
             const SizedBox(height: 16),
-            FilledButton(key: const Key('save-farm'), onPressed: () => _save(app), child: Text(app.t('farm.save'))),
+            FilledButton(
+              key: const Key('save-farm'),
+              onPressed: () => _save(app),
+              child: Text(app.t('farm.save')),
+            ),
           ],
         ),
       ),

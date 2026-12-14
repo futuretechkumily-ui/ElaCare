@@ -32,7 +32,9 @@ class _BuyerLotsScreenState extends State<BuyerLotsScreen> {
         future: _lots,
         builder: (context, snap) {
           if (snap.hasError) return Center(child: Text(app.t('error.generic')));
-          if (!snap.hasData) return const Center(child: CircularProgressIndicator());
+          if (!snap.hasData) {
+            return const Center(child: CircularProgressIndicator());
+          }
           final lots = snap.data!;
           if (lots.isEmpty) return Center(child: Text(app.t('buyer.noLots')));
           return RefreshIndicator(
@@ -49,7 +51,11 @@ class _BuyerLotsScreenState extends State<BuyerLotsScreen> {
                     footer: FilledButton(
                       key: Key('quote-${lot.id}'),
                       style: FilledButton.styleFrom(backgroundColor: brown),
-                      onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => QuoteFormScreen(lot: lot))),
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => QuoteFormScreen(lot: lot),
+                        ),
+                      ),
                       child: Text(app.t('buyer.quote')),
                     ),
                   ),

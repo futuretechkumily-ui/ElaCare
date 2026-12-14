@@ -23,4 +23,7 @@ const idukkiPlaces = <Place>[
   Place('Cumbum', 9.737, 77.282),
 ];
 
-Place placeByName(String name) => idukkiPlaces.firstWhere((p) => p.name == name, orElse: () => idukkiPlaces.first);
+Place placeByName(String name) => idukkiPlaces.firstWhere(
+  (p) => p.name == name,
+  orElse: () => idukkiPlaces.first,
+);

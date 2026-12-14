@@ -29,6 +29,7 @@ In demo mode the market starts with two sample lots, and each new lot gets three
 - [x] Planter: post cardamom lots (photos, quantity, size, liter weight, moisture, colour, asking price), see buyer quotes, accept one
 - [x] Buyer: browse open lots, quote a price, track own quotes
 - [x] Planter: farm profile, 12-month fertilizer/spray calendar (cardamom, pepper), live weather (Open-Meteo) with spray-now / postpone advice and fungal-risk alert
-- [ ] Chemical search + store price comparison, bookings
+- [x] Planter: search by active chemical (names and aliases), compare nearby stores by price or distance, book for pickup/delivery; calendar tasks link straight to the search
+- [x] Agri store owner: store profile, product catalog by active chemical, bookings, mark sale closed with bill amount, 3% platform fee summary
 - [ ] Crop doctor (visual guide first, photo AI later)
 - [ ] Worker translator (Malayalam/Tamil/English ⇄ Hindi)
