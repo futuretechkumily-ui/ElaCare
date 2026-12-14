@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../advisory/farm.dart';
+import '../auction/auction.dart';
 import '../advisory/weather.dart';
 import '../doctor/advisory_cases.dart';
 import '../inputs/inputs_repository.dart';
@@ -22,9 +23,11 @@ class AppState extends ChangeNotifier {
     AdvisoryRepository? advisory,
     WorkforceRepository? workforce,
     Speaker? speaker,
+    AuctionRepository? auction,
   }) : farms = farms ?? DemoFarmRepository(),
        workforce = workforce ?? DemoWorkforceRepository(),
        speaker = speaker ?? TtsSpeaker(),
+       auction = auction ?? DemoAuctionRepository(),
        advisory = advisory ?? DemoAdvisoryRepository(),
        inputs = inputs ?? DemoInputsRepository(),
        weather = weather ?? OpenMeteoSource();
@@ -37,6 +40,7 @@ class AppState extends ChangeNotifier {
   final AdvisoryRepository advisory;
   final WorkforceRepository workforce;
   final Speaker speaker;
+  final AuctionRepository auction;
   final bool isDemo;
 
   AppLang? _lang;

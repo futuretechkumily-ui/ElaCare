@@ -8,6 +8,7 @@ import '../../state/app_state.dart';
 import '../market/lot_widgets.dart';
 import '../market/my_lots_screen.dart';
 import '../doctor/crop_doctor_screen.dart';
+import '../auction/auction_screen.dart';
 import '../inputs/inputs_search_screen.dart';
 import '../workforce/workers_screen.dart';
 import 'farm_setup_screen.dart';
@@ -156,6 +157,8 @@ class _PlanterHomeState extends State<PlanterHome> {
                   const SizedBox(height: 8),
                   _tasksSection(app, _farm!),
                 ],
+                const SizedBox(height: 8),
+                const AuctionSummaryCard(),
                 const SizedBox(height: 8),
                 _shortcuts(app),
               ],

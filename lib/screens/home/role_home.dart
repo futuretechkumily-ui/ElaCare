@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../l10n/strings.dart';
 import '../../state/app_state.dart';
 import '../../state/user_role.dart';
+import '../auction/auction_screen.dart';
 import '../market/buyer_lots_screen.dart';
 import '../market/my_lots_screen.dart';
 import '../market/my_quotes_screen.dart';
@@ -42,7 +43,12 @@ class RoleHome extends StatelessWidget {
         'ta': 'என் மேற்கோள்கள்',
         'hi': 'मेरे भाव',
       }, route: 'myQuotes'),
-      HomeFeature(Icons.show_chart, {'en': 'Auction prices', 'ml': 'ലേല വില'}),
+      HomeFeature(Icons.show_chart, {
+        'en': 'Auction prices',
+        'ml': 'ലേല വില',
+        'ta': 'ஏல விலை',
+        'hi': 'नीलामी भाव',
+      }, route: 'auction'),
     ],
     UserRole.storeOwner: [], // store owner has its own home: StorePortalScreen
     UserRole.worker: [], // worker has its own home: WorkerHome
@@ -52,6 +58,7 @@ class RoleHome extends StatelessWidget {
     'myLots' => const MyLotsScreen(),
     'buyerLots' => const BuyerLotsScreen(),
     'myQuotes' => const MyQuotesScreen(),
+    'auction' => const AuctionScreen(),
     _ => null,
   };
 
