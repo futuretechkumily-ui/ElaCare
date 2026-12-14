@@ -8,6 +8,7 @@ import '../../doctor/diseases.dart';
 import '../../l10n/strings.dart';
 import '../../state/app_state.dart';
 import '../common/photo_strip.dart';
+import 'photo_check_screen.dart';
 import '../inputs/inputs_search_screen.dart';
 import '../market/lot_widgets.dart';
 
@@ -97,6 +98,33 @@ class _SymptomCheckerState extends State<_SymptomChecker> {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
+        Card(
+          color: const Color(0xFFE8F1EA),
+          child: ListTile(
+            key: const Key('ai-photo'),
+            leading: const Icon(Icons.photo_camera_outlined, color: _green),
+            title: Text(
+              app.t('ai.title'),
+              style: const TextStyle(fontWeight: FontWeight.w700),
+            ),
+            subtitle: Text(app.t('ai.hint')),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () async {
+              final tabs = DefaultTabController.of(context);
+              final ask = await Navigator.of(context).push<bool>(
+                MaterialPageRoute(
+                  builder: (_) => PhotoCheckScreen(
+                    crop: _crop,
+                    lat: widget.lat,
+                    lon: widget.lon,
+                  ),
+                ),
+              );
+              if (ask == true) tabs.animateTo(2);
+            },
+          ),
+        ),
+        const SizedBox(height: 12),
         _cropPicker(app, _crop, (c) => setState(() => _crop = c)),
         const SizedBox(height: 16),
         Text(app.t('doctor.part'), style: title),
