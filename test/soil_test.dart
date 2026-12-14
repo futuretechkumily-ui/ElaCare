@@ -56,6 +56,8 @@ void main() {
     await tester.pumpWidget(HighRangeApp(state: state));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.byKey(const Key('feature-soil')), 300, scrollable: find.byType(Scrollable).first);
+    await tester.ensureVisible(find.byKey(const Key('feature-soil')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('feature-soil')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('soil-seed')), findsOneWidget);
