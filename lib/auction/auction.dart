@@ -55,7 +55,7 @@ class DemoAuctionRepository implements AuctionRepository {
   @override
   Future<List<AuctionPrice>> recent(Crop crop, {int days = 30}) async {
     final rnd = Random(crop.index + 7);
-    final base = crop == Crop.cardamom ? 2450.0 : 680.0;
+    final base = crop == Crop.cardamom ? 2600.0 : 745.0;
     final swing = crop == Crop.cardamom ? 45.0 : 9.0;
     var price = base;
     final out = <AuctionPrice>[];

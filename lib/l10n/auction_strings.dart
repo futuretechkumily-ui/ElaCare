@@ -56,6 +56,12 @@ const Map<String, Map<AppLang, String>> auctionStrings = {
     AppLang.hi: 'भाव अभी उपलब्ध नहीं',
     AppLang.en: 'No prices yet',
   },
+  'auction.source': {
+    AppLang.ml: 'ഉറവിടം',
+    AppLang.ta: 'ஆதாரம்',
+    AppLang.hi: 'स्रोत',
+    AppLang.en: 'Source',
+  },
   'auction.history': {
     AppLang.ml: 'ദിവസം തോറും',
     AppLang.ta: 'நாள்வாரியாக',

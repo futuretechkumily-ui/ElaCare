@@ -38,4 +38,34 @@ In demo mode the market starts with two sample lots, and each new lot gets three
 - [x] Offline mode: weather, auction prices and the worker task list are saved on the phone and shown with a "no internet" strip when there is no signal. Workers can check in, mark tasks done and reply offline; these are queued and sent when signal returns. The disease guide, crop calendar and phrase book are built into the app and always work offline
 - [x] Expense diary: planter records expenses (fertilizer, pesticide, labour, irrigation, transport, drying) and income (cardamom, pepper sales) and sees month totals, balance and where the money went (migration 0007)
 - [x] Soil test reader: planter types pH, organic carbon, P and K from the soil test card; the app rates each (low/medium/high, crop-specific pH range) and gives plain advice in their language, with a link to lime/dolomite prices when soil is too acidic. Ratings and advice are a DRAFT for agronomist review (migration 0008)
-- [x] Auction prices: cardamom and pepper daily average, highest price, lots sold, day-on-day change and 30-day trend, on the planter home and buyer home. Demo shows clearly labelled sample prices; with Supabase it reads `auction_prices`, which an admin fills daily from the Spices Board e-auction report (automatic import is a later step)
+- [x] Auction prices: cardamom and pepper daily average, highest price, lots sold, day-on-day change and 30-day trend, on the planter home and buyer home. Demo shows clearly labelled sample prices; with Supabase it reads `auction_prices`, filled automatically every evening by the `import-auction` function (see below)
+
+## Automatic auction prices
+
+The `import-auction` Edge Function reads the Spices Board website once a day and saves
+cardamom e-auction results (all auctions of the day combined, average weighted by quantity
+sold) and the Kochi ungarbled black pepper price into `auction_prices`.
+
+1. `supabase secrets set IMPORT_SECRET=<long random string>`
+2. `supabase functions deploy import-auction --no-verify-jwt`
+3. In the SQL editor, enable the `pg_cron` and `pg_net` extensions, store the same secret
+   in Vault (`select vault.create_secret('<same string>', 'import_secret');`) and schedule it
+   for 7 PM IST:
+
+```sql
+select cron.schedule('import-auction-prices', '30 13 * * *', $$
+  select net.http_post(
+    url := 'https://<project-ref>.supabase.co/functions/v1/import-auction',
+    headers := jsonb_build_object(
+      'Content-Type', 'application/json',
+      'x-import-secret', (select decrypted_secret from vault.decrypted_secrets where name = 'import_secret')
+    ),
+    body := '{}'::jsonb
+  );
+$$);
+```
+
+The parser is tested against the page's column layout
+(`node --experimental-strip-types supabase/functions/import-auction/parse_test.ts`).
+If the Spices Board changes the page, the function reports "no rows found" instead of
+saving wrong numbers.

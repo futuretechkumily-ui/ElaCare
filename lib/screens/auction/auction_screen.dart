@@ -258,6 +258,15 @@ class _CropPricesState extends State<_CropPrices> {
                           ),
                       ],
                     ),
+                    if (latest.source != null && latest.source != 'sample')
+                      Padding(
+                        padding: const EdgeInsets.only(top: 6),
+                        child: Text(
+                          '${app.t('auction.source')}: ${latest.source}',
+                          key: const Key('auction-source'),
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                      ),
                   ],
                 ),
               ),
