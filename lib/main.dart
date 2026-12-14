@@ -1,0 +1,25 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+import 'app.dart';
+import 'services/auth_service.dart';
+import 'state/app_state.dart';
+
+/// Run with real backend:
+///   flutter run --dart-define=SUPABASE_URL=... --dart-define=SUPABASE_PUBLISHABLE_KEY=...
+/// Without them the app runs in demo mode (OTP 123456, nothing saved).
+const _supabaseUrl = String.fromEnvironment('SUPABASE_URL');
+const _supabaseKey = String.fromEnvironment('SUPABASE_PUBLISHABLE_KEY');
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final AuthService auth;
+  final isDemo = _supabaseUrl.isEmpty || _supabaseKey.isEmpty;
+  if (isDemo) {
+    auth = DemoAuthService();
+  } else {
+    await Supabase.initialize(url: _supabaseUrl, publishableKey: _supabaseKey);
+    auth = SupabaseAuthService(Supabase.instance.client);
+  }
+  runApp(HighRangeApp(state: AppState(auth: auth, isDemo: isDemo)));
+}

@@ -1,0 +1,196 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../l10n/strings.dart';
+import '../services/auth_service.dart';
+import '../state/app_state.dart';
+import '../state/user_role.dart';
+
+enum _Step { phone, otp, profile }
+
+/// Screen 2: mobile OTP login, then name + role (first login only).
+class LoginScreen extends StatefulWidget {
+  const LoginScreen({super.key});
+
+  @override
+  State<LoginScreen> createState() => _LoginScreenState();
+}
+
+class _LoginScreenState extends State<LoginScreen> {
+  _Step _step = _Step.phone;
+  final _phone = TextEditingController();
+  final _otp = TextEditingController();
+  final _name = TextEditingController();
+  UserRole? _role;
+  String? _error;
+  bool _busy = false;
+
+  @override
+  void dispose() {
+    _phone.dispose();
+    _otp.dispose();
+    _name.dispose();
+    super.dispose();
+  }
+
+  Future<void> _run(Future<void> Function() action) async {
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    try {
+      await action();
+    } catch (e) {
+      setState(() => _error = e.toString());
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _sendOtp(AppState app) => _run(() async {
+        final phone = _phone.text.replaceAll(RegExp(r'\D'), '');
+        if (!AuthService.isValidPhone(phone)) {
+          setState(() => _error = app.t('invalidPhone'));
+          return;
+        }
+        await app.auth.sendOtp(phone);
+        setState(() => _step = _Step.otp);
+      });
+
+  Future<void> _verify(AppState app) => _run(() async {
+        final phone = _phone.text.replaceAll(RegExp(r'\D'), '');
+        final ok = await app.auth.verifyOtp(phone, _otp.text.trim());
+        if (!ok) {
+          setState(() => _error = app.t('invalidOtp'));
+          return;
+        }
+        final existing = await app.auth.loadProfile();
+        if (existing != null) {
+          app.setProfile(existing);
+        } else {
+          setState(() => _step = _Step.profile);
+        }
+      });
+
+  Future<void> _saveProfile(AppState app) => _run(() async {
+        final p = await app.auth.saveProfile(name: _name.text.trim(), role: _role!, lang: app.lang.code);
+        app.setProfile(p);
+      });
+
+  @override
+  Widget build(BuildContext context) {
+    final app = AppScope.of(context);
+    final theme = Theme.of(context);
+    final children = <Widget>[
+      Text(_step == _Step.profile ? app.t('whoAreYou') : app.t('login'),
+          style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700)),
+      const SizedBox(height: 20),
+    ];
+
+    switch (_step) {
+      case _Step.phone:
+        children.addAll([
+          TextField(
+            key: const Key('phone'),
+            controller: _phone,
+            keyboardType: TextInputType.phone,
+            maxLength: 10,
+            decoration: InputDecoration(labelText: app.t('mobileNumber'), prefixText: '+91 '),
+          ),
+          const SizedBox(height: 12),
+          FilledButton(key: const Key('get-otp'), onPressed: _busy ? null : () => _sendOtp(app), child: Text(app.t('getOtp'))),
+        ]);
+      case _Step.otp:
+        children.addAll([
+          Text('+91 ${_phone.text}', style: theme.textTheme.bodyMedium),
+          const SizedBox(height: 12),
+          TextField(
+            key: const Key('otp'),
+            controller: _otp,
+            keyboardType: TextInputType.number,
+            maxLength: 6,
+            decoration: InputDecoration(labelText: app.t('enterOtp')),
+          ),
+          if (app.isDemo) Text(app.t('demoOtpHint'), style: theme.textTheme.bodySmall),
+          const SizedBox(height: 12),
+          FilledButton(key: const Key('verify'), onPressed: _busy ? null : () => _verify(app), child: Text(app.t('verify'))),
+        ]);
+      case _Step.profile:
+        children.addAll([
+          TextField(
+            key: const Key('name'),
+            controller: _name,
+            decoration: InputDecoration(labelText: app.t('yourName')),
+            onChanged: (_) => setState(() {}),
+          ),
+          const SizedBox(height: 16),
+          GridView.count(
+            crossAxisCount: 2,
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            mainAxisSpacing: 12,
+            crossAxisSpacing: 12,
+            childAspectRatio: 1.35,
+            children: [
+              for (final r in UserRole.values) _RoleCard(role: r, selected: _role == r, onTap: () => setState(() => _role = r)),
+            ],
+          ),
+          const SizedBox(height: 16),
+          FilledButton(
+            key: const Key('continue'),
+            onPressed: _busy || _role == null || _name.text.trim().isEmpty ? null : () => _saveProfile(app),
+            child: Text(app.t('continue')),
+          ),
+        ]);
+    }
+
+    if (_error != null) {
+      children.addAll([
+        const SizedBox(height: 12),
+        Text(_error!, style: TextStyle(color: theme.colorScheme.error)),
+      ]);
+    }
+
+    return Scaffold(
+      appBar: AppBar(),
+      body: SafeArea(
+        child: ListView(padding: const EdgeInsets.fromLTRB(20, 8, 20, 24), children: children),
+      ),
+    );
+  }
+}
+
+class _RoleCard extends StatelessWidget {
+  const _RoleCard({required this.role, required this.selected, required this.onTap});
+  final UserRole role;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final app = AppScope.of(context);
+    return Material(
+      color: selected ? role.color.withValues(alpha: 0.12) : Colors.white,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: BorderSide(color: selected ? role.color : const Color(0xFFD6DDD5), width: 1.5),
+      ),
+      child: InkWell(
+        key: Key('role-${role.dbValue}'),
+        borderRadius: BorderRadius.circular(16),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(role.icon, color: role.color),
+              const Spacer(),
+              Text(app.t(role.labelKey), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+              Text(app.t('${role.labelKey}.sub'), style: Theme.of(context).textTheme.bodySmall, maxLines: 1, overflow: TextOverflow.ellipsis),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
