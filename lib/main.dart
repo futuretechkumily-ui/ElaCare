@@ -8,6 +8,7 @@ import 'doctor/advisory_cases.dart';
 import 'doctor/photo_diagnosis.dart';
 import 'inputs/inputs_repository.dart';
 import 'market/market_repository.dart';
+import 'notify/notifications.dart';
 import 'services/auth_service.dart';
 import 'workforce/workforce.dart';
 import 'state/app_state.dart';
@@ -28,6 +29,7 @@ Future<void> main() async {
   final WorkforceRepository workforce;
   final AuctionRepository auction;
   final DiagnosisService diagnosis;
+  final NotificationRepository notifications;
   final isDemo = _supabaseUrl.isEmpty || _supabaseKey.isEmpty;
   if (isDemo) {
     auth = DemoAuthService();
@@ -38,6 +40,7 @@ Future<void> main() async {
     workforce = DemoWorkforceRepository();
     auction = DemoAuctionRepository();
     diagnosis = DemoDiagnosisService();
+    notifications = DemoNotificationRepository();
   } else {
     await Supabase.initialize(url: _supabaseUrl, publishableKey: _supabaseKey);
     auth = SupabaseAuthService(Supabase.instance.client);
@@ -48,6 +51,7 @@ Future<void> main() async {
     workforce = SupabaseWorkforceRepository(Supabase.instance.client);
     auction = SupabaseAuctionRepository(Supabase.instance.client);
     diagnosis = SupabaseDiagnosisService(Supabase.instance.client);
+    notifications = SupabaseNotificationRepository(Supabase.instance.client);
   }
   runApp(
     HighRangeApp(
@@ -60,6 +64,7 @@ Future<void> main() async {
         workforce: workforce,
         auction: auction,
         diagnosis: diagnosis,
+        notifications: notifications,
         isDemo: isDemo,
       ),
     ),

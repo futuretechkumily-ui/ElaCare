@@ -10,6 +10,7 @@ import '../market/my_quotes_screen.dart';
 import '../inputs/store_portal_screen.dart';
 import '../planter/planter_home.dart';
 import '../workforce/worker_home.dart';
+import '../notify/notifications_screen.dart';
 
 /// One feature tile on a role's home screen.
 class HomeFeature {
@@ -77,6 +78,7 @@ class RoleHome extends StatelessWidget {
         foregroundColor: Colors.white,
         title: Text(p.name),
         actions: [
+          const NotificationBell(),
           IconButton(
             key: const Key('logout'),
             tooltip: app.t('logout'),

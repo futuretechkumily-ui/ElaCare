@@ -6,6 +6,7 @@ import '../../state/app_state.dart';
 import '../../util/format.dart';
 import '../market/lot_widgets.dart';
 import 'my_bookings_screen.dart';
+import '../notify/notifications_screen.dart';
 
 const _blue = Color(0xFF24507F);
 
@@ -94,6 +95,7 @@ class _StorePortalScreenState extends State<StorePortalScreen> {
         foregroundColor: Colors.white,
         title: Text(_store?.name ?? app.t('store.portal')),
         actions: [
+          const NotificationBell(),
           if (_store != null)
             IconButton(
               tooltip: app.t('store.setup'),

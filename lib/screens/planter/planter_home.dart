@@ -12,6 +12,7 @@ import '../auction/auction_screen.dart';
 import '../inputs/inputs_search_screen.dart';
 import '../workforce/workers_screen.dart';
 import 'farm_setup_screen.dart';
+import '../notify/notifications_screen.dart';
 
 const _green = Color(0xFF1E5B3A);
 
@@ -104,6 +105,7 @@ class _PlanterHomeState extends State<PlanterHome> {
           ],
         ),
         actions: [
+          const NotificationBell(),
           IconButton(
             tooltip: app.t('farm.title'),
             icon: const Icon(Icons.agriculture_outlined),
