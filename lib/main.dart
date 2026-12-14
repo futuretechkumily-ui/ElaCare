@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'app.dart';
 import 'advisory/farm.dart';
 import 'auction/auction.dart';
+import 'diary/diary.dart';
 import 'doctor/advisory_cases.dart';
 import 'doctor/photo_diagnosis.dart';
 import 'inputs/inputs_repository.dart';
@@ -32,6 +33,7 @@ Future<void> main() async {
   final AuctionRepository auction;
   final DiagnosisService diagnosis;
   final NotificationRepository notifications;
+  final DiaryRepository diary;
   final store = PrefsStore();
   final offline = OfflineStatus();
   final isDemo = _supabaseUrl.isEmpty || _supabaseKey.isEmpty;
@@ -45,6 +47,7 @@ Future<void> main() async {
     auction = DemoAuctionRepository();
     diagnosis = DemoDiagnosisService();
     notifications = DemoNotificationRepository();
+    diary = DemoDiaryRepository();
   } else {
     await Supabase.initialize(url: _supabaseUrl, publishableKey: _supabaseKey);
     auth = SupabaseAuthService(Supabase.instance.client);
@@ -64,6 +67,7 @@ Future<void> main() async {
     );
     diagnosis = SupabaseDiagnosisService(Supabase.instance.client);
     notifications = SupabaseNotificationRepository(Supabase.instance.client);
+    diary = SupabaseDiaryRepository(Supabase.instance.client);
   }
   runApp(
     HighRangeApp(
@@ -78,6 +82,7 @@ Future<void> main() async {
         diagnosis: diagnosis,
         notifications: notifications,
         offline: offline,
+        diary: diary,
         weather: CachedWeatherSource(OpenMeteoSource(), store, offline),
         isDemo: isDemo,
       ),

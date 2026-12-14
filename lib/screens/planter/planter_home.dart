@@ -11,6 +11,7 @@ import '../doctor/crop_doctor_screen.dart';
 import '../auction/auction_screen.dart';
 import '../inputs/inputs_search_screen.dart';
 import '../workforce/workers_screen.dart';
+import '../diary/diary_screen.dart';
 import 'farm_setup_screen.dart';
 import '../notify/notifications_screen.dart';
 import '../../offline/offline.dart';
@@ -369,6 +370,12 @@ class _PlanterHomeState extends State<PlanterHome> {
           Icons.translate,
           app.t('workers.title'),
           const WorkersScreen(),
+        ),
+        tile(
+          'feature-diary',
+          Icons.menu_book_outlined,
+          app.t('diary.title'),
+          const DiaryScreen(),
         ),
       ],
     );

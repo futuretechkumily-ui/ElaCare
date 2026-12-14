@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../advisory/farm.dart';
 import '../auction/auction.dart';
 import '../advisory/weather.dart';
+import '../diary/diary.dart';
 import '../doctor/advisory_cases.dart';
 import '../doctor/photo_diagnosis.dart';
 import '../inputs/inputs_repository.dart';
@@ -30,6 +31,7 @@ class AppState extends ChangeNotifier {
     DiagnosisService? diagnosis,
     NotificationRepository? notifications,
     OfflineStatus? offline,
+    DiaryRepository? diary,
   }) : farms = farms ?? DemoFarmRepository(),
        workforce = workforce ?? DemoWorkforceRepository(),
        speaker = speaker ?? TtsSpeaker(),
@@ -37,6 +39,7 @@ class AppState extends ChangeNotifier {
        diagnosis = diagnosis ?? DemoDiagnosisService(),
        notifications = notifications ?? DemoNotificationRepository(),
        offline = offline ?? OfflineStatus(),
+       diary = diary ?? DemoDiaryRepository(),
        advisory = advisory ?? DemoAdvisoryRepository(),
        inputs = inputs ?? DemoInputsRepository(),
        weather = weather ?? OpenMeteoSource();
@@ -53,6 +56,7 @@ class AppState extends ChangeNotifier {
   final DiagnosisService diagnosis;
   final NotificationRepository notifications;
   final OfflineStatus offline;
+  final DiaryRepository diary;
   final bool isDemo;
 
   AppLang? _lang;
