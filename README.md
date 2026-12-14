@@ -17,12 +17,15 @@ flutter run --dart-define=SUPABASE_URL=https://xxxx.supabase.co \
 ```
 
 ## Database
-`supabase/migrations/0001_init.sql` creates all tables and row-level security rules. Paste it into the Supabase SQL editor, or run `supabase db push`.
+Run the files in `supabase/migrations/` in order (paste into the Supabase SQL editor, or `supabase db push`). They create the tables, row-level security rules and the `lot-photos` storage bucket.
+
+In demo mode the market starts with two sample lots, and each new lot gets three sample buyer quotes so the whole flow can be shown without a backend.
 
 ## Status
 - [x] Language selection, phone OTP login, role selection, role home shells
+- [x] Planter: post cardamom lots (photos, quantity, size, liter weight, moisture, colour, asking price), see buyer quotes, accept one
+- [x] Buyer: browse open lots, quote a price, track own quotes
 - [ ] Planter: crop calendar + weather spray alerts
-- [ ] Planter: sell cardamom lots / buyer quotes
 - [ ] Chemical search + store price comparison, bookings
 - [ ] Crop doctor (visual guide first, photo AI later)
 - [ ] Worker translator (Malayalam/Tamil/English ⇄ Hindi)

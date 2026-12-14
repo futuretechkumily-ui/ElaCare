@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:highrange_agri/app.dart';
 import 'package:highrange_agri/l10n/strings.dart';
+import 'package:highrange_agri/market/market_repository.dart';
 import 'package:highrange_agri/services/auth_service.dart';
 import 'package:highrange_agri/state/app_state.dart';
 import 'package:material_ui/material_ui.dart';
@@ -22,7 +23,7 @@ void main() {
     tester.view.physicalSize = const Size(1080, 2340);
     tester.view.devicePixelRatio = 2.75;
     addTearDown(tester.view.reset);
-    final state = AppState(auth: DemoAuthService(), isDemo: true);
+    final state = AppState(auth: DemoAuthService(), market: DemoMarketRepository(), isDemo: true);
     await tester.pumpWidget(HighRangeApp(state: state));
 
     await tester.tap(find.byKey(const Key('lang-ml')));

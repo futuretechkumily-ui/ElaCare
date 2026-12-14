@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'app.dart';
+import 'market/market_repository.dart';
 import 'services/auth_service.dart';
 import 'state/app_state.dart';
 
@@ -14,12 +15,15 @@ const _supabaseKey = String.fromEnvironment('SUPABASE_PUBLISHABLE_KEY');
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final AuthService auth;
+  final MarketRepository market;
   final isDemo = _supabaseUrl.isEmpty || _supabaseKey.isEmpty;
   if (isDemo) {
     auth = DemoAuthService();
+    market = DemoMarketRepository();
   } else {
     await Supabase.initialize(url: _supabaseUrl, publishableKey: _supabaseKey);
     auth = SupabaseAuthService(Supabase.instance.client);
+    market = SupabaseMarketRepository(Supabase.instance.client);
   }
-  runApp(HighRangeApp(state: AppState(auth: auth, isDemo: isDemo)));
+  runApp(HighRangeApp(state: AppState(auth: auth, market: market, isDemo: isDemo)));
 }

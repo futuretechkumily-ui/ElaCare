@@ -1,13 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/strings.dart';
+import '../market/market_repository.dart';
 import '../services/auth_service.dart';
 
 /// App-wide state: chosen language and the signed-in profile.
 class AppState extends ChangeNotifier {
-  AppState({required this.auth, required this.isDemo});
+  AppState({required this.auth, required this.market, required this.isDemo});
 
   final AuthService auth;
+  final MarketRepository market;
   final bool isDemo;
 
   AppLang? _lang;

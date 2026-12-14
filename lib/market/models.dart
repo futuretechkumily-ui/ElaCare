@@ -1,0 +1,149 @@
+import 'dart:typed_data';
+
+/// A lot photo is either uploaded (url) or held in memory (demo mode / before upload).
+class LotPhoto {
+  const LotPhoto({this.url, this.bytes});
+  final String? url;
+  final Uint8List? bytes;
+}
+
+enum LotStatus { open, sold, withdrawn }
+
+enum QuoteStatus { pending, accepted, rejected, countered, expired }
+
+/// Cardamom size grades used in the trade.
+const sizeGrades = ['8 mm bold', '7–8 mm', '6–7 mm', 'Below 6 mm'];
+
+/// Colour values stored in the database; labels come from the string table.
+const lotColours = ['dark_green', 'light_green', 'mixed'];
+
+/// What the planter fills in to post a lot.
+class LotDraft {
+  const LotDraft({
+    required this.quantityKg,
+    required this.sizeGrade,
+    required this.colour,
+    required this.place,
+    this.literWeight,
+    this.moisturePct,
+    this.askingPrice,
+    this.photos = const [],
+  });
+  final double quantityKg;
+  final String sizeGrade;
+  final String colour;
+  final String place;
+  final int? literWeight;
+  final double? moisturePct;
+  final double? askingPrice;
+  final List<Uint8List> photos;
+}
+
+class Lot {
+  const Lot({
+    required this.id,
+    required this.code,
+    required this.planterId,
+    required this.planterName,
+    required this.place,
+    required this.quantityKg,
+    required this.sizeGrade,
+    required this.colour,
+    required this.status,
+    required this.createdAt,
+    this.literWeight,
+    this.moisturePct,
+    this.askingPrice,
+    this.photos = const [],
+  });
+  final String id;
+  final String code;
+  final String planterId;
+  final String planterName;
+  final String place;
+  final double quantityKg;
+  final String sizeGrade;
+  final String colour;
+  final int? literWeight;
+  final double? moisturePct;
+  final double? askingPrice;
+  final List<LotPhoto> photos;
+  final LotStatus status;
+  final DateTime createdAt;
+
+  Lot copyWith({LotStatus? status}) => Lot(
+        id: id,
+        code: code,
+        planterId: planterId,
+        planterName: planterName,
+        place: place,
+        quantityKg: quantityKg,
+        sizeGrade: sizeGrade,
+        colour: colour,
+        literWeight: literWeight,
+        moisturePct: moisturePct,
+        askingPrice: askingPrice,
+        photos: photos,
+        status: status ?? this.status,
+        createdAt: createdAt,
+      );
+}
+
+class QuoteDraft {
+  const QuoteDraft({
+    required this.lotId,
+    required this.pricePerKg,
+    required this.quantityKg,
+    required this.pickupDate,
+    required this.validUntil,
+  });
+  final String lotId;
+  final double pricePerKg;
+  final double quantityKg;
+  final DateTime pickupDate;
+  final DateTime validUntil;
+}
+
+class Quote {
+  const Quote({
+    required this.id,
+    required this.lotId,
+    required this.lotCode,
+    required this.buyerId,
+    required this.buyerName,
+    required this.pricePerKg,
+    required this.quantityKg,
+    required this.validUntil,
+    required this.status,
+    this.pickupDate,
+  });
+  final String id;
+  final String lotId;
+  final String lotCode;
+  final String buyerId;
+  final String buyerName;
+  final double pricePerKg;
+  final double quantityKg;
+  final DateTime? pickupDate;
+  final DateTime validUntil;
+  final QuoteStatus status;
+
+  double get total => pricePerKg * quantityKg;
+
+  /// A pending quote past its validity counts as expired.
+  QuoteStatus effectiveStatus(DateTime now) =>
+      status == QuoteStatus.pending && now.isAfter(validUntil) ? QuoteStatus.expired : status;
+
+  Quote copyWith({QuoteStatus? status}) => Quote(
+        id: id,
+        lotId: lotId,
+        lotCode: lotCode,
+        buyerId: buyerId,
+        buyerName: buyerName,
+        pricePerKg: pricePerKg,
+        quantityKg: quantityKg,
+        pickupDate: pickupDate,
+        validUntil: validUntil,
+        status: status ?? this.status,
+      );
+}

@@ -1,3 +1,5 @@
+import 'market_strings.dart';
+
 /// Simple string table for the four app languages.
 /// Keys are English identifiers; values per language code.
 enum AppLang { ml, ta, hi, en }
@@ -22,6 +24,7 @@ extension AppLangX on AppLang {
 }
 
 const Map<String, Map<AppLang, String>> _strings = {
+  ...marketStrings,
   'tagline': {
     AppLang.ml: 'ഏലം, കുരുമുളക് കർഷകർക്കായി',
     AppLang.ta: 'ஏலக்காய், மிளகு விவசாயிகளுக்காக',
