@@ -3,6 +3,7 @@ import 'ai_strings.dart';
 import 'diary_strings.dart';
 import 'notify_strings.dart';
 import 'offline_strings.dart';
+import 'soil_strings.dart';
 import 'auction_strings.dart';
 import 'doctor_strings.dart';
 import 'inputs_strings.dart';
@@ -43,6 +44,7 @@ const Map<String, Map<AppLang, String>> _strings = {
   ...notifyStrings,
   ...offlineStrings,
   ...diaryStrings,
+  ...soilStrings,
   'tagline': {
     AppLang.ml: 'ഏലം, കുരുമുളക് കർഷകർക്കായി',
     AppLang.ta: 'ஏலக்காய், மிளகு விவசாயிகளுக்காக',

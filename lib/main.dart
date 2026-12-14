@@ -13,6 +13,7 @@ import 'notify/notifications.dart';
 import 'offline/offline.dart';
 import 'advisory/weather.dart';
 import 'services/auth_service.dart';
+import 'soil/soil.dart';
 import 'workforce/workforce.dart';
 import 'state/app_state.dart';
 
@@ -34,6 +35,7 @@ Future<void> main() async {
   final DiagnosisService diagnosis;
   final NotificationRepository notifications;
   final DiaryRepository diary;
+  final SoilRepository soil;
   final store = PrefsStore();
   final offline = OfflineStatus();
   final isDemo = _supabaseUrl.isEmpty || _supabaseKey.isEmpty;
@@ -48,6 +50,7 @@ Future<void> main() async {
     diagnosis = DemoDiagnosisService();
     notifications = DemoNotificationRepository();
     diary = DemoDiaryRepository();
+    soil = DemoSoilRepository();
   } else {
     await Supabase.initialize(url: _supabaseUrl, publishableKey: _supabaseKey);
     auth = SupabaseAuthService(Supabase.instance.client);
@@ -68,6 +71,7 @@ Future<void> main() async {
     diagnosis = SupabaseDiagnosisService(Supabase.instance.client);
     notifications = SupabaseNotificationRepository(Supabase.instance.client);
     diary = SupabaseDiaryRepository(Supabase.instance.client);
+    soil = SupabaseSoilRepository(Supabase.instance.client);
   }
   runApp(
     HighRangeApp(
@@ -83,6 +87,7 @@ Future<void> main() async {
         notifications: notifications,
         offline: offline,
         diary: diary,
+        soil: soil,
         weather: CachedWeatherSource(OpenMeteoSource(), store, offline),
         isDemo: isDemo,
       ),

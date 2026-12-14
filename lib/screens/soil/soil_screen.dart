@@ -1,0 +1,356 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../advisory/crop_calendar.dart';
+import '../../soil/soil.dart';
+import '../../state/app_state.dart';
+import '../../util/format.dart';
+import '../inputs/inputs_search_screen.dart';
+import '../market/lot_widgets.dart';
+
+const _green = Color(0xFF1E5B3A);
+const _amber = Color(0xFFE08A00);
+const _red = Color(0xFFB3261E);
+
+Color _ratingColor(Rating r) => switch (r) {
+  Rating.low => _red,
+  Rating.medium => _amber,
+  Rating.high => _green,
+};
+
+Color _phColor(PhBand b) => switch (b) {
+  PhBand.veryAcidic => _red,
+  PhBand.acidic => _amber,
+  PhBand.good => _green,
+  PhBand.high => _amber,
+};
+
+/// List of the planter's soil reports, newest first.
+class SoilScreen extends StatefulWidget {
+  const SoilScreen({super.key, required this.lat, required this.lon});
+  final double lat;
+  final double lon;
+
+  @override
+  State<SoilScreen> createState() => _SoilScreenState();
+}
+
+class _SoilScreenState extends State<SoilScreen> {
+  List<SoilTest>? _tests;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_tests == null) _load();
+  }
+
+  Future<void> _load() async {
+    final app = AppScope.of(context);
+    final t = await app.soil.list(app.profile!.id);
+    if (mounted) setState(() => _tests = t);
+  }
+
+  void _open(SoilTest t) => Navigator.of(context).push(
+    MaterialPageRoute(
+      builder: (_) =>
+          SoilResultScreen(test: t, lat: widget.lat, lon: widget.lon),
+    ),
+  );
+
+  Future<void> _add() async {
+    final app = AppScope.of(context);
+    final t = await Navigator.of(
+      context,
+    ).push<SoilTest>(MaterialPageRoute(builder: (_) => const SoilFormScreen()));
+    if (t == null) return;
+    await app.soil.add(app.profile!.id, t);
+    await _load();
+    if (mounted) _open(t);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final app = AppScope.of(context);
+    final tests = _tests;
+    return Scaffold(
+      appBar: AppBar(title: Text(app.t('soil.title'))),
+      floatingActionButton: FloatingActionButton.extended(
+        key: const Key('soil-add'),
+        backgroundColor: _green,
+        foregroundColor: Colors.white,
+        onPressed: _add,
+        icon: const Icon(Icons.add),
+        label: Text(app.t('soil.add')),
+      ),
+      body: tests == null
+          ? const Center(child: CircularProgressIndicator())
+          : tests.isEmpty
+          ? Center(child: Text(app.t('soil.empty')))
+          : ListView(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
+              children: [
+                for (final t in tests)
+                  Card(
+                    child: ListTile(
+                      key: Key('soil-${t.id}'),
+                      leading: CircleAvatar(
+                        backgroundColor: _phColor(phBand(t.ph, t.crop)),
+                        foregroundColor: Colors.white,
+                        child: Text(t.ph.toStringAsFixed(1)),
+                      ),
+                      title: Text(
+                        '${app.t('crop.${t.crop.name}')} · ${formatDate(t.testedOn)}',
+                      ),
+                      subtitle: Text(
+                        [
+                          app.t('ph.${phBand(t.ph, t.crop).name}'),
+                          if (t.lab.isNotEmpty) t.lab,
+                        ].join(' · '),
+                      ),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => _open(t),
+                    ),
+                  ),
+              ],
+            ),
+    );
+  }
+}
+
+class SoilFormScreen extends StatefulWidget {
+  const SoilFormScreen({super.key});
+
+  @override
+  State<SoilFormScreen> createState() => _SoilFormScreenState();
+}
+
+class _SoilFormScreenState extends State<SoilFormScreen> {
+  Crop _crop = Crop.cardamom;
+  DateTime _day = DateTime.now();
+  final _ph = TextEditingController();
+  final _oc = TextEditingController();
+  final _p = TextEditingController();
+  final _k = TextEditingController();
+  final _lab = TextEditingController();
+
+  @override
+  void dispose() {
+    for (final c in [_ph, _oc, _p, _k, _lab]) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  Widget _num(String key, String label, TextEditingController c) => Padding(
+    padding: const EdgeInsets.only(bottom: 10),
+    child: TextField(
+      key: Key(key),
+      controller: c,
+      keyboardType: const TextInputType.numberWithOptions(decimal: true),
+      decoration: InputDecoration(labelText: label),
+      onChanged: (_) => setState(() {}),
+    ),
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final app = AppScope.of(context);
+    final ph = parseNumber(_ph.text);
+    final valid = ph != null && ph >= 2 && ph <= 10;
+    return Scaffold(
+      appBar: AppBar(title: Text(app.t('soil.add'))),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Text(app.t('soil.hint')),
+          const SizedBox(height: 12),
+          SegmentedButton<Crop>(
+            segments: [
+              for (final c in Crop.values)
+                ButtonSegment(value: c, label: Text(app.t('crop.${c.name}'))),
+            ],
+            selected: {_crop},
+            onSelectionChanged: (s) => setState(() => _crop = s.first),
+          ),
+          const SizedBox(height: 12),
+          _num('soil-ph', app.t('soil.ph'), _ph),
+          _num('soil-oc', app.t('soil.oc'), _oc),
+          _num('soil-p', app.t('soil.p'), _p),
+          _num('soil-k', app.t('soil.k'), _k),
+          TextField(
+            controller: _lab,
+            decoration: InputDecoration(labelText: app.t('soil.lab')),
+          ),
+          const SizedBox(height: 10),
+          OutlinedButton.icon(
+            onPressed: () async {
+              final d = await showDatePicker(
+                context: context,
+                initialDate: _day,
+                firstDate: DateTime(2018),
+                lastDate: DateTime.now(),
+              );
+              if (d != null) setState(() => _day = d);
+            },
+            icon: const Icon(Icons.event),
+            label: Text('${app.t('diary.date')}: ${formatDate(_day)}'),
+          ),
+          const SizedBox(height: 16),
+          FilledButton(
+            key: const Key('soil-save'),
+            style: FilledButton.styleFrom(
+              backgroundColor: _green,
+              minimumSize: const Size.fromHeight(48),
+            ),
+            onPressed: !valid
+                ? null
+                : () => Navigator.of(context).pop(
+                    SoilTest(
+                      id: '',
+                      testedOn: DateTime(_day.year, _day.month, _day.day),
+                      crop: _crop,
+                      ph: ph,
+                      organicCarbon: parseNumber(_oc.text),
+                      phosphorus: parseNumber(_p.text),
+                      potassium: parseNumber(_k.text),
+                      lab: _lab.text.trim(),
+                    ),
+                  ),
+            child: Text(app.t('soil.save')),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class SoilResultScreen extends StatelessWidget {
+  const SoilResultScreen({
+    super.key,
+    required this.test,
+    required this.lat,
+    required this.lon,
+  });
+  final SoilTest test;
+  final double lat;
+  final double lon;
+
+  @override
+  Widget build(BuildContext context) {
+    final app = AppScope.of(context);
+    final t = test;
+    final band = phBand(t.ph, t.crop);
+    Widget row(
+      String label,
+      String value,
+      String rating,
+      Color c,
+      String key,
+    ) => ListTile(
+      key: Key(key),
+      contentPadding: EdgeInsets.zero,
+      title: Text(label),
+      subtitle: Text(value),
+      trailing: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+        decoration: BoxDecoration(
+          color: c.withValues(alpha: 0.12),
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Text(
+          rating,
+          style: TextStyle(color: c, fontWeight: FontWeight.w700),
+        ),
+      ),
+    );
+    final advice = soilAdvice(t);
+    return Scaffold(
+      appBar: AppBar(title: Text(app.t('soil.result'))),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Text(
+            '${app.t('crop.${t.crop.name}')} · ${formatDate(t.testedOn)}',
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+          row(
+            app.t('soil.ph'),
+            t.ph.toStringAsFixed(1),
+            app.t('ph.${band.name}'),
+            _phColor(band),
+            'row-ph',
+          ),
+          if (t.organicCarbon case final v?)
+            row(
+              app.t('soil.oc'),
+              '$v',
+              app.t('rating.${rateOrganicCarbon(v).name}'),
+              _ratingColor(rateOrganicCarbon(v)),
+              'row-oc',
+            ),
+          if (t.phosphorus case final v?)
+            row(
+              app.t('soil.p'),
+              '$v',
+              app.t('rating.${ratePhosphorus(v).name}'),
+              _ratingColor(ratePhosphorus(v)),
+              'row-p',
+            ),
+          if (t.potassium case final v?)
+            row(
+              app.t('soil.k'),
+              '$v',
+              app.t('rating.${ratePotassium(v).name}'),
+              _ratingColor(ratePotassium(v)),
+              'row-k',
+            ),
+          const Divider(height: 24),
+          Text(
+            app.t('soil.advice'),
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+          ),
+          for (final a in advice)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 6),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(
+                    a.urgent ? Icons.priority_high : Icons.check_circle_outline,
+                    color: a.urgent ? _red : _green,
+                    size: 20,
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(app.t(a.key), key: Key('advice-${a.topic}')),
+                  ),
+                ],
+              ),
+            ),
+          if (band == PhBand.veryAcidic || band == PhBand.acidic)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: OutlinedButton.icon(
+                key: const Key('find-lime'),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => InputsSearchScreen(
+                      lat: lat,
+                      lon: lon,
+                      initialQuery: 'Dolomite',
+                    ),
+                  ),
+                ),
+                icon: const Icon(Icons.storefront_outlined),
+                label: Text(app.t('soil.findLime')),
+              ),
+            ),
+          const SizedBox(height: 16),
+          Text(
+            app.t('soil.draft'),
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+        ],
+      ),
+    );
+  }
+}

@@ -12,6 +12,7 @@ import '../market/market_repository.dart';
 import '../notify/notifications.dart';
 import '../offline/offline.dart';
 import '../services/auth_service.dart';
+import '../soil/soil.dart';
 import '../workforce/speaker.dart';
 import '../workforce/workforce.dart';
 
@@ -32,6 +33,7 @@ class AppState extends ChangeNotifier {
     NotificationRepository? notifications,
     OfflineStatus? offline,
     DiaryRepository? diary,
+    SoilRepository? soil,
   }) : farms = farms ?? DemoFarmRepository(),
        workforce = workforce ?? DemoWorkforceRepository(),
        speaker = speaker ?? TtsSpeaker(),
@@ -40,6 +42,7 @@ class AppState extends ChangeNotifier {
        notifications = notifications ?? DemoNotificationRepository(),
        offline = offline ?? OfflineStatus(),
        diary = diary ?? DemoDiaryRepository(),
+       soil = soil ?? DemoSoilRepository(),
        advisory = advisory ?? DemoAdvisoryRepository(),
        inputs = inputs ?? DemoInputsRepository(),
        weather = weather ?? OpenMeteoSource();
@@ -57,6 +60,7 @@ class AppState extends ChangeNotifier {
   final NotificationRepository notifications;
   final OfflineStatus offline;
   final DiaryRepository diary;
+  final SoilRepository soil;
   final bool isDemo;
 
   AppLang? _lang;
