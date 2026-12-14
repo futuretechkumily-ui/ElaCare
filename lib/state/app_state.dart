@@ -6,6 +6,7 @@ import '../advisory/weather.dart';
 import '../diary/diary.dart';
 import '../doctor/advisory_cases.dart';
 import '../doctor/photo_diagnosis.dart';
+import '../groups/group_orders.dart';
 import '../inputs/inputs_repository.dart';
 import '../l10n/strings.dart';
 import '../market/market_repository.dart';
@@ -34,6 +35,7 @@ class AppState extends ChangeNotifier {
     OfflineStatus? offline,
     DiaryRepository? diary,
     SoilRepository? soil,
+    GroupOrderRepository? groups,
   }) : farms = farms ?? DemoFarmRepository(),
        workforce = workforce ?? DemoWorkforceRepository(),
        speaker = speaker ?? TtsSpeaker(),
@@ -43,6 +45,7 @@ class AppState extends ChangeNotifier {
        offline = offline ?? OfflineStatus(),
        diary = diary ?? DemoDiaryRepository(),
        soil = soil ?? DemoSoilRepository(),
+       _groupsArg = groups,
        advisory = advisory ?? DemoAdvisoryRepository(),
        inputs = inputs ?? DemoInputsRepository(),
        weather = weather ?? OpenMeteoSource();
@@ -61,6 +64,9 @@ class AppState extends ChangeNotifier {
   final OfflineStatus offline;
   final DiaryRepository diary;
   final SoilRepository soil;
+  final GroupOrderRepository? _groupsArg;
+  late final GroupOrderRepository groups =
+      _groupsArg ?? DemoGroupOrderRepository(inputs);
   final bool isDemo;
 
   AppLang? _lang;

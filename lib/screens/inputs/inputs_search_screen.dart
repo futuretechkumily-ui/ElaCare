@@ -5,6 +5,7 @@ import '../../state/app_state.dart';
 import '../../util/format.dart';
 import '../market/lot_widgets.dart';
 import 'my_bookings_screen.dart';
+import '../groups/group_orders_screen.dart';
 
 const _green = Color(0xFF1E5B3A);
 
@@ -90,6 +91,17 @@ class _InputsSearchScreenState extends State<InputsSearchScreen> {
         title: Text(app.t('inputs.title')),
         actions: [
           IconButton(
+            key: const Key('group-orders'),
+            tooltip: app.t('grp.title'),
+            icon: const Icon(Icons.groups_outlined),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) =>
+                    GroupOrdersScreen(lat: widget.lat, lon: widget.lon),
+              ),
+            ),
+          ),
+          IconButton(
             key: const Key('my-bookings'),
             tooltip: app.t('inputs.myBookings'),
             icon: const Icon(Icons.receipt_long_outlined),
@@ -173,6 +185,12 @@ class _InputsSearchScreenState extends State<InputsSearchScreen> {
                         isLowest:
                             o.product.stock > 0 && o.product.price == lowest,
                         onBook: () => _book(app, o.product),
+                        onGroup: () => startGroupOrder(
+                          context,
+                          o.product,
+                          widget.lat,
+                          widget.lon,
+                        ),
                       ),
                   ],
                 );
@@ -189,10 +207,12 @@ class _OfferCard extends StatelessWidget {
     required this.offer,
     required this.isLowest,
     required this.onBook,
+    required this.onGroup,
   });
   final ProductOffer offer;
   final bool isLowest;
   final VoidCallback onBook;
+  final VoidCallback onGroup;
 
   @override
   Widget build(BuildContext context) {
@@ -270,10 +290,22 @@ class _OfferCard extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 8),
-            FilledButton(
-              key: Key('book-${p.id}'),
-              onPressed: out ? null : onBook,
-              child: Text(app.t('inputs.book')),
+            Wrap(
+              spacing: 8,
+              runSpacing: 4,
+              children: [
+                FilledButton(
+                  key: Key('book-${p.id}'),
+                  onPressed: out ? null : onBook,
+                  child: Text(app.t('inputs.book')),
+                ),
+                OutlinedButton.icon(
+                  key: Key('group-start-${p.id}'),
+                  onPressed: out ? null : onGroup,
+                  icon: const Icon(Icons.groups_outlined),
+                  label: Text(app.t('grp.start')),
+                ),
+              ],
             ),
           ],
         ),

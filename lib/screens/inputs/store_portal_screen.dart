@@ -8,6 +8,8 @@ import '../market/lot_widgets.dart';
 import 'my_bookings_screen.dart';
 import '../notify/notifications_screen.dart';
 import '../../offline/offline.dart';
+import '../../groups/group_orders.dart';
+import '../groups/group_orders_screen.dart';
 
 const _blue = Color(0xFF24507F);
 
@@ -24,6 +26,7 @@ class _StorePortalScreenState extends State<StorePortalScreen> {
   bool _loading = true;
   List<Booking> _bookings = const [];
   List<StoreProduct> _products = const [];
+  List<GroupOrder> _groups = const [];
 
   @override
   void didChangeDependencies() {
@@ -40,8 +43,12 @@ class _StorePortalScreenState extends State<StorePortalScreen> {
     final products = store == null
         ? <StoreProduct>[]
         : await app.inputs.storeProducts(store.id);
+    final groups = store == null
+        ? <GroupOrder>[]
+        : await app.groups.forStore(store.id);
     if (!mounted) return;
     setState(() {
+      _groups = groups;
       _store = store;
       _bookings = bookings;
       _products = products;
@@ -232,6 +239,7 @@ class _StorePortalScreenState extends State<StorePortalScreen> {
                         ),
                       ),
                     ),
+                  StoreGroupOrders(groups: _groups, onChanged: _reload),
                   const SizedBox(height: 16),
                   Text(
                     app.t('store.products'),

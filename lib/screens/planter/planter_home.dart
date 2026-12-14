@@ -13,6 +13,7 @@ import '../inputs/inputs_search_screen.dart';
 import '../workforce/workers_screen.dart';
 import '../diary/diary_screen.dart';
 import '../soil/soil_screen.dart';
+import '../groups/group_orders_screen.dart';
 import 'farm_setup_screen.dart';
 import '../notify/notifications_screen.dart';
 import '../../offline/offline.dart';
@@ -352,6 +353,15 @@ class _PlanterHomeState extends State<PlanterHome> {
           Icons.storefront_outlined,
           app.t('inputs.title'),
           InputsSearchScreen(
+            lat: (_farm?.place ?? idukkiPlaces.first).lat,
+            lon: (_farm?.place ?? idukkiPlaces.first).lon,
+          ),
+        ),
+        tile(
+          'feature-groups',
+          Icons.groups_outlined,
+          app.t('grp.title'),
+          GroupOrdersScreen(
             lat: (_farm?.place ?? idukkiPlaces.first).lat,
             lon: (_farm?.place ?? idukkiPlaces.first).lon,
           ),

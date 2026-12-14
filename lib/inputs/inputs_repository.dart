@@ -341,7 +341,7 @@ class SupabaseInputsRepository implements InputsRepository {
     delivers: (r['delivers'] as bool?) ?? false,
   );
 
-  StoreProduct _product(Map<String, dynamic> r) => StoreProduct(
+  StoreProduct productFromRow(Map<String, dynamic> r) => StoreProduct(
     id: r['id'] as String,
     store: _store(r['stores'] as Map<String, dynamic>),
     chemical: _chem(r['chemicals'] as Map<String, dynamic>),
@@ -353,7 +353,7 @@ class SupabaseInputsRepository implements InputsRepository {
 
   Booking _booking(Map<String, dynamic> r) => Booking(
     id: r['id'] as String,
-    product: _product(r['store_products'] as Map<String, dynamic>),
+    product: productFromRow(r['store_products'] as Map<String, dynamic>),
     planterId: r['planter_id'] as String,
     planterName: (r['planter_name'] as String?) ?? '',
     quantity: r['quantity'] as int,
@@ -386,7 +386,7 @@ class SupabaseInputsRepository implements InputsRepository {
     return [
       for (final r in rows)
         () {
-          final p = _product(r);
+          final p = productFromRow(r);
           return ProductOffer(
             p,
             distanceKm(lat, lon, p.store.lat, p.store.lon),
@@ -465,7 +465,7 @@ class SupabaseInputsRepository implements InputsRepository {
               .from('store_products')
               .select(_productSelect)
               .eq('store_id', storeId))
-          .map(_product)
+          .map(productFromRow)
           .toList();
 
   @override

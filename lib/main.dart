@@ -7,6 +7,7 @@ import 'auction/auction.dart';
 import 'diary/diary.dart';
 import 'doctor/advisory_cases.dart';
 import 'doctor/photo_diagnosis.dart';
+import 'groups/group_orders.dart';
 import 'inputs/inputs_repository.dart';
 import 'market/market_repository.dart';
 import 'notify/notifications.dart';
@@ -36,6 +37,7 @@ Future<void> main() async {
   final NotificationRepository notifications;
   final DiaryRepository diary;
   final SoilRepository soil;
+  GroupOrderRepository? groups;
   final store = PrefsStore();
   final offline = OfflineStatus();
   final isDemo = _supabaseUrl.isEmpty || _supabaseKey.isEmpty;
@@ -56,7 +58,9 @@ Future<void> main() async {
     auth = SupabaseAuthService(Supabase.instance.client);
     market = SupabaseMarketRepository(Supabase.instance.client);
     farms = SupabaseFarmRepository(Supabase.instance.client);
-    inputs = SupabaseInputsRepository(Supabase.instance.client);
+    final supaInputs = SupabaseInputsRepository(Supabase.instance.client);
+    inputs = supaInputs;
+    groups = SupabaseGroupOrderRepository(Supabase.instance.client, supaInputs);
     advisory = SupabaseAdvisoryRepository(Supabase.instance.client);
     workforce = CachedWorkforceRepository(
       SupabaseWorkforceRepository(Supabase.instance.client),
@@ -88,6 +92,7 @@ Future<void> main() async {
         offline: offline,
         diary: diary,
         soil: soil,
+        groups: groups,
         weather: CachedWeatherSource(OpenMeteoSource(), store, offline),
         isDemo: isDemo,
       ),
