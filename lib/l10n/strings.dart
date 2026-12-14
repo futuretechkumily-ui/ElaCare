@@ -1,4 +1,5 @@
 import 'advisory_strings.dart';
+import 'doctor_strings.dart';
 import 'inputs_strings.dart';
 import 'market_strings.dart';
 
@@ -29,6 +30,7 @@ const Map<String, Map<AppLang, String>> _strings = {
   ...marketStrings,
   ...advisoryStrings,
   ...inputsStrings,
+  ...doctorStrings,
   'tagline': {
     AppLang.ml: 'ഏലം, കുരുമുളക് കർഷകർക്കായി',
     AppLang.ta: 'ஏலக்காய், மிளகு விவசாயிகளுக்காக',

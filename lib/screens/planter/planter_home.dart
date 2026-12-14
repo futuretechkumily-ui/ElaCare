@@ -7,6 +7,7 @@ import '../../advisory/weather.dart';
 import '../../state/app_state.dart';
 import '../market/lot_widgets.dart';
 import '../market/my_lots_screen.dart';
+import '../doctor/crop_doctor_screen.dart';
 import '../inputs/inputs_search_screen.dart';
 import 'farm_setup_screen.dart';
 
@@ -349,7 +350,11 @@ class _PlanterHomeState extends State<PlanterHome> {
           'feature-doctor',
           Icons.document_scanner_outlined,
           app.t('doctor.title'),
-          null,
+          CropDoctorScreen(
+            lat: (_farm?.place ?? idukkiPlaces.first).lat,
+            lon: (_farm?.place ?? idukkiPlaces.first).lon,
+            defaultCrop: _farm?.crops.keys.first ?? Crop.cardamom,
+          ),
         ),
         tile('feature-workers', Icons.translate, app.t('workers.title'), null),
       ],
