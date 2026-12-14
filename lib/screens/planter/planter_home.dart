@@ -13,6 +13,7 @@ import '../inputs/inputs_search_screen.dart';
 import '../workforce/workers_screen.dart';
 import 'farm_setup_screen.dart';
 import '../notify/notifications_screen.dart';
+import '../../offline/offline.dart';
 
 const _green = Color(0xFF1E5B3A);
 
@@ -119,6 +120,7 @@ class _PlanterHomeState extends State<PlanterHome> {
           ),
         ],
       ),
+      bottomNavigationBar: OfflineBanner(status: app.offline, lang: app.lang),
       body: _loadingFarm
           ? const Center(child: CircularProgressIndicator())
           : ListView(

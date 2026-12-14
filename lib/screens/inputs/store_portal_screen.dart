@@ -7,6 +7,7 @@ import '../../util/format.dart';
 import '../market/lot_widgets.dart';
 import 'my_bookings_screen.dart';
 import '../notify/notifications_screen.dart';
+import '../../offline/offline.dart';
 
 const _blue = Color(0xFF24507F);
 
@@ -120,6 +121,7 @@ class _StorePortalScreenState extends State<StorePortalScreen> {
               label: Text(app.t('store.addProduct')),
               onPressed: () => _editProduct(app),
             ),
+      bottomNavigationBar: OfflineBanner(status: app.offline, lang: app.lang),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : _store == null

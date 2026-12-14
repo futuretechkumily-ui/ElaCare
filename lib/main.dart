@@ -9,6 +9,8 @@ import 'doctor/photo_diagnosis.dart';
 import 'inputs/inputs_repository.dart';
 import 'market/market_repository.dart';
 import 'notify/notifications.dart';
+import 'offline/offline.dart';
+import 'advisory/weather.dart';
 import 'services/auth_service.dart';
 import 'workforce/workforce.dart';
 import 'state/app_state.dart';
@@ -30,6 +32,8 @@ Future<void> main() async {
   final AuctionRepository auction;
   final DiagnosisService diagnosis;
   final NotificationRepository notifications;
+  final store = PrefsStore();
+  final offline = OfflineStatus();
   final isDemo = _supabaseUrl.isEmpty || _supabaseKey.isEmpty;
   if (isDemo) {
     auth = DemoAuthService();
@@ -48,8 +52,16 @@ Future<void> main() async {
     farms = SupabaseFarmRepository(Supabase.instance.client);
     inputs = SupabaseInputsRepository(Supabase.instance.client);
     advisory = SupabaseAdvisoryRepository(Supabase.instance.client);
-    workforce = SupabaseWorkforceRepository(Supabase.instance.client);
-    auction = SupabaseAuctionRepository(Supabase.instance.client);
+    workforce = CachedWorkforceRepository(
+      SupabaseWorkforceRepository(Supabase.instance.client),
+      store,
+      offline,
+    );
+    auction = CachedAuctionRepository(
+      SupabaseAuctionRepository(Supabase.instance.client),
+      store,
+      offline,
+    );
     diagnosis = SupabaseDiagnosisService(Supabase.instance.client);
     notifications = SupabaseNotificationRepository(Supabase.instance.client);
   }
@@ -65,6 +77,8 @@ Future<void> main() async {
         auction: auction,
         diagnosis: diagnosis,
         notifications: notifications,
+        offline: offline,
+        weather: CachedWeatherSource(OpenMeteoSource(), store, offline),
         isDemo: isDemo,
       ),
     ),

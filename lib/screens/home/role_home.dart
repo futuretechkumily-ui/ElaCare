@@ -11,6 +11,7 @@ import '../inputs/store_portal_screen.dart';
 import '../planter/planter_home.dart';
 import '../workforce/worker_home.dart';
 import '../notify/notifications_screen.dart';
+import '../../offline/offline.dart';
 
 /// One feature tile on a role's home screen.
 class HomeFeature {
@@ -87,6 +88,7 @@ class RoleHome extends StatelessWidget {
           ),
         ],
       ),
+      bottomNavigationBar: OfflineBanner(status: app.offline, lang: app.lang),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [

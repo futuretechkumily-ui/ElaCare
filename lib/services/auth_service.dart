@@ -16,6 +16,22 @@ class Profile {
   final String phone;
   final UserRole role;
   final String lang;
+
+  Map<String, Object?> toJson() => {
+    'id': id,
+    'name': name,
+    'phone': phone,
+    'role': role.name,
+    'lang': lang,
+  };
+
+  factory Profile.fromJson(Map<String, dynamic> j) => Profile(
+    id: j['id'] as String,
+    name: j['name'] as String,
+    phone: j['phone'] as String,
+    role: UserRole.values.byName(j['role'] as String),
+    lang: j['lang'] as String,
+  );
 }
 
 /// Phone OTP login and profile storage.
