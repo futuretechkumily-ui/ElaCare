@@ -32,4 +32,4 @@ In demo mode the market starts with two sample lots, and each new lot gets three
 - [x] Planter: search by active chemical (names and aliases), compare nearby stores by price or distance, book for pickup/delivery; calendar tasks link straight to the search
 - [x] Agri store owner: store profile, product catalog by active chemical, bookings, mark sale closed with bill amount, 3% platform fee summary
 - [x] Crop doctor: symptom checker (crop, plant part, symptoms), disease guide for 10 common cardamom/pepper problems with links to medicine prices, and ask-an-advisor with photos (advisors answer from the Supabase dashboard for now). Disease content is a DRAFT for expert review; AI photo diagnosis is a later step
-- [ ] Worker translator (Malayalam/Tamil/English ⇄ Hindi)
+- [x] Worker translator: planter picks an instruction + block + deadline, workers read and hear it in Hindi (or their language), check in, mark done and reply (phrase-book based, no internet translation needed; migration 0005)

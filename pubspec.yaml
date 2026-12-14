@@ -38,6 +38,7 @@ dependencies:
   supabase_flutter: ^2.18.5
   image_picker: ^1.2.4
   http: ^1.7.0
+  flutter_tts: ^4.2.5
 dev_dependencies:
   flutter_test:
     sdk: flutter

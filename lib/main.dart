@@ -7,6 +7,7 @@ import 'doctor/advisory_cases.dart';
 import 'inputs/inputs_repository.dart';
 import 'market/market_repository.dart';
 import 'services/auth_service.dart';
+import 'workforce/workforce.dart';
 import 'state/app_state.dart';
 
 /// Run with real backend:
@@ -22,6 +23,7 @@ Future<void> main() async {
   final FarmRepository farms;
   final InputsRepository inputs;
   final AdvisoryRepository advisory;
+  final WorkforceRepository workforce;
   final isDemo = _supabaseUrl.isEmpty || _supabaseKey.isEmpty;
   if (isDemo) {
     auth = DemoAuthService();
@@ -29,6 +31,7 @@ Future<void> main() async {
     farms = DemoFarmRepository();
     inputs = DemoInputsRepository();
     advisory = DemoAdvisoryRepository();
+    workforce = DemoWorkforceRepository();
   } else {
     await Supabase.initialize(url: _supabaseUrl, publishableKey: _supabaseKey);
     auth = SupabaseAuthService(Supabase.instance.client);
@@ -36,6 +39,7 @@ Future<void> main() async {
     farms = SupabaseFarmRepository(Supabase.instance.client);
     inputs = SupabaseInputsRepository(Supabase.instance.client);
     advisory = SupabaseAdvisoryRepository(Supabase.instance.client);
+    workforce = SupabaseWorkforceRepository(Supabase.instance.client);
   }
   runApp(
     HighRangeApp(
@@ -45,6 +49,7 @@ Future<void> main() async {
         farms: farms,
         inputs: inputs,
         advisory: advisory,
+        workforce: workforce,
         isDemo: isDemo,
       ),
     ),

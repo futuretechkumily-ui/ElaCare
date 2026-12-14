@@ -7,6 +7,8 @@ import '../inputs/inputs_repository.dart';
 import '../l10n/strings.dart';
 import '../market/market_repository.dart';
 import '../services/auth_service.dart';
+import '../workforce/speaker.dart';
+import '../workforce/workforce.dart';
 
 /// App-wide state: chosen language and the signed-in profile.
 class AppState extends ChangeNotifier {
@@ -18,7 +20,11 @@ class AppState extends ChangeNotifier {
     WeatherSource? weather,
     InputsRepository? inputs,
     AdvisoryRepository? advisory,
+    WorkforceRepository? workforce,
+    Speaker? speaker,
   }) : farms = farms ?? DemoFarmRepository(),
+       workforce = workforce ?? DemoWorkforceRepository(),
+       speaker = speaker ?? TtsSpeaker(),
        advisory = advisory ?? DemoAdvisoryRepository(),
        inputs = inputs ?? DemoInputsRepository(),
        weather = weather ?? OpenMeteoSource();
@@ -29,6 +35,8 @@ class AppState extends ChangeNotifier {
   final WeatherSource weather;
   final InputsRepository inputs;
   final AdvisoryRepository advisory;
+  final WorkforceRepository workforce;
+  final Speaker speaker;
   final bool isDemo;
 
   AppLang? _lang;

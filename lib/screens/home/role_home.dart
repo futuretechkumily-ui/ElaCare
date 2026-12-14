@@ -8,6 +8,7 @@ import '../market/my_lots_screen.dart';
 import '../market/my_quotes_screen.dart';
 import '../inputs/store_portal_screen.dart';
 import '../planter/planter_home.dart';
+import '../workforce/worker_home.dart';
 
 /// One feature tile on a role's home screen.
 class HomeFeature {
@@ -44,23 +45,7 @@ class RoleHome extends StatelessWidget {
       HomeFeature(Icons.show_chart, {'en': 'Auction prices', 'ml': 'ലേല വില'}),
     ],
     UserRole.storeOwner: [], // store owner has its own home: StorePortalScreen
-    UserRole.worker: [
-      HomeFeature(Icons.checklist, {
-        'hi': 'आज के काम',
-        'en': "Today's tasks",
-        'ml': 'ഇന്നത്തെ ജോലികൾ',
-      }),
-      HomeFeature(Icons.mic_none, {
-        'hi': 'बोलकर जवाब दें',
-        'en': 'Reply by voice',
-        'ml': 'ശബ്ദ മറുപടി',
-      }),
-      HomeFeature(Icons.how_to_reg_outlined, {
-        'hi': 'हाज़िरी',
-        'en': 'Attendance',
-        'ml': 'ഹാജർ',
-      }),
-    ],
+    UserRole.worker: [], // worker has its own home: WorkerHome
   };
 
   static Widget? _screen(String? route) => switch (route) {
@@ -76,6 +61,7 @@ class RoleHome extends StatelessWidget {
     final p = app.profile!;
     if (p.role == UserRole.planter) return const PlanterHome();
     if (p.role == UserRole.storeOwner) return const StorePortalScreen();
+    if (p.role == UserRole.worker) return const WorkerHome();
     final color = p.role.color;
     final items = features[p.role]!;
     return Scaffold(

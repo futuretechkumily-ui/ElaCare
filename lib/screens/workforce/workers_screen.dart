@@ -1,0 +1,297 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../l10n/strings.dart';
+import '../../state/app_state.dart';
+import '../../workforce/phrasebook.dart';
+import '../../workforce/workforce.dart';
+import '../market/lot_widgets.dart';
+
+const _green = Color(0xFF1E5B3A);
+const _purple = Color(0xFF5A2F6E);
+
+/// Planter instructs workers. Messages are sent in all four languages;
+/// workers see and hear them in theirs.
+class WorkersScreen extends StatefulWidget {
+  const WorkersScreen({super.key});
+
+  @override
+  State<WorkersScreen> createState() => _WorkersScreenState();
+}
+
+class _WorkersScreenState extends State<WorkersScreen> {
+  String? _farmId;
+  String? _code;
+  bool _loading = true;
+  List<FarmWorker> _team = const [];
+  List<WorkerMessage> _messages = const [];
+  Phrase _instruction = instructions.first;
+  Phrase? _deadline = deadlines.first;
+  final _block = TextEditingController(text: 'Block A');
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_loading) _load();
+  }
+
+  @override
+  void dispose() {
+    _block.dispose();
+    super.dispose();
+  }
+
+  Future<void> _load() async {
+    final app = AppScope.of(context);
+    final farm = await app.workforce.farmOf(app.profile!.id);
+    final code = farm == null ? null : await app.workforce.joinCode(farm);
+    final team = farm == null
+        ? <FarmWorker>[]
+        : await app.workforce.workers(farm);
+    final msgs = farm == null
+        ? <WorkerMessage>[]
+        : await app.workforce.messages(farm);
+    if (!mounted) return;
+    setState(() {
+      _farmId = farm;
+      _code = code;
+      _team = team;
+      _messages = msgs;
+      _loading = false;
+    });
+  }
+
+  Map<AppLang, String> get _draft => composeInstruction(
+    _instruction,
+    block: _block.text.trim(),
+    deadline: _deadline,
+  );
+
+  Future<void> _send(AppState app) async {
+    await app.workforce.send(_farmId!, app.profile!, _draft);
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(app.t('wf.sent'))));
+    await _load();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final app = AppScope.of(context);
+    final draft = _draft;
+    return Scaffold(
+      appBar: AppBar(title: Text(app.t('workers.title'))),
+      body: _loading
+          ? const Center(child: CircularProgressIndicator())
+          : _farmId == null
+          ? Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Text(app.t('wf.noFarm')),
+              ),
+            )
+          : RefreshIndicator(
+              onRefresh: _load,
+              child: ListView(
+                padding: const EdgeInsets.all(16),
+                children: [
+                  Card(
+                    color: const Color(0xFFF1E8F5),
+                    child: ListTile(
+                      title: Text(app.t('wf.joinCode')),
+                      subtitle: Text(app.t('wf.joinHint')),
+                      trailing: Text(
+                        _code ?? '—',
+                        key: const Key('join-code'),
+                        style: const TextStyle(
+                          fontSize: 22,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: 2,
+                          color: _purple,
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    '${app.t('wf.team')} (${_team.length})',
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 4,
+                    children: [
+                      for (final w in _team)
+                        Chip(
+                          avatar: Icon(
+                            w.checkedInToday
+                                ? Icons.check_circle
+                                : Icons.schedule,
+                            size: 18,
+                            color: w.checkedInToday ? _green : Colors.grey,
+                          ),
+                          label: Text(
+                            '${w.name} · ${app.t(w.checkedInToday ? 'wf.present' : 'wf.absent')}',
+                          ),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  for (final m in _messages) _Bubble(message: m),
+                  const Divider(height: 32),
+                  Text(
+                    app.t('wf.newInstruction'),
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 4,
+                    children: [
+                      for (final p in instructions)
+                        ChoiceChip(
+                          key: Key('instr-${p.id}'),
+                          label: Text(app.t('phrase.${p.id}')),
+                          selected: _instruction == p,
+                          onSelected: (_) => setState(() => _instruction = p),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  TextField(
+                    key: const Key('block'),
+                    controller: _block,
+                    decoration: InputDecoration(labelText: app.t('wf.block')),
+                    onChanged: (_) => setState(() {}),
+                  ),
+                  const SizedBox(height: 10),
+                  Wrap(
+                    spacing: 8,
+                    children: [
+                      for (final d in deadlines)
+                        ChoiceChip(
+                          label: Text(app.t('phrase.${d.id}')),
+                          selected: _deadline == d,
+                          onSelected: (on) =>
+                              setState(() => _deadline = on ? d : null),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  Container(
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFF1E8F5),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          draft[app.lang]!,
+                          style: const TextStyle(fontSize: 15),
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          '${app.t('wf.workersSee')} (हिन्दी):',
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                        Text(
+                          draft[AppLang.hi]!,
+                          key: const Key('preview-hi'),
+                          style: const TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w600,
+                            color: _purple,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  FilledButton.icon(
+                    key: const Key('send-instruction'),
+                    onPressed: () => _send(app),
+                    icon: const Icon(Icons.send),
+                    label: Text(app.t('wf.send')),
+                  ),
+                ],
+              ),
+            ),
+    );
+  }
+}
+
+class _Bubble extends StatelessWidget {
+  const _Bubble({required this.message});
+  final WorkerMessage message;
+
+  @override
+  Widget build(BuildContext context) {
+    final app = AppScope.of(context);
+    final m = message;
+    final mine = !m.fromWorker;
+    return Align(
+      alignment: mine ? Alignment.centerRight : Alignment.centerLeft,
+      child: Container(
+        constraints: const BoxConstraints(maxWidth: 300),
+        margin: const EdgeInsets.symmetric(vertical: 4),
+        padding: const EdgeInsets.all(10),
+        decoration: BoxDecoration(
+          color: mine ? _green : Colors.white,
+          borderRadius: BorderRadius.circular(14),
+          border: mine ? null : Border.all(color: const Color(0xFFE3E7E1)),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (!mine)
+              Text(
+                m.senderName,
+                style: const TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                  color: _purple,
+                ),
+              ),
+            Text(
+              m.textIn(app.lang),
+              style: TextStyle(color: mine ? Colors.white : null, fontSize: 15),
+            ),
+            if (mine && app.lang != AppLang.hi)
+              Text(
+                m.textIn(AppLang.hi),
+                style: const TextStyle(color: Color(0xFFCFE3D3), fontSize: 13),
+              ),
+            const SizedBox(height: 4),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  formatDateTime(m.createdAt),
+                  style: TextStyle(
+                    fontSize: 11,
+                    color: mine ? const Color(0xFFCFE3D3) : Colors.grey,
+                  ),
+                ),
+                if (m.doneAt != null) ...[
+                  const SizedBox(width: 6),
+                  Icon(
+                    Icons.done_all,
+                    size: 14,
+                    color: mine ? Colors.white : _green,
+                  ),
+                ],
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

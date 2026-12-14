@@ -25,22 +25,36 @@ void main() {
   test('every recommended chemical is found in the input catalog', () {
     for (final d in diseases) {
       for (final c in d.chemicals) {
-        expect(demoChemicals.any((x) => x.matches(c)), isTrue, reason: '${d.id}: $c');
+        expect(
+          demoChemicals.any((x) => x.matches(c)),
+          isTrue,
+          reason: '${d.id}: $c',
+        );
       }
     }
   });
 
   test('symptom checker ranks the best match first', () {
-    final r = checkSymptoms(Crop.cardamom, PlantPart.capsule, {Symptom.rotting});
+    final r = checkSymptoms(Crop.cardamom, PlantPart.capsule, {
+      Symptom.rotting,
+    });
     expect(r.first.id, 'cd_capsule_rot');
-    final pepper = checkSymptoms(Crop.pepper, null, {Symptom.wilting, Symptom.rotting});
+    final pepper = checkSymptoms(Crop.pepper, null, {
+      Symptom.wilting,
+      Symptom.rotting,
+    });
     expect(pepper.first.id, 'pp_quick_wilt');
-    expect(checkSymptoms(Crop.pepper, PlantPart.capsule, {Symptom.mosaic}), isEmpty);
+    expect(
+      checkSymptoms(Crop.pepper, PlantPart.capsule, {Symptom.mosaic}),
+      isEmpty,
+    );
   });
 
   test('advisory case is stored per planter', () async {
     final repo = DemoAdvisoryRepository();
-    await repo.submit('p1', Crop.pepper, PlantPart.leaf, 'black spots', [Uint8List(3)]);
+    await repo.submit('p1', Crop.pepper, PlantPart.leaf, 'black spots', [
+      Uint8List(3),
+    ]);
     expect((await repo.myCases('p1')).single.status, CaseStatus.open);
     expect(await repo.myCases('p2'), isEmpty);
   });
@@ -49,9 +63,22 @@ void main() {
     tester.view.physicalSize = const Size(1080, 2340);
     tester.view.devicePixelRatio = 2.75;
     addTearDown(tester.view.reset);
-    final state = AppState(auth: DemoAuthService(), market: DemoMarketRepository(), isDemo: true)
-      ..setLanguage(AppLang.en)
-      ..setProfile(const Profile(id: 'p', name: 'Joseph', phone: '+91', role: UserRole.planter, lang: 'en'));
+    final state =
+        AppState(
+            auth: DemoAuthService(),
+            market: DemoMarketRepository(),
+            isDemo: true,
+          )
+          ..setLanguage(AppLang.en)
+          ..setProfile(
+            const Profile(
+              id: 'p',
+              name: 'Joseph',
+              phone: '+91',
+              role: UserRole.planter,
+              lang: 'en',
+            ),
+          );
     await tester.pumpWidget(HighRangeApp(state: state));
     await tester.pumpAndSettle();
 
@@ -65,7 +92,10 @@ void main() {
     await tester.tap(find.byKey(const Key('disease-cd_capsule_rot')));
     await tester.pumpAndSettle();
     expect(find.text('What to do'), findsOneWidget);
-    await tester.scrollUntilVisible(find.byKey(const Key('medicine-Potassium Phosphonate')), 200);
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('medicine-Potassium Phosphonate')),
+      200,
+    );
     await tester.tap(find.byKey(const Key('medicine-Potassium Phosphonate')));
     await tester.pumpAndSettle();
     expect(find.text('Lowest price'), findsOneWidget);

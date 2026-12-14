@@ -9,6 +9,7 @@ import '../market/lot_widgets.dart';
 import '../market/my_lots_screen.dart';
 import '../doctor/crop_doctor_screen.dart';
 import '../inputs/inputs_search_screen.dart';
+import '../workforce/workers_screen.dart';
 import 'farm_setup_screen.dart';
 
 const _green = Color(0xFF1E5B3A);
@@ -356,7 +357,12 @@ class _PlanterHomeState extends State<PlanterHome> {
             defaultCrop: _farm?.crops.keys.first ?? Crop.cardamom,
           ),
         ),
-        tile('feature-workers', Icons.translate, app.t('workers.title'), null),
+        tile(
+          'feature-workers',
+          Icons.translate,
+          app.t('workers.title'),
+          const WorkersScreen(),
+        ),
       ],
     );
   }

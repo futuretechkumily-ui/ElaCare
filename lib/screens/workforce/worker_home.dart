@@ -1,0 +1,280 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../state/app_state.dart';
+import '../../workforce/phrasebook.dart';
+import '../../workforce/workforce.dart';
+import '../market/lot_widgets.dart';
+
+const _purple = Color(0xFF5A2F6E);
+const _green = Color(0xFF1E5B3A);
+
+/// Employee home: join a farm, check in, hear today's tasks, reply.
+class WorkerHome extends StatefulWidget {
+  const WorkerHome({super.key});
+
+  @override
+  State<WorkerHome> createState() => _WorkerHomeState();
+}
+
+class _WorkerHomeState extends State<WorkerHome> {
+  String? _farmId;
+  bool _loading = true;
+  bool _checkedIn = false;
+  List<WorkerMessage> _messages = const [];
+  final _code = TextEditingController();
+  String? _error;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_loading) _load();
+  }
+
+  @override
+  void dispose() {
+    _code.dispose();
+    super.dispose();
+  }
+
+  Future<void> _load() async {
+    final app = AppScope.of(context);
+    final me = app.profile!;
+    final farm = await app.workforce.workerFarm(me.id);
+    final msgs = farm == null
+        ? <WorkerMessage>[]
+        : await app.workforce.messages(farm);
+    final inToday =
+        farm != null && await app.workforce.checkedInToday(farm, me.id);
+    if (!mounted) return;
+    setState(() {
+      _farmId = farm;
+      _messages = msgs;
+      _checkedIn = inToday;
+      _loading = false;
+    });
+  }
+
+  Future<void> _join(AppState app) async {
+    final ok = await app.workforce.join(_code.text, app.profile!);
+    if (!ok) {
+      setState(() => _error = app.t('wf.wrongCode'));
+      return;
+    }
+    _error = null;
+    await _load();
+  }
+
+  Future<void> _reply(AppState app, Phrase p) async {
+    await app.workforce.send(_farmId!, app.profile!, composeReply(p));
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(app.t('wf.sent'))));
+    await _load();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final app = AppScope.of(context);
+    final tasks = _messages
+        .where((m) => !m.fromWorker)
+        .toList()
+        .reversed
+        .toList();
+    final open = tasks.where((m) => m.doneAt == null).toList();
+    final done = tasks.where((m) => m.doneAt != null).toList();
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: _purple,
+        foregroundColor: Colors.white,
+        title: Text(app.profile!.name),
+        actions: [
+          IconButton(
+            key: const Key('logout'),
+            tooltip: app.t('logout'),
+            icon: const Icon(Icons.logout),
+            onPressed: app.signOut,
+          ),
+        ],
+      ),
+      body: _loading
+          ? const Center(child: CircularProgressIndicator())
+          : _farmId == null
+          ? ListView(
+              padding: const EdgeInsets.all(24),
+              children: [
+                Text(
+                  app.t('wf.join'),
+                  style: const TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                TextField(
+                  key: const Key('farm-code'),
+                  controller: _code,
+                  keyboardType: TextInputType.number,
+                  maxLength: 6,
+                  style: const TextStyle(fontSize: 24, letterSpacing: 6),
+                  decoration: InputDecoration(
+                    labelText: app.t('wf.enterCode'),
+                    errorText: _error,
+                  ),
+                ),
+                if (app.isDemo)
+                  Text(
+                    'Demo: 123456',
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                const SizedBox(height: 12),
+                FilledButton(
+                  key: const Key('join-farm'),
+                  style: FilledButton.styleFrom(backgroundColor: _purple),
+                  onPressed: () => _join(app),
+                  child: Text(app.t('wf.join')),
+                ),
+              ],
+            )
+          : RefreshIndicator(
+              onRefresh: _load,
+              child: ListView(
+                padding: const EdgeInsets.all(16),
+                children: [
+                  FilledButton.icon(
+                    key: const Key('check-in'),
+                    style: FilledButton.styleFrom(
+                      backgroundColor: _checkedIn ? _green : _purple,
+                      minimumSize: const Size.fromHeight(56),
+                    ),
+                    onPressed: _checkedIn
+                        ? null
+                        : () async {
+                            await app.workforce.checkIn(_farmId!, app.profile!);
+                            await _load();
+                          },
+                    icon: Icon(
+                      _checkedIn
+                          ? Icons.check_circle
+                          : Icons.how_to_reg_outlined,
+                    ),
+                    label: Text(
+                      app.t(_checkedIn ? 'wf.checkedIn' : 'wf.checkIn'),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  Text(
+                    app.t('wf.todayTasks'),
+                    style: const TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  if (open.isEmpty)
+                    Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: Text(app.t('wf.noTasks')),
+                    ),
+                  for (final m in open)
+                    Card(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
+                        side: const BorderSide(color: _purple, width: 1.5),
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.all(12),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Text(
+                              '${app.t('wf.from')}: ${m.senderName} · ${formatDateTime(m.createdAt)}',
+                              style: Theme.of(context).textTheme.bodySmall,
+                            ),
+                            const SizedBox(height: 6),
+                            Text(
+                              m.textIn(app.lang),
+                              style: const TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.w600,
+                                height: 1.4,
+                              ),
+                            ),
+                            const SizedBox(height: 10),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: OutlinedButton.icon(
+                                    key: Key('listen-${m.id}'),
+                                    style: OutlinedButton.styleFrom(
+                                      minimumSize: const Size.fromHeight(48),
+                                    ),
+                                    onPressed: () => app.speaker.speak(
+                                      m.textIn(app.lang),
+                                      app.lang,
+                                    ),
+                                    icon: const Icon(Icons.volume_up_outlined),
+                                    label: Text(app.t('wf.listen')),
+                                  ),
+                                ),
+                                const SizedBox(width: 8),
+                                Expanded(
+                                  child: FilledButton.icon(
+                                    key: Key('done-${m.id}'),
+                                    style: FilledButton.styleFrom(
+                                      backgroundColor: _purple,
+                                    ),
+                                    onPressed: () async {
+                                      await app.workforce.markDone(m.id);
+                                      await _reply(app, replies.first);
+                                    },
+                                    icon: const Icon(Icons.check),
+                                    label: Text(app.t('wf.markDone')),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  const SizedBox(height: 12),
+                  Text(
+                    app.t('wf.reply'),
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 6,
+                    children: [
+                      for (final p in replies.skip(1))
+                        ActionChip(
+                          key: Key('reply-${p.id}'),
+                          label: Text(p.render(app.lang)),
+                          onPressed: () => _reply(app, p),
+                        ),
+                    ],
+                  ),
+                  if (done.isNotEmpty) ...[
+                    const SizedBox(height: 16),
+                    Text(
+                      app.t('wf.done'),
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    for (final m in done)
+                      ListTile(
+                        leading: const Icon(Icons.done_all, color: _green),
+                        title: Text(m.textIn(app.lang)),
+                      ),
+                  ],
+                ],
+              ),
+            ),
+    );
+  }
+}
