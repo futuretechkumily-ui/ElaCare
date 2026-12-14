@@ -87,6 +87,16 @@ void main() {
     await tester.tap(find.byKey(const Key('part-capsule')));
     await tester.tap(find.byKey(const Key('symptom-rotting')));
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('disease-cd_capsule_rot')),
+      200,
+      scrollable: find
+          .ancestor(
+            of: find.byKey(const Key('part-capsule')),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
     expect(find.text('Capsule rot (Azhukal)'), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('disease-cd_capsule_rot')));
