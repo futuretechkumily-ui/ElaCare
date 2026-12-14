@@ -6,6 +6,7 @@ import '../../state/user_role.dart';
 import '../market/buyer_lots_screen.dart';
 import '../market/my_lots_screen.dart';
 import '../market/my_quotes_screen.dart';
+import '../planter/planter_home.dart';
 
 /// One feature tile on a role's home screen.
 class HomeFeature {
@@ -25,13 +26,7 @@ class RoleHome extends StatelessWidget {
   const RoleHome({super.key});
 
   static const Map<UserRole, List<HomeFeature>> features = {
-    UserRole.planter: [
-      HomeFeature(Icons.wb_cloudy_outlined, {'ml': 'കാലാവസ്ഥ & സ്പ്രേ അലർട്ട്', 'en': 'Weather & spray alerts'}),
-      HomeFeature(Icons.document_scanner_outlined, {'ml': 'ക്രോപ്പ് ഡോക്ടർ', 'en': 'Crop doctor'}),
-      HomeFeature(Icons.storefront_outlined, {'ml': 'വളം / മരുന്ന് വില', 'en': 'Input prices'}),
-      HomeFeature(Icons.sell_outlined, {'ml': 'ഏലം വിൽക്കുക', 'ta': 'ஏலக்காய் விற்க', 'hi': 'इलायची बेचें', 'en': 'Sell cardamom'}, route: 'myLots'),
-      HomeFeature(Icons.translate, {'ml': 'തൊഴിലാളി നിർദേശം', 'en': 'Worker translator'}),
-    ],
+    UserRole.planter: [], // planter has its own home: PlanterHome
     UserRole.buyer: [
       HomeFeature(Icons.inventory_2_outlined, {'en': 'Lots near you', 'ml': 'അടുത്തുള്ള ലോട്ടുകൾ', 'ta': 'அருகிலுள்ள லாட்டுகள்', 'hi': 'आस-पास के लॉट'}, route: 'buyerLots'),
       HomeFeature(Icons.request_quote_outlined, {'en': 'My quotes', 'ml': 'എന്റെ ക്വോട്ടുകൾ', 'ta': 'என் மேற்கோள்கள்', 'hi': 'मेरे भाव'}, route: 'myQuotes'),
@@ -60,6 +55,7 @@ class RoleHome extends StatelessWidget {
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
     final p = app.profile!;
+    if (p.role == UserRole.planter) return const PlanterHome();
     final color = p.role.color;
     final items = features[p.role]!;
     return Scaffold(

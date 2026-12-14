@@ -1,0 +1,289 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../advisory/crop_calendar.dart';
+import '../../advisory/farm.dart';
+import '../../advisory/weather.dart';
+import '../../state/app_state.dart';
+import '../market/lot_widgets.dart';
+import '../market/my_lots_screen.dart';
+import 'farm_setup_screen.dart';
+
+const _green = Color(0xFF1E5B3A);
+
+/// Planter's home: weather, spray advice, upcoming calendar tasks, shortcuts.
+class PlanterHome extends StatefulWidget {
+  const PlanterHome({super.key, this.clock});
+
+  /// For tests.
+  final DateTime Function()? clock;
+
+  @override
+  State<PlanterHome> createState() => _PlanterHomeState();
+}
+
+class _PlanterHomeState extends State<PlanterHome> {
+  FarmProfile? _farm;
+  bool _loadingFarm = true;
+  Future<Forecast>? _forecast;
+
+  DateTime get _now => widget.clock?.call() ?? DateTime.now();
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_loadingFarm) _loadFarm();
+  }
+
+  Future<void> _loadFarm() async {
+    final app = AppScope.of(context);
+    final farm = await app.farms.load(app.profile!.id);
+    if (!mounted) return;
+    setState(() {
+      _farm = farm;
+      _loadingFarm = false;
+      _forecast = farm == null ? null : _fetchForecast(app, farm);
+    });
+  }
+
+  Future<Forecast> _fetchForecast(AppState app, FarmProfile farm) async {
+    try {
+      return await app.weather.forecast(farm.place.lat, farm.place.lon);
+    } catch (_) {
+      return sampleForecast(_now);
+    }
+  }
+
+  Future<void> _editFarm() async {
+    final app = AppScope.of(context);
+    final farm = await Navigator.of(context).push<FarmProfile>(MaterialPageRoute(builder: (_) => FarmSetupScreen(initial: _farm)));
+    if (farm != null) {
+      setState(() {
+        _farm = farm;
+        _forecast = _fetchForecast(app, farm);
+      });
+    }
+  }
+
+  String _dayLabel(AppState app, DateTime d) {
+    final today = DateTime(_now.year, _now.month, _now.day);
+    final day = DateTime(d.year, d.month, d.day);
+    if (day == today) return app.t('today');
+    if (day == today.add(const Duration(days: 1))) return app.t('tomorrow');
+    return formatDate(d);
+  }
+
+  String _time(DateTime d) {
+    final h = d.hour % 12 == 0 ? 12 : d.hour % 12;
+    return '$h ${d.hour < 12 ? 'AM' : 'PM'}';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final app = AppScope.of(context);
+    final p = app.profile!;
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: _green,
+        foregroundColor: Colors.white,
+        title: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(p.name),
+          if (_farm != null) Text(_farm!.place.name, style: const TextStyle(fontSize: 12, color: Color(0xFFCFE3D3))),
+        ]),
+        actions: [
+          IconButton(tooltip: app.t('farm.title'), icon: const Icon(Icons.agriculture_outlined), onPressed: _editFarm),
+          IconButton(key: const Key('logout'), tooltip: app.t('logout'), icon: const Icon(Icons.logout), onPressed: app.signOut),
+        ],
+      ),
+      body: _loadingFarm
+          ? const Center(child: CircularProgressIndicator())
+          : ListView(
+              padding: const EdgeInsets.all(16),
+              children: [
+                if (_farm == null)
+                  Card(
+                    child: ListTile(
+                      key: const Key('setup-farm'),
+                      leading: const Icon(Icons.agriculture_outlined, color: _green),
+                      title: Text(app.t('farm.setup'), style: const TextStyle(fontWeight: FontWeight.w700)),
+                      subtitle: Text(app.t('farm.setupHint')),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: _editFarm,
+                    ),
+                  )
+                else ...[
+                  FutureBuilder<Forecast>(
+                    future: _forecast,
+                    builder: (context, snap) {
+                      if (!snap.hasData) return const Card(child: SizedBox(height: 120, child: Center(child: CircularProgressIndicator())));
+                      return _weatherSection(app, snap.data!);
+                    },
+                  ),
+                  const SizedBox(height: 8),
+                  _tasksSection(app, _farm!),
+                ],
+                const SizedBox(height: 8),
+                _shortcuts(app),
+              ],
+            ),
+    );
+  }
+
+  Widget _weatherSection(AppState app, Forecast f) {
+    final now = f.from(_now, 6);
+    final advice = sprayAdvice(f, _now);
+    final current = now.isEmpty ? null : now.first;
+    final maxRain = now.isEmpty ? 0 : now.map((h) => h.rainChance).reduce((a, b) => a > b ? a : b);
+    final postpone = advice.status == SprayStatus.postpone;
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      if (current != null)
+        Card(
+          color: _green,
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Row(children: [
+              _stat('${current.tempC.round()}°C', app.t('weather.title')),
+              _stat('${current.humidity.round()}%', app.t('weather.humidity')),
+              _stat('${maxRain.round()}%', app.t('weather.rain6h')),
+            ]),
+          ),
+        ),
+      if (f.isSample)
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+          child: Text(app.t('weather.sample'), style: Theme.of(context).textTheme.bodySmall),
+        ),
+      Card(
+        key: const Key('spray-advice'),
+        color: postpone ? const Color(0xFFFBEDE1) : const Color(0xFFE6F0E8),
+        child: ListTile(
+          leading: Icon(postpone ? Icons.umbrella_outlined : Icons.check_circle_outline,
+              color: postpone ? const Color(0xFF8C3D12) : _green),
+          title: Text(app.t(postpone ? 'spray.postpone' : 'spray.go'), style: const TextStyle(fontWeight: FontWeight.w700)),
+          subtitle: Text([
+            app.t(advice.reasonKey ?? 'spray.dryHours'),
+            if (postpone)
+              advice.nextWindow == null
+                  ? app.t('spray.noWindow')
+                  : '${app.t('spray.nextWindow')}: ${_dayLabel(app, advice.nextWindow!)} ${_time(advice.nextWindow!)}',
+          ].join('\n')),
+        ),
+      ),
+      if (advice.fungalRisk)
+        Card(
+          color: const Color(0xFFFBEAEA),
+          child: ListTile(
+            leading: const Icon(Icons.warning_amber_outlined, color: Color(0xFF9B2C2C)),
+            title: Text(app.t('risk.fungal')),
+          ),
+        ),
+    ]);
+  }
+
+  Widget _stat(String value, String label) => Expanded(
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(value, style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w700)),
+          Text(label, style: const TextStyle(color: Color(0xFFCFE3D3), fontSize: 12), maxLines: 1, overflow: TextOverflow.ellipsis),
+        ]),
+      );
+
+  Widget _tasksSection(AppState app, FarmProfile farm) {
+    final tasks = upcomingTasks(farm.cropAges, _now, days: 120).take(4).toList();
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Row(children: [
+            Expanded(child: Text(app.t('tasks.upcoming'), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700))),
+            TextButton(
+              key: const Key('full-calendar'),
+              onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => CalendarScreen(farm: farm, now: _now))),
+              child: Text(app.t('tasks.all')),
+            ),
+          ]),
+          for (final t in tasks) TaskTile(task: t),
+        ]),
+      ),
+    );
+  }
+
+  Widget _shortcuts(AppState app) {
+    Widget tile(String key, IconData icon, String title, Widget? screen) => Card(
+          child: ListTile(
+            key: Key(key),
+            leading: Icon(icon, color: _green),
+            title: Text(title),
+            subtitle: screen == null ? Text(app.t('comingSoon')) : null,
+            trailing: screen == null ? null : const Icon(Icons.chevron_right),
+            onTap: screen == null ? null : () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => screen)),
+          ),
+        );
+    return Column(children: [
+      tile('feature-myLots', Icons.sell_outlined, app.t('sell.title'), const MyLotsScreen()),
+      tile('feature-inputs', Icons.storefront_outlined, app.t('inputs.title'), null),
+      tile('feature-doctor', Icons.document_scanner_outlined, app.t('doctor.title'), null),
+      tile('feature-workers', Icons.translate, app.t('workers.title'), null),
+    ]);
+  }
+}
+
+/// One calendar task row.
+class TaskTile extends StatelessWidget {
+  const TaskTile({super.key, required this.task});
+  final CalendarTask task;
+
+  @override
+  Widget build(BuildContext context) {
+    final app = AppScope.of(context);
+    final t = task.template;
+    final color = switch (t.kind) {
+      TaskKind.fertilizer => const Color(0xFF8A5A12),
+      TaskKind.spray => const Color(0xFF24507F),
+      TaskKind.care => _green,
+    };
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Container(
+          width: 52,
+          padding: const EdgeInsets.symmetric(vertical: 6),
+          decoration: BoxDecoration(color: color.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(10)),
+          child: Text(formatDate(task.due), textAlign: TextAlign.center, style: TextStyle(color: color, fontWeight: FontWeight.w700, fontSize: 12)),
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(app.t(t.titleKey), style: const TextStyle(fontWeight: FontWeight.w600)),
+            Text(
+              [app.t('crop.${t.crop.name}'), app.t('kind.${t.kind.name}'), ?t.chemical].join(' · '),
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+          ]),
+        ),
+      ]),
+    );
+  }
+}
+
+/// Twelve-month calendar for the farm.
+class CalendarScreen extends StatelessWidget {
+  const CalendarScreen({super.key, required this.farm, required this.now});
+  final FarmProfile farm;
+  final DateTime now;
+
+  @override
+  Widget build(BuildContext context) {
+    final app = AppScope.of(context);
+    final tasks = upcomingTasks(farm.cropAges, now);
+    return Scaffold(
+      appBar: AppBar(title: Text(app.t('tasks.all'))),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Text(app.t('tasks.draftNote'), style: Theme.of(context).textTheme.bodySmall),
+          const SizedBox(height: 8),
+          for (final t in tasks) TaskTile(task: t),
+        ],
+      ),
+    );
+  }
+}

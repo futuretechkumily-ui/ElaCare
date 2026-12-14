@@ -16,6 +16,9 @@ flutter run --dart-define=SUPABASE_URL=https://xxxx.supabase.co \
             --dart-define=SUPABASE_PUBLISHABLE_KEY=sb_publishable_xxx
 ```
 
+## Agronomy content
+`lib/advisory/crop_calendar.dart` holds a **draft** calendar based on general Spices Board / ICRI / KAU practice. It has no doses on purpose. An agronomist must review timings and products before launch. Spray thresholds are in `lib/advisory/weather.dart`.
+
 ## Database
 Run the files in `supabase/migrations/` in order (paste into the Supabase SQL editor, or `supabase db push`). They create the tables, row-level security rules and the `lot-photos` storage bucket.
 
@@ -25,7 +28,7 @@ In demo mode the market starts with two sample lots, and each new lot gets three
 - [x] Language selection, phone OTP login, role selection, role home shells
 - [x] Planter: post cardamom lots (photos, quantity, size, liter weight, moisture, colour, asking price), see buyer quotes, accept one
 - [x] Buyer: browse open lots, quote a price, track own quotes
-- [ ] Planter: crop calendar + weather spray alerts
+- [x] Planter: farm profile, 12-month fertilizer/spray calendar (cardamom, pepper), live weather (Open-Meteo) with spray-now / postpone advice and fungal-risk alert
 - [ ] Chemical search + store price comparison, bookings
 - [ ] Crop doctor (visual guide first, photo AI later)
 - [ ] Worker translator (Malayalam/Tamil/English ⇄ Hindi)

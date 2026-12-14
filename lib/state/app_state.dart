@@ -1,15 +1,26 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../advisory/farm.dart';
+import '../advisory/weather.dart';
 import '../l10n/strings.dart';
 import '../market/market_repository.dart';
 import '../services/auth_service.dart';
 
 /// App-wide state: chosen language and the signed-in profile.
 class AppState extends ChangeNotifier {
-  AppState({required this.auth, required this.market, required this.isDemo});
+  AppState({
+    required this.auth,
+    required this.market,
+    required this.isDemo,
+    FarmRepository? farms,
+    WeatherSource? weather,
+  })  : farms = farms ?? DemoFarmRepository(),
+        weather = weather ?? OpenMeteoSource();
 
   final AuthService auth;
   final MarketRepository market;
+  final FarmRepository farms;
+  final WeatherSource weather;
   final bool isDemo;
 
   AppLang? _lang;
