@@ -1,4 +1,4 @@
-# HighRange Agri
+# ElaCare (ഏലകെയർ)
 
 Mobile app for cardamom and black pepper growers in the Idukki high range: weather-linked advisory, crop doctor, agri-input price comparison, cardamom lot trading and a Malayalam ⇄ Hindi worker translator.
 

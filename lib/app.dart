@@ -17,7 +17,7 @@ class HighRangeApp extends StatelessWidget {
       child: ListenableBuilder(
         listenable: state,
         builder: (context, _) => MaterialApp(
-          title: 'HighRange Agri',
+          title: 'ElaCare',
           debugShowCheckedModeBanner: false,
           locale: Locale(state.lang.code),
           supportedLocales: const [Locale('ml'), Locale('ta'), Locale('hi'), Locale('en')],
