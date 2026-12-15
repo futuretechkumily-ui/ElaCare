@@ -12,6 +12,7 @@ import '../advisor/advisor_home.dart';
 import '../common/brand.dart';
 import '../notify/notifications_screen.dart';
 import '../account/account_screen.dart';
+import '../guide/guide_editor_screen.dart';
 
 final _admin = UserRole.admin.color;
 
@@ -220,6 +221,13 @@ class _AdminHomeState extends State<AdminHome> {
                 app.t('admin.auction'),
                 app.t('admin.auctionSub'),
                 const AuctionEntryScreen(),
+              ),
+              tile(
+                'guide',
+                Icons.medication_outlined,
+                app.t('ge.title'),
+                app.t('ge.tile'),
+                const GuideEditorScreen(),
               ),
               tile(
                 'announce',

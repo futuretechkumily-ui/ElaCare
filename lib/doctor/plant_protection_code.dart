@@ -8,6 +8,7 @@ library;
 
 import '../guide/farm_guide.dart' show Dose;
 import '../l10n/strings.dart';
+import 'guide_overrides.dart';
 
 enum PpcKind { fungicide, insecticide, bio }
 
@@ -24,6 +25,7 @@ class PpcProduct {
     this.registered = false,
     this.bannedInKerala = false,
     this.aliases = const [],
+    this.changedAt,
   });
   final String id;
 
@@ -50,6 +52,25 @@ class PpcProduct {
   final bool bannedInKerala;
   final List<String> aliases;
 
+  /// When an advisor last corrected the dose, waiting days or approval.
+  final DateTime? changedAt;
+
+  PpcProduct withOverride(ProductOverride? o) => o == null
+      ? this
+      : PpcProduct(
+          id: id,
+          name: name,
+          kind: kind,
+          targets: targets,
+          dose: o.dose ?? dose,
+          doseNote: doseNote,
+          waitDays: o.waitDays ?? waitDays,
+          registered: o.registered ?? registered,
+          bannedInKerala: bannedInKerala,
+          aliases: aliases,
+          changedAt: o.at ?? DateTime.now(),
+        );
+
   bool matches(String text) {
     final t = text.toLowerCase();
     for (final n in [name, ...aliases]) {
@@ -59,7 +80,13 @@ class PpcProduct {
   }
 }
 
-const ppcProducts = <PpcProduct>[
+/// Products as the app shows them, with advisor corrections.
+List<PpcProduct> get ppcProducts => [
+  for (final p in builtInPpcProducts)
+    p.withOverride(activeOverrides.products[p.id]),
+];
+
+const builtInPpcProducts = <PpcProduct>[
   PpcProduct(
     id: 'coc',
     name: 'Copper Oxychloride 50% WP',

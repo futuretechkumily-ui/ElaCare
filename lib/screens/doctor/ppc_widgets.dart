@@ -80,6 +80,15 @@ class PpcProductCard extends StatelessWidget {
           ),
         );
       }
+      if (p.changedAt != null) {
+        lines.add(
+          Text(
+            app.t('ppc.changed').replaceAll('{date}', shortDate(p.changedAt!)),
+            key: Key('changed-${p.id}'),
+            style: const TextStyle(fontSize: 12, fontStyle: FontStyle.italic),
+          ),
+        );
+      }
       if (p.doseNote != null) {
         lines.add(
           Text(_l(p.doseNote!, app.lang), style: theme.textTheme.bodySmall),
@@ -253,3 +262,6 @@ class PpcScreen extends StatelessWidget {
     );
   }
 }
+
+/// Day/month/year, for "checked on" lines.
+String shortDate(DateTime d) => '${d.day}/${d.month}/${d.year}';

@@ -10,6 +10,7 @@ import '../guide/farm_guide_screen.dart';
 import '../market/lot_widgets.dart';
 import '../notify/notifications_screen.dart';
 import '../account/account_screen.dart';
+import '../guide/guide_editor_screen.dart';
 
 /// "5 min" / "3 h" / "2 d" since [t].
 String sinceLabel(DateTime t, DateTime now) {
@@ -60,6 +61,14 @@ class AdvisorHome extends StatelessWidget {
               MaterialPageRoute(
                 builder: (_) => const FarmGuideScreen(lat: 9.6, lon: 77.16),
               ),
+            ),
+          ),
+          IconButton(
+            key: const Key('advisor-edit-guide'),
+            tooltip: app.t('ge.title'),
+            icon: const Icon(Icons.medication_outlined),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const GuideEditorScreen()),
             ),
           ),
           const NotificationBell(),

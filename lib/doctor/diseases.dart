@@ -7,6 +7,7 @@ library;
 
 import '../advisory/crop_calendar.dart';
 import '../l10n/strings.dart';
+import 'guide_overrides.dart';
 
 part 'cardamom_diseases.dart';
 
@@ -43,6 +44,7 @@ class Disease {
     this.months = const [],
     this.source = DiseaseSource.general,
     this.photos = 0,
+    this.checkedAt,
   });
   final String id;
   final Crop crop;
@@ -65,6 +67,40 @@ class Disease {
 
   /// Number of reference photos in assets/images/diseases/`<id>-N.jpg`.
   final int photos;
+
+  /// When an advisor confirmed this entry in the app (null = not yet).
+  final DateTime? checkedAt;
+
+  /// This entry with an advisor's corrections applied. A language the
+  /// advisor did not write shows their text in another language rather than
+  /// the old advice.
+  Disease withOverride(DiseaseOverride? o) {
+    if (o == null) return this;
+    Map<AppLang, String> text(
+      Map<AppLang, String> base,
+      Map<AppLang, String>? ov,
+    ) {
+      if (ov == null) return base;
+      final fallback = ov[AppLang.en] ?? ov[AppLang.ml] ?? ov.values.first;
+      return {for (final l in AppLang.values) l: ov[l] ?? fallback};
+    }
+
+    return Disease(
+      id: id,
+      crop: crop,
+      parts: parts,
+      symptoms: symptoms,
+      name: name,
+      signs: text(signs, o.signs),
+      action: text(action, o.action),
+      chemicals: o.chemicals ?? chemicals,
+      urgent: urgent,
+      months: o.months ?? months,
+      source: source,
+      photos: photos,
+      checkedAt: o.checked ? (o.at ?? DateTime.now()) : null,
+    );
+  }
 
   List<String> get photoAssets => [
     for (var i = 1; i <= photos; i++) 'assets/images/diseases/$id-$i.jpg',
@@ -91,7 +127,14 @@ List<Disease> checkSymptoms(Crop crop, PlantPart? part, Set<Symptom> seen) {
   return [for (final s in scored) s.$1];
 }
 
-const diseases = <Disease>[
+/// The guide as the app shows it: built-in content plus advisor corrections.
+List<Disease> get diseases => [
+  for (final d in builtInDiseases)
+    d.withOverride(activeOverrides.diseases[d.id]),
+];
+
+/// Content shipped with the app (Plant Protection Code + expert notes).
+const builtInDiseases = <Disease>[
   ...cardamomDiseases,
   Disease(
     id: 'pp_quick_wilt',

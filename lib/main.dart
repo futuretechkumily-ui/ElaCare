@@ -3,6 +3,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'app.dart';
 import 'contact/contact.dart';
+import 'doctor/guide_overrides.dart';
 import 'admin/admin.dart';
 import 'advisory/farm.dart';
 import 'auction/auction.dart';
@@ -44,6 +45,7 @@ Future<void> main() async {
   GroupOrderRepository? groups;
   AdminRepository? admin;
   ContactRepository? contacts;
+  GuideRepository? guide;
   final store = PrefsStore();
   final offline = OfflineStatus();
   final isDemo = _supabaseUrl.isEmpty || _supabaseKey.isEmpty;
@@ -86,6 +88,14 @@ Future<void> main() async {
     worksheet = SupabaseWorksheetRepository(Supabase.instance.client);
     admin = SupabaseAdminRepository(Supabase.instance.client);
     contacts = SupabaseContactRepository(Supabase.instance.client);
+    guide = CachedGuideRepository(
+      SupabaseGuideRepository(Supabase.instance.client),
+      store,
+    );
+    // Advisor corrections to the guide; the saved copy is used offline.
+    try {
+      await guide.load().timeout(const Duration(seconds: 6));
+    } catch (_) {}
   }
   runApp(
     HighRangeApp(
@@ -106,6 +116,7 @@ Future<void> main() async {
         groups: groups,
         admin: admin,
         contacts: contacts,
+        guide: guide,
         weather: CachedWeatherSource(OpenMeteoSource(), store, offline),
         isDemo: isDemo,
       ),

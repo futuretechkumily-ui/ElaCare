@@ -14,6 +14,8 @@ import '../common/call_buttons.dart';
 import '../../contact/contact.dart';
 import '../guide/farm_guide_screen.dart';
 import '../market/lot_widgets.dart';
+import '../guide/guide_editor_screen.dart';
+import '../../state/user_role.dart';
 
 const _green = Color(0xFF1E5B3A);
 
@@ -337,7 +339,12 @@ class DiseaseScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
-    final d = disease;
+    // Pick up advisor corrections saved while this screen is open.
+    final d = diseases.firstWhere(
+      (x) => x.id == disease.id,
+      orElse: () => disease,
+    );
+    final staff = app.profile?.role.isStaff ?? false;
     Widget section(String title, String body) => Padding(
       padding: const EdgeInsets.only(top: 16),
       child: Column(
@@ -353,7 +360,22 @@ class DiseaseScreen extends StatelessWidget {
       ),
     );
     return Scaffold(
-      appBar: AppBar(title: Text(_l(d.name, app))),
+      appBar: AppBar(
+        title: Text(_l(d.name, app)),
+        actions: [
+          if (staff)
+            IconButton(
+              key: const Key('edit-disease'),
+              tooltip: app.t('ge.edit'),
+              icon: const Icon(Icons.edit_outlined),
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => DiseaseEditScreen(disease: d),
+                ),
+              ),
+            ),
+        ],
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -406,6 +428,17 @@ class DiseaseScreen extends StatelessWidget {
             key: const Key('disease-source'),
             style: Theme.of(context).textTheme.bodySmall,
           ),
+          if (d.checkedAt != null)
+            Text(
+              app
+                  .t('ppc.src.checked')
+                  .replaceAll('{date}', shortDate(d.checkedAt!)),
+              key: const Key('disease-checked'),
+              style: const TextStyle(
+                color: _green,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
           const SizedBox(height: 16),
           Text(
             app.t('doctor.draftNote'),

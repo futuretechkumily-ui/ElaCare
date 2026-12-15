@@ -19,6 +19,7 @@ import '../workforce/speaker.dart';
 import '../workforce/workforce.dart';
 import '../worksheet/worksheet.dart';
 import '../contact/contact.dart';
+import '../doctor/guide_overrides.dart';
 
 /// App-wide state: chosen language and the signed-in profile.
 class AppState extends ChangeNotifier {
@@ -42,6 +43,7 @@ class AppState extends ChangeNotifier {
     WorksheetRepository? worksheet,
     AdminRepository? admin,
     ContactRepository? contacts,
+    GuideRepository? guide,
   }) : farms = farms ?? DemoFarmRepository(),
        workforce = workforce ?? DemoWorkforceRepository(),
        speaker = speaker ?? TtsSpeaker(),
@@ -53,6 +55,7 @@ class AppState extends ChangeNotifier {
        soil = soil ?? DemoSoilRepository(),
        worksheet = worksheet ?? DemoWorksheetRepository(),
        contacts = contacts ?? DemoContactRepository(),
+       guide = guide ?? DemoGuideRepository(),
        _groupsArg = groups,
        _adminArg = admin,
        advisory = advisory ?? DemoAdvisoryRepository(),
@@ -75,6 +78,7 @@ class AppState extends ChangeNotifier {
   final SoilRepository soil;
   final WorksheetRepository worksheet;
   final ContactRepository contacts;
+  final GuideRepository guide;
   final GroupOrderRepository? _groupsArg;
   final AdminRepository? _adminArg;
 
@@ -121,6 +125,9 @@ class AppState extends ChangeNotifier {
     _profile = null;
     notifyListeners();
   }
+
+  /// Staff saved a guide correction: redraw every screen.
+  void guideChanged() => notifyListeners();
 
   /// Deletes the account for good and returns to the login screen.
   Future<void> deleteAccount() async {
