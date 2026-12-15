@@ -90,7 +90,8 @@ select cron.schedule('import-auction-prices', '30 13 * * *', $$
       'Content-Type', 'application/json',
       'x-import-secret', (select decrypted_secret from vault.decrypted_secrets where name = 'import_secret')
     ),
-    body := '{}'::jsonb
+    body := '{}'::jsonb,
+    timeout_milliseconds := 60000
   );
 $$);
 ```
