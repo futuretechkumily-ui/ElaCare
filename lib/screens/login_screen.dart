@@ -22,6 +22,9 @@ class _LoginScreenState extends State<LoginScreen> {
   final _otp = TextEditingController();
   final _name = TextEditingController();
   UserRole? _role;
+
+  /// Advisor or admin role the admin gave this phone; skips the role grid.
+  UserRole? _invited;
   String? _error;
   bool _busy = false;
 
@@ -40,6 +43,8 @@ class _LoginScreenState extends State<LoginScreen> {
     });
     try {
       await action();
+    } on AccountBlockedException {
+      setState(() => _error = AppScope.of(context).t('login.blocked'));
     } catch (e) {
       setState(() => _error = e.toString());
     } finally {
@@ -68,7 +73,12 @@ class _LoginScreenState extends State<LoginScreen> {
     if (existing != null) {
       app.setProfile(existing);
     } else {
-      setState(() => _step = _Step.profile);
+      final invited = await app.auth.invitedRole();
+      setState(() {
+        _invited = invited;
+        _role = invited;
+        _step = _Step.profile;
+      });
     }
   });
 
@@ -114,6 +124,7 @@ class _LoginScreenState extends State<LoginScreen> {
             onPressed: _busy ? null : () => _sendOtp(app),
             child: Text(app.t('getOtp')),
           ),
+          const PoweredBy(),
         ]);
       case _Step.otp:
         children.addAll([
@@ -144,22 +155,37 @@ class _LoginScreenState extends State<LoginScreen> {
             onChanged: (_) => setState(() {}),
           ),
           const SizedBox(height: 16),
-          GridView.count(
-            crossAxisCount: 2,
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            mainAxisSpacing: 12,
-            crossAxisSpacing: 12,
-            childAspectRatio: 1.35,
-            children: [
-              for (final r in UserRole.values)
-                _RoleCard(
-                  role: r,
-                  selected: _role == r,
-                  onTap: () => setState(() => _role = r),
+          if (_invited != null)
+            Card(
+              key: const Key('invited-role'),
+              color: _invited!.color.withValues(alpha: 0.1),
+              child: ListTile(
+                leading: Icon(_invited!.icon, color: _invited!.color),
+                title: Text(
+                  tr(
+                    'login.invited',
+                    app.lang,
+                  ).replaceAll('{role}', app.t(_invited!.labelKey)),
                 ),
-            ],
-          ),
+              ),
+            )
+          else
+            GridView.count(
+              crossAxisCount: 2,
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              mainAxisSpacing: 12,
+              crossAxisSpacing: 12,
+              childAspectRatio: 1.35,
+              children: [
+                for (final r in UserRole.values.where((r) => r.selfSignup))
+                  _RoleCard(
+                    role: r,
+                    selected: _role == r,
+                    onTap: () => setState(() => _role = r),
+                  ),
+              ],
+            ),
           const SizedBox(height: 16),
           FilledButton(
             key: const Key('continue'),

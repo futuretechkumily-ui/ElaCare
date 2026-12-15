@@ -27,6 +27,9 @@ class _FlakyAuction implements AuctionRepository {
     return DemoAuctionRepository(today: DateTime(2026, 12, 14))
         .recent(crop, days: days);
   }
+
+  @override
+  Future<void> save(AuctionPrice price) async {}
 }
 
 /// Demo workforce that can lose signal.

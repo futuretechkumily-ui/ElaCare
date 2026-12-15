@@ -131,6 +131,9 @@ void main() {
     );
     await tester.ensureVisible(find.byKey(const Key('feature-soil')));
     await tester.pumpAndSettle();
+    // Weather loads after the first scroll and can push the tile down.
+    await tester.ensureVisible(find.byKey(const Key('feature-soil')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('feature-soil')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('soil-add')));

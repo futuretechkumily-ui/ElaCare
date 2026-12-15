@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'app.dart';
+import 'admin/admin.dart';
 import 'advisory/farm.dart';
 import 'auction/auction.dart';
 import 'diary/diary.dart';
@@ -40,6 +41,7 @@ Future<void> main() async {
   final SoilRepository soil;
   final WorksheetRepository worksheet;
   GroupOrderRepository? groups;
+  AdminRepository? admin;
   final store = PrefsStore();
   final offline = OfflineStatus();
   final isDemo = _supabaseUrl.isEmpty || _supabaseKey.isEmpty;
@@ -80,6 +82,7 @@ Future<void> main() async {
     diary = SupabaseDiaryRepository(Supabase.instance.client);
     soil = SupabaseSoilRepository(Supabase.instance.client);
     worksheet = SupabaseWorksheetRepository(Supabase.instance.client);
+    admin = SupabaseAdminRepository(Supabase.instance.client);
   }
   runApp(
     HighRangeApp(
@@ -98,6 +101,7 @@ Future<void> main() async {
         soil: soil,
         worksheet: worksheet,
         groups: groups,
+        admin: admin,
         weather: CachedWeatherSource(OpenMeteoSource(), store, offline),
         isDemo: isDemo,
       ),

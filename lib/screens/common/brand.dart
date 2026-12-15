@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/strings.dart';
@@ -411,6 +412,51 @@ class PhotoWelcome extends StatelessWidget {
           ],
         ),
       ],
+    );
+  }
+}
+
+/// Company behind the app, shown small on home screens.
+const companyName = 'FPGCI Pvt Ltd';
+
+/// Support and contact address (Jinu, 2026-12-16).
+const supportEmail = 'fpgcipvtltd@gmail.com';
+
+/// "Powered by FPGCI Pvt Ltd" and the support email. Tap copies the email.
+class PoweredBy extends StatelessWidget {
+  const PoweredBy({super.key, this.onPhoto = false});
+  final bool onPhoto;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = onPhoto ? Colors.white70 : const Color(0xFF7A867C);
+    final style = TextStyle(fontSize: 11, color: color);
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 12),
+      child: InkWell(
+        key: const Key('powered-by'),
+        borderRadius: BorderRadius.circular(8),
+        onTap: () async {
+          await Clipboard.setData(const ClipboardData(text: supportEmail));
+          if (!context.mounted) return;
+          ScaffoldMessenger.maybeOf(context)
+              ?.showSnackBar(const SnackBar(content: Text('$supportEmail ✓')));
+        },
+        child: Column(
+          children: [
+            Text('Powered by $companyName', style: style),
+            const SizedBox(height: 2),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(Icons.mail_outline, size: 12, color: color),
+                const SizedBox(width: 4),
+                Text(supportEmail, style: style),
+              ],
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

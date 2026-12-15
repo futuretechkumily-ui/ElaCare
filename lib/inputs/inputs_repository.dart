@@ -429,7 +429,9 @@ class SupabaseInputsRepository implements InputsRepository {
     if (matching.isEmpty) return [];
     final rows = await _db
         .from('store_products')
-        .select(_productSelect)
+        .select(
+          '*, stores!inner(*), chemicals(*)',
+        ) // only approved stores (RLS)
         .inFilter('chemical_id', matching);
     return [
       for (final r in rows)

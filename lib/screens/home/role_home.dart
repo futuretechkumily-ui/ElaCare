@@ -8,6 +8,9 @@ import '../market/buyer_lots_screen.dart';
 import '../market/my_lots_screen.dart';
 import '../market/my_quotes_screen.dart';
 import '../inputs/store_portal_screen.dart';
+import '../admin/admin_home.dart';
+import '../advisor/advisor_home.dart';
+import '../common/brand.dart';
 import '../planter/planter_home.dart';
 import '../workforce/worker_home.dart';
 import '../notify/notifications_screen.dart';
@@ -54,6 +57,8 @@ class RoleHome extends StatelessWidget {
     ],
     UserRole.storeOwner: [], // store owner has its own home: StorePortalScreen
     UserRole.worker: [], // worker has its own home: WorkerHome
+    UserRole.advisor: [], // AdvisorHome
+    UserRole.admin: [], // AdminHome
   };
 
   static Widget? _screen(String? route) => switch (route) {
@@ -71,6 +76,8 @@ class RoleHome extends StatelessWidget {
     if (p.role == UserRole.planter) return const PlanterHome();
     if (p.role == UserRole.storeOwner) return const StorePortalScreen();
     if (p.role == UserRole.worker) return const WorkerHome();
+    if (p.role == UserRole.advisor) return const AdvisorHome();
+    if (p.role == UserRole.admin) return const AdminHome();
     final color = p.role.color;
     final items = features[p.role]!;
     return Scaffold(
@@ -115,6 +122,7 @@ class RoleHome extends StatelessWidget {
                       ),
               ),
             ),
+          const PoweredBy(),
         ],
       ),
     );

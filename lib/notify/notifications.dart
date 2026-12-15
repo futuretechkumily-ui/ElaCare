@@ -67,6 +67,22 @@ abstract class NotificationRepository {
 /// Demo: a few sample notifications that fit the user's role.
 class DemoNotificationRepository extends NotificationRepository {
   final Map<String, List<AppNotification>> _byUser = {};
+  final List<(AppNotification, Set<UserRole>)> _broadcasts = [];
+  int _nextBroadcast = 1;
+
+  /// Demo admin announcement: shows for every user with one of [to]
+  /// (empty = everyone).
+  void broadcast(String message, Set<UserRole> to) => _broadcasts.add((
+    AppNotification(
+      id: 'b${_nextBroadcast++}',
+      kind: 'announcement',
+      data: {
+        'texts': {'en': message},
+      },
+      createdAt: DateTime.now(),
+    ),
+    to,
+  ));
 
   List<AppNotification> _seed(Profile me) {
     final now = DateTime.now();
@@ -119,6 +135,12 @@ class DemoNotificationRepository extends NotificationRepository {
           'qty': 2,
         }, 15),
       ],
+      UserRole.advisor => [
+        n(1, 'case_new', {'name': 'Joseph Mathew'}, 30),
+      ],
+      UserRole.admin => [
+        n(1, 'store_new', {'store': 'Nedumkandam Agri Stores'}, 40),
+      ],
       UserRole.worker => [
         n(1, 'task_new', {
           'name': 'Joseph',
@@ -134,8 +156,16 @@ class DemoNotificationRepository extends NotificationRepository {
   }
 
   @override
-  Future<List<AppNotification>> list(Profile me) async =>
-      List.of(_byUser.putIfAbsent(me.id, () => _seed(me)));
+  Future<List<AppNotification>> list(Profile me) async {
+    final own = _byUser.putIfAbsent(me.id, () => _seed(me));
+    final seen = {for (final n in own) n.id};
+    for (final (n, to) in _broadcasts) {
+      if (!seen.contains(n.id) && (to.isEmpty || to.contains(me.role))) {
+        own.insert(0, n);
+      }
+    }
+    return List.of(own);
+  }
 
   @override
   Future<void> markAllRead(Profile me) async {

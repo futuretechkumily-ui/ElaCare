@@ -187,6 +187,7 @@ class _PlanterHomeState extends State<PlanterHome> {
                 const AuctionSummaryCard(),
                 const SizedBox(height: 8),
                 _shortcuts(app),
+                const PoweredBy(),
               ],
             ),
     );

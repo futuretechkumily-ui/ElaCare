@@ -1,3 +1,4 @@
+import 'admin_strings.dart';
 import 'advisory_strings.dart';
 import 'ai_strings.dart';
 import 'diary_strings.dart';
@@ -53,6 +54,7 @@ const Map<String, Map<AppLang, String>> _strings = {
   ...guideStrings,
   ...expertStrings,
   ...worksheetStrings,
+  ...adminStrings,
   'app.name': {
     AppLang.ml: 'ഏല-കെയർ',
     AppLang.ta: 'ஏல-கேர்',

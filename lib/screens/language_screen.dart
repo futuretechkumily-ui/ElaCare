@@ -66,6 +66,7 @@ class LanguageScreen extends StatelessWidget {
                 ),
               ),
             ),
+          const PoweredBy(),
         ],
       ),
     );

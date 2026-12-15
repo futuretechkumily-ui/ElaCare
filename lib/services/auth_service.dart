@@ -1,6 +1,12 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../admin/admin.dart';
 import '../state/user_role.dart';
+
+/// The admin has blocked this phone number.
+class AccountBlockedException implements Exception {
+  const AccountBlockedException();
+}
 
 /// Profile data the app needs after login.
 class Profile {
@@ -43,7 +49,11 @@ abstract class AuthService {
   Future<bool> verifyOtp(String phone10, String otp);
 
   /// Loads the signed-in user's profile, or null if they haven't picked a role yet.
+  /// Throws [AccountBlockedException] when the admin blocked the account.
   Future<Profile?> loadProfile();
+
+  /// Advisor or admin role an admin gave this phone before first login.
+  Future<UserRole?> invitedRole();
 
   Future<Profile> saveProfile({
     required String name,
@@ -76,7 +86,10 @@ class SupabaseAuthService implements AuthService {
         token: otp,
       );
       return res.session != null;
-    } on AuthException {
+    } on AuthException catch (e) {
+      if (e.message.toLowerCase().contains('banned')) {
+        throw const AccountBlockedException();
+      }
       return false;
     }
   }
@@ -91,6 +104,10 @@ class SupabaseAuthService implements AuthService {
         .eq('id', user.id)
         .maybeSingle();
     if (row == null) return null;
+    if (row['blocked'] == true) {
+      await _client.auth.signOut();
+      throw const AccountBlockedException();
+    }
     final role = UserRoleX.fromDb(row['role'] as String?);
     if (role == null) return null;
     return Profile(
@@ -110,21 +127,30 @@ class SupabaseAuthService implements AuthService {
   }) async {
     final user = _client.auth.currentUser!;
     final phone = user.phone ?? '';
-    await _client.from('profiles').upsert({
-      'id': user.id,
-      'full_name': name,
-      'phone': phone,
-      'role': role.dbValue,
-      'language': lang,
-    });
+    // The database replaces the role with the admin's invite, if any.
+    final row = await _client
+        .from('profiles')
+        .upsert({
+          'id': user.id,
+          'full_name': name,
+          'phone': phone,
+          'role': role.dbValue,
+          'language': lang,
+        })
+        .select()
+        .single();
     return Profile(
       id: user.id,
-      name: name,
+      name: row['full_name'] as String? ?? name,
       phone: phone,
-      role: role,
+      role: UserRoleX.fromDb(row['role'] as String?) ?? role,
       lang: lang,
     );
   }
+
+  @override
+  Future<UserRole?> invitedRole() async =>
+      UserRoleX.fromDb(await _client.rpc('my_invite') as String?);
 
   @override
   Future<void> signOut() => _client.auth.signOut();
@@ -132,6 +158,12 @@ class SupabaseAuthService implements AuthService {
 
 /// Offline demo used when no Supabase keys are given. OTP is always 123456.
 class DemoAuthService implements AuthService {
+  DemoAuthService({DemoStaffDirectory? staff})
+    : staff = staff ?? DemoStaffDirectory();
+
+  /// Demo advisor 9000000001 and demo admin 9000000002, plus anyone the
+  /// demo admin adds.
+  final DemoStaffDirectory staff;
   String? _phone;
   bool _signedIn = false;
   Profile? _profile;
@@ -143,7 +175,9 @@ class DemoAuthService implements AuthService {
 
   @override
   Future<bool> verifyOtp(String phone10, String otp) async {
-    _signedIn = phone10 == _phone && otp == demoOtp;
+    final ok = phone10 == _phone && otp == demoOtp;
+    if (ok && staff.isBlocked(phone10)) throw const AccountBlockedException();
+    _signedIn = ok;
     return _signedIn;
   }
 
@@ -151,16 +185,24 @@ class DemoAuthService implements AuthService {
   Future<Profile?> loadProfile() async => _signedIn ? _profile : null;
 
   @override
+  Future<UserRole?> invitedRole() async =>
+      _phone == null ? null : staff.roleFor(_phone!);
+
+  @override
   Future<Profile> saveProfile({
     required String name,
     required UserRole role,
     required String lang,
   }) async {
+    final invited = _phone == null ? null : staff.roleFor(_phone!);
+    if (invited == null && !role.selfSignup) {
+      throw StateError('Advisor and admin roles are given by an admin');
+    }
     _profile = Profile(
-      id: 'demo',
+      id: 'demo-${_phone ?? ''}',
       name: name,
       phone: AuthService.toE164(_phone ?? ''),
-      role: role,
+      role: invited ?? role,
       lang: lang,
     );
     return _profile!;

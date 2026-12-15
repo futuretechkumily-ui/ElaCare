@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../admin/admin.dart';
 import '../advisory/farm.dart';
 import '../auction/auction.dart';
 import '../advisory/weather.dart';
@@ -38,6 +39,7 @@ class AppState extends ChangeNotifier {
     SoilRepository? soil,
     GroupOrderRepository? groups,
     WorksheetRepository? worksheet,
+    AdminRepository? admin,
   }) : farms = farms ?? DemoFarmRepository(),
        workforce = workforce ?? DemoWorkforceRepository(),
        speaker = speaker ?? TtsSpeaker(),
@@ -49,6 +51,7 @@ class AppState extends ChangeNotifier {
        soil = soil ?? DemoSoilRepository(),
        worksheet = worksheet ?? DemoWorksheetRepository(),
        _groupsArg = groups,
+       _adminArg = admin,
        advisory = advisory ?? DemoAdvisoryRepository(),
        inputs = inputs ?? DemoInputsRepository(),
        weather = weather ?? OpenMeteoSource();
@@ -69,6 +72,23 @@ class AppState extends ChangeNotifier {
   final SoilRepository soil;
   final WorksheetRepository worksheet;
   final GroupOrderRepository? _groupsArg;
+  final AdminRepository? _adminArg;
+
+  /// Admin control panel. The demo one shares the demo login's staff list
+  /// and delivers announcements to the demo notifications.
+  late final AdminRepository admin =
+      _adminArg ??
+      DemoAdminRepository(
+        directory: switch (auth) {
+          DemoAuthService(:final staff) => staff,
+          _ => null,
+        },
+        openCases: () async => (await advisory.inbox(answered: false)).length,
+        onAnnounce: switch (notifications) {
+          DemoNotificationRepository n => n.broadcast,
+          _ => null,
+        },
+      );
   late final GroupOrderRepository groups =
       _groupsArg ?? DemoGroupOrderRepository(inputs);
   final bool isDemo;

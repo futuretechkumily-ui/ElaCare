@@ -141,23 +141,15 @@ class CachedAuctionRepository implements AuctionRepository {
   Future<List<AuctionPrice>> recent(Crop crop, {int days = 30}) => _c.run(
     'auction.${crop.name}.$days',
     () => inner.recent(crop, days: days),
-    (list) => [
-      for (final p in list)
-        {
-          'day': p.day.toIso8601String().substring(0, 10),
-          'crop': p.crop.name,
-          'avg_price': p.avgPrice,
-          'max_price': p.maxPrice,
-          'lots_sold': p.lotsSold,
-          'quantity_kg': p.quantityKg,
-          'source': p.source,
-        },
-    ],
+    (list) => [for (final p in list) auctionRow(p)],
     (v) => [
       for (final r in (v as List))
         AuctionPrice.fromRow(Map<String, dynamic>.from(r as Map)),
     ],
   );
+
+  @override
+  Future<void> save(AuctionPrice price) => inner.save(price);
 }
 
 // ---------- Workforce (workers are often out of signal in the estate) ----------
