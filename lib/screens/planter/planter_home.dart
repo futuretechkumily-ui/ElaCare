@@ -15,6 +15,7 @@ import '../workforce/workers_screen.dart';
 import '../diary/diary_screen.dart';
 import '../soil/soil_screen.dart';
 import '../worksheet/worksheet_screen.dart';
+import '../common/brand.dart';
 import '../groups/group_orders_screen.dart';
 import 'farm_setup_screen.dart';
 import '../notify/notifications_screen.dart';
@@ -99,15 +100,21 @@ class _PlanterHomeState extends State<PlanterHome> {
       appBar: AppBar(
         backgroundColor: _green,
         foregroundColor: Colors.white,
+        leading: const Padding(
+          padding: EdgeInsets.all(8),
+          child: ElaLogo(key: Key('home-logo'), size: 40),
+        ),
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(p.name),
-            if (_farm != null)
-              Text(
-                _farm!.place.name,
-                style: const TextStyle(fontSize: 12, color: Color(0xFFCFE3D3)),
-              ),
+            Text(
+              [
+                appName(app.lang),
+                if (_farm != null) _farm!.place.name,
+              ].join(' · '),
+              style: const TextStyle(fontSize: 12, color: Color(0xFFCFE3D3)),
+            ),
           ],
         ),
         actions: [

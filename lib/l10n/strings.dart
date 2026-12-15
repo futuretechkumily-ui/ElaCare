@@ -53,6 +53,25 @@ const Map<String, Map<AppLang, String>> _strings = {
   ...guideStrings,
   ...expertStrings,
   ...worksheetStrings,
+  'app.name': {
+    AppLang.ml: 'ഏലകെയർ',
+    AppLang.ta: 'ஏலகேர்',
+    AppLang.hi: 'एलाकेयर',
+    AppLang.en: 'ElaCare',
+  },
+  'app.farmManager': {
+    AppLang.ml: 'ഫാം മാനേജർ',
+    AppLang.ta: 'பண்ணை மேலாளர்',
+    AppLang.hi: 'फ़ार्म मैनेजर',
+    AppLang.en: 'Farm Manager',
+  },
+  'app.for': {
+    AppLang.ml: 'ഏലം കർഷകർക്കും ഏലക്ക വ്യാപാരികൾക്കും വളം-കീടനാശിനി കടകൾക്കും',
+    AppLang.ta:
+        'ஏலக்காய் விவசாயிகள், ஏல வியாபாரிகள், உரம்-பூச்சிமருந்து கடைகளுக்கு',
+    AppLang.hi: 'इलायची किसानों, इलायची व्यापारियों और खाद-दवा दुकानों के लिए',
+    AppLang.en: 'For cardamom growers, cardamom dealers and agri-input stores',
+  },
   'tagline': {
     AppLang.ml: 'ഏലം, കുരുമുളക് കർഷകർക്കായി',
     AppLang.ta: 'ஏலக்காய், மிளகு விவசாயிகளுக்காக',

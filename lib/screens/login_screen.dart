@@ -4,6 +4,7 @@ import '../l10n/strings.dart';
 import '../services/auth_service.dart';
 import '../state/app_state.dart';
 import '../state/user_role.dart';
+import 'common/brand.dart';
 
 enum _Step { phone, otp, profile }
 
@@ -85,6 +86,10 @@ class _LoginScreenState extends State<LoginScreen> {
     final app = AppScope.of(context);
     final theme = Theme.of(context);
     final children = <Widget>[
+      if (_step == _Step.phone) ...[
+        BrandBlock(lang: app.lang),
+        const SizedBox(height: 24),
+      ],
       Text(
         _step == _Step.profile ? app.t('whoAreYou') : app.t('login'),
         style: theme.textTheme.headlineSmall?.copyWith(
@@ -177,14 +182,33 @@ class _LoginScreenState extends State<LoginScreen> {
       ]);
     }
 
+    final form = ListView(
+      padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
+      children: children,
+    );
     return Scaffold(
-      appBar: AppBar(),
-      body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
-          children: children,
-        ),
+      appBar: AppBar(
+        backgroundColor: _step == _Step.phone ? Colors.transparent : null,
       ),
+      extendBodyBehindAppBar: _step == _Step.phone,
+      body: _step == _Step.phone
+          ? ListView(
+              padding: EdgeInsets.zero,
+              children: [
+                const CardamomHero(height: 190),
+                Transform.translate(
+                  offset: const Offset(0, -46),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: children,
+                    ),
+                  ),
+                ),
+              ],
+            )
+          : SafeArea(child: form),
     );
   }
 }
