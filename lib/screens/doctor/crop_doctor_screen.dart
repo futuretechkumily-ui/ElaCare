@@ -9,6 +9,7 @@ import '../../l10n/strings.dart';
 import '../../state/app_state.dart';
 import '../common/photo_strip.dart';
 import 'photo_check_screen.dart';
+import '../guide/farm_guide_screen.dart';
 import '../inputs/inputs_search_screen.dart';
 import '../market/lot_widgets.dart';
 
@@ -122,6 +123,24 @@ class _SymptomCheckerState extends State<_SymptomChecker> {
               );
               if (ask == true) tabs.animateTo(2);
             },
+          ),
+        ),
+        Card(
+          child: ListTile(
+            key: const Key('guide-entry'),
+            leading: const Icon(Icons.menu_book_outlined, color: _green),
+            title: Text(
+              app.t('guide.pick'),
+              style: const TextStyle(fontWeight: FontWeight.w700),
+            ),
+            subtitle: Text(app.t('guide.pickHint')),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) =>
+                    FarmGuideScreen(lat: widget.lat, lon: widget.lon),
+              ),
+            ),
           ),
         ),
         const SizedBox(height: 12),

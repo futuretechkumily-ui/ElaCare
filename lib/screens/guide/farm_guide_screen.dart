@@ -84,7 +84,7 @@ class FarmGuideScreen extends StatelessWidget {
   }
 }
 
-class GuideProblemScreen extends StatelessWidget {
+class GuideProblemScreen extends StatefulWidget {
   const GuideProblemScreen({
     super.key,
     required this.problem,
@@ -96,9 +96,98 @@ class GuideProblemScreen extends StatelessWidget {
   final double lon;
 
   @override
+  State<GuideProblemScreen> createState() => _GuideProblemScreenState();
+}
+
+class _GuideProblemScreenState extends State<GuideProblemScreen> {
+  TreatmentHistory? _history;
+  final Set<String> _applied = {};
+  String? _lastSpray;
+  final _drums = TextEditingController();
+
+  @override
+  void dispose() {
+    _drums.dispose();
+    super.dispose();
+  }
+
+  Widget _askHistory(AppState app) {
+    final title = Theme.of(context).textTheme.titleSmall;
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        Text(
+          app.t('hist.title'),
+          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+        ),
+        const SizedBox(height: 12),
+        Text(app.t('hist.applied'), style: title),
+        Wrap(
+          spacing: 8,
+          children: [
+            for (final o in TreatmentHistory.options)
+              FilterChip(
+                key: Key('hist-$o'),
+                label: Text(app.t('hist.a.$o')),
+                selected: _applied.contains(o),
+                onSelected: (on) => setState(() {
+                  if (o == 'nothing') _applied.clear();
+                  if (o != 'nothing') _applied.remove('nothing');
+                  on ? _applied.add(o) : _applied.remove(o);
+                }),
+              ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        Text(app.t('hist.lastSpray'), style: title),
+        Wrap(
+          spacing: 8,
+          children: [
+            for (final a in TreatmentHistory.sprayAges)
+              ChoiceChip(
+                key: Key('hist-spray-$a'),
+                label: Text(app.t('hist.s.$a')),
+                selected: _lastSpray == a,
+                onSelected: (on) => setState(() => _lastSpray = on ? a : null),
+              ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        TextField(
+          key: const Key('hist-drums'),
+          controller: _drums,
+          keyboardType: TextInputType.number,
+          decoration: InputDecoration(labelText: app.t('hist.drums')),
+        ),
+        const SizedBox(height: 20),
+        FilledButton(
+          key: const Key('hist-continue'),
+          onPressed: () => setState(
+            () => _history = TreatmentHistory(
+              applied: Set.of(_applied),
+              lastSpray: _lastSpray,
+              drumsPerRound: int.tryParse(_drums.text.trim()),
+            ),
+          ),
+          child: Text(app.t('hist.continue')),
+        ),
+      ],
+    );
+  }
+
+  @override
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
-    final p = problem;
+    final p = widget.problem;
+    final lat = widget.lat;
+    final lon = widget.lon;
+    if (p.remedies.isNotEmpty && _history == null) {
+      return Scaffold(
+        appBar: AppBar(title: Text(_l(p.name, app))),
+        body: _askHistory(app),
+      );
+    }
+    final h = _history;
     Widget chem(String name) => ActionChip(
       key: Key('guide-chem-$name'),
       avatar: const Icon(Icons.storefront_outlined, size: 18, color: _green),
@@ -127,6 +216,29 @@ class GuideProblemScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 8),
+          if (h != null) ...[
+            Text(
+              '${app.t('hist.youSaid')}: '
+              '${[for (final a in h.applied) app.t('hist.a.$a'), if (h.lastSpray != null) app.t('hist.s.${h.lastSpray}'), if (h.drumsPerRound != null) '${h.drumsPerRound} × 200 L'].join(', ')}',
+              key: const Key('hist-summary'),
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+            if (h.sprayedRecently)
+              Card(
+                key: const Key('hist-recent'),
+                color: const Color(0xFFFDECEC),
+                child: Padding(
+                  padding: const EdgeInsets.all(10),
+                  child: Text(app.t('hist.recent')),
+                ),
+              ),
+            if (h.drumsPerRound != null)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: Text(app.t('hist.drumsNote')),
+              ),
+            const SizedBox(height: 8),
+          ],
           if (p.remedies.isEmpty && p.items.isEmpty)
             Card(
               child: ListTile(
@@ -191,7 +303,8 @@ class GuideProblemScreen extends StatelessWidget {
                     Text(
                       r.dose == null
                           ? app.t('guide.doseTbd')
-                          : '${app.t('guide.dose')}: ${r.dose}',
+                          : '${app.t('guide.dose')}: ${r.dose!.label}'
+                                '${r.dose!.litres == 200 ? '' : ' (${r.dose!.perDrum})'}',
                       style: const TextStyle(fontSize: 13),
                     ),
                   ],

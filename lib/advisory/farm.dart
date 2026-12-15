@@ -4,9 +4,17 @@ import 'crop_calendar.dart';
 import 'places.dart';
 
 class CropPlot {
-  const CropPlot({required this.ageYears, required this.acres});
+  const CropPlot({required this.ageYears, required this.acres, this.plants});
   final int ageYears;
   final double acres;
+
+  /// Number of plants (clumps), when the planter gave it.
+  final int? plants;
+
+  /// Plants given, else an estimate from acres (about 400 cardamom clumps
+  /// an acre, per the agri expert).
+  int get plantCount => plants ?? (acres * plantsPerAcre).round();
+  static const plantsPerAcre = 400;
 }
 
 /// A planter's farm: where it is and what grows there.
@@ -45,7 +53,7 @@ class SupabaseFarmRepository implements FarmRepository {
   Future<FarmProfile?> load(String ownerId) async {
     final farm = await _db
         .from('farms')
-        .select('id, panchayat, plots(crop, planted_year, acres)')
+        .select('id, panchayat, plots(crop, planted_year, acres, plants)')
         .eq('owner_id', ownerId)
         .maybeSingle();
     if (farm == null) return null;
@@ -55,6 +63,7 @@ class SupabaseFarmRepository implements FarmRepository {
       crops[Crop.values.byName(p['crop'] as String)] = CropPlot(
         ageYears: year - ((p['planted_year'] as int?) ?? year),
         acres: ((p['acres'] as num?) ?? 0).toDouble(),
+        plants: p['plants'] as int?,
       );
     }
     return FarmProfile(
@@ -95,6 +104,7 @@ class SupabaseFarmRepository implements FarmRepository {
           'crop': e.key.name,
           'planted_year': year - e.value.ageYears,
           'acres': e.value.acres,
+          'plants': e.value.plants,
         },
     ]);
   }

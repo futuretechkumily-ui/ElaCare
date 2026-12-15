@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../advisory/crop_calendar.dart';
+import '../../advisory/farm.dart';
 import '../../soil/soil.dart';
 import '../../state/app_state.dart';
 import '../../util/format.dart';
@@ -344,12 +345,81 @@ class SoilResultScreen extends StatelessWidget {
                 label: Text(app.t('soil.findLime')),
               ),
             ),
+          if (limeGramsPerPlant(t.ph) != null && t.crop == Crop.cardamom)
+            _LimeCard(ph: t.ph),
           const SizedBox(height: 16),
           Text(
             app.t('soil.draft'),
             style: Theme.of(context).textTheme.bodySmall,
           ),
         ],
+      ),
+    );
+  }
+}
+
+
+/// Total lime for the farm from the expert's per-plant rule.
+class _LimeCard extends StatelessWidget {
+  const _LimeCard({required this.ph});
+  final double ph;
+
+  @override
+  Widget build(BuildContext context) {
+    final app = AppScope.of(context);
+    final grams = limeGramsPerPlant(ph)!;
+    return Card(
+      key: const Key('lime-card'),
+      margin: const EdgeInsets.only(top: 12),
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: FutureBuilder<FarmProfile?>(
+          future: app.farms.load(app.profile!.id),
+          builder: (context, snap) {
+            final plot = snap.data?.crops[Crop.cardamom];
+            final count = plot?.plantCount ?? 0;
+            final plan = LimePlan(gramsPerPlant: grams, plants: count);
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  app.t('lime.title'),
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text('$grams g ${app.t('lime.perPlant')}'),
+                if (count > 0)
+                  Text(
+                    '$grams g × $count ${app.t('lime.plants')} = '
+                    '${plan.totalKg.toStringAsFixed(plan.totalKg < 10 ? 1 : 0)} kg',
+                    key: const Key('lime-total'),
+                    style: const TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w700,
+                      color: _green,
+                    ),
+                  )
+                else
+                  Text(app.t('lime.noFarm')),
+                if (count > 0 && plot?.plants == null)
+                  Text(
+                    app.t('lime.estimated'),
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                if (LimePlan.moreLikelyNeeded(ph))
+                  Padding(
+                    padding: const EdgeInsets.only(top: 4),
+                    child: Text(app.t('lime.more')),
+                  ),
+                const SizedBox(height: 6),
+                Text(app.t('lime.when')),
+              ],
+            );
+          },
+        ),
       ),
     );
   }

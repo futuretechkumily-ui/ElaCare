@@ -37,7 +37,8 @@ class CalendarTemplate {
 
 const calendarTemplates = <CalendarTemplate>[
   // Cardamom
-  CalendarTemplate('cd_lime', Crop.cardamom, 4, 10, TaskKind.care),
+  // Expert: lime after the summer rains, done by about May 15.
+  CalendarTemplate('cd_lime', Crop.cardamom, 5, 1, TaskKind.care),
   CalendarTemplate('cd_fert1', Crop.cardamom, 5, 20, TaskKind.fertilizer),
   CalendarTemplate(
     'cd_rot1',

@@ -34,11 +34,17 @@ class _FarmSetupScreenState extends State<FarmSetupScreen> {
         text: widget.initial?.crops[c]?.acres.toString() ?? '',
       ),
   };
+  late final Map<Crop, TextEditingController> _plants = {
+    for (final c in Crop.values)
+      c: TextEditingController(
+        text: widget.initial?.crops[c]?.plants?.toString() ?? '',
+      ),
+  };
   String? _error;
 
   @override
   void dispose() {
-    for (final c in [..._age.values, ..._acres.values]) {
+    for (final c in [..._age.values, ..._acres.values, ..._plants.values]) {
       c.dispose();
     }
     super.dispose();
@@ -58,6 +64,7 @@ class _FarmSetupScreenState extends State<FarmSetupScreen> {
             c: CropPlot(
               ageYears: parseNumber(_age[c]!.text)!.round(),
               acres: parseNumber(_acres[c]!.text) ?? 0,
+              plants: parseNumber(_plants[c]!.text)?.round(),
             ),
       },
     );
@@ -136,6 +143,16 @@ class _FarmSetupScreenState extends State<FarmSetupScreen> {
                       ),
                     ),
                   ],
+                ),
+              if (_on[c]!)
+                TextFormField(
+                  key: Key('plants-${c.name}'),
+                  controller: _plants[c],
+                  keyboardType: TextInputType.number,
+                  decoration: InputDecoration(
+                    labelText: app.t('farm.plants'),
+                    helperText: app.t('farm.plantsHint'),
+                  ),
                 ),
               const SizedBox(height: 8),
             ],

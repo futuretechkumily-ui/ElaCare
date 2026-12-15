@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../advisory/crop_calendar.dart';
 import '../../advisory/farm.dart';
 import '../../advisory/places.dart';
+import '../../advisory/season_alerts.dart';
 import '../../advisory/weather.dart';
 import '../../state/app_state.dart';
 import '../market/lot_widgets.dart';
@@ -12,7 +13,6 @@ import '../auction/auction_screen.dart';
 import '../inputs/inputs_search_screen.dart';
 import '../workforce/workers_screen.dart';
 import '../diary/diary_screen.dart';
-import '../guide/farm_guide_screen.dart';
 import '../soil/soil_screen.dart';
 import '../groups/group_orders_screen.dart';
 import 'farm_setup_screen.dart';
@@ -159,7 +159,17 @@ class _PlanterHomeState extends State<PlanterHome> {
                           ),
                         );
                       }
-                      return _weatherSection(app, snap.data!);
+                      final alerts = seasonAlerts(
+                        WeatherSummary.of(snap.data!, _now),
+                        _now,
+                      );
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          for (final a in alerts) SeasonAlertCard(alert: a),
+                          _weatherSection(app, snap.data!),
+                        ],
+                      );
                     },
                   ),
                   const SizedBox(height: 8),
@@ -297,7 +307,11 @@ class _PlanterHomeState extends State<PlanterHome> {
                   key: const Key('full-calendar'),
                   onPressed: () => Navigator.of(context).push(
                     MaterialPageRoute(
-                      builder: (_) => CalendarScreen(farm: farm, now: _now),
+                      builder: (_) => CalendarScreen(
+                        farm: farm,
+                        now: _now,
+                        forecast: _forecast,
+                      ),
                     ),
                   ),
                   child: Text(app.t('tasks.all')),
@@ -390,15 +404,6 @@ class _PlanterHomeState extends State<PlanterHome> {
           const DiaryScreen(),
         ),
         tile(
-          'feature-guide',
-          Icons.menu_book_outlined,
-          app.t('guide.title'),
-          FarmGuideScreen(
-            lat: (_farm?.place ?? idukkiPlaces.first).lat,
-            lon: (_farm?.place ?? idukkiPlaces.first).lon,
-          ),
-        ),
-        tile(
           'feature-soil',
           Icons.science_outlined,
           app.t('soil.title'),
@@ -481,28 +486,134 @@ class TaskTile extends StatelessWidget {
   }
 }
 
-/// Twelve-month calendar for the farm.
+/// A weather-based season alert (Fusarium rounds, lime timing).
+class SeasonAlertCard extends StatelessWidget {
+  const SeasonAlertCard({super.key, required this.alert});
+  final SeasonAlert alert;
+
+  @override
+  Widget build(BuildContext context) {
+    final app = AppScope.of(context);
+    return Card(
+      key: Key('season-${alert.kind.name}'),
+      color: const Color(0xFFFFF4E0),
+      child: ListTile(
+        leading: Icon(
+          alert.isFungal ? Icons.coronavirus_outlined : Icons.landscape_outlined,
+          color: const Color(0xFF9C5B00),
+        ),
+        title: Text(
+          app.t(alert.titleKey),
+          style: const TextStyle(fontWeight: FontWeight.w700),
+        ),
+        subtitle: Text(app.t(alert.bodyKey)),
+      ),
+    );
+  }
+}
+
+/// Twelve-month calendar for the farm, by month and by weather.
 class CalendarScreen extends StatelessWidget {
-  const CalendarScreen({super.key, required this.farm, required this.now});
+  const CalendarScreen({
+    super.key,
+    required this.farm,
+    required this.now,
+    this.forecast,
+  });
   final FarmProfile farm;
   final DateTime now;
+  final Future<Forecast>? forecast;
 
   @override
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
     final tasks = upcomingTasks(farm.cropAges, now);
-    return Scaffold(
-      appBar: AppBar(title: Text(app.t('tasks.all'))),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          Text(
-            app.t('tasks.draftNote'),
-            style: Theme.of(context).textTheme.bodySmall,
+    return DefaultTabController(
+      length: 2,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(app.t('tasks.all')),
+          bottom: TabBar(
+            tabs: [
+              Tab(key: const Key('cal-by-month'), text: app.t('cal.byMonth')),
+              Tab(
+                key: const Key('cal-by-weather'),
+                text: app.t('cal.byWeather'),
+              ),
+            ],
           ),
-          const SizedBox(height: 8),
-          for (final t in tasks) TaskTile(task: t),
-        ],
+        ),
+        body: TabBarView(
+          children: [
+            ListView(
+              padding: const EdgeInsets.all(16),
+              children: [
+                Text(
+                  app.t('tasks.draftNote'),
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+                const SizedBox(height: 8),
+                for (final t in tasks) TaskTile(task: t),
+              ],
+            ),
+            FutureBuilder<Forecast>(
+              future: forecast,
+              builder: (context, snap) {
+                if (forecast == null) {
+                  return Center(child: Text(app.t('cal.noWeather')));
+                }
+                if (!snap.hasData) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+                final w = WeatherSummary.of(snap.data!, now);
+                final active = {
+                  for (final a in seasonAlerts(w, now)) a.kind,
+                };
+                return ListView(
+                  padding: const EdgeInsets.all(16),
+                  children: [
+                    Text(app.t('cal.weatherIntro')),
+                    const SizedBox(height: 8),
+                    Text(
+                      '${app.t('cal.rainPast')}: ${w.rainPast7.round()} mm · '
+                      '${app.t('cal.rainNext')}: ${w.rainNext7.round()} mm',
+                      key: const Key('cal-rain'),
+                      style: const TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    const SizedBox(height: 8),
+                    for (final k in SeasonAlertKind.values)
+                      Card(
+                        key: Key('rule-${k.name}'),
+                        color: active.contains(k)
+                            ? const Color(0xFFFFF4E0)
+                            : null,
+                        child: ListTile(
+                          leading: Icon(
+                            active.contains(k)
+                                ? Icons.notifications_active
+                                : Icons.schedule,
+                            color: active.contains(k)
+                                ? const Color(0xFF9C5B00)
+                                : Colors.black38,
+                          ),
+                          title: Text(app.t('season.${k.name}')),
+                          subtitle: Text(
+                            '${app.t('season.${k.name}.when')}\n'
+                            '${active.contains(k) ? app.t('cal.activeNow') : app.t('cal.notNow')}',
+                          ),
+                        ),
+                      ),
+                    const SizedBox(height: 8),
+                    Text(
+                      app.t('cal.weatherDraft'),
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                  ],
+                );
+              },
+            ),
+          ],
+        ),
       ),
     );
   }

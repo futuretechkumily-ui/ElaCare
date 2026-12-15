@@ -48,7 +48,8 @@ class OpenMeteoSource implements WeatherSource {
         'latitude': lat.toStringAsFixed(3),
         'longitude': lon.toStringAsFixed(3),
         'hourly': 'temperature_2m,relative_humidity_2m,precipitation_probability,precipitation,wind_speed_10m',
-        'forecast_days': '3',
+        'past_days': '7',
+        'forecast_days': '7',
         'timezone': 'Asia/Kolkata',
       });
 

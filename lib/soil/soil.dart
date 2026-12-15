@@ -169,3 +169,24 @@ class SupabaseSoilRepository implements SoilRepository {
         'lab': t.lab,
       });
 }
+
+/// Lime per plant from the soil pH, from the agri expert's rule (DRAFT):
+/// around pH 5, 150 g per plant (400 plants → 60 kg). Other pH bands are
+/// to be added by the expert; until then the app gives no figure for them.
+class LimePlan {
+  const LimePlan({required this.gramsPerPlant, required this.plants});
+  final int gramsPerPlant;
+  final int plants;
+
+  double get totalKg => gramsPerPlant * plants / 1000;
+
+  /// Below pH 4.5 the expert's amount is likely higher; flag it.
+  static bool moreLikelyNeeded(double ph) => ph < 4.5;
+}
+
+/// Grams of lime per plant for [ph], or null when the expert has not
+/// given a figure for that pH yet.
+int? limeGramsPerPlant(double ph) => ph <= 5.2 ? 150 : null;
+
+/// Date to have lime in by: after the summer rains, before the monsoon.
+DateTime limeDeadline(int year) => DateTime(year, 5, 15);

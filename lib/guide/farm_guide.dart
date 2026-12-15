@@ -11,6 +11,32 @@ import '../l10n/strings.dart';
 
 enum GuideCategory { insect, fungus, nutrient }
 
+/// A spray dose, always per volume of water and never per acre: cardamom
+/// estates spray 400 to 1000 L an acre depending on plant size, so a
+/// per-acre figure (as used on the plains) confuses planters.
+class Dose {
+  const Dose.perLitre(this.amount, this.unit) : litres = 1;
+  const Dose.per100L(this.amount, this.unit) : litres = 100;
+  const Dose.per200L(this.amount, this.unit) : litres = 200;
+  final double amount;
+
+  /// 'ml' or 'g'.
+  final String unit;
+  final int litres;
+
+  /// Amount for a sprayer [tankLitres] big, e.g. a 200 L drum.
+  double forTank(double tankLitres) => amount * tankLitres / litres;
+
+  String _n(double v) =>
+      v == v.roundToDouble() ? v.toStringAsFixed(0) : v.toStringAsFixed(1);
+
+  /// "2 ml / 1 L", "100 ml / 200 L".
+  String get label => '${_n(amount)} $unit / $litres L';
+
+  /// Amount per one 200 L drum, the usual estate measure.
+  String get perDrum => '${_n(forTank(200))} $unit / 200 L';
+}
+
 /// One way to treat a problem: a main active chemical, mixed with
 /// [partners] (one of them when there are several).
 class RemedyOption {
@@ -26,8 +52,8 @@ class RemedyOption {
   /// The expert left the partner list blank; to be filled in.
   final bool partnersPending;
 
-  /// e.g. "100 ml / 200 L". Null until the expert confirms it.
-  final String? dose;
+  /// Null until the expert confirms it.
+  final Dose? dose;
 
   /// Every chemical named in this option, for store search.
   List<String> get chemicals => [main, ...partners];
@@ -227,3 +253,34 @@ const guideProblems = <GuideProblem>[
     },
   ),
 ];
+
+/// What the planter applied before, asked before showing remedies so the
+/// advice fits what was already done.
+class TreatmentHistory {
+  const TreatmentHistory({
+    this.applied = const {},
+    this.lastSpray,
+    this.drumsPerRound,
+  });
+
+  static const options = [
+    'nothing',
+    'insecticide',
+    'fungicide',
+    'bordeaux',
+    'fertilizer',
+    'lime',
+  ];
+  static const sprayAges = ['under7', 'under20', 'over20'];
+
+  final Set<String> applied;
+
+  /// One of [sprayAges], or null when unknown or never.
+  final String? lastSpray;
+  final int? drumsPerRound;
+
+  /// A plant-protection spray within the last 20 days.
+  bool get sprayedRecently =>
+      (lastSpray == 'under7' || lastSpray == 'under20') &&
+      applied.any((a) => a == 'insecticide' || a == 'fungicide' || a == 'bordeaux');
+}

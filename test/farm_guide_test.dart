@@ -10,6 +10,13 @@ import 'package:highrange_agri/state/user_role.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
+  test('dose is per volume of water and scales to a drum', () {
+    const d = Dose.perLitre(2, 'ml');
+    expect(d.label, '2 ml / 1 L');
+    expect(d.perDrum, '400 ml / 200 L');
+    expect(const Dose.per200L(100, 'ml').forTank(100), 50);
+  });
+
   test('stem borer has the six expert options', () {
     final sb = guideProblems.firstWhere((p) => p.id == 'stem_borer');
     expect(sb.remedies, hasLength(6));
@@ -48,17 +55,24 @@ void main() {
       ..setProfile(const Profile(id: 'p', name: 'Joseph', phone: '+91', role: UserRole.planter, lang: 'en'));
     await tester.pumpWidget(HighRangeApp(state: state));
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.byKey(const Key('feature-guide')), 300, scrollable: find.byType(Scrollable).first);
-    await tester.ensureVisible(find.byKey(const Key('feature-guide')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('feature-guide')));
-    await tester.pumpAndSettle();
+    await openGuide(tester);
     expect(find.text('Stem borer'), findsOneWidget);
     expect(find.text('6 remedy options'), findsOneWidget);
     await tester.tap(find.byKey(const Key('guide-stem_borer')));
     await tester.pumpAndSettle();
+    // Past treatment is asked first.
+    expect(find.byKey(const Key('guide-option-1')), findsNothing);
+    await tester.tap(find.byKey(const Key('hist-insecticide')));
+    await tester.tap(find.byKey(const Key('hist-spray-under7')));
+    await tester.enterText(find.byKey(const Key('hist-drums')), '3');
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('hist-continue')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('hist-recent')), findsOneWidget);
+    await tester.scrollUntilVisible(find.byKey(const Key('guide-option-1')), 200, scrollable: find.byType(Scrollable).last);
     expect(find.byKey(const Key('guide-option-1')), findsOneWidget);
-    expect(find.byKey(const Key('guide-draft')), findsOneWidget);
+    await tester.ensureVisible(find.byKey(const Key('guide-chem-Chlorantraniliprole 18.5% SC')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('guide-chem-Chlorantraniliprole 18.5% SC')));
     await tester.pumpAndSettle();
     expect(find.textContaining('2,080').evaluate().isNotEmpty || find.textContaining('2080').evaluate().isNotEmpty, isTrue);
@@ -73,15 +87,21 @@ void main() {
       ..setProfile(const Profile(id: 'p', name: 'Joseph', phone: '+91', role: UserRole.planter, lang: 'ml'));
     await tester.pumpWidget(HighRangeApp(state: state));
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.byKey(const Key('feature-guide')), 300, scrollable: find.byType(Scrollable).first);
-    await tester.ensureVisible(find.byKey(const Key('feature-guide')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('feature-guide')));
-    await tester.pumpAndSettle();
+    await openGuide(tester);
     await tester.tap(find.byKey(const Key('guide-tab-fungus')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('guide-pythium')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('guide-pending')), findsOneWidget);
   });
+}
+
+Future<void> openGuide(WidgetTester tester) async {
+  await tester.scrollUntilVisible(find.byKey(const Key('feature-doctor')), 300, scrollable: find.byType(Scrollable).first);
+  await tester.ensureVisible(find.byKey(const Key('feature-doctor')));
+  await tester.pumpAndSettle();
+  await tester.tap(find.byKey(const Key('feature-doctor')));
+  await tester.pumpAndSettle();
+  await tester.tap(find.byKey(const Key('guide-entry')));
+  await tester.pumpAndSettle();
 }
