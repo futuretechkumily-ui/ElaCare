@@ -63,6 +63,10 @@ abstract class AuthService {
 
   Future<void> signOut();
 
+  /// Deletes the account and all personal data, then signs out.
+  /// Throws [AccountDeleteException] when it cannot be done.
+  Future<void> deleteAccount();
+
   static String toE164(String phone10) => '+91$phone10';
 
   static bool isValidPhone(String s) => RegExp(r'^[6-9]\d{9}$').hasMatch(s);
@@ -154,6 +158,19 @@ class SupabaseAuthService implements AuthService {
 
   @override
   Future<void> signOut() => _client.auth.signOut();
+
+  /// The `delete-account` Edge Function removes photos and the auth user;
+  /// the database deletes the rest (migration 0016).
+  @override
+  Future<void> deleteAccount() async {
+    try {
+      final r = await _client.functions.invoke('delete-account');
+      if (r.status != 200) throw AccountDeleteException('${r.data}');
+    } on FunctionException catch (e) {
+      throw AccountDeleteException('${e.details}');
+    }
+    await _client.auth.signOut();
+  }
 }
 
 /// Offline demo used when no Supabase keys are given. OTP is always 123456.
@@ -213,4 +230,21 @@ class DemoAuthService implements AuthService {
     _signedIn = false;
     _profile = null;
   }
+
+  /// Phones whose demo account was deleted in this session.
+  final deletedPhones = <String>{};
+
+  @override
+  Future<void> deleteAccount() async {
+    if (_phone != null) deletedPhones.add(_phone!);
+    await signOut();
+  }
+}
+
+/// Account deletion failed (e.g. last admin, or no connection).
+class AccountDeleteException implements Exception {
+  AccountDeleteException(this.reason);
+  final String reason;
+  @override
+  String toString() => 'AccountDeleteException: $reason';
 }

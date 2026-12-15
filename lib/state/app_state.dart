@@ -121,6 +121,13 @@ class AppState extends ChangeNotifier {
     _profile = null;
     notifyListeners();
   }
+
+  /// Deletes the account for good and returns to the login screen.
+  Future<void> deleteAccount() async {
+    await auth.deleteAccount();
+    _profile = null;
+    notifyListeners();
+  }
 }
 
 /// Makes [AppState] available to every screen.

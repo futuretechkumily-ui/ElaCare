@@ -1,6 +1,7 @@
 import 'admin_strings.dart';
 import 'ppc_strings.dart';
 import 'call_strings.dart';
+import 'account_strings.dart';
 import 'advisory_strings.dart';
 import 'ai_strings.dart';
 import 'diary_strings.dart';
@@ -59,6 +60,7 @@ const Map<String, Map<AppLang, String>> _strings = {
   ...adminStrings,
   ...ppcStrings,
   ...callStrings,
+  ...accountStrings,
   'app.name': {
     AppLang.ml: 'ഏല-കെയർ',
     AppLang.ta: 'ஏல-கேர்',

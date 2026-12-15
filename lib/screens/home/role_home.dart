@@ -15,6 +15,7 @@ import '../planter/planter_home.dart';
 import '../workforce/worker_home.dart';
 import '../notify/notifications_screen.dart';
 import '../../offline/offline.dart';
+import '../account/account_screen.dart';
 
 /// One feature tile on a role's home screen.
 class HomeFeature {
@@ -87,6 +88,7 @@ class RoleHome extends StatelessWidget {
         title: Text(p.name),
         actions: [
           const NotificationBell(),
+          const AccountButton(),
           IconButton(
             key: const Key('logout'),
             tooltip: app.t('logout'),

@@ -11,6 +11,7 @@ import '../../util/format.dart';
 import '../advisor/advisor_home.dart';
 import '../common/brand.dart';
 import '../notify/notifications_screen.dart';
+import '../account/account_screen.dart';
 
 final _admin = UserRole.admin.color;
 
@@ -106,6 +107,7 @@ class _AdminHomeState extends State<AdminHome> {
         ),
         actions: [
           const NotificationBell(),
+          const AccountButton(),
           IconButton(
             key: const Key('logout'),
             tooltip: app.t('logout'),

@@ -9,6 +9,7 @@ import '../common/brand.dart';
 import '../guide/farm_guide_screen.dart';
 import '../market/lot_widgets.dart';
 import '../notify/notifications_screen.dart';
+import '../account/account_screen.dart';
 
 /// "5 min" / "3 h" / "2 d" since [t].
 String sinceLabel(DateTime t, DateTime now) {
@@ -62,6 +63,7 @@ class AdvisorHome extends StatelessWidget {
             ),
           ),
           const NotificationBell(),
+          const AccountButton(),
           IconButton(
             key: const Key('logout'),
             tooltip: app.t('logout'),

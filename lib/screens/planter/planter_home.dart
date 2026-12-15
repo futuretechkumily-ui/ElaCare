@@ -20,6 +20,7 @@ import '../groups/group_orders_screen.dart';
 import 'farm_setup_screen.dart';
 import '../notify/notifications_screen.dart';
 import '../../offline/offline.dart';
+import '../account/account_screen.dart';
 
 const _green = Color(0xFF1E5B3A);
 
@@ -124,6 +125,7 @@ class _PlanterHomeState extends State<PlanterHome> {
             icon: const Icon(Icons.agriculture_outlined),
             onPressed: _editFarm,
           ),
+          const AccountButton(),
           IconButton(
             key: const Key('logout'),
             tooltip: app.t('logout'),

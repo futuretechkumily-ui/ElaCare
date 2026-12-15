@@ -422,6 +422,11 @@ const companyName = 'FPGCI Pvt Ltd';
 /// Support and contact address (Jinu, 2026-12-16).
 const supportEmail = 'fpgcipvtltd@gmail.com';
 
+/// Public pages (GitHub Pages from the repo's docs/ folder).
+const privacyUrl = 'https://futuretechkumily-ui.github.io/ElaCare/privacy.html';
+const deleteAccountUrl =
+    'https://futuretechkumily-ui.github.io/ElaCare/delete-account.html';
+
 /// "Powered by FPGCI Pvt Ltd" and the support email. Tap copies the email.
 class PoweredBy extends StatelessWidget {
   const PoweredBy({super.key, this.onPhoto = false});

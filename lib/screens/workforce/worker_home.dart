@@ -6,6 +6,7 @@ import '../../workforce/workforce.dart';
 import '../market/lot_widgets.dart';
 import '../notify/notifications_screen.dart';
 import '../../offline/offline.dart';
+import '../account/account_screen.dart';
 
 const _purple = Color(0xFF5A2F6E);
 const _green = Color(0xFF1E5B3A);
@@ -91,6 +92,7 @@ class _WorkerHomeState extends State<WorkerHome> {
         title: Text(app.profile!.name),
         actions: [
           const NotificationBell(),
+          const AccountButton(),
           IconButton(
             key: const Key('logout'),
             tooltip: app.t('logout'),

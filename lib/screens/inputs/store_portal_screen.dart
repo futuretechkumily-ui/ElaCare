@@ -10,6 +10,7 @@ import '../notify/notifications_screen.dart';
 import '../../offline/offline.dart';
 import '../../groups/group_orders.dart';
 import '../groups/group_orders_screen.dart';
+import '../account/account_screen.dart';
 
 const _blue = Color(0xFF24507F);
 
@@ -110,6 +111,7 @@ class _StorePortalScreenState extends State<StorePortalScreen> {
               icon: const Icon(Icons.edit_outlined),
               onPressed: () => _editStore(app),
             ),
+          const AccountButton(),
           IconButton(
             key: const Key('logout'),
             tooltip: app.t('logout'),

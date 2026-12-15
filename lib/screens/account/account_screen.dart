@@ -1,0 +1,175 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../services/auth_service.dart';
+import '../../state/app_state.dart';
+import '../../state/user_role.dart';
+import '../common/brand.dart';
+import '../common/call_buttons.dart';
+
+/// App-bar button that opens the account screen.
+class AccountButton extends StatelessWidget {
+  const AccountButton({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final app = AppScope.of(context);
+    return IconButton(
+      key: const Key('account'),
+      tooltip: app.t('account.title'),
+      icon: const Icon(Icons.account_circle_outlined),
+      onPressed: () =>
+          Navigator.of(context)
+              .push(MaterialPageRoute(builder: (_) => const AccountScreen())),
+    );
+  }
+}
+
+/// Name, phone, role, support, privacy policy, log out, delete account.
+class AccountScreen extends StatelessWidget {
+  const AccountScreen({super.key});
+
+  Future<void> _delete(BuildContext context, AppState app) async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (_) => const _DeleteDialog(),
+    );
+    if (ok != true || !context.mounted) return;
+    final nav = Navigator.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      await app.deleteAccount();
+      nav.popUntil((r) => r.isFirst);
+      messenger.showSnackBar(SnackBar(content: Text(app.t('account.deleted'))));
+    } on AccountDeleteException catch (e) {
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(
+            e.reason.contains('last_admin')
+                ? app.t('account.lastAdmin')
+                : app.t('account.deleteFailed'),
+          ),
+        ),
+      );
+    } catch (_) {
+      messenger.showSnackBar(
+        SnackBar(content: Text(app.t('account.deleteFailed'))),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final app = AppScope.of(context);
+    final p = app.profile;
+    if (p == null) return const SizedBox.shrink();
+    return Scaffold(
+      appBar: AppBar(title: Text(app.t('account.title'))),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          ListTile(
+            leading: const Icon(Icons.person_outline),
+            title: Text(p.name),
+            subtitle: Text(
+              '${app.t('account.role')}: ${app.t(p.role.labelKey)}',
+            ),
+          ),
+          ListTile(
+            leading: const Icon(Icons.phone_outlined),
+            title: Text(p.phone),
+            subtitle: Text(app.t('account.phone')),
+          ),
+          const Divider(),
+          ListTile(
+            leading: const Icon(Icons.mail_outline),
+            title: Text(app.t('account.support')),
+            subtitle: const Text(supportEmail),
+            onTap: () => openLink(Uri(scheme: 'mailto', path: supportEmail)),
+          ),
+          ListTile(
+            key: const Key('privacy'),
+            leading: const Icon(Icons.privacy_tip_outlined),
+            title: Text(app.t('account.privacy')),
+            trailing: const Icon(Icons.open_in_new, size: 18),
+            onTap: () => openLink(Uri.parse(privacyUrl)),
+          ),
+          const Divider(),
+          ListTile(
+            key: const Key('account-logout'),
+            leading: const Icon(Icons.logout),
+            title: Text(app.t('logout')),
+            onTap: () async {
+              final nav = Navigator.of(context);
+              await app.signOut();
+              nav.popUntil((r) => r.isFirst);
+            },
+          ),
+          ListTile(
+            key: const Key('delete-account'),
+            leading: const Icon(
+              Icons.delete_forever_outlined,
+              color: Color(0xFFB3261E),
+            ),
+            title: Text(
+              app.t('account.delete'),
+              style: const TextStyle(color: Color(0xFFB3261E)),
+            ),
+            onTap: () => _delete(context, app),
+          ),
+          const SizedBox(height: 16),
+          const PoweredBy(),
+        ],
+      ),
+    );
+  }
+}
+
+class _DeleteDialog extends StatefulWidget {
+  const _DeleteDialog();
+
+  @override
+  State<_DeleteDialog> createState() => _DeleteDialogState();
+}
+
+class _DeleteDialogState extends State<_DeleteDialog> {
+  bool _sure = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final app = AppScope.of(context);
+    return AlertDialog(
+      title: Text(app.t('account.delete')),
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(app.t('account.deleteBody')),
+            CheckboxListTile(
+              key: const Key('delete-sure'),
+              contentPadding: EdgeInsets.zero,
+              value: _sure,
+              onChanged: (v) => setState(() => _sure = v ?? false),
+              title: Text(app.t('account.deleteCheck')),
+            ),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context, false),
+          child: Text(app.t('admin.cancel')),
+        ),
+        FilledButton(
+          key: const Key('delete-yes'),
+          style: FilledButton.styleFrom(
+            backgroundColor: const Color(0xFFB3261E),
+            minimumSize: const Size(0, 40),
+          ),
+          onPressed: _sure ? () => Navigator.pop(context, true) : null,
+          child: Text(app.t('account.deleteYes')),
+        ),
+      ],
+    );
+  }
+}
