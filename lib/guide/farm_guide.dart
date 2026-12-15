@@ -85,8 +85,10 @@ class GuideProblem {
       remedies.any((r) => r.partnersPending);
 }
 
-List<GuideProblem> problemsIn(GuideCategory c) =>
-    [for (final p in guideProblems) if (p.category == c) p];
+List<GuideProblem> problemsIn(GuideCategory c) => [
+  for (final p in guideProblems)
+    if (p.category == c) p,
+];
 
 const guideProblems = <GuideProblem>[
   // ---- Insects (expert notes page 2) ----
@@ -282,5 +284,7 @@ class TreatmentHistory {
   /// A plant-protection spray within the last 20 days.
   bool get sprayedRecently =>
       (lastSpray == 'under7' || lastSpray == 'under20') &&
-      applied.any((a) => a == 'insecticide' || a == 'fungicide' || a == 'bordeaux');
+      applied.any(
+        (a) => a == 'insecticide' || a == 'fungicide' || a == 'bordeaux',
+      );
 }

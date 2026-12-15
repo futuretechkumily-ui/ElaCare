@@ -1,0 +1,287 @@
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+import '../inputs/models.dart';
+
+/// Kinds of farm work on the daily sheet.
+enum WorkType { picking, spraying, soilWork, other }
+
+/// Default reminder gap in days after the work date (DRAFT, from the expert:
+/// next spray 20 days after the spray date, not the purchase date).
+int? defaultRemindDays(WorkType t) => switch (t) {
+  WorkType.spraying => 20,
+  WorkType.soilWork => 30,
+  _ => null,
+};
+
+DateTime dayOnly(DateTime d) => DateTime(d.year, d.month, d.day);
+
+/// Monday of the week that holds [d].
+DateTime weekStart(DateTime d) =>
+    dayOnly(d).subtract(Duration(days: d.weekday - DateTime.monday));
+
+/// One line of the daily sheet: one kind of work on one day.
+class WorkDay {
+  const WorkDay({
+    required this.id,
+    required this.day,
+    required this.type,
+    required this.workers,
+    this.wage = 0,
+    this.greenKg,
+    this.dryKg,
+    this.products = const [],
+    this.remindDays,
+    this.note = '',
+  });
+
+  final String id;
+  final DateTime day;
+  final WorkType type;
+
+  /// Names of the workers present for this work.
+  final List<String> workers;
+
+  /// Wage per worker for the day.
+  final double wage;
+
+  /// Picking only: total green cardamom picked (kg) and, optionally, dry kg.
+  final double? greenKg;
+  final double? dryKg;
+
+  /// Spraying only: medicines used.
+  final List<String> products;
+
+  /// Remind again this many days after [day].
+  final int? remindDays;
+  final String note;
+
+  double get labourCost => workers.length * wage;
+
+  /// Average green kg picked per worker (200 kg / 20 workers = 10 kg).
+  double? get kgPerWorker =>
+      greenKg == null || workers.isEmpty ? null : greenKg! / workers.length;
+
+  /// Dry-to-green ratio in percent, when both are known.
+  double? get dryPercent => greenKg == null || dryKg == null || greenKg == 0
+      ? null
+      : dryKg! / greenKg! * 100;
+
+  DateTime? get dueDate =>
+      remindDays == null ? null : dayOnly(day).add(Duration(days: remindDays!));
+
+  WorkDay withId(String newId) => WorkDay(
+    id: newId,
+    day: day,
+    type: type,
+    workers: workers,
+    wage: wage,
+    greenKg: greenKg,
+    dryKg: dryKg,
+    products: products,
+    remindDays: remindDays,
+    note: note,
+  );
+
+  factory WorkDay.fromRow(Map<String, dynamic> r) => WorkDay(
+    id: r['id'] as String,
+    day: DateTime.parse(r['day'] as String),
+    type: WorkType.values.asNameMap()[r['work_type']] ?? WorkType.other,
+    workers: [for (final w in (r['workers'] as List? ?? const [])) '$w'],
+    wage: (r['wage'] as num? ?? 0).toDouble(),
+    greenKg: (r['green_kg'] as num?)?.toDouble(),
+    dryKg: (r['dry_kg'] as num?)?.toDouble(),
+    products: [for (final p in (r['products'] as List? ?? const [])) '$p'],
+    remindDays: r['remind_days'] as int?,
+    note: r['note'] as String? ?? '',
+  );
+
+  Map<String, dynamic> toRow(String ownerId) => {
+    'owner_id': ownerId,
+    'day': dayOnly(day).toIso8601String().substring(0, 10),
+    'work_type': type.name,
+    'workers': workers,
+    'wage': wage,
+    'green_kg': greenKg,
+    'dry_kg': dryKg,
+    'products': products,
+    'remind_days': remindDays,
+    'note': note,
+  };
+}
+
+/// Days and wages of one worker in one week.
+class WorkerWeek {
+  WorkerWeek(this.name);
+  final String name;
+  final Set<DateTime> _days = {};
+  final Map<DateTime, double> _wageByDay = {};
+  int get days => _days.length;
+  double get wages => _wageByDay.values.fold(0, (a, b) => a + b);
+}
+
+/// Attendance for the week starting [monday]. A worker on two jobs in one
+/// day counts as one day, paid the higher wage of that day.
+List<WorkerWeek> weekSummary(List<WorkDay> all, DateTime monday) {
+  final start = dayOnly(monday);
+  final end = start.add(const Duration(days: 7));
+  final byName = <String, WorkerWeek>{};
+  for (final e in all) {
+    final d = dayOnly(e.day);
+    if (d.isBefore(start) || !d.isBefore(end)) continue;
+    for (final n in e.workers) {
+      final w = byName.putIfAbsent(n, () => WorkerWeek(n));
+      w._days.add(d);
+      final prev = w._wageByDay[d] ?? 0;
+      if (e.wage > prev) w._wageByDay[d] = e.wage;
+    }
+  }
+  return byName.values.toList()..sort(
+    (a, b) =>
+        b.days != a.days ? b.days.compareTo(a.days) : a.name.compareTo(b.name),
+  );
+}
+
+/// A reminder from the latest spray or soil work.
+class WorkReminder {
+  const WorkReminder(this.from, this.due, this.daysLeft);
+  final WorkDay from;
+  final DateTime due;
+
+  /// Negative when overdue.
+  final int daysLeft;
+}
+
+/// The latest reminder for each work type that has one.
+List<WorkReminder> reminders(List<WorkDay> all, DateTime today) {
+  final latest = <WorkType, WorkDay>{};
+  for (final e in all) {
+    if (e.dueDate == null) continue;
+    final cur = latest[e.type];
+    if (cur == null || e.day.isAfter(cur.day)) latest[e.type] = e;
+  }
+  final t = dayOnly(today);
+  return [
+    for (final e in latest.values)
+      WorkReminder(e, e.dueDate!, e.dueDate!.difference(t).inDays),
+  ]..sort((a, b) => a.due.compareTo(b.due));
+}
+
+/// Medicines the planter booked in the app in the last [days] days, newest
+/// first, without repeats: "Chemical (Brand)".
+List<String> recentPurchases(
+  List<Booking> bookings,
+  DateTime today, {
+  int days = 30,
+}) {
+  final from = dayOnly(today).subtract(Duration(days: days));
+  final sorted = [
+    for (final b in bookings)
+      if (b.status != BookingStatus.cancelled && !b.createdAt.isBefore(from)) b,
+  ]..sort((a, b) => b.createdAt.compareTo(a.createdAt));
+  final out = <String>[];
+  for (final b in sorted) {
+    final label = '${b.product.chemical.name} (${b.product.brand})';
+    if (!out.contains(label)) out.add(label);
+  }
+  return out;
+}
+
+abstract class WorksheetRepository {
+  /// Newest first.
+  Future<List<WorkDay>> list(String ownerId);
+  Future<void> add(String ownerId, WorkDay entry);
+  Future<void> delete(String id);
+}
+
+class DemoWorksheetRepository implements WorksheetRepository {
+  DemoWorksheetRepository({DateTime? today, this.seed = true})
+    : _today = today ?? DateTime.now();
+  final DateTime _today;
+  final bool seed;
+  final Map<String, List<WorkDay>> _byOwner = {};
+  int _next = 1;
+
+  static const _crew = ['Raju', 'Murugan', 'Selvi', 'Lakshmi', 'Anil'];
+
+  List<WorkDay> _seed() {
+    if (!seed) return [];
+    DateTime d(int ago) => dayOnly(_today).subtract(Duration(days: ago));
+    return [
+      WorkDay(
+        id: 'w${_next++}',
+        day: d(1),
+        type: WorkType.picking,
+        workers: _crew,
+        wage: 700,
+        greenKg: 62,
+        dryKg: 13.5,
+      ),
+      WorkDay(
+        id: 'w${_next++}',
+        day: d(2),
+        type: WorkType.picking,
+        workers: _crew.sublist(0, 4),
+        wage: 700,
+        greenKg: 48,
+      ),
+      WorkDay(
+        id: 'w${_next++}',
+        day: d(6),
+        type: WorkType.spraying,
+        workers: const ['Raju', 'Anil'],
+        wage: 900,
+        products: const ['Quinalphos 25% EC', 'Bordeaux mixture 1%'],
+        remindDays: 20,
+      ),
+      WorkDay(
+        id: 'w${_next++}',
+        day: d(12),
+        type: WorkType.soilWork,
+        workers: const ['Murugan', 'Selvi', 'Lakshmi'],
+        wage: 700,
+        remindDays: 30,
+        note: 'Weeding + mulching',
+      ),
+    ];
+  }
+
+  List<WorkDay> _of(String o) => _byOwner.putIfAbsent(o, _seed);
+
+  @override
+  Future<List<WorkDay>> list(String ownerId) async =>
+      List.of(_of(ownerId))..sort((a, b) => b.day.compareTo(a.day));
+
+  @override
+  Future<void> add(String ownerId, WorkDay entry) async =>
+      _of(ownerId).add(entry.withId('w${_next++}'));
+
+  @override
+  Future<void> delete(String id) async {
+    for (final l in _byOwner.values) {
+      l.removeWhere((e) => e.id == id);
+    }
+  }
+}
+
+class SupabaseWorksheetRepository implements WorksheetRepository {
+  SupabaseWorksheetRepository(this._db);
+  final SupabaseClient _db;
+
+  @override
+  Future<List<WorkDay>> list(String ownerId) async {
+    final rows = await _db
+        .from('work_days')
+        .select()
+        .eq('owner_id', ownerId)
+        .order('day', ascending: false)
+        .limit(1000);
+    return [for (final r in rows) WorkDay.fromRow(r)];
+  }
+
+  @override
+  Future<void> add(String ownerId, WorkDay e) =>
+      _db.from('work_days').insert(e.toRow(ownerId));
+
+  @override
+  Future<void> delete(String id) => _db.from('work_days').delete().eq('id', id);
+}

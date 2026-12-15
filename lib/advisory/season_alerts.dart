@@ -14,7 +14,13 @@ library;
 
 import 'weather.dart';
 
-enum SeasonAlertKind { preMonsoon, sunAfterRain, coldMist, heatThenRain, limeNow }
+enum SeasonAlertKind {
+  preMonsoon,
+  sunAfterRain,
+  coldMist,
+  heatThenRain,
+  limeNow,
+}
 
 class SeasonAlert {
   const SeasonAlert(this.kind);

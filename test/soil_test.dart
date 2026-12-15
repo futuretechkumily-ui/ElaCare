@@ -30,8 +30,16 @@ void main() {
   test('every advice key exists in all languages', () {
     final keys = <String>{
       for (final b in PhBand.values) 'ph.${b.name}',
-      for (final r in Rating.values) ...['rating.${r.name}', 'soil.adv.oc.${r.name}', 'soil.adv.p.${r.name}', 'soil.adv.k.${r.name}'],
-      'soil.adv.phVeryAcidic', 'soil.adv.phAcidic', 'soil.adv.phGood', 'soil.adv.phHigh',
+      for (final r in Rating.values) ...[
+        'rating.${r.name}',
+        'soil.adv.oc.${r.name}',
+        'soil.adv.p.${r.name}',
+        'soil.adv.k.${r.name}',
+      ],
+      'soil.adv.phVeryAcidic',
+      'soil.adv.phAcidic',
+      'soil.adv.phGood',
+      'soil.adv.phHigh',
     };
     for (final k in keys) {
       for (final l in AppLang.values) {
@@ -41,21 +49,48 @@ void main() {
   });
 
   test('advice covers only the values given', () {
-    final a = soilAdvice(SoilTest(id: '', testedOn: DateTime(2026), crop: Crop.pepper, ph: 4.9, potassium: 90));
+    final a = soilAdvice(
+      SoilTest(
+        id: '',
+        testedOn: DateTime(2026),
+        crop: Crop.pepper,
+        ph: 4.9,
+        potassium: 90,
+      ),
+    );
     expect(a.map((x) => x.key), ['soil.adv.phAcidic', 'soil.adv.k.low']);
     expect(a.every((x) => x.urgent), isTrue);
   });
 
-  testWidgets('planter enters a report and gets advice with a lime link', (tester) async {
+  testWidgets('planter enters a report and gets advice with a lime link', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(1080, 2340);
     tester.view.devicePixelRatio = 2.75;
     addTearDown(tester.view.reset);
-    final state = AppState(auth: DemoAuthService(), market: DemoMarketRepository(), isDemo: true)
-      ..setLanguage(AppLang.en)
-      ..setProfile(const Profile(id: 'p', name: 'Joseph', phone: '+91', role: UserRole.planter, lang: 'en'));
+    final state =
+        AppState(
+            auth: DemoAuthService(),
+            market: DemoMarketRepository(),
+            isDemo: true,
+          )
+          ..setLanguage(AppLang.en)
+          ..setProfile(
+            const Profile(
+              id: 'p',
+              name: 'Joseph',
+              phone: '+91',
+              role: UserRole.planter,
+              lang: 'en',
+            ),
+          );
     await tester.pumpWidget(HighRangeApp(state: state));
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.byKey(const Key('feature-soil')), 300, scrollable: find.byType(Scrollable).first);
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('feature-soil')),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.ensureVisible(find.byKey(const Key('feature-soil')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('feature-soil')));

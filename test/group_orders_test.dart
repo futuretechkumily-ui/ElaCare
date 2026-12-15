@@ -9,7 +9,13 @@ import 'package:highrange_agri/state/app_state.dart';
 import 'package:highrange_agri/state/user_role.dart';
 import 'package:material_ui/material_ui.dart';
 
-const _joseph = Profile(id: 'p', name: 'Joseph', phone: '+91', role: UserRole.planter, lang: 'en');
+const _joseph = Profile(
+  id: 'p',
+  name: 'Joseph',
+  phone: '+91',
+  role: UserRole.planter,
+  lang: 'en',
+);
 const _lat = 9.60, _lon = 77.16;
 
 void main() {
@@ -27,9 +33,19 @@ void main() {
     final repo = DemoGroupOrderRepository(inputs);
     final product = (await inputs.search('Mancozeb', _lat, _lon)).first.product;
     final g = await repo.create(product, _joseph, 6, DateTime(2026, 12, 20));
-    const mani = Profile(id: 'm', name: 'Mani', phone: '+91', role: UserRole.planter, lang: 'ml');
+    const mani = Profile(
+      id: 'm',
+      name: 'Mani',
+      phone: '+91',
+      role: UserRole.planter,
+      lang: 'ml',
+    );
     await repo.join(g.id, mani, 5);
-    var now = (await repo.near('m', _lat, _lon)).firstWhere((x) => x.id == g.id);
+    var now = (await repo.near(
+      'm',
+      _lat,
+      _lon,
+    )).firstWhere((x) => x.id == g.id);
     expect(now.totalUnits, 11);
     expect(now.unitPrice, closeTo(product.price * 0.95, 0.001));
     await repo.join(g.id, mani, 0);
@@ -39,19 +55,33 @@ void main() {
     await repo.setStatus(g.id, GroupStatus.placed);
     expect((await repo.forStore(product.store.id)).single.id, g.id);
     await repo.setStatus(g.id, GroupStatus.ready);
-    expect((await repo.forStore(product.store.id)).single.status, GroupStatus.ready);
+    expect(
+      (await repo.forStore(product.store.id)).single.status,
+      GroupStatus.ready,
+    );
   });
 
-  testWidgets('planter joins a nearby group and the discount goes up', (tester) async {
+  testWidgets('planter joins a nearby group and the discount goes up', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(1080, 2340);
     tester.view.devicePixelRatio = 2.75;
     addTearDown(tester.view.reset);
-    final state = AppState(auth: DemoAuthService(), market: DemoMarketRepository(), isDemo: true)
-      ..setLanguage(AppLang.en)
-      ..setProfile(_joseph);
+    final state =
+        AppState(
+            auth: DemoAuthService(),
+            market: DemoMarketRepository(),
+            isDemo: true,
+          )
+          ..setLanguage(AppLang.en)
+          ..setProfile(_joseph);
     await tester.pumpWidget(HighRangeApp(state: state));
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.byKey(const Key('feature-groups')), 300, scrollable: find.byType(Scrollable).first);
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('feature-groups')),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.ensureVisible(find.byKey(const Key('feature-groups')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('feature-groups')));
@@ -75,13 +105,20 @@ void main() {
     expect(find.text('You: 12'), findsOneWidget);
   });
 
-  testWidgets('planter starts a group from the price comparison', (tester) async {
+  testWidgets('planter starts a group from the price comparison', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(1080, 2340);
     tester.view.devicePixelRatio = 2.75;
     addTearDown(tester.view.reset);
-    final state = AppState(auth: DemoAuthService(), market: DemoMarketRepository(), isDemo: true)
-      ..setLanguage(AppLang.en)
-      ..setProfile(_joseph);
+    final state =
+        AppState(
+            auth: DemoAuthService(),
+            market: DemoMarketRepository(),
+            isDemo: true,
+          )
+          ..setLanguage(AppLang.en)
+          ..setProfile(_joseph);
     await tester.pumpWidget(HighRangeApp(state: state));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('feature-inputs')));
@@ -89,7 +126,11 @@ void main() {
     await tester.enterText(find.byType(TextField).first, 'Mancozeb');
     await tester.testTextInput.receiveAction(TextInputAction.search);
     await tester.pumpAndSettle();
-    final start = find.byWidgetPredicate((w) => w.key is ValueKey<String> && (w.key! as ValueKey<String>).value.startsWith('group-start-'));
+    final start = find.byWidgetPredicate(
+      (w) =>
+          w.key is ValueKey<String> &&
+          (w.key! as ValueKey<String>).value.startsWith('group-start-'),
+    );
     await tester.ensureVisible(start.first);
     await tester.tap(start.first);
     await tester.pumpAndSettle();
@@ -97,7 +138,11 @@ void main() {
     await tester.tap(find.byKey(const Key('qty-ok')));
     await tester.pumpAndSettle();
     expect(find.text('You: 2'), findsOneWidget);
-    final mine = (await state.groups.near('p', _lat, _lon)).where((g) => g.creatorId == 'p');
+    final mine = (await state.groups.near(
+      'p',
+      _lat,
+      _lon,
+    )).where((g) => g.creatorId == 'p');
     expect(mine.single.totalUnits, 2);
   });
 }

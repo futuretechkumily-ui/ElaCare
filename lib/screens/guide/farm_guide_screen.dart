@@ -73,7 +73,8 @@ class FarmGuideScreen extends StatelessWidget {
             trailing: const Icon(Icons.chevron_right),
             onTap: () => Navigator.of(context).push(
               MaterialPageRoute(
-                builder: (_) => GuideProblemScreen(problem: p, lat: lat, lon: lon),
+                builder: (_) =>
+                    GuideProblemScreen(problem: p, lat: lat, lon: lon),
               ),
             ),
           ),
@@ -253,7 +254,11 @@ class _GuideProblemScreenState extends State<GuideProblemScreen> {
               style: const TextStyle(fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: 8),
-            Wrap(spacing: 8, runSpacing: 8, children: [for (final i in p.items) chem(i)]),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [for (final i in p.items) chem(i)],
+            ),
           ],
           if (p.remedies.isNotEmpty)
             Padding(

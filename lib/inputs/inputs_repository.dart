@@ -88,9 +88,24 @@ const demoChemicals = <Chemical>[
     'insecticide',
     aliases: ['Imidacloprid'],
   ),
-  Chemical('c16', 'Thiamethoxam 25% WG', 'insecticide', aliases: ['Thiamethoxam']),
-  Chemical('c17', 'Acetamiprid 20% SP', 'insecticide', aliases: ['Acetamiprid']),
-  Chemical('c18', 'Cyclaniliprole 10%', 'insecticide', aliases: ['Cyclaniliprole']),
+  Chemical(
+    'c16',
+    'Thiamethoxam 25% WG',
+    'insecticide',
+    aliases: ['Thiamethoxam'],
+  ),
+  Chemical(
+    'c17',
+    'Acetamiprid 20% SP',
+    'insecticide',
+    aliases: ['Acetamiprid'],
+  ),
+  Chemical(
+    'c18',
+    'Cyclaniliprole 10%',
+    'insecticide',
+    aliases: ['Cyclaniliprole'],
+  ),
   Chemical('c19', 'Fipronil 5% SC', 'insecticide', aliases: ['Fipronil']),
   Chemical(
     'c20',

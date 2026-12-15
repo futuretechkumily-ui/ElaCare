@@ -46,13 +46,28 @@ void main() {
     }
   });
 
-  testWidgets('planter opens stem borer and finds a store price', (tester) async {
+  testWidgets('planter opens stem borer and finds a store price', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(1080, 2340);
     tester.view.devicePixelRatio = 2.75;
     addTearDown(tester.view.reset);
-    final state = AppState(auth: DemoAuthService(), market: DemoMarketRepository(), isDemo: true)
-      ..setLanguage(AppLang.en)
-      ..setProfile(const Profile(id: 'p', name: 'Joseph', phone: '+91', role: UserRole.planter, lang: 'en'));
+    final state =
+        AppState(
+            auth: DemoAuthService(),
+            market: DemoMarketRepository(),
+            isDemo: true,
+          )
+          ..setLanguage(AppLang.en)
+          ..setProfile(
+            const Profile(
+              id: 'p',
+              name: 'Joseph',
+              phone: '+91',
+              role: UserRole.planter,
+              lang: 'en',
+            ),
+          );
     await tester.pumpWidget(HighRangeApp(state: state));
     await tester.pumpAndSettle();
     await openGuide(tester);
@@ -69,22 +84,47 @@ void main() {
     await tester.tap(find.byKey(const Key('hist-continue')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('hist-recent')), findsOneWidget);
-    await tester.scrollUntilVisible(find.byKey(const Key('guide-option-1')), 200, scrollable: find.byType(Scrollable).last);
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('guide-option-1')),
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
     expect(find.byKey(const Key('guide-option-1')), findsOneWidget);
-    await tester.ensureVisible(find.byKey(const Key('guide-chem-Chlorantraniliprole 18.5% SC')));
+    await tester.ensureVisible(
+      find.byKey(const Key('guide-chem-Chlorantraniliprole 18.5% SC')),
+    );
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('guide-chem-Chlorantraniliprole 18.5% SC')));
+    await tester.tap(
+      find.byKey(const Key('guide-chem-Chlorantraniliprole 18.5% SC')),
+    );
     await tester.pumpAndSettle();
-    expect(find.textContaining('2,080').evaluate().isNotEmpty || find.textContaining('2080').evaluate().isNotEmpty, isTrue);
+    expect(
+      find.textContaining('2,080').evaluate().isNotEmpty ||
+          find.textContaining('2080').evaluate().isNotEmpty,
+      isTrue,
+    );
   });
 
   testWidgets('a problem without expert advice says so', (tester) async {
     tester.view.physicalSize = const Size(1080, 2340);
     tester.view.devicePixelRatio = 2.75;
     addTearDown(tester.view.reset);
-    final state = AppState(auth: DemoAuthService(), market: DemoMarketRepository(), isDemo: true)
-      ..setLanguage(AppLang.ml)
-      ..setProfile(const Profile(id: 'p', name: 'Joseph', phone: '+91', role: UserRole.planter, lang: 'ml'));
+    final state =
+        AppState(
+            auth: DemoAuthService(),
+            market: DemoMarketRepository(),
+            isDemo: true,
+          )
+          ..setLanguage(AppLang.ml)
+          ..setProfile(
+            const Profile(
+              id: 'p',
+              name: 'Joseph',
+              phone: '+91',
+              role: UserRole.planter,
+              lang: 'ml',
+            ),
+          );
     await tester.pumpWidget(HighRangeApp(state: state));
     await tester.pumpAndSettle();
     await openGuide(tester);
@@ -97,7 +137,11 @@ void main() {
 }
 
 Future<void> openGuide(WidgetTester tester) async {
-  await tester.scrollUntilVisible(find.byKey(const Key('feature-doctor')), 300, scrollable: find.byType(Scrollable).first);
+  await tester.scrollUntilVisible(
+    find.byKey(const Key('feature-doctor')),
+    300,
+    scrollable: find.byType(Scrollable).first,
+  );
   await tester.ensureVisible(find.byKey(const Key('feature-doctor')));
   await tester.pumpAndSettle();
   await tester.tap(find.byKey(const Key('feature-doctor')));

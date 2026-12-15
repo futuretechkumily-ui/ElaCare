@@ -16,6 +16,7 @@ import '../services/auth_service.dart';
 import '../soil/soil.dart';
 import '../workforce/speaker.dart';
 import '../workforce/workforce.dart';
+import '../worksheet/worksheet.dart';
 
 /// App-wide state: chosen language and the signed-in profile.
 class AppState extends ChangeNotifier {
@@ -36,6 +37,7 @@ class AppState extends ChangeNotifier {
     DiaryRepository? diary,
     SoilRepository? soil,
     GroupOrderRepository? groups,
+    WorksheetRepository? worksheet,
   }) : farms = farms ?? DemoFarmRepository(),
        workforce = workforce ?? DemoWorkforceRepository(),
        speaker = speaker ?? TtsSpeaker(),
@@ -45,6 +47,7 @@ class AppState extends ChangeNotifier {
        offline = offline ?? OfflineStatus(),
        diary = diary ?? DemoDiaryRepository(),
        soil = soil ?? DemoSoilRepository(),
+       worksheet = worksheet ?? DemoWorksheetRepository(),
        _groupsArg = groups,
        advisory = advisory ?? DemoAdvisoryRepository(),
        inputs = inputs ?? DemoInputsRepository(),
@@ -64,6 +67,7 @@ class AppState extends ChangeNotifier {
   final OfflineStatus offline;
   final DiaryRepository diary;
   final SoilRepository soil;
+  final WorksheetRepository worksheet;
   final GroupOrderRepository? _groupsArg;
   late final GroupOrderRepository groups =
       _groupsArg ?? DemoGroupOrderRepository(inputs);

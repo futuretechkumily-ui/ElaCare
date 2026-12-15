@@ -29,8 +29,9 @@ WeatherSummary w({
   humidityNext3: hum,
 );
 
-Set<SeasonAlertKind> kinds(WeatherSummary s, DateTime d) =>
-    {for (final a in seasonAlerts(s, d)) a.kind};
+Set<SeasonAlertKind> kinds(WeatherSummary s, DateTime d) => {
+  for (final a in seasonAlerts(s, d)) a.kind,
+};
 
 void main() {
   test('lime: 150 g a plant at pH 5, 400 plants is 60 kg', () {
@@ -47,18 +48,24 @@ void main() {
   });
 
   test('season alerts follow the weather, not only the month', () {
-    expect(kinds(w(past: 30), DateTime(2027, 4, 20)),
-        {SeasonAlertKind.preMonsoon, SeasonAlertKind.limeNow});
+    expect(kinds(w(past: 30), DateTime(2027, 4, 20)), {
+      SeasonAlertKind.preMonsoon,
+      SeasonAlertKind.limeNow,
+    });
     expect(kinds(w(), DateTime(2027, 4, 20)), isEmpty);
-    expect(kinds(w(past: 150, next3: 1), DateTime(2027, 7, 10)),
-        {SeasonAlertKind.sunAfterRain});
+    expect(kinds(w(past: 150, next3: 1), DateTime(2027, 7, 10)), {
+      SeasonAlertKind.sunAfterRain,
+    });
     expect(kinds(w(past: 150, next3: 40), DateTime(2027, 7, 10)), isEmpty);
-    expect(kinds(w(minNext: 14, hum: 93), DateTime(2026, 12, 15)),
-        {SeasonAlertKind.coldMist});
-    expect(kinds(w(maxPast: 32, next7: 15), DateTime(2027, 2, 10)),
-        {SeasonAlertKind.heatThenRain});
-    expect(kinds(w(past: 30), DateTime(2027, 5, 20)),
-        {SeasonAlertKind.preMonsoon});
+    expect(kinds(w(minNext: 14, hum: 93), DateTime(2026, 12, 15)), {
+      SeasonAlertKind.coldMist,
+    });
+    expect(kinds(w(maxPast: 32, next7: 15), DateTime(2027, 2, 10)), {
+      SeasonAlertKind.heatThenRain,
+    });
+    expect(kinds(w(past: 30), DateTime(2027, 5, 20)), {
+      SeasonAlertKind.preMonsoon,
+    });
   });
 
   test('summary reads past and coming rain from the forecast', () {
@@ -82,21 +89,46 @@ void main() {
     expect(seasonAlerts(s, now).single.kind, SeasonAlertKind.coldMist);
   });
 
-  testWidgets('soil test shows total lime from the plant count', (tester) async {
+  testWidgets('soil test shows total lime from the plant count', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(1080, 2340);
     tester.view.devicePixelRatio = 2.75;
     addTearDown(tester.view.reset);
     final farms = DemoFarmRepository();
-    await farms.save('p', FarmProfile(
-      place: idukkiPlaces.first,
-      crops: {Crop.cardamom: const CropPlot(ageYears: 6, acres: 1, plants: 400)},
-    ));
-    final state = AppState(auth: DemoAuthService(), market: DemoMarketRepository(), farms: farms, isDemo: true)
-      ..setLanguage(AppLang.en)
-      ..setProfile(const Profile(id: 'p', name: 'Joseph', phone: '+91', role: UserRole.planter, lang: 'en'));
+    await farms.save(
+      'p',
+      FarmProfile(
+        place: idukkiPlaces.first,
+        crops: {
+          Crop.cardamom: const CropPlot(ageYears: 6, acres: 1, plants: 400),
+        },
+      ),
+    );
+    final state =
+        AppState(
+            auth: DemoAuthService(),
+            market: DemoMarketRepository(),
+            farms: farms,
+            isDemo: true,
+          )
+          ..setLanguage(AppLang.en)
+          ..setProfile(
+            const Profile(
+              id: 'p',
+              name: 'Joseph',
+              phone: '+91',
+              role: UserRole.planter,
+              lang: 'en',
+            ),
+          );
     await tester.pumpWidget(HighRangeApp(state: state));
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.byKey(const Key('feature-soil')), 300, scrollable: find.byType(Scrollable).first);
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('feature-soil')),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.ensureVisible(find.byKey(const Key('feature-soil')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('feature-soil')));
@@ -108,7 +140,11 @@ void main() {
     await tester.ensureVisible(find.byKey(const Key('soil-save')));
     await tester.tap(find.byKey(const Key('soil-save')));
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.byKey(const Key('lime-total')), 200, scrollable: find.byType(Scrollable).last);
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('lime-total')),
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
     expect(find.text('150 g × 400 plants = 60 kg'), findsOneWidget);
   });
 }

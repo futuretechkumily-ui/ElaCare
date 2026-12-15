@@ -202,7 +202,8 @@ const Map<String, Map<AppLang, String>> advisoryStrings = {
   },
   // Calendar task titles
   'cal.cd_lime': {
-    AppLang.ml: 'കുമ്മായം ചേർക്കൽ: മെയ് 15-ന് മുമ്പ് (മണ്ണ് പരിശോധന അനുസരിച്ച്)',
+    AppLang.ml:
+        'കുമ്മായം ചേർക്കൽ: മെയ് 15-ന് മുമ്പ് (മണ്ണ് പരിശോധന അനുസരിച്ച്)',
     AppLang.ta: 'சுண்ணாம்பு இடுதல்: மே 15-க்கு முன் (மண் பரிசோதனைப்படி)',
     AppLang.hi: 'चूना डालना: 15 मई से पहले (मिट्टी जांच अनुसार)',
     AppLang.en: 'Liming: before May 15 (as per soil test)',
@@ -250,7 +251,8 @@ const Map<String, Map<AppLang, String>> advisoryStrings = {
     AppLang.en: 'Mulching and dry-season irrigation',
   },
   'cal.pp_lime': {
-    AppLang.ml: 'കുമ്മായം ചേർക്കൽ: മെയ് 15-ന് മുമ്പ് (മണ്ണ് പരിശോധന അനുസരിച്ച്)',
+    AppLang.ml:
+        'കുമ്മായം ചേർക്കൽ: മെയ് 15-ന് മുമ്പ് (മണ്ണ് പരിശോധന അനുസരിച്ച്)',
     AppLang.ta: 'சுண்ணாம்பு இடுதல்: மே 15-க்கு முன் (மண் பரிசோதனைப்படி)',
     AppLang.hi: 'चूना डालना: 15 मई से पहले (मिट्टी जांच अनुसार)',
     AppLang.en: 'Liming: before May 15 (as per soil test)',

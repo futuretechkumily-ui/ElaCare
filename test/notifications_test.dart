@@ -25,7 +25,10 @@ void main() {
     final task = AppNotification(
       id: '2',
       kind: 'task_new',
-      data: {'name': 'Joseph', 'texts': {'hi': 'निराई करें', 'en': 'Weed'}},
+      data: {
+        'name': 'Joseph',
+        'texts': {'hi': 'निराई करें', 'en': 'Weed'},
+      },
       createdAt: DateTime(2026, 12, 14),
     );
     expect(task.text(AppLang.hi), 'Joseph: निराई करें');
@@ -44,13 +47,28 @@ void main() {
   });
 
   for (final role in UserRole.values) {
-    testWidgets('${role.name} sees notifications and the badge clears', (tester) async {
+    testWidgets('${role.name} sees notifications and the badge clears', (
+      tester,
+    ) async {
       tester.view.physicalSize = const Size(1080, 2340);
       tester.view.devicePixelRatio = 2.75;
       addTearDown(tester.view.reset);
-      final state = AppState(auth: DemoAuthService(), market: DemoMarketRepository(), isDemo: true)
-        ..setLanguage(AppLang.en)
-        ..setProfile(Profile(id: 'u-${role.name}', name: 'Mani', phone: '+91', role: role, lang: 'en'));
+      final state =
+          AppState(
+              auth: DemoAuthService(),
+              market: DemoMarketRepository(),
+              isDemo: true,
+            )
+            ..setLanguage(AppLang.en)
+            ..setProfile(
+              Profile(
+                id: 'u-${role.name}',
+                name: 'Mani',
+                phone: '+91',
+                role: role,
+                lang: 'en',
+              ),
+            );
       await tester.pumpWidget(HighRangeApp(state: state));
       await tester.pumpAndSettle();
       final me = state.profile!;
@@ -62,7 +80,12 @@ void main() {
       expect(await state.notifications.unreadCount(me), 0);
       await tester.pageBack();
       await tester.pumpAndSettle();
-      final badge = tester.widget<Badge>(find.descendant(of: find.byKey(const Key('bell')), matching: find.byType(Badge)));
+      final badge = tester.widget<Badge>(
+        find.descendant(
+          of: find.byKey(const Key('bell')),
+          matching: find.byType(Badge),
+        ),
+      );
       expect(badge.isLabelVisible, isFalse);
     });
   }

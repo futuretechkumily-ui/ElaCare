@@ -26,28 +26,78 @@ const Map<String, Map<AppLang, String>> guideStrings = {
     AppLang.hi: 'पिछले 30 दिनों में क्या डाला?',
     AppLang.en: 'What did you apply in the last 30 days?',
   },
-  'hist.a.nothing': {AppLang.ml: 'ഒന്നുമില്ല', AppLang.ta: 'எதுவும் இல்லை', AppLang.hi: 'कुछ नहीं', AppLang.en: 'Nothing'},
-  'hist.a.insecticide': {AppLang.ml: 'കീടനാശിനി', AppLang.ta: 'பூச்சிக்கொல்லி', AppLang.hi: 'कीटनाशक', AppLang.en: 'Insecticide'},
-  'hist.a.fungicide': {AppLang.ml: 'കുമിൾനാശിനി', AppLang.ta: 'பூஞ்சைக்கொல்லி', AppLang.hi: 'फफूंदनाशक', AppLang.en: 'Fungicide'},
-  'hist.a.bordeaux': {AppLang.ml: 'ബോർഡോ / കോപ്പർ', AppLang.ta: 'போர்டோ / காப்பர்', AppLang.hi: 'बोर्डो / कॉपर', AppLang.en: 'Bordeaux / copper'},
-  'hist.a.fertilizer': {AppLang.ml: 'വളം', AppLang.ta: 'உரம்', AppLang.hi: 'खाद', AppLang.en: 'Fertilizer'},
-  'hist.a.lime': {AppLang.ml: 'കുമ്മായം', AppLang.ta: 'சுண்ணாம்பு', AppLang.hi: 'चूना', AppLang.en: 'Lime'},
+  'hist.a.nothing': {
+    AppLang.ml: 'ഒന്നുമില്ല',
+    AppLang.ta: 'எதுவும் இல்லை',
+    AppLang.hi: 'कुछ नहीं',
+    AppLang.en: 'Nothing',
+  },
+  'hist.a.insecticide': {
+    AppLang.ml: 'കീടനാശിനി',
+    AppLang.ta: 'பூச்சிக்கொல்லி',
+    AppLang.hi: 'कीटनाशक',
+    AppLang.en: 'Insecticide',
+  },
+  'hist.a.fungicide': {
+    AppLang.ml: 'കുമിൾനാശിനി',
+    AppLang.ta: 'பூஞ்சைக்கொல்லி',
+    AppLang.hi: 'फफूंदनाशक',
+    AppLang.en: 'Fungicide',
+  },
+  'hist.a.bordeaux': {
+    AppLang.ml: 'ബോർഡോ / കോപ്പർ',
+    AppLang.ta: 'போர்டோ / காப்பர்',
+    AppLang.hi: 'बोर्डो / कॉपर',
+    AppLang.en: 'Bordeaux / copper',
+  },
+  'hist.a.fertilizer': {
+    AppLang.ml: 'വളം',
+    AppLang.ta: 'உரம்',
+    AppLang.hi: 'खाद',
+    AppLang.en: 'Fertilizer',
+  },
+  'hist.a.lime': {
+    AppLang.ml: 'കുമ്മായം',
+    AppLang.ta: 'சுண்ணாம்பு',
+    AppLang.hi: 'चूना',
+    AppLang.en: 'Lime',
+  },
   'hist.lastSpray': {
     AppLang.ml: 'അവസാനം മരുന്ന് തളിച്ചത് എപ്പോൾ?',
     AppLang.ta: 'கடைசியாக மருந்து தெளித்தது எப்போது?',
     AppLang.hi: 'आखिरी छिड़काव कब किया?',
     AppLang.en: 'When did you last spray?',
   },
-  'hist.s.under7': {AppLang.ml: '7 ദിവസത്തിനുള്ളിൽ', AppLang.ta: '7 நாட்களுக்குள்', AppLang.hi: '7 दिन के अंदर', AppLang.en: 'Within 7 days'},
-  'hist.s.under20': {AppLang.ml: '7–20 ദിവസം', AppLang.ta: '7–20 நாட்கள்', AppLang.hi: '7–20 दिन', AppLang.en: '7–20 days ago'},
-  'hist.s.over20': {AppLang.ml: '20 ദിവസത്തിൽ കൂടുതൽ', AppLang.ta: '20 நாட்களுக்கு மேல்', AppLang.hi: '20 दिन से ज़्यादा', AppLang.en: 'Over 20 days ago'},
+  'hist.s.under7': {
+    AppLang.ml: '7 ദിവസത്തിനുള്ളിൽ',
+    AppLang.ta: '7 நாட்களுக்குள்',
+    AppLang.hi: '7 दिन के अंदर',
+    AppLang.en: 'Within 7 days',
+  },
+  'hist.s.under20': {
+    AppLang.ml: '7–20 ദിവസം',
+    AppLang.ta: '7–20 நாட்கள்',
+    AppLang.hi: '7–20 दिन',
+    AppLang.en: '7–20 days ago',
+  },
+  'hist.s.over20': {
+    AppLang.ml: '20 ദിവസത്തിൽ കൂടുതൽ',
+    AppLang.ta: '20 நாட்களுக்கு மேல்',
+    AppLang.hi: '20 दिन से ज़्यादा',
+    AppLang.en: 'Over 20 days ago',
+  },
   'hist.drums': {
     AppLang.ml: 'ഒരു റൗണ്ടിൽ എത്ര drum (200 L) അടിക്കും?',
     AppLang.ta: 'ஒரு சுற்றில் எத்தனை டிரம் (200 L)?',
     AppLang.hi: 'एक राउंड में कितने ड्रम (200 L)?',
     AppLang.en: 'How many 200 L drums per round?',
   },
-  'hist.continue': {AppLang.ml: 'ഉപദേശം കാണുക', AppLang.ta: 'ஆலோசனையைப் பார்க்கவும்', AppLang.hi: 'सलाह देखें', AppLang.en: 'See advice'},
+  'hist.continue': {
+    AppLang.ml: 'ഉപദേശം കാണുക',
+    AppLang.ta: 'ஆலோசனையைப் பார்க்கவும்',
+    AppLang.hi: 'सलाह देखें',
+    AppLang.en: 'See advice',
+  },
   'hist.recent': {
     AppLang.ml: 'അടുത്തിടെ മരുന്ന് തളിച്ചിട്ടുണ്ട്. അവസാന സ്പ്രേ കഴിഞ്ഞ് 20 ദിവസമാകും മുമ്പ് വീണ്ടും തളിക്കണോ എന്ന് advisor-നോട് ചോദിക്കുക.',
     AppLang.ta: 'சமீபத்தில் தெளித்துள்ளீர்கள். 20 நாட்களுக்கு முன் மீண்டும் தெளிக்கலாமா என ஆலோசகரிடம் கேளுங்கள்.',
@@ -60,7 +110,12 @@ const Map<String, Map<AppLang, String>> guideStrings = {
     AppLang.hi: 'एक राउंड के ड्रम अचानक बहुत कम न करें; धीरे-धीरे बदलें।',
     AppLang.en: 'Do not cut the drums per round sharply in one go; change it gradually.',
   },
-  'hist.youSaid': {AppLang.ml: 'നിങ്ങൾ പറഞ്ഞത്', AppLang.ta: 'நீங்கள் சொன்னது', AppLang.hi: 'आपने बताया', AppLang.en: 'You told us'},
+  'hist.youSaid': {
+    AppLang.ml: 'നിങ്ങൾ പറഞ്ഞത്',
+    AppLang.ta: 'நீங்கள் சொன்னது',
+    AppLang.hi: 'आपने बताया',
+    AppLang.en: 'You told us',
+  },
   'guide.title': {
     AppLang.ml: 'കീടം, രോഗം, വളം ഗൈഡ്',
     AppLang.ta: 'பூச்சி, நோய், உர வழிகாட்டி',
@@ -152,13 +207,9 @@ const Map<String, Map<AppLang, String>> guideStrings = {
     AppLang.en: 'Tap a name to compare prices in nearby stores.',
   },
   'guide.draftNote': {
-    AppLang.ml:
-        'DRAFT: ഒരു കൃഷി വിദഗ്ധന്റെ കുറിപ്പിൽ നിന്ന്. ഇതിൽ പല കൂട്ടുകൾക്കും ഏലത്തിന് ഔദ്യോഗിക ലേബൽ അനുമതി ഇല്ലാതിരിക്കാം. തളിക്കും മുമ്പ് കൃഷി ഓഫീസറോട് ചോദിക്കുക.',
-    AppLang.ta:
-        'DRAFT: ஒரு வேளாண் நிபுணரின் குறிப்பிலிருந்து. இவற்றில் பல கலவைகளுக்கு ஏலக்காய்க்கான அதிகாரப்பூர்வ லேபிள் அனுமதி இல்லாமல் இருக்கலாம். தெளிக்கும் முன் வேளாண் அலுவலரிடம் கேளுங்கள்.',
-    AppLang.hi:
-        'DRAFT: एक कृषि विशेषज्ञ के नोट्स से। इनमें से कई मिश्रणों के लिए इलायची पर आधिकारिक लेबल अनुमति न हो सकती है। छिड़काव से पहले कृषि अधिकारी से पूछें।',
-    AppLang.en:
-        'DRAFT from an agri expert\'s notes. Many of these mixes may not have an official label claim for cardamom. Check with an agriculture officer before spraying.',
+    AppLang.ml: 'DRAFT: ഒരു കൃഷി വിദഗ്ധന്റെ കുറിപ്പിൽ നിന്ന്. ഇതിൽ പല കൂട്ടുകൾക്കും ഏലത്തിന് ഔദ്യോഗിക ലേബൽ അനുമതി ഇല്ലാതിരിക്കാം. തളിക്കും മുമ്പ് കൃഷി ഓഫീസറോട് ചോദിക്കുക.',
+    AppLang.ta: 'DRAFT: ஒரு வேளாண் நிபுணரின் குறிப்பிலிருந்து. இவற்றில் பல கலவைகளுக்கு ஏலக்காய்க்கான அதிகாரப்பூர்வ லேபிள் அனுமதி இல்லாமல் இருக்கலாம். தெளிக்கும் முன் வேளாண் அலுவலரிடம் கேளுங்கள்.',
+    AppLang.hi: 'DRAFT: एक कृषि विशेषज्ञ के नोट्स से। इनमें से कई मिश्रणों के लिए इलायची पर आधिकारिक लेबल अनुमति न हो सकती है। छिड़काव से पहले कृषि अधिकारी से पूछें।',
+    AppLang.en: 'DRAFT from an agri expert\'s notes. Many of these mixes may not have an official label claim for cardamom. Check with an agriculture officer before spraying.',
   },
 };

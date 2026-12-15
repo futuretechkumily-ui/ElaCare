@@ -26,7 +26,11 @@ class _FakeAi implements DiagnosisService {
       'is_plant': true,
       'advice': 'Remove rotten capsules.',
       'matches': [
-        {'disease_id': 'cd_capsule_rot', 'confidence': 'high', 'reason': 'Brown water-soaked capsules'},
+        {
+          'disease_id': 'cd_capsule_rot',
+          'confidence': 'high',
+          'reason': 'Brown water-soaked capsules',
+        },
       ],
     });
   }
@@ -49,7 +53,10 @@ void main() {
   test('candidates cover the crop guide in English', () {
     final c = diagnosisCandidates(Crop.pepper);
     expect(c.length, diseases.where((d) => d.crop == Crop.pepper).length);
-    expect(c.every((m) => m['name']!.isNotEmpty && m['signs']!.isNotEmpty), isTrue);
+    expect(
+      c.every((m) => m['name']!.isNotEmpty && m['signs']!.isNotEmpty),
+      isTrue,
+    );
   });
 
   test('demo result is marked as sample', () async {
@@ -63,20 +70,43 @@ void main() {
     expect(r.matches, isNotEmpty);
   });
 
-  testWidgets('photo check shows AI result and links to the guide', (tester) async {
+  testWidgets('photo check shows AI result and links to the guide', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(1080, 2340);
     tester.view.devicePixelRatio = 2.75;
     addTearDown(tester.view.reset);
     final ai = _FakeAi();
-    final state = AppState(auth: DemoAuthService(), market: DemoMarketRepository(), isDemo: false, diagnosis: ai)
-      ..setLanguage(AppLang.en)
-      ..setProfile(const Profile(id: 'p', name: 'Joseph', phone: '+91', role: UserRole.planter, lang: 'en'));
-    await tester.pumpWidget(AppScope(
-      state: state,
-      child: MaterialApp(
-        home: PhotoCheckScreen(crop: Crop.cardamom, lat: 9.9, lon: 77.1, initialPhotos: [Uint8List.fromList(_png)]),
+    final state =
+        AppState(
+            auth: DemoAuthService(),
+            market: DemoMarketRepository(),
+            isDemo: false,
+            diagnosis: ai,
+          )
+          ..setLanguage(AppLang.en)
+          ..setProfile(
+            const Profile(
+              id: 'p',
+              name: 'Joseph',
+              phone: '+91',
+              role: UserRole.planter,
+              lang: 'en',
+            ),
+          );
+    await tester.pumpWidget(
+      AppScope(
+        state: state,
+        child: MaterialApp(
+          home: PhotoCheckScreen(
+            crop: Crop.cardamom,
+            lat: 9.9,
+            lon: 77.1,
+            initialPhotos: [Uint8List.fromList(_png)],
+          ),
+        ),
       ),
-    ));
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('ai-check')));
     await tester.pumpAndSettle();
@@ -91,9 +121,71 @@ void main() {
 
 // 1x1 transparent PNG
 const _png = [
-  0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0x00, 0x00, 0x00, 0x0D, 0x49, 0x48, 0x44, 0x52,
-  0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01, 0x08, 0x06, 0x00, 0x00, 0x00, 0x1F, 0x15, 0xC4,
-  0x89, 0x00, 0x00, 0x00, 0x0A, 0x49, 0x44, 0x41, 0x54, 0x78, 0x9C, 0x63, 0x00, 0x01, 0x00, 0x00,
-  0x05, 0x00, 0x01, 0x0D, 0x0A, 0x2D, 0xB4, 0x00, 0x00, 0x00, 0x00, 0x49, 0x45, 0x4E, 0x44, 0xAE,
-  0x42, 0x60, 0x82,
+  0x89,
+  0x50,
+  0x4E,
+  0x47,
+  0x0D,
+  0x0A,
+  0x1A,
+  0x0A,
+  0x00,
+  0x00,
+  0x00,
+  0x0D,
+  0x49,
+  0x48,
+  0x44,
+  0x52,
+  0x00,
+  0x00,
+  0x00,
+  0x01,
+  0x00,
+  0x00,
+  0x00,
+  0x01,
+  0x08,
+  0x06,
+  0x00,
+  0x00,
+  0x00,
+  0x1F,
+  0x15,
+  0xC4,
+  0x89,
+  0x00,
+  0x00,
+  0x00,
+  0x0A,
+  0x49,
+  0x44,
+  0x41,
+  0x54,
+  0x78,
+  0x9C,
+  0x63,
+  0x00,
+  0x01,
+  0x00,
+  0x00,
+  0x05,
+  0x00,
+  0x01,
+  0x0D,
+  0x0A,
+  0x2D,
+  0xB4,
+  0x00,
+  0x00,
+  0x00,
+  0x00,
+  0x49,
+  0x45,
+  0x4E,
+  0x44,
+  0xAE,
+  0x42,
+  0x60,
+  0x82,
 ];

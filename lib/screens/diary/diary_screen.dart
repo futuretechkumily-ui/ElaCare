@@ -100,6 +100,19 @@ class _DiaryScreenState extends State<DiaryScreen> {
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
               children: [
                 Row(
+                  key: const Key('diary-private'),
+                  children: [
+                    const Icon(Icons.lock_outline, size: 16, color: _green),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Text(
+                        app.t('diary.private'),
+                        style: const TextStyle(fontSize: 12),
+                      ),
+                    ),
+                  ],
+                ),
+                Row(
                   children: [
                     IconButton(
                       key: const Key('month-prev'),

@@ -24,7 +24,8 @@ class _FlakyAuction implements AuctionRepository {
   @override
   Future<List<AuctionPrice>> recent(Crop crop, {int days = 30}) async {
     if (down) throw Exception('no signal');
-    return DemoAuctionRepository(today: DateTime(2026, 12, 14)).recent(crop, days: days);
+    return DemoAuctionRepository(today: DateTime(2026, 12, 14))
+        .recent(crop, days: days);
   }
 }
 
@@ -42,7 +43,11 @@ class _FlakyWorkforce extends DemoWorkforceRepository {
   }
 
   @override
-  Future<void> send(String farmId, Profile sender, Map<AppLang, String> texts) async {
+  Future<void> send(
+    String farmId,
+    Profile sender,
+    Map<AppLang, String> texts,
+  ) async {
     _check();
     return super.send(farmId, sender, texts);
   }
@@ -66,7 +71,13 @@ class _FlakyWorkforce extends DemoWorkforceRepository {
   }
 }
 
-const _worker = Profile(id: 'w', name: 'Sunil', phone: '+91', role: UserRole.worker, lang: 'hi');
+const _worker = Profile(
+  id: 'w',
+  name: 'Sunil',
+  phone: '+91',
+  role: UserRole.worker,
+  lang: 'hi',
+);
 
 void main() {
   test('weather shows the saved forecast without signal', () async {
@@ -87,7 +98,10 @@ void main() {
 
   test('nothing saved yet still reports the error', () async {
     final src = _FlakyWeather()..down = true;
-    expect(CachedWeatherSource(src, MemoryStore(), OfflineStatus()).forecast(1, 1), throwsException);
+    expect(
+      CachedWeatherSource(src, MemoryStore(), OfflineStatus()).forecast(1, 1),
+      throwsException,
+    );
   });
 
   test('auction prices survive going offline', () async {
@@ -106,7 +120,9 @@ void main() {
     final repo = CachedWorkforceRepository(inner, MemoryStore(), status);
     await repo.join('123456', _worker);
     final farm = (await repo.workerFarm('w'))!;
-    final tasks = (await repo.messages(farm)).where((m) => !m.fromWorker).toList();
+    final tasks = (await repo.messages(farm))
+        .where((m) => !m.fromWorker)
+        .toList();
 
     inner.down = true;
     await repo.checkIn(farm, _worker);
@@ -115,25 +131,40 @@ void main() {
     expect(status.pending, 3);
     expect(await repo.checkedInToday(farm, 'w'), isTrue);
     final offlineView = await repo.messages(farm);
-    expect(offlineView.firstWhere((m) => m.id == tasks.first.id).doneAt, isNotNull);
+    expect(
+      offlineView.firstWhere((m) => m.id == tasks.first.id).doneAt,
+      isNotNull,
+    );
     expect(offlineView.last.fromWorker, isTrue);
 
     inner.down = false;
     final online = await repo.messages(farm);
     expect(status.pending, 0);
     expect(online.firstWhere((m) => m.id == tasks.first.id).doneAt, isNotNull);
-    expect(online.where((m) => m.fromWorker && m.senderName == 'Sunil'), hasLength(1));
+    expect(
+      online.where((m) => m.fromWorker && m.senderName == 'Sunil'),
+      hasLength(1),
+    );
     expect(await inner.checkedInToday(farm, 'w'), isTrue);
   });
 
   testWidgets('banner appears only when offline or pending', (tester) async {
     final status = OfflineStatus();
-    await tester.pumpWidget(MaterialApp(home: Scaffold(bottomNavigationBar: OfflineBanner(status: status, lang: AppLang.en))));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          bottomNavigationBar: OfflineBanner(status: status, lang: AppLang.en),
+        ),
+      ),
+    );
     expect(find.byKey(const Key('offline-banner')), findsNothing);
     status.usingSaved(DateTime(2026, 12, 14, 7, 5));
     status.setPending(2);
     await tester.pump();
-    expect(find.textContaining('No internet. Showing data saved at 14/12 7:05'), findsOneWidget);
+    expect(
+      find.textContaining('No internet. Showing data saved at 14/12 7:05'),
+      findsOneWidget,
+    );
     expect(find.textContaining('2 waiting to send'), findsOneWidget);
   });
 }

@@ -358,7 +358,6 @@ class SoilResultScreen extends StatelessWidget {
   }
 }
 
-
 /// Total lime for the farm from the expert's per-plant rule.
 class _LimeCard extends StatelessWidget {
   const _LimeCard({required this.ph});

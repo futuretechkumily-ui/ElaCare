@@ -16,6 +16,7 @@ import 'advisory/weather.dart';
 import 'services/auth_service.dart';
 import 'soil/soil.dart';
 import 'workforce/workforce.dart';
+import 'worksheet/worksheet.dart';
 import 'state/app_state.dart';
 
 /// Run with real backend:
@@ -37,6 +38,7 @@ Future<void> main() async {
   final NotificationRepository notifications;
   final DiaryRepository diary;
   final SoilRepository soil;
+  final WorksheetRepository worksheet;
   GroupOrderRepository? groups;
   final store = PrefsStore();
   final offline = OfflineStatus();
@@ -53,6 +55,7 @@ Future<void> main() async {
     notifications = DemoNotificationRepository();
     diary = DemoDiaryRepository();
     soil = DemoSoilRepository();
+    worksheet = DemoWorksheetRepository();
   } else {
     await Supabase.initialize(url: _supabaseUrl, publishableKey: _supabaseKey);
     auth = SupabaseAuthService(Supabase.instance.client);
@@ -76,6 +79,7 @@ Future<void> main() async {
     notifications = SupabaseNotificationRepository(Supabase.instance.client);
     diary = SupabaseDiaryRepository(Supabase.instance.client);
     soil = SupabaseSoilRepository(Supabase.instance.client);
+    worksheet = SupabaseWorksheetRepository(Supabase.instance.client);
   }
   runApp(
     HighRangeApp(
@@ -92,6 +96,7 @@ Future<void> main() async {
         offline: offline,
         diary: diary,
         soil: soil,
+        worksheet: worksheet,
         groups: groups,
         weather: CachedWeatherSource(OpenMeteoSource(), store, offline),
         isDemo: isDemo,

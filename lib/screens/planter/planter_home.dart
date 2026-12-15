@@ -14,6 +14,7 @@ import '../inputs/inputs_search_screen.dart';
 import '../workforce/workers_screen.dart';
 import '../diary/diary_screen.dart';
 import '../soil/soil_screen.dart';
+import '../worksheet/worksheet_screen.dart';
 import '../groups/group_orders_screen.dart';
 import 'farm_setup_screen.dart';
 import '../notify/notifications_screen.dart';
@@ -398,6 +399,12 @@ class _PlanterHomeState extends State<PlanterHome> {
           const WorkersScreen(),
         ),
         tile(
+          'feature-sheet',
+          Icons.fact_check_outlined,
+          app.t('sheet.title'),
+          const WorksheetScreen(),
+        ),
+        tile(
           'feature-diary',
           Icons.menu_book_outlined,
           app.t('diary.title'),
@@ -499,7 +506,9 @@ class SeasonAlertCard extends StatelessWidget {
       color: const Color(0xFFFFF4E0),
       child: ListTile(
         leading: Icon(
-          alert.isFungal ? Icons.coronavirus_outlined : Icons.landscape_outlined,
+          alert.isFungal
+              ? Icons.coronavirus_outlined
+              : Icons.landscape_outlined,
           color: const Color(0xFF9C5B00),
         ),
         title: Text(
@@ -566,9 +575,7 @@ class CalendarScreen extends StatelessWidget {
                   return const Center(child: CircularProgressIndicator());
                 }
                 final w = WeatherSummary.of(snap.data!, now);
-                final active = {
-                  for (final a in seasonAlerts(w, now)) a.kind,
-                };
+                final active = {for (final a in seasonAlerts(w, now)) a.kind};
                 return ListView(
                   padding: const EdgeInsets.all(16),
                   children: [

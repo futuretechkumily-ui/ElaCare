@@ -50,29 +50,47 @@ void main() {
     expect(e.amount, 6800);
   });
 
-  testWidgets('planter adds an expense and the month total changes', (tester) async {
+  testWidgets('planter adds an expense and the month total changes', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(1080, 2340);
     tester.view.devicePixelRatio = 2.75;
     addTearDown(tester.view.reset);
     final today = DateTime.now();
-    final state = AppState(
-      auth: DemoAuthService(),
-      market: DemoMarketRepository(),
-      isDemo: true,
-      diary: DemoDiaryRepository(today: today),
-    )
-      ..setLanguage(AppLang.en)
-      ..setProfile(const Profile(id: 'p', name: 'Joseph', phone: '+91', role: UserRole.planter, lang: 'en'));
+    final state =
+        AppState(
+            auth: DemoAuthService(),
+            market: DemoMarketRepository(),
+            isDemo: true,
+            diary: DemoDiaryRepository(today: today),
+          )
+          ..setLanguage(AppLang.en)
+          ..setProfile(
+            const Profile(
+              id: 'p',
+              name: 'Joseph',
+              phone: '+91',
+              role: UserRole.planter,
+              lang: 'en',
+            ),
+          );
     await tester.pumpWidget(HighRangeApp(state: state));
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.byKey(const Key('feature-diary')), 300, scrollable: find.byType(Scrollable).first);
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('feature-diary')),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.ensureVisible(find.byKey(const Key('feature-diary')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('feature-diary')));
     await tester.pumpAndSettle();
 
-    final month = MonthSummary(inMonth(await state.diary.list('p'), DateTime(today.year, today.month)));
-    String spent() => tester.widget<Text>(find.byKey(const Key('sum-spent'))).data!;
+    final month = MonthSummary(
+      inMonth(await state.diary.list('p'), DateTime(today.year, today.month)),
+    );
+    String spent() =>
+        tester.widget<Text>(find.byKey(const Key('sum-spent'))).data!;
     expect(spent(), contains(month.expense.round().toString().substring(0, 1)));
 
     await tester.tap(find.byKey(const Key('diary-add')));
@@ -83,7 +101,9 @@ void main() {
     await tester.tap(find.byKey(const Key('diary-save')));
     await tester.pumpAndSettle();
 
-    final after = MonthSummary(inMonth(await state.diary.list('p'), DateTime(today.year, today.month)));
+    final after = MonthSummary(
+      inMonth(await state.diary.list('p'), DateTime(today.year, today.month)),
+    );
     expect(after.expense, month.expense + 500);
     expect(after.byCategory[DiaryCategory.transport], 500);
     expect(find.text('Transport'), findsWidgets);
