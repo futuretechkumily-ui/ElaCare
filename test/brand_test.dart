@@ -30,7 +30,7 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(find.byKey(const Key('lang-hi')));
     await t.pumpAndSettle();
-    expect(t.widget<Text>(find.byKey(const Key('brand-name'))).data, 'एलाकेयर');
+    expect(t.widget<Text>(find.byKey(const Key('brand-name'))).data, 'एला-केयर');
     expect(find.text('फ़ार्म मैनेजर'), findsOneWidget);
     expect(find.byKey(const Key('phone')), findsOneWidget);
   });

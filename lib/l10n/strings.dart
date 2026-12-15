@@ -54,10 +54,10 @@ const Map<String, Map<AppLang, String>> _strings = {
   ...expertStrings,
   ...worksheetStrings,
   'app.name': {
-    AppLang.ml: 'ഏലകെയർ',
-    AppLang.ta: 'ஏலகேர்',
-    AppLang.hi: 'एलाकेयर',
-    AppLang.en: 'ElaCare',
+    AppLang.ml: 'ഏല-കെയർ',
+    AppLang.ta: 'ஏல-கேர்',
+    AppLang.hi: 'एला-केयर',
+    AppLang.en: 'Ela-Care',
   },
   'app.farmManager': {
     AppLang.ml: 'ഫാം മാനേജർ',

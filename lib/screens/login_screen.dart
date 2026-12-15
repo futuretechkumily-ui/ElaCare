@@ -86,10 +86,6 @@ class _LoginScreenState extends State<LoginScreen> {
     final app = AppScope.of(context);
     final theme = Theme.of(context);
     final children = <Widget>[
-      if (_step == _Step.phone) ...[
-        BrandBlock(lang: app.lang),
-        const SizedBox(height: 24),
-      ],
       Text(
         _step == _Step.profile ? app.t('whoAreYou') : app.t('login'),
         style: theme.textTheme.headlineSmall?.copyWith(
@@ -189,24 +185,13 @@ class _LoginScreenState extends State<LoginScreen> {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: _step == _Step.phone ? Colors.transparent : null,
+        foregroundColor: _step == _Step.phone ? Colors.white : null,
       ),
       extendBodyBehindAppBar: _step == _Step.phone,
       body: _step == _Step.phone
-          ? ListView(
-              padding: EdgeInsets.zero,
-              children: [
-                const CardamomHero(height: 190),
-                Transform.translate(
-                  offset: const Offset(0, -46),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: children,
-                    ),
-                  ),
-                ),
-              ],
+          ? PhotoWelcome(
+              brand: BrandBlock(lang: app.lang, onPhoto: true),
+              sheet: children,
             )
           : SafeArea(child: form),
     );

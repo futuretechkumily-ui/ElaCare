@@ -267,35 +267,50 @@ class _HeroPainter extends CustomPainter {
   bool shouldRepaint(_HeroPainter old) => false;
 }
 
+/// Home photo (asset). Jinu's misty cardamom plantation at sunrise.
+const homePhoto = 'assets/images/home_hero.jpg';
+
 /// Logo, app name in [lang], "Farm Manager" and who the app is for.
+/// [onPhoto] uses white text with a soft shadow, for use over the photo.
 class BrandBlock extends StatelessWidget {
-  const BrandBlock({super.key, required this.lang, this.showAudience = true});
+  const BrandBlock({
+    super.key,
+    required this.lang,
+    this.showAudience = true,
+    this.onPhoto = false,
+  });
   final AppLang lang;
   final bool showAudience;
+  final bool onPhoto;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final name = appName(lang);
+    final fg = onPhoto ? Colors.white : brandGreen;
+    final shadow = onPhoto
+        ? const [Shadow(color: Color(0xAA000000), blurRadius: 8)]
+        : null;
     return Column(
       children: [
         const ElaLogo(size: 76),
         const SizedBox(height: 10),
         Text(
-          name,
+          appName(lang),
           key: const Key('brand-name'),
           textAlign: TextAlign.center,
           style: theme.textTheme.headlineMedium?.copyWith(
             fontWeight: FontWeight.w800,
-            color: brandGreen,
+            color: fg,
+            shadows: shadow,
           ),
         ),
         if (lang != AppLang.en)
           Text(
-            'ElaCare',
+            appName(AppLang.en),
             style: theme.textTheme.titleSmall?.copyWith(
-              color: brandGreen.withValues(alpha: 0.7),
+              color: fg.withValues(alpha: 0.85),
               letterSpacing: 1.2,
+              shadows: shadow,
             ),
           ),
         const SizedBox(height: 6),
@@ -303,13 +318,15 @@ class BrandBlock extends StatelessWidget {
           key: const Key('brand-tagline'),
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
           decoration: BoxDecoration(
-            color: podGreen.withValues(alpha: 0.16),
+            color: onPhoto
+                ? brandGreen.withValues(alpha: 0.85)
+                : podGreen.withValues(alpha: 0.16),
             borderRadius: BorderRadius.circular(20),
           ),
           child: Text(
             tr('app.farmManager', lang),
             style: theme.textTheme.titleSmall?.copyWith(
-              color: brandGreen,
+              color: onPhoto ? Colors.white : brandGreen,
               fontWeight: FontWeight.w700,
             ),
           ),
@@ -319,9 +336,80 @@ class BrandBlock extends StatelessWidget {
           Text(
             tr('app.for', lang),
             textAlign: TextAlign.center,
-            style: theme.textTheme.bodyMedium,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: onPhoto ? Colors.white : null,
+              fontWeight: onPhoto ? FontWeight.w600 : null,
+              shadows: shadow,
+            ),
           ),
         ],
+      ],
+    );
+  }
+}
+
+/// Full-screen plantation photo with the brand on top and a white sheet
+/// below holding [sheet] (language buttons or the login form).
+class PhotoWelcome extends StatelessWidget {
+  const PhotoWelcome({super.key, required this.brand, required this.sheet});
+  final Widget brand;
+  final List<Widget> sheet;
+
+  @override
+  Widget build(BuildContext context) {
+    final h = MediaQuery.sizeOf(context).height;
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        Image.asset(
+          homePhoto,
+          key: const Key('home-photo'),
+          fit: BoxFit.cover,
+          alignment: const Alignment(0, 0.2),
+          errorBuilder: (_, _, _) => const CardamomHero(),
+        ),
+        // Darken top and bottom a little so white text stays readable.
+        const DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                Color(0x66000000),
+                Color(0x22000000),
+                Color(0x00000000),
+                Color(0x55000000),
+              ],
+              stops: [0, 0.3, 0.5, 1],
+            ),
+          ),
+        ),
+        ListView(
+          padding: EdgeInsets.zero,
+          children: [
+            SizedBox(height: MediaQuery.paddingOf(context).top + 28),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: brand,
+            ),
+            SizedBox(height: h * 0.08),
+            Container(
+              constraints: BoxConstraints(minHeight: h * 0.45),
+              padding: const EdgeInsets.fromLTRB(20, 22, 20, 24),
+              decoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.surface
+                    .withValues(alpha: 0.96),
+                borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(28),
+                ),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: sheet,
+              ),
+            ),
+          ],
+        ),
       ],
     );
   }

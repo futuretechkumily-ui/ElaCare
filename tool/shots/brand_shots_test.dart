@@ -10,6 +10,7 @@ import 'package:highrange_agri/market/market_repository.dart';
 import 'package:highrange_agri/services/auth_service.dart';
 import 'package:highrange_agri/state/app_state.dart';
 import 'package:highrange_agri/state/user_role.dart';
+import 'package:material_ui/material_ui.dart' show Image, precacheImage;
 
 Future<void> _font(String family, List<String> files) async {
   final loader = FontLoader(family);
@@ -54,6 +55,12 @@ void main() {
       );
     }
     await t.pumpWidget(HighRangeApp(state: s));
+    await t.pumpAndSettle();
+    // Let the photo decode for real before the snapshot.
+    for (final e in find.byType(Image).evaluate()) {
+      final img = e.widget as Image;
+      await t.runAsync(() => precacheImage(img.image, e));
+    }
     await t.pumpAndSettle();
     return s;
   }
