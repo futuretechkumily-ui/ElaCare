@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../inputs/models.dart';
 import '../../state/app_state.dart';
+import '../common/call_buttons.dart';
 import '../../util/format.dart';
 import '../market/lot_widgets.dart';
 import 'my_bookings_screen.dart';
@@ -307,6 +308,10 @@ class _OfferCard extends StatelessWidget {
                 ),
               ],
             ),
+            if (p.store.phone != null) ...[
+              const SizedBox(height: 4),
+              CallButtons(id: 'store-${p.id}', phone: p.store.phone!),
+            ],
           ],
         ),
       ),

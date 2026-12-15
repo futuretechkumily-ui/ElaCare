@@ -157,6 +157,7 @@ class DemoInputsRepository implements InputsRepository {
       place: 'Vandanmedu',
       lat: 9.704,
       lon: 77.155,
+      phone: '9000000201',
     );
     const b = Store(
       id: 's2',
@@ -166,6 +167,7 @@ class DemoInputsRepository implements InputsRepository {
       lat: 9.605,
       lon: 77.164,
       delivers: true,
+      phone: '9000000202',
     );
     const c = Store(
       id: 's3',
@@ -174,6 +176,7 @@ class DemoInputsRepository implements InputsRepository {
       place: 'Puttady',
       lat: 9.735,
       lon: 77.180,
+      phone: '9000000203',
     );
     _stores.addAll([a, b, c]);
     void p(
@@ -283,6 +286,7 @@ class DemoInputsRepository implements InputsRepository {
       lat: store.lat,
       lon: store.lon,
       delivers: store.delivers,
+      phone: store.phone,
     );
     if (i >= 0) {
       _stores[i] = saved;
@@ -410,6 +414,7 @@ class SupabaseInputsRepository implements InputsRepository {
     lat: ((r['lat'] as num?) ?? 0).toDouble(),
     lon: ((r['lon'] as num?) ?? 0).toDouble(),
     delivers: (r['delivers'] as bool?) ?? false,
+    phone: r['phone'] as String?,
   );
 
   StoreProduct productFromRow(Map<String, dynamic> r) => StoreProduct(
@@ -519,6 +524,7 @@ class SupabaseInputsRepository implements InputsRepository {
       'lat': s.lat,
       'lon': s.lon,
       'delivers': s.delivers,
+      'phone': s.phone,
     };
     final existing = await myStore(s.ownerId);
     final saved = existing == null

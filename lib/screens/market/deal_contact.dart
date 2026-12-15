@@ -1,0 +1,56 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../contact/contact.dart';
+import '../../state/app_state.dart';
+import '../common/call_buttons.dart';
+
+/// Phone of the other side of an accepted quote, with Call / WhatsApp.
+/// Shows nothing until the quote is accepted.
+class DealContact extends StatefulWidget {
+  const DealContact({super.key, required this.quoteId, required this.labelKey});
+  final String quoteId;
+
+  /// 'call.dealer' for the planter, 'call.planter' for the buyer.
+  final String labelKey;
+
+  @override
+  State<DealContact> createState() => _DealContactState();
+}
+
+class _DealContactState extends State<DealContact> {
+  Future<Contact?>? _f;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _f ??= AppScope.of(context).contacts
+        .dealContact(widget.quoteId)
+        .catchError((_) => null);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final app = AppScope.of(context);
+    return FutureBuilder<Contact?>(
+      future: _f,
+      builder: (context, snap) {
+        final c = snap.data;
+        if (c == null) return const SizedBox.shrink();
+        return Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                '${app.t(widget.labelKey)}: ${c.name}',
+                style: const TextStyle(fontWeight: FontWeight.w600),
+              ),
+              const SizedBox(height: 4),
+              CallButtons(id: 'deal-${widget.quoteId}', phone: c.phone),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}

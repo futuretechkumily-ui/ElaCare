@@ -323,10 +323,12 @@ class _StoreSetupScreenState extends State<_StoreSetupScreen> {
   late final _name = TextEditingController(text: widget.initial?.name ?? '');
   late String _place = widget.initial?.place ?? idukkiPlaces.first.name;
   late bool _delivers = widget.initial?.delivers ?? false;
+  late final _phone = TextEditingController(text: widget.initial?.phone ?? '');
 
   @override
   void dispose() {
     _name.dispose();
+    _phone.dispose();
     super.dispose();
   }
 
@@ -358,6 +360,25 @@ class _StoreSetupScreenState extends State<_StoreSetupScreen> {
               ],
               onChanged: (v) => setState(() => _place = v!),
             ),
+            const SizedBox(height: 14),
+            TextFormField(
+              key: const Key('store-phone'),
+              controller: _phone,
+              keyboardType: TextInputType.phone,
+              maxLength: 10,
+              decoration: InputDecoration(
+                labelText: app.t('store.phone'),
+                helperText: app.t('store.phoneHint'),
+                prefixText: '+91 ',
+              ),
+              validator: (v) {
+                final d = (v ?? '').trim();
+                if (d.isEmpty) return null;
+                return RegExp(r'^[6-9][0-9]{9}$').hasMatch(d)
+                    ? null
+                    : app.t('store.phoneBad');
+              },
+            ),
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
               title: Text(app.t('store.delivers')),
@@ -380,6 +401,9 @@ class _StoreSetupScreenState extends State<_StoreSetupScreen> {
                     lat: place.lat,
                     lon: place.lon,
                     delivers: _delivers,
+                    phone: _phone.text.trim().isEmpty
+                        ? null
+                        : _phone.text.trim(),
                   ),
                 );
                 nav.pop(saved);

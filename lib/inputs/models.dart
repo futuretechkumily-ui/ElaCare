@@ -29,9 +29,13 @@ class Store {
     required this.lat,
     required this.lon,
     this.delivers = false,
+    this.phone,
   });
   final String id;
   final String ownerId;
+
+  /// Shop's business phone (10 digits), shown with Call / WhatsApp buttons.
+  final String? phone;
   final String name;
   final String place;
   final double lat;

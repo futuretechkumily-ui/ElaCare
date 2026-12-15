@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../market/models.dart';
 import '../../state/app_state.dart';
 import '../../util/format.dart';
+import 'deal_contact.dart';
 import 'lot_widgets.dart';
 
 /// Planter sees buyer quotes on one lot, best price first, and can accept one.
@@ -161,6 +162,12 @@ class _LotQuotesScreenState extends State<LotQuotesScreen> {
                             child: Text(app.t('quotes.accept')),
                           ),
                         ],
+                        if (status == QuoteStatus.accepted)
+                          DealContact(
+                            key: Key('deal-${q.id}'),
+                            quoteId: q.id,
+                            labelKey: 'call.dealer',
+                          ),
                       ],
                     ),
                   ),

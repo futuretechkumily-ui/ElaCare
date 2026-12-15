@@ -129,6 +129,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('tab-ask')));
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.byKey(const Key('send-case')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('send-case')));
     await tester.pumpAndSettle();
     expect(find.text('Add at least one photo'), findsOneWidget);

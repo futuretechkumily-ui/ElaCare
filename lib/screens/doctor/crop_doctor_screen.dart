@@ -10,6 +10,8 @@ import '../../state/app_state.dart';
 import '../common/photo_strip.dart';
 import 'photo_check_screen.dart';
 import 'ppc_widgets.dart';
+import '../common/call_buttons.dart';
+import '../../contact/contact.dart';
 import '../guide/farm_guide_screen.dart';
 import '../market/lot_widgets.dart';
 
@@ -430,12 +432,14 @@ class _AskAdvisorState extends State<_AskAdvisor> {
   String? _error;
   bool _busy = false;
   Future<List<AdvisoryCase>>? _cases;
+  Future<List<Contact>>? _advisors;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     final app = AppScope.of(context);
     _cases ??= app.advisory.myCases(app.profile!.id);
+    _advisors ??= app.contacts.advisors().catchError((_) => <Contact>[]);
   }
 
   @override
@@ -486,6 +490,39 @@ class _AskAdvisorState extends State<_AskAdvisor> {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
+        FutureBuilder<List<Contact>>(
+          future: _advisors,
+          builder: (context, snap) {
+            final list = snap.data ?? const <Contact>[];
+            if (list.isEmpty) return const SizedBox.shrink();
+            return Card(
+              key: const Key('advisor-contacts'),
+              color: const Color(0xFFE8F1EA),
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      app.t('call.advisors'),
+                      style: const TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    Text(
+                      app.t('call.advisorsHint'),
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                    for (final (i, c) in list.indexed) ...[
+                      const SizedBox(height: 8),
+                      Text(c.name),
+                      CallButtons(id: 'advisor-$i', phone: c.phone),
+                    ],
+                  ],
+                ),
+              ),
+            );
+          },
+        ),
+        const SizedBox(height: 12),
         _cropPicker(app, _crop, (c) => setState(() => _crop = c)),
         const SizedBox(height: 12),
         Wrap(

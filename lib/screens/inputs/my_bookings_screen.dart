@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../inputs/models.dart';
 import '../../state/app_state.dart';
+import '../common/call_buttons.dart';
 import '../../util/format.dart';
 import '../market/lot_widgets.dart';
 
@@ -35,20 +36,33 @@ class MyBookingsScreen extends StatelessWidget {
             children: [
               for (final b in snap.data!)
                 Card(
-                  child: ListTile(
-                    title: Text(
-                      '${b.product.chemical.name} × ${b.quantity}',
-                      style: const TextStyle(fontWeight: FontWeight.w700),
-                    ),
-                    subtitle: Text(
-                      '${b.product.store.name} · ${app.t(b.mode == BookingMode.pickup ? 'inputs.pickup' : 'inputs.delivery')}\n'
-                      '${formatInr(b.billAmount ?? b.estimate)} · ${formatDate(b.createdAt)}',
-                    ),
-                    isThreeLine: true,
-                    trailing: StatusChip(
-                      label: app.t('booking.status.${b.status.name}'),
-                      color: bookingStatusColor(b.status),
-                    ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      ListTile(
+                        title: Text(
+                          '${b.product.chemical.name} × ${b.quantity}',
+                          style: const TextStyle(fontWeight: FontWeight.w700),
+                        ),
+                        subtitle: Text(
+                          '${b.product.store.name} · ${app.t(b.mode == BookingMode.pickup ? 'inputs.pickup' : 'inputs.delivery')}\n'
+                          '${formatInr(b.billAmount ?? b.estimate)} · ${formatDate(b.createdAt)}',
+                        ),
+                        isThreeLine: true,
+                        trailing: StatusChip(
+                          label: app.t('booking.status.${b.status.name}'),
+                          color: bookingStatusColor(b.status),
+                        ),
+                      ),
+                      if (b.product.store.phone != null)
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                          child: CallButtons(
+                            id: 'booking-${b.id}',
+                            phone: b.product.store.phone!,
+                          ),
+                        ),
+                    ],
                   ),
                 ),
             ],
