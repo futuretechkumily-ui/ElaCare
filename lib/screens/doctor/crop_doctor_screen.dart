@@ -9,11 +9,15 @@ import '../../l10n/strings.dart';
 import '../../state/app_state.dart';
 import '../common/photo_strip.dart';
 import 'photo_check_screen.dart';
+import 'ppc_widgets.dart';
 import '../guide/farm_guide_screen.dart';
-import '../inputs/inputs_search_screen.dart';
 import '../market/lot_widgets.dart';
 
 const _green = Color(0xFF1E5B3A);
+
+/// Fixes "this month" in tests.
+@visibleForTesting
+DateTime Function()? guideClock;
 const _red = Color(0xFF9B2C2C);
 
 String _l(Map<AppLang, String> m, AppState app) =>
@@ -199,6 +203,9 @@ class _Guide extends StatefulWidget {
   final double lat;
   final double lon;
 
+  /// For tests.
+  DateTime Function()? get clock => guideClock;
+
   @override
   State<_Guide> createState() => _GuideState();
 }
@@ -209,12 +216,50 @@ class _GuideState extends State<_Guide> {
   @override
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
+    final month = (widget.clock?.call() ?? DateTime.now()).month;
+    final all = diseases.where((d) => d.crop == _crop).toList();
+    final seasonal = [
+      for (final d in all)
+        if (d.inSeason(month)) d,
+    ];
+    final others = [
+      for (final d in all)
+        if (!d.inSeason(month)) d,
+    ];
+    final head = Theme.of(context).textTheme.titleSmall
+        ?.copyWith(fontWeight: FontWeight.w700);
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
+        Card(
+          color: const Color(0xFFE8F1EA),
+          child: ListTile(
+            key: const Key('ppc-open'),
+            leading: const Icon(Icons.verified_outlined, color: _green),
+            title: Text(
+              app.t('ppc.title'),
+              style: const TextStyle(fontWeight: FontWeight.w700),
+            ),
+            subtitle: Text(app.t('ppc.tile')),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => PpcScreen(lat: widget.lat, lon: widget.lon),
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: 12),
         _cropPicker(app, _crop, (c) => setState(() => _crop = c)),
         const SizedBox(height: 12),
-        for (final d in diseases.where((d) => d.crop == _crop))
+        if (seasonal.isNotEmpty) ...[
+          Text(app.t('ppc.thisMonth'), style: head),
+          for (final d in seasonal)
+            _DiseaseTile(disease: d, lat: widget.lat, lon: widget.lon),
+          const SizedBox(height: 12),
+          Text(app.t('ppc.allProblems'), style: head),
+        ],
+        for (final d in others)
           _DiseaseTile(disease: d, lat: widget.lat, lon: widget.lon),
       ],
     );
@@ -237,10 +282,24 @@ class _DiseaseTile extends StatelessWidget {
     return Card(
       child: ListTile(
         key: Key('disease-${disease.id}'),
-        leading: Icon(
-          disease.urgent ? Icons.warning_amber_rounded : Icons.eco_outlined,
-          color: disease.urgent ? _red : _green,
-        ),
+        leading: disease.photos > 0
+            ? ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: Image.asset(
+                  disease.photoAssets.first,
+                  width: 48,
+                  height: 48,
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, _, _) =>
+                      const Icon(Icons.eco_outlined, color: _green),
+                ),
+              )
+            : Icon(
+                disease.urgent
+                    ? Icons.warning_amber_rounded
+                    : Icons.eco_outlined,
+                color: disease.urgent ? _red : _green,
+              ),
         title: Text(
           _l(disease.name, app),
           style: const TextStyle(fontWeight: FontWeight.w700),
@@ -296,25 +355,36 @@ class DiseaseScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Container(
-            height: 160,
-            decoration: BoxDecoration(
-              color: const Color(0xFFDCE7DA),
-              borderRadius: BorderRadius.circular(16),
+          if (d.photos > 0)
+            DiseasePhotos(disease: d)
+          else
+            Container(
+              height: 120,
+              decoration: BoxDecoration(
+                color: const Color(0xFFDCE7DA),
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: Icon(
+                d.urgent ? Icons.warning_amber_rounded : Icons.eco_outlined,
+                size: 56,
+                color: d.urgent ? _red : _green,
+              ),
             ),
-            child: Icon(
-              d.urgent ? Icons.warning_amber_rounded : Icons.eco_outlined,
-              size: 56,
-              color: d.urgent ? _red : _green,
-            ),
-          ),
           const SizedBox(height: 12),
           Wrap(
             spacing: 6,
+            runSpacing: 6,
             children: [
               StatusChip(label: app.t('crop.${d.crop.name}'), color: _green),
               if (d.urgent)
                 StatusChip(label: app.t('doctor.urgent'), color: _red),
+              if (d.months.isNotEmpty)
+                StatusChip(
+                  key: const Key('disease-season'),
+                  label:
+                      '${app.t('ppc.season')}: ${monthsLabel(d.months, app.lang)}',
+                  color: const Color(0xFF7A5B12),
+                ),
             ],
           ),
           section(app.t('doctor.signs'), _l(d.signs, app)),
@@ -326,24 +396,14 @@ class DiseaseScreen extends StatelessWidget {
               style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
             ),
             for (final c in d.chemicals)
-              Card(
-                child: ListTile(
-                  key: Key('medicine-$c'),
-                  leading: const Icon(Icons.science_outlined, color: _green),
-                  title: Text(c),
-                  trailing: const Icon(Icons.storefront_outlined),
-                  onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute(
-                      builder: (_) => InputsSearchScreen(
-                        lat: lat,
-                        lon: lon,
-                        initialQuery: c,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
+              PpcProductCard(name: c, lat: lat, lon: lon),
           ],
+          const SizedBox(height: 12),
+          Text(
+            app.t('ppc.src.${d.source.name}'),
+            key: const Key('disease-source'),
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
           const SizedBox(height: 16),
           Text(
             app.t('doctor.draftNote'),

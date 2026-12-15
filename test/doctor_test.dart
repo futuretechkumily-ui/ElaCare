@@ -103,10 +103,21 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('What to do'), findsOneWidget);
     await tester.scrollUntilVisible(
-      find.byKey(const Key('medicine-Potassium Phosphonate')),
+      find.byKey(const Key('medicine-Copper Oxychloride 50% WP')),
       200,
+      scrollable: find
+          .byWidgetPredicate(
+            (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+          )
+          .first,
     );
-    await tester.tap(find.byKey(const Key('medicine-Potassium Phosphonate')));
+    await tester.ensureVisible(
+      find.byKey(const Key('medicine-Copper Oxychloride 50% WP')),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.byKey(const Key('medicine-Copper Oxychloride 50% WP')),
+    );
     await tester.pumpAndSettle();
     expect(find.text('Lowest price'), findsOneWidget);
 

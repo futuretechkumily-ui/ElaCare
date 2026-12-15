@@ -33,7 +33,11 @@ void main() {
     ]);
   });
 
-  Future<AppState> pump(WidgetTester t, {AppLang? lang, bool login = false}) async {
+  Future<AppState> pump(
+    WidgetTester t, {
+    AppLang? lang,
+    bool login = false,
+  }) async {
     t.view.physicalSize = const Size(1080, 2340);
     t.view.devicePixelRatio = 2.75;
     addTearDown(t.view.reset);
@@ -67,7 +71,10 @@ void main() {
 
   testWidgets('language', (t) async {
     await pump(t);
-    await expectLater(find.byType(HighRangeApp), matchesGoldenFile('1-language.png'));
+    await expectLater(
+      find.byType(HighRangeApp),
+      matchesGoldenFile('1-language.png'),
+    );
   });
   for (final l in AppLang.values) {
     testWidgets('welcome ${l.code}', (t) async {
@@ -80,6 +87,9 @@ void main() {
   }
   testWidgets('home ml', (t) async {
     await pump(t, lang: AppLang.ml, login: true);
-    await expectLater(find.byType(HighRangeApp), matchesGoldenFile('3-home-ml.png'));
+    await expectLater(
+      find.byType(HighRangeApp),
+      matchesGoldenFile('3-home-ml.png'),
+    );
   });
 }

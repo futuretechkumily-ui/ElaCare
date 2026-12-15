@@ -1,3 +1,5 @@
+import '../doctor/plant_protection_code.dart';
+
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../inputs/models.dart';
@@ -164,6 +166,24 @@ List<WorkReminder> reminders(List<WorkDay> all, DateTime today) {
     for (final e in latest.values)
       WorkReminder(e, e.dueDate!, e.dueDate!.difference(t).inDays),
   ]..sort((a, b) => a.due.compareTo(b.due));
+}
+
+/// The spray that still blocks picking, from the Plant Protection Code
+/// waiting periods: the latest "safe to pick" date of all sprays that is
+/// after [today], or null when picking is fine.
+({DateTime safeFrom, WorkDay spray})? pickingWait(
+  List<WorkDay> all,
+  DateTime today,
+) {
+  final t = dayOnly(today);
+  ({DateTime safeFrom, WorkDay spray})? out;
+  for (final e in all) {
+    if (e.type != WorkType.spraying) continue;
+    final d = safeToPickFrom(e.day, e.products);
+    if (d == null || !d.isAfter(t)) continue;
+    if (out == null || d.isAfter(out.safeFrom)) out = (safeFrom: d, spray: e);
+  }
+  return out;
 }
 
 /// Medicines the planter booked in the app in the last [days] days, newest

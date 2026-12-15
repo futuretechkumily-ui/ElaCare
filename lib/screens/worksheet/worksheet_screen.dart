@@ -151,13 +151,34 @@ class _WorksheetScreenState extends State<WorksheetScreen> {
 
   List<Widget> _reminders(AppState app, List<WorkDay> all) {
     final list = reminders(all, _today);
-    if (list.isEmpty) return const [];
+    final wait = pickingWait(all, _today);
+    if (list.isEmpty && wait == null) return const [];
     return [
       const SizedBox(height: 8),
       Text(
         app.t('sheet.reminders'),
         style: const TextStyle(fontWeight: FontWeight.w700),
       ),
+      if (wait != null)
+        Card(
+          key: const Key('safe-pick'),
+          color: const Color(0xFFFDECEA),
+          child: ListTile(
+            leading: const Icon(Icons.do_not_touch_outlined, color: _red),
+            title: Text(
+              app.t('ppc.notYet'),
+              style: const TextStyle(fontWeight: FontWeight.w700, color: _red),
+            ),
+            subtitle: Text(
+              [
+                app
+                    .t('ppc.safePick')
+                    .replaceAll('{date}', _date(wait.safeFrom)),
+                '${_date(wait.spray.day)}: ${wait.spray.products.join(', ')}',
+              ].join('\n'),
+            ),
+          ),
+        ),
       for (final r in list)
         Card(
           key: Key('reminder-${r.from.type.name}'),

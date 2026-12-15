@@ -116,6 +116,23 @@ const demoChemicals = <Chemical>[
   Chemical('c21', 'Pyriproxyfen', 'insecticide'),
   Chemical('c22', 'Bifenthrin', 'insecticide'),
   Chemical('c23', 'Cyantraniliprole', 'insecticide'),
+  // Spices Board Plant Protection Code for Small Cardamom (2020).
+  Chemical(
+    'c24',
+    'Fosetyl-Aluminium 80% WP',
+    'fungicide',
+    aliases: ['Fosetyl'],
+  ),
+  Chemical(
+    'c25',
+    'Diafenthiuron 50% WP',
+    'insecticide',
+    aliases: ['Diafenthiuron'],
+  ),
+  Chemical('c26', 'Quinalphos 25% EC', 'insecticide', aliases: ['Quinalphos']),
+  Chemical('c27', 'Beauveria bassiana', 'bio', aliases: ['Beauveria']),
+  Chemical('c28', 'Metarhizium anisopliae', 'bio', aliases: ['Metarhizium']),
+  Chemical('c29', 'Neem cake', 'fertilizer'),
 ];
 
 /// In-memory catalog with three sample stores.
@@ -197,6 +214,12 @@ class DemoInputsRepository implements InputsRepository {
     p(a, 'c16', 'Brand L', '100 g', 590, 10);
     p(c, 'c17', 'Brand M', '100 g', 310, 12);
     p(b, 'c19', 'Brand N', '250 ml', 520, 8);
+    p(a, 'c24', 'Brand P', '500 g', 980, 7);
+    p(b, 'c25', 'Brand Q', '250 g', 1150, 9);
+    p(c, 'c25', 'Brand Q', '250 g', 1180, 4);
+    p(a, 'c26', 'Brand R', '500 ml', 420, 12);
+    p(c, 'c27', 'Brand F', '1 kg', 240, 10);
+    p(a, 'c29', 'Local', '50 kg', 1450, 20);
   }
 
   @override
