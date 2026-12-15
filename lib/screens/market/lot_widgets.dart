@@ -153,9 +153,11 @@ class LotCard extends StatelessWidget {
                                 ),
                               ),
                             ),
-                            StatusChip(
-                              label: app.t('lot.status.${lot.status.name}'),
-                              color: lotStatusColor(lot.status),
+                            Flexible(
+                              child: StatusChip(
+                                label: app.t('lot.status.${lot.status.name}'),
+                                color: lotStatusColor(lot.status),
+                              ),
                             ),
                           ],
                         ),

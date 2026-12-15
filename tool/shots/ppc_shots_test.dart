@@ -1,3 +1,4 @@
+// ignore_for_file: invalid_use_of_visible_for_testing_member
 // Renders Plant Protection Code screens to PNG for review. Run on demand:
 //   flutter test tool/shots/ppc_shots_test.dart --update-goldens
 import 'dart:io';
