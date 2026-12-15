@@ -75,6 +75,32 @@ const demoChemicals = <Chemical>[
     aliases: ['MOP', 'Potash'],
   ),
   Chemical('c13', 'NPK 18:18:18', 'fertilizer'),
+  // Insecticides from the expert's stem borer notes (farm guide).
+  Chemical(
+    'c14',
+    'Chlorantraniliprole 18.5% SC',
+    'insecticide',
+    aliases: ['Chlorantraniliprole'],
+  ),
+  Chemical(
+    'c15',
+    'Imidacloprid 70% WG',
+    'insecticide',
+    aliases: ['Imidacloprid'],
+  ),
+  Chemical('c16', 'Thiamethoxam 25% WG', 'insecticide', aliases: ['Thiamethoxam']),
+  Chemical('c17', 'Acetamiprid 20% SP', 'insecticide', aliases: ['Acetamiprid']),
+  Chemical('c18', 'Cyclaniliprole 10%', 'insecticide', aliases: ['Cyclaniliprole']),
+  Chemical('c19', 'Fipronil 5% SC', 'insecticide', aliases: ['Fipronil']),
+  Chemical(
+    'c20',
+    'Lambda-cyhalothrin 5% EC',
+    'insecticide',
+    aliases: ['Lambda-cyhalothrin'],
+  ),
+  Chemical('c21', 'Pyriproxyfen', 'insecticide'),
+  Chemical('c22', 'Bifenthrin', 'insecticide'),
+  Chemical('c23', 'Cyantraniliprole', 'insecticide'),
 ];
 
 /// In-memory catalog with three sample stores.
@@ -149,6 +175,13 @@ class DemoInputsRepository implements InputsRepository {
     p(a, 'c9', 'Local', '50 kg', 450, 40);
     p(b, 'c12', 'Brand G', '50 kg', 1750, 10);
     p(c, 'c13', 'Brand G', '1 kg', 145, 60);
+    p(a, 'c14', 'Brand H', '150 ml', 2150, 6);
+    p(b, 'c14', 'Brand J', '150 ml', 2080, 9);
+    p(b, 'c15', 'Brand K', '100 g', 640, 14);
+    p(c, 'c15', 'Brand K', '100 g', 655, 5);
+    p(a, 'c16', 'Brand L', '100 g', 590, 10);
+    p(c, 'c17', 'Brand M', '100 g', 310, 12);
+    p(b, 'c19', 'Brand N', '250 ml', 520, 8);
   }
 
   @override

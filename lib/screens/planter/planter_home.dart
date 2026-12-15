@@ -12,6 +12,7 @@ import '../auction/auction_screen.dart';
 import '../inputs/inputs_search_screen.dart';
 import '../workforce/workers_screen.dart';
 import '../diary/diary_screen.dart';
+import '../guide/farm_guide_screen.dart';
 import '../soil/soil_screen.dart';
 import '../groups/group_orders_screen.dart';
 import 'farm_setup_screen.dart';
@@ -387,6 +388,15 @@ class _PlanterHomeState extends State<PlanterHome> {
           Icons.menu_book_outlined,
           app.t('diary.title'),
           const DiaryScreen(),
+        ),
+        tile(
+          'feature-guide',
+          Icons.menu_book_outlined,
+          app.t('guide.title'),
+          FarmGuideScreen(
+            lat: (_farm?.place ?? idukkiPlaces.first).lat,
+            lon: (_farm?.place ?? idukkiPlaces.first).lon,
+          ),
         ),
         tile(
           'feature-soil',
