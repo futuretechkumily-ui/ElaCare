@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../admin/admin.dart';
@@ -20,6 +22,7 @@ import '../workforce/workforce.dart';
 import '../worksheet/worksheet.dart';
 import '../contact/contact.dart';
 import '../doctor/guide_overrides.dart';
+import '../notify/push.dart';
 
 /// App-wide state: chosen language and the signed-in profile.
 class AppState extends ChangeNotifier {
@@ -44,6 +47,7 @@ class AppState extends ChangeNotifier {
     AdminRepository? admin,
     ContactRepository? contacts,
     GuideRepository? guide,
+    PushService? push,
   }) : farms = farms ?? DemoFarmRepository(),
        workforce = workforce ?? DemoWorkforceRepository(),
        speaker = speaker ?? TtsSpeaker(),
@@ -56,6 +60,7 @@ class AppState extends ChangeNotifier {
        worksheet = worksheet ?? DemoWorksheetRepository(),
        contacts = contacts ?? DemoContactRepository(),
        guide = guide ?? DemoGuideRepository(),
+       push = push ?? NoPushService(),
        _groupsArg = groups,
        _adminArg = admin,
        advisory = advisory ?? DemoAdvisoryRepository(),
@@ -79,6 +84,7 @@ class AppState extends ChangeNotifier {
   final WorksheetRepository worksheet;
   final ContactRepository contacts;
   final GuideRepository guide;
+  final PushService push;
   final GroupOrderRepository? _groupsArg;
   final AdminRepository? _adminArg;
 
@@ -116,11 +122,17 @@ class AppState extends ChangeNotifier {
   }
 
   void setProfile(Profile? p) {
+    final changed = p?.id != _profile?.id;
     _profile = p;
     notifyListeners();
+    // Register this phone for push once per login.
+    if (p != null && changed) {
+      unawaited(push.start(p, onMessage: notifyListeners));
+    }
   }
 
   Future<void> signOut() async {
+    await push.stop();
     await auth.signOut();
     _profile = null;
     notifyListeners();
@@ -132,6 +144,7 @@ class AppState extends ChangeNotifier {
   /// Deletes the account for good and returns to the login screen.
   Future<void> deleteAccount() async {
     await auth.deleteAccount();
+    await push.stop();
     _profile = null;
     notifyListeners();
   }

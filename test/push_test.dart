@@ -1,0 +1,79 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:highrange_agri/l10n/strings.dart';
+import 'package:highrange_agri/market/market_repository.dart';
+import 'package:highrange_agri/notify/push.dart';
+import 'package:highrange_agri/services/auth_service.dart';
+import 'package:highrange_agri/state/app_state.dart';
+import 'package:highrange_agri/state/user_role.dart';
+
+const _kinds = [
+  'quote_new',
+  'quote_accepted',
+  'lot_new',
+  'booking_new',
+  'booking_closed',
+  'task_new',
+  'worker_reply',
+  'advisor_reply',
+  'case_new',
+  'store_new',
+  'store_approved',
+  'group_ready',
+  'group_placed',
+  'announcement',
+];
+
+/// The texts the send-push Edge Function uses, taken from the app.
+Map<String, Object> _templates() => {
+  'app': {for (final l in AppLang.values) l.code: tr('app.name', l)},
+  for (final k in _kinds)
+    k: {for (final l in AppLang.values) l.code: tr('n.$k', l)},
+};
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  test('send-push uses the same texts as the app', () {
+    final file = File('supabase/functions/send-push/templates.json');
+    final want = const JsonEncoder.withIndent('  ').convert(_templates());
+    if (Platform.environment['UPDATE_PUSH_TEMPLATES'] == '1') {
+      file.writeAsStringSync('$want\n');
+    }
+    for (final k in _kinds) {
+      expect(stringEntry('n.$k'), isNotNull, reason: 'n.$k');
+    }
+    expect(
+      file.readAsStringSync().trim(),
+      want,
+      reason: 'Run: UPDATE_PUSH_TEMPLATES=1 flutter test test/push_test.dart',
+    );
+  });
+
+  test('push starts on login and stops on logout', () async {
+    final push = NoPushService();
+    final s = AppState(
+      auth: DemoAuthService(),
+      market: DemoMarketRepository(),
+      isDemo: true,
+      push: push,
+    );
+    const me = Profile(
+      id: 'me',
+      name: 'A',
+      phone: '+919000000009',
+      role: UserRole.planter,
+      lang: 'ml',
+    );
+    s.setProfile(me);
+    s.setProfile(me); // same user again: no second registration
+    expect(push.starts, 1);
+    await s.signOut();
+    expect(push.stops, 1);
+  });
+
+  test('firebase settings are off unless given at build time', () {
+    expect(FirebaseSettings.present, isFalse);
+  });
+}

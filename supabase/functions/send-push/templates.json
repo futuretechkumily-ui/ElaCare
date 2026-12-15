@@ -1,0 +1,92 @@
+{
+  "app": {
+    "ml": "ഏല-കെയർ",
+    "ta": "ஏல-கேர்",
+    "hi": "एला-केयर",
+    "en": "Ela-Care"
+  },
+  "quote_new": {
+    "ml": "{lot} ലോട്ടിന് പുതിയ വില: {buyer} കിലോയ്ക്ക് {price}",
+    "ta": "{lot} லாட்டுக்கு புதிய விலை: {buyer} கிலோவுக்கு {price}",
+    "hi": "लॉट {lot} पर नया भाव: {buyer} ने {price}/किलो दिया",
+    "en": "New quote on {lot}: {buyer} offers {price}/kg"
+  },
+  "quote_accepted": {
+    "ml": "{planter} നിങ്ങളുടെ {price} വില സ്വീകരിച്ചു ({lot})",
+    "ta": "{planter} உங்கள் {price} விலையை ஏற்றார் ({lot})",
+    "hi": "{planter} ने आपका {price} भाव मान लिया ({lot})",
+    "en": "{planter} accepted your {price}/kg quote ({lot})"
+  },
+  "lot_new": {
+    "ml": "{place}-ൽ പുതിയ ഏലം ലോട്ട് {lot}",
+    "ta": "{place}-ல் புதிய ஏலம் லாட் {lot}",
+    "hi": "{place} में नया इलायची लॉट {lot}",
+    "en": "New cardamom lot {lot} at {place}"
+  },
+  "booking_new": {
+    "ml": "പുതിയ ബുക്കിംഗ്: {planter}, {product} × {qty}",
+    "ta": "புதிய முன்பதிவு: {planter}, {product} × {qty}",
+    "hi": "नई बुकिंग: {planter}, {product} × {qty}",
+    "en": "New booking: {planter}, {product} × {qty}"
+  },
+  "booking_closed": {
+    "ml": "{store}: {product} വാങ്ങൽ പൂർത്തിയായി ({amount})",
+    "ta": "{store}: {product} வாங்குதல் முடிந்தது ({amount})",
+    "hi": "{store}: {product} की खरीद पूरी ({amount})",
+    "en": "{store}: {product} purchase completed ({amount})"
+  },
+  "task_new": {
+    "ml": "{name}: {message}",
+    "ta": "{name}: {message}",
+    "hi": "{name}: {message}",
+    "en": "{name}: {message}"
+  },
+  "worker_reply": {
+    "ml": "{name}: {message}",
+    "ta": "{name}: {message}",
+    "hi": "{name}: {message}",
+    "en": "{name}: {message}"
+  },
+  "advisor_reply": {
+    "ml": "നിങ്ങളുടെ ചോദ്യത്തിന് advisor മറുപടി നൽകി",
+    "ta": "உங்கள் கேள்விக்கு ஆலோசகர் பதில் அளித்தார்",
+    "hi": "आपके सवाल का सलाहकार ने जवाब दिया",
+    "en": "An advisor answered your question"
+  },
+  "case_new": {
+    "ml": "{name} ഒരു പുതിയ ചോദ്യം അയച്ചു",
+    "ta": "{name} புதிய கேள்வி அனுப்பினார்",
+    "hi": "{name} ने नया सवाल भेजा",
+    "en": "{name} sent a new question"
+  },
+  "store_new": {
+    "ml": "പുതിയ കട അംഗീകാരത്തിന്: {store}",
+    "ta": "ஒப்புதலுக்கு புதிய கடை: {store}",
+    "hi": "मंज़ूरी के लिए नई दुकान: {store}",
+    "en": "New store waiting for approval: {store}"
+  },
+  "store_approved": {
+    "ml": "നിങ്ങളുടെ കട {store} അംഗീകരിച്ചു. ഇനി കർഷകർക്ക് കാണാം.",
+    "ta": "உங்கள் கடை {store} ஒப்புதல் பெற்றது. விவசாயிகள் பார்க்கலாம்.",
+    "hi": "आपकी दुकान {store} मंज़ूर हुई। अब किसान देख सकते हैं।",
+    "en": "Your store {store} is approved. Planters can now see it."
+  },
+  "group_ready": {
+    "ml": "ഗ്രൂപ്പ് ഓർഡർ ({product}) എടുക്കാൻ തയ്യാർ",
+    "ta": "குழு ஆர்டர் ({product}) எடுக்கத் தயார்",
+    "hi": "ग्रुप ऑर्डर ({product}) लेने के लिए तैयार",
+    "en": "Group order ({product}) is ready for pickup"
+  },
+  "group_placed": {
+    "ml": "പുതിയ ഗ്രൂപ്പ് ഓർഡർ: {product} × {qty}",
+    "ta": "புதிய குழு ஆர்டர்: {product} × {qty}",
+    "hi": "नया ग्रुप ऑर्डर: {product} × {qty}",
+    "en": "New group order: {product} × {qty}"
+  },
+  "announcement": {
+    "ml": "📢 {message}",
+    "ta": "📢 {message}",
+    "hi": "📢 {message}",
+    "en": "📢 {message}"
+  }
+}

@@ -14,6 +14,7 @@ import 'groups/group_orders.dart';
 import 'inputs/inputs_repository.dart';
 import 'market/market_repository.dart';
 import 'notify/notifications.dart';
+import 'notify/push.dart';
 import 'offline/offline.dart';
 import 'advisory/weather.dart';
 import 'services/auth_service.dart';
@@ -46,6 +47,7 @@ Future<void> main() async {
   AdminRepository? admin;
   ContactRepository? contacts;
   GuideRepository? guide;
+  PushService? push;
   final store = PrefsStore();
   final offline = OfflineStatus();
   final isDemo = _supabaseUrl.isEmpty || _supabaseKey.isEmpty;
@@ -92,6 +94,11 @@ Future<void> main() async {
       SupabaseGuideRepository(Supabase.instance.client),
       store,
     );
+    if (FirebaseSettings.present) {
+      push = FirebasePushService(
+        SupabasePushTokenStore(Supabase.instance.client),
+      );
+    }
     // Advisor corrections to the guide; the saved copy is used offline.
     try {
       await guide.load().timeout(const Duration(seconds: 6));
@@ -117,6 +124,7 @@ Future<void> main() async {
         admin: admin,
         contacts: contacts,
         guide: guide,
+        push: push,
         weather: CachedWeatherSource(OpenMeteoSource(), store, offline),
         isDemo: isDemo,
       ),

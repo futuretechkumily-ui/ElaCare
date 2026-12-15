@@ -34,7 +34,7 @@ In demo mode the market starts with two sample lots, and each new lot gets three
 - [x] Crop doctor: symptom checker (crop, plant part, symptoms), disease guide for cardamom (24, from the Plant Protection Code) and pepper problems with links to medicine prices, and ask-an-advisor with photos (advisors answer in the app, see below). Disease content is a DRAFT for expert review
 - [x] AI photo check: 1–3 photos go to the `diagnose` Supabase Edge Function (Claude vision, `claude-opus-5-5`), which picks likely problems only from the app's own disease guide and answers in the farmer's language. Setup: `supabase secrets set ANTHROPIC_API_KEY=...` then `supabase functions deploy diagnose`. Demo mode shows a clearly labelled sample result
 - [x] Worker translator: planter picks an instruction + block + deadline, workers read and hear it in Hindi (or their language), check in, mark done and reply (phrase-book based, no internet translation needed; migration 0005)
-- [x] In-app notifications: bell with unread badge on every home (new quote, quote accepted, new booking, purchase closed, worker task and reply, advisor answer). Database triggers create them (migration 0006); text is shown in the reader's language. Phone push notifications (Firebase) are a later step
+- [x] In-app notifications: bell with unread badge on every home (new quote, quote accepted, new booking, purchase closed, worker task and reply, advisor answer). Database triggers create them (migration 0006); text is shown in the reader's language. Phone push notifications: see "Push notifications" below
 - [x] Offline mode: weather, auction prices and the worker task list are saved on the phone and shown with a "no internet" strip when there is no signal. Workers can check in, mark tasks done and reply offline; these are queued and sent when signal returns. The disease guide, crop calendar and phrase book are built into the app and always work offline
 - [x] Expense diary: planter records expenses (fertilizer, pesticide, labour, irrigation, transport, drying) and income (cardamom, pepper sales) and sees month totals, balance and where the money went (migration 0007)
 - [x] Soil test reader: planter types pH, organic carbon, P and K from the soil test card; the app rates each (low/medium/high, crop-specific pH range) and gives plain advice in their language, with a link to lime/dolomite prices when soil is too acidic. Ratings and advice are a DRAFT for agronomist review (migration 0008)
@@ -99,3 +99,19 @@ The parser is tested against the page's column layout
 (`node --experimental-strip-types supabase/functions/import-auction/parse_test.ts`).
 If the Spices Board changes the page, the function reports "no rows found" instead of
 saving wrong numbers.
+
+## Push notifications
+
+Every in-app notification is also sent to the person's phone once Firebase is set up. Without it the app works as before (bell only).
+
+1. Create a Firebase project at console.firebase.google.com and add an **Android app** with package name `app.elacare.mobile`.
+2. From *Project settings → General → Your apps*, copy the API key, App ID, Sender ID and Project ID, and build with
+   `--dart-define=FIREBASE_API_KEY=... --dart-define=FIREBASE_APP_ID=... --dart-define=FIREBASE_SENDER_ID=... --dart-define=FIREBASE_PROJECT_ID=...`
+   (no `google-services.json` is needed).
+3. *Project settings → Service accounts → Generate new private key*. Keep the file private; never commit it.
+4. Run migration `0018_push_tokens.sql`, then
+   `supabase secrets set FCM_SERVICE_ACCOUNT="$(cat service-account.json)" PUSH_SECRET=<long random text>` and
+   `supabase functions deploy send-push --no-verify-jwt`.
+5. Supabase dashboard → *Database → Webhooks → Create*: table `notifications`, event *Insert*, type *Supabase Edge Function* `send-push`, HTTP header `x-push-secret` = the same PUSH_SECRET.
+
+The app asks for notification permission after login, saves the phone's token (`save_push_token`), and removes it on logout. Push texts come from `supabase/functions/send-push/templates.json`, exported from the app's strings; after changing a `n.*` string run `UPDATE_PUSH_TEMPLATES=1 flutter test test/push_test.dart`.
