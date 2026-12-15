@@ -115,3 +115,22 @@ Every in-app notification is also sent to the person's phone once Firebase is se
 5. Supabase dashboard → *Database → Webhooks → Create*: table `notifications`, event *Insert*, type *Supabase Edge Function* `send-push`, HTTP header `x-push-secret` = the same PUSH_SECRET.
 
 The app asks for notification permission after login, saves the phone's token (`save_push_token`), and removes it on logout. Push texts come from `supabase/functions/send-push/templates.json`, exported from the app's strings; after changing a `n.*` string run `UPDATE_PUSH_TEMPLATES=1 flutter test test/push_test.dart`.
+
+## Release signing key
+
+Make the key once, on your own computer, and keep two backups (Play needs the same key for every update unless you use Play App Signing, which is recommended):
+
+```
+keytool -genkey -v -keystore ~/elacare-upload.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload
+```
+
+Create `android/key.properties` (never commit it):
+
+```
+storePassword=...
+keyPassword=...
+keyAlias=upload
+storeFile=/home/you/elacare-upload.jks
+```
+
+Then `flutter build appbundle --release --dart-define=SUPABASE_URL=... --dart-define=SUPABASE_PUBLISHABLE_KEY=... [Firebase defines]` gives `build/app/outputs/bundle/release/app-release.aab` for the Play Console.

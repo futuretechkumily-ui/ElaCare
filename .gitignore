@@ -46,3 +46,9 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Secrets
+service-account*.json
+*.jks
+key.properties
+.env
