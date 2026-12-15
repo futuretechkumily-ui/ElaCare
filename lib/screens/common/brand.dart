@@ -424,6 +424,7 @@ const supportEmail = 'fpgcipvtltd@gmail.com';
 
 /// Public pages (GitHub Pages from the repo's docs/ folder).
 const privacyUrl = 'https://futuretechkumily-ui.github.io/ElaCare/privacy.html';
+const termsUrl = 'https://futuretechkumily-ui.github.io/ElaCare/terms.html';
 const deleteAccountUrl =
     'https://futuretechkumily-ui.github.io/ElaCare/delete-account.html';
 

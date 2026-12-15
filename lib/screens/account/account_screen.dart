@@ -93,6 +93,14 @@ class AccountScreen extends StatelessWidget {
             trailing: const Icon(Icons.open_in_new, size: 18),
             onTap: () => openLink(Uri.parse(privacyUrl)),
           ),
+          ListTile(
+            key: const Key('terms'),
+            leading: const Icon(Icons.gavel_outlined),
+            title: Text(app.t('account.terms')),
+            subtitle: Text(app.t('account.termsSub')),
+            trailing: const Icon(Icons.open_in_new, size: 18),
+            onTap: () => openLink(Uri.parse(termsUrl)),
+          ),
           const Divider(),
           ListTile(
             key: const Key('account-logout'),

@@ -35,6 +35,7 @@ void main() {
       await t.pumpAndSettle();
       expect(find.byKey(const Key('delete-account')), findsOneWidget);
       expect(find.byKey(const Key('privacy')), findsOneWidget);
+      expect(find.byKey(const Key('terms')), findsOneWidget);
     });
   }
 

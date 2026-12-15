@@ -26,6 +26,19 @@ const accountStrings = <String, Map<AppLang, String>>{
     AppLang.hi: 'सहायता के लिए ईमेल',
     AppLang.en: 'Help by email',
   },
+  'account.terms': {
+    AppLang.ml: 'നിബന്ധനകളും മുന്നറിയിപ്പും',
+    AppLang.ta: 'விதிமுறைகளும் எச்சரிக்கையும்',
+    AppLang.hi: 'शर्तें और चेतावनी',
+    AppLang.en: 'Terms and advice disclaimer',
+  },
+  'account.termsSub': {
+    AppLang.ml: 'മരുന്ന് ഉപദേശം പൊതുവായ മാർഗനിർദേശം മാത്രം; ലേബൽ പാലിക്കുക',
+    AppLang.ta:
+        'மருந்து ஆலோசனை பொதுவான வழிகாட்டல் மட்டுமே; லேபிளைப் பின்பற்றவும்',
+    AppLang.hi: 'दवा सलाह सिर्फ़ सामान्य मार्गदर्शन है; लेबल का पालन करें',
+    AppLang.en: 'Medicine advice is general guidance only; follow the label',
+  },
   'account.privacy': {
     AppLang.ml: 'സ്വകാര്യതാ നയം',
     AppLang.ta: 'தனியுரிமைக் கொள்கை',
