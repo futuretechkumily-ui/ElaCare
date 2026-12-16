@@ -19,9 +19,13 @@ int? trialDays(UserRole r) => switch (r) {
   _ => null,
 };
 
-/// UPI ID that receives plan payments, set at build time:
+/// UPI ID that receives plan payments (given by Jinu 2026-12-16).
+/// Override at build time:
 ///   --dart-define=UPI_ID=yourname@bank --dart-define=UPI_NAME="FPGCI Pvt Ltd"
-const upiId = String.fromEnvironment('UPI_ID');
+const upiId = String.fromEnvironment(
+  'UPI_ID',
+  defaultValue: 'jinukakkattu-9@okaxis',
+);
 const upiName = String.fromEnvironment(
   'UPI_NAME',
   defaultValue: 'FPGCI Pvt Ltd',

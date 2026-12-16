@@ -122,10 +122,10 @@ Migration `0019_plans.sql`, code in `lib/billing/` and `lib/screens/plan/`.
   admin checks it. Admin home → **Payment check**: match the reference in
   the bank statement, then Approve (adds one year after the trial or the
   current paid year) or Reject (the user is told to send the right number).
-- Set the UPI ID at build time: `--dart-define=UPI_ID=name@bank`
-  (and optionally `--dart-define=UPI_NAME="FPGCI Pvt Ltd"`). In GitHub
-  Actions, add a repository variable `UPI_ID`. Without it the plan screen
-  says the UPI ID is coming soon.
+- Payments go to the UPI ID in `lib/billing/billing.dart` (default
+  `jinukakkattu-9@okaxis`). Change it there, or at build time with
+  `--dart-define=UPI_ID=name@bank` (and optionally `UPI_NAME`). An empty
+  UPI ID makes the plan screen say it is coming soon.
 - Demo: phone 9000000099 is a planter whose trial is already over.
 - On Google Play, digital plans must use Google Play Billing (or user choice
   billing in India). Switch the payment step to Play Billing before the

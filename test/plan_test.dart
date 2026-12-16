@@ -126,8 +126,8 @@ void main() {
       expect(find.byKey(const Key('plan-locked')), findsOneWidget);
       expect(find.byKey(const Key('trial-banner')), findsNothing);
       expect(find.byKey(const Key('plan-price')), findsOneWidget);
-      // No UPI ID in test builds: the screen says so instead of a button.
-      expect(find.byKey(const Key('plan-no-upi')), findsOneWidget);
+      expect(find.byKey(const Key('pay-upi')), findsOneWidget);
+      expect(find.text('UPI ID: jinukakkattu-9@okaxis'), findsOneWidget);
       // Auction prices stay free.
       expect(find.byKey(const Key('locked-auction')), findsOneWidget);
 
