@@ -21,7 +21,7 @@ const cardamomDiseases = <Disease>[
       'Trichoderma',
     ],
     source: DiseaseSource.both,
-    photos: 2,
+    photos: 7,
     name: {
       AppLang.ml: 'അഴുകൽ (കായ് അഴുകൽ)',
       AppLang.ta: 'காய் அழுகல் (அழுகல்)',
@@ -29,10 +29,10 @@ const cardamomDiseases = <Disease>[
       AppLang.en: 'Capsule rot (Azhukal)',
     },
     signs: {
-      AppLang.ml: 'കായകളിലും ഇളം ഇലകളിലും വെള്ളം കെട്ടിയപോലുള്ള നിറംമാറിയ പാടുകൾ, പിന്നീട് തവിട്ടായി അഴുകി കൊഴിയുന്നു. മണ്ണിൽ ഈർപ്പം കൂടുമ്പോൾ 1–2 ദിവസം കൊണ്ട് പടരും.',
-      AppLang.ta: 'காய்கள், இளம் இலைகளில் நீர் ஊறிய நிறம் மாறிய புள்ளிகள்; பின்னர் பழுப்பாகி அழுகி உதிரும். மண் ஈரமாக இருந்தால் 1–2 நாளில் பரவும்.',
-      AppLang.hi: 'कैप्सूल और नए पत्तों पर पानी भरे बदरंग धब्बे, फिर भूरे होकर सड़ते और गिरते हैं। मिट्टी गीली हो तो 1–2 दिन में फैलता है।',
-      AppLang.en: 'Water-soaked, discoloured patches on capsules and young leaves that turn brown, rot and drop. Spreads in 1–2 days when the soil is wet.',
+      AppLang.ml: 'കായകളിലും ഇളം ഇലകളിലും വെള്ളം കെട്ടിയപോലുള്ള നിറംമാറിയ പാടുകൾ, പിന്നീട് തവിട്ടായി അഴുകി കൊഴിയുന്നു. മണ്ണിൽ ഈർപ്പം കൂടുമ്പോൾ 1–2 ദിവസം കൊണ്ട് പടരും. നനഞ്ഞ മണ്ണിൽ കിടക്കുന്ന ശരങ്ങളിലെ കായ് ആദ്യം അഴുകും.',
+      AppLang.ta: 'காய்கள், இளம் இலைகளில் நீர் ஊறிய நிறம் மாறிய புள்ளிகள்; பின்னர் பழுப்பாகி அழுகி உதிரும். மண் ஈரமாக இருந்தால் 1–2 நாளில் பரவும். ஈர மண்ணில் கிடக்கும் கதிர்களின் காய்கள் முதலில் அழுகும்.',
+      AppLang.hi: 'कैप्सूल और नए पत्तों पर पानी भरे बदरंग धब्बे, फिर भूरे होकर सड़ते और गिरते हैं। मिट्टी गीली हो तो 1–2 दिन में फैलता है। गीली मिट्टी पर पड़े पुष्पगुच्छों के कैप्सूल पहले सड़ते हैं।',
+      AppLang.en: 'Water-soaked, discoloured patches on capsules and young leaves that turn brown, rot and drop. Spreads in 1–2 days when the soil is wet. Capsules on panicles lying on wet soil rot first.',
     },
     action: {
       AppLang.ml: 'മൺസൂണിന് മുമ്പ് (മെയ്–ജൂൺ) ബോർഡോ മിശ്രിതം 1% തളിക്കുക, ചുവട്ടിൽ കോപ്പർ ഓക്സിക്ലോറൈഡ് 0.2% (2 ഗ്രാം/ലിറ്റർ) ഒഴിക്കുക. രോഗം വന്നാൽ അഴുകിയ ഭാഗങ്ങൾ നീക്കി ബോർഡോ 1% അല്ലെങ്കിൽ ഫോസെറ്റൈൽ-അലുമിനിയം 0.2% (2 ഗ്രാം/ലിറ്റർ) 2–3 റൗണ്ട്. ട്രൈക്കോഡെർമ കമ്പോസ്റ്റിനൊപ്പം ചുവട്ടിൽ.',
@@ -441,7 +441,7 @@ const cardamomDiseases = <Disease>[
     symptoms: {Symptom.yellowing, Symptom.drying},
     chemicals: ['Neem cake', 'Trichoderma'],
     source: DiseaseSource.both,
-    photos: 2,
+    photos: 6,
     name: {
       AppLang.ml: 'നിമവിര (വേരുമുഴ)',
       AppLang.ta: 'நூற்புழு (வேர் முடிச்சு)',
@@ -449,10 +449,10 @@ const cardamomDiseases = <Disease>[
       AppLang.en: 'Root-knot nematode',
     },
     signs: {
-      AppLang.ml: 'ഇലകൾ ഇടുങ്ങി ഞരമ്പ് തടിക്കുന്നു, ഇടമുട്ട് കുറഞ്ഞ് റോസെറ്റ് പോലെ, ചെടി മുരടിക്കുന്നു. വേരിൽ മുഴകൾ.',
-      AppLang.ta: 'இலைகள் குறுகி நரம்பு தடிக்கும், கணு இடைவெளி குறைந்து ரோசெட் போல, செடி குன்றும். வேரில் முடிச்சுகள்.',
-      AppLang.hi: 'पत्तियाँ संकरी, नसें मोटी, गाँठों के बीच दूरी कम होकर गुच्छा, पौधा बौना। जड़ों पर गाँठें।',
-      AppLang.en: 'Narrow leaves with thick veins, short internodes in a rosette and stunted plants; knots (galls) on the roots.',
+      AppLang.ml: 'ഇലകൾ ഇടുങ്ങി ഞരമ്പ് തടിക്കുന്നു, ഇടമുട്ട് കുറഞ്ഞ് റോസെറ്റ് പോലെ, ചെടി മുരടിക്കുന്നു. വേരിൽ മുഴകൾ; ചെറുവേരുകൾ തവിട്ടായി അഴുകി നശിക്കുന്നു.',
+      AppLang.ta: 'இலைகள் குறுகி நரம்பு தடிக்கும், கணு இடைவெளி குறைந்து ரோசெட் போல, செடி குன்றும். வேரில் முடிச்சுகள்; சிறு வேர்கள் பழுப்பாகி அழுகி அழியும்.',
+      AppLang.hi: 'पत्तियाँ संकरी, नसें मोटी, गाँठों के बीच दूरी कम होकर गुच्छा, पौधा बौना। जड़ों पर गाँठें; बारीक जड़ें भूरी होकर सड़ जाती हैं।',
+      AppLang.en: 'Narrow leaves with thick veins, short internodes in a rosette and stunted plants; knots (galls) on the roots; feeder roots turn brown, rot and die.',
     },
     action: {
       AppLang.ml: 'ചെടിക്ക് 1 കിലോ വേപ്പിൻ പിണ്ണാക്കും നല്ല കമ്പോസ്റ്റും. മുരിക്ക് തണലും വാഴ ഇടവിളയും ഒഴിവാക്കുക. നഴ്സറി മണ്ണ് സൂര്യതാപീകരണം.',
