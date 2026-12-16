@@ -168,6 +168,21 @@ and sets `paid_until` to Google's expiry. When a paid year is over the app
 asks the function to re-check, so renewals and cancellations follow Google.
 A user who buys during the free trial starts the paid year at once.
 
+## Login SMS (MSG91)
+
+Login codes go out through MSG91 using Supabase's *Send SMS hook* (`supabase/functions/sms-hook`).
+India needs TRAI DLT registration first:
+
+1. Register FPGCI as a Principal Entity on a DLT portal, then register a header (sender ID, e.g. `ELACRE`) and an OTP content template such as
+   `Your Ela-Care login code is {#var#}. Do not share it with anyone. - FPGCI`.
+2. In MSG91 add the DLT entity ID and header, create the SMS template with the same text (variable `##otp##`) and its DLT template ID. Note the MSG91 template ID and the Auth key.
+3. Supabase → Edge Functions → Secrets: `MSG91_AUTH_KEY`, `MSG91_TEMPLATE_ID` (and `MSG91_OTP_VAR` if the variable is not `otp`).
+4. `supabase functions deploy sms-hook --no-verify-jwt`
+5. Authentication → Hooks → Add hook → *Send SMS hook*, type HTTPS, URL `https://<project-ref>.supabase.co/functions/v1/sms-hook`, Generate secret; save it as secret `SEND_SMS_HOOK_SECRET` (without `v1,whsec_`).
+
+Test phone numbers in the Phone provider settings keep working without SMS.
+Logic test: `node --experimental-strip-types supabase/functions/sms-hook/msg91_test.ts`.
+
 ## Push notifications
 
 Every in-app notification is also sent to the person's phone once Firebase is set up. Without it the app works as before (bell only).
