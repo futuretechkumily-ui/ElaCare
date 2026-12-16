@@ -4,6 +4,7 @@ import '../../doctor/diseases.dart';
 import '../../doctor/plant_protection_code.dart';
 import '../../l10n/strings.dart';
 import '../../state/app_state.dart';
+import '../common/photo_viewer.dart';
 import '../inputs/inputs_search_screen.dart';
 
 const _green = Color(0xFF1E5B3A);
@@ -31,16 +32,49 @@ class DiseasePhotos extends StatelessWidget {
         scrollDirection: Axis.horizontal,
         itemCount: photos.length,
         separatorBuilder: (_, _) => const SizedBox(width: 8),
-        itemBuilder: (_, i) => ClipRRect(
-          borderRadius: BorderRadius.circular(14),
-          child: Image.asset(
-            photos[i],
-            height: height,
-            fit: BoxFit.cover,
-            errorBuilder: (_, _, _) => Container(
-              width: height,
-              color: const Color(0xFFDCE7DA),
-              child: const Icon(Icons.eco_outlined, color: _green),
+        itemBuilder: (_, i) => GestureDetector(
+          key: Key('photo-${disease.id}-$i'),
+          onTap: () => PhotoViewerScreen.open(
+            context,
+            photos,
+            index: i,
+            title: _l(disease.name, AppScope.of(context).lang),
+          ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(14),
+            child: Stack(
+              children: [
+                Image.asset(
+                  photos[i],
+                  height: height,
+                  // Fixed width so the strip doesn't jump while photos load.
+                  width: height * 4 / 3,
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, _, _) => Container(
+                    width: height * 4 / 3,
+                    height: height,
+                    color: const Color(0xFFDCE7DA),
+                    child: const Icon(Icons.eco_outlined, color: _green),
+                  ),
+                ),
+                // Hint that the photo opens bigger.
+                Positioned(
+                  right: 6,
+                  bottom: 6,
+                  child: Container(
+                    padding: const EdgeInsets.all(4),
+                    decoration: BoxDecoration(
+                      color: Colors.black45,
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: const Icon(
+                      Icons.zoom_in,
+                      color: Colors.white,
+                      size: 18,
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
         ),

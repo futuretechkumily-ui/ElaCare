@@ -102,6 +102,22 @@ void main() {
     await tester.tap(find.byKey(const Key('disease-cd_capsule_rot')));
     await tester.pumpAndSettle();
     expect(find.text('What to do'), findsOneWidget);
+
+    // Tapping a guide photo opens it full screen; swipe moves to the next.
+    await tester.tap(find.byKey(const Key('photo-cd_capsule_rot-0')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('photo-viewer')), findsOneWidget);
+    expect(find.byType(InteractiveViewer), findsWidgets);
+    expect(find.text('1 / 7'), findsOneWidget);
+    await tester.drag(
+      find.byKey(const Key('photo-viewer-0')),
+      const Offset(-300, 0),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('2 / 7'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('photo-viewer-close')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('photo-viewer')), findsNothing);
     await tester.scrollUntilVisible(
       find.byKey(const Key('medicine-Copper Oxychloride 50% WP')),
       200,
