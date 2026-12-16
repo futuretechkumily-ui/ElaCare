@@ -19,6 +19,7 @@ import '../worksheet/worksheet_screen.dart';
 import '../common/brand.dart';
 import '../groups/group_orders_screen.dart';
 import 'farm_setup_screen.dart';
+import 'farms_screen.dart';
 import '../notify/notifications_screen.dart';
 import '../../offline/offline.dart';
 import '../account/account_screen.dart';
@@ -70,15 +71,23 @@ class _PlanterHomeState extends State<PlanterHome> {
 
   Future<void> _editFarm() async {
     final app = AppScope.of(context);
-    final farm = await Navigator.of(context).push<FarmProfile>(
-      MaterialPageRoute(builder: (_) => FarmSetupScreen(initial: _farm)),
-    );
-    if (farm != null) {
-      setState(() {
-        _farm = farm;
-        _forecast = _fetchForecast(app, farm);
-      });
+    final nav = Navigator.of(context);
+    if (_farm == null) {
+      await nav.push<FarmProfile>(
+        MaterialPageRoute(builder: (_) => const FarmSetupScreen()),
+      );
+    } else {
+      await nav.push<FarmProfile>(
+        MaterialPageRoute(builder: (_) => const FarmsScreen()),
+      );
     }
+    // Reload: the planter may have edited, switched, added or removed farms.
+    final farm = await app.farms.load(app.profile!.id);
+    if (!mounted) return;
+    setState(() {
+      _farm = farm;
+      _forecast = farm == null ? null : _fetchForecast(app, farm);
+    });
   }
 
   String _dayLabel(AppState app, DateTime d) {
@@ -111,10 +120,7 @@ class _PlanterHomeState extends State<PlanterHome> {
           children: [
             Text(p.name),
             Text(
-              [
-                appName(app.lang),
-                if (_farm != null) _farm!.place.name,
-              ].join(' · '),
+              [appName(app.lang), if (_farm != null) _farm!.label].join(' · '),
               style: const TextStyle(fontSize: 12, color: Color(0xFFCFE3D3)),
             ),
           ],

@@ -24,7 +24,7 @@
     "bn": "{planter} ने आपका {price} भाव मान लिया ({lot})"
   },
   "lot_new": {
-    "ml": "{place}-ൽ പുതിയ ഏലം ലോട്ട് {lot}",
+    "ml": "{place}-ൽ പുതിയ ഏലക്ക ലോട്ട് {lot}",
     "ta": "{place}-ல் புதிய ஏலம் லாட் {lot}",
     "hi": "{place} में नया इलायची लॉट {lot}",
     "en": "New cardamom lot {lot} at {place}",

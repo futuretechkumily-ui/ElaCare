@@ -221,7 +221,7 @@ const Map<String, Map<AppLang, String>> _strings = {
     AppLang.en: 'Agri-input store owner',
   },
   'role.buyer': {
-    AppLang.ml: 'ഏലം ബയ്യർ',
+    AppLang.ml: 'ഏലക്ക ബയ്യർ',
     AppLang.ta: 'ஏலக்காய் வாங்குபவர்',
     AppLang.hi: 'इलायची खरीदार',
     AppLang.en: 'Cardamom buyer',

@@ -248,4 +248,96 @@ const Map<String, Map<AppLang, String>> inputsStrings = {
     AppLang.hi: 'अभी कोई उत्पाद नहीं',
     AppLang.en: 'No products yet',
   },
+  'inputs.pick': {
+    AppLang.ml: 'മരുന്ന് / വളം തിരഞ്ഞെടുക്കുക',
+    AppLang.ta: 'மருந்து / உரம் தேர்வு செய்',
+    AppLang.hi: 'दवा / खाद चुनें',
+    AppLang.en: 'Choose chemical / fertilizer',
+  },
+  'inputs.pickHint': {
+    AppLang.ml:
+        'പട്ടികയിൽ നിന്ന് തിരഞ്ഞെടുക്കാം, അല്ലെങ്കിൽ പേര് ടൈപ്പ് ചെയ്യാം',
+    AppLang.ta:
+        'பட்டியலிலிருந்து தேர்வு செய்யலாம் அல்லது பெயரை தட்டச்சு செய்யலாம்',
+    AppLang.hi: 'सूची से चुनें या नाम लिखें',
+    AppLang.en: 'Pick from the list, or type a name',
+  },
+  'inputs.all': {
+    AppLang.ml: 'എല്ലാം',
+    AppLang.ta: 'அனைத்தும்',
+    AppLang.hi: 'सभी',
+    AppLang.en: 'All',
+  },
+  'chemcat.fungicide': {
+    AppLang.ml: 'കുമിൾനാശിനി',
+    AppLang.ta: 'பூஞ்சைக்கொல்லி',
+    AppLang.hi: 'फफूंदनाशक',
+    AppLang.en: 'Fungicides',
+  },
+  'chemcat.insecticide': {
+    AppLang.ml: 'കീടനാശിനി',
+    AppLang.ta: 'பூச்சிக்கொல்லி',
+    AppLang.hi: 'कीटनाशक',
+    AppLang.en: 'Insecticides',
+  },
+  'chemcat.acaricide': {
+    AppLang.ml: 'മണ്ഡരി നാശിനി',
+    AppLang.ta: 'சிலந்திப்பேன் கொல்லி',
+    AppLang.hi: 'माइटनाशक',
+    AppLang.en: 'Mite killers',
+  },
+  'chemcat.nematicide': {
+    AppLang.ml: 'നിമാവിര നാശിനി',
+    AppLang.ta: 'நூற்புழுக்கொல்லி',
+    AppLang.hi: 'सूत्रकृमिनाशक',
+    AppLang.en: 'Nematode products',
+  },
+  'chemcat.herbicide': {
+    AppLang.ml: 'കളനാശിനി',
+    AppLang.ta: 'களைக்கொல்லி',
+    AppLang.hi: 'खरपतवारनाशक',
+    AppLang.en: 'Weedicides',
+  },
+  'chemcat.bio': {
+    AppLang.ml: 'ജൈവ കീട/രോഗ നിയന്ത്രണം',
+    AppLang.ta: 'உயிர் கட்டுப்பாடு',
+    AppLang.hi: 'जैविक नियंत्रण',
+    AppLang.en: 'Bio control',
+  },
+  'chemcat.biofertilizer': {
+    AppLang.ml: 'ജീവാണു വളം',
+    AppLang.ta: 'உயிர் உரம்',
+    AppLang.hi: 'जैव उर्वरक',
+    AppLang.en: 'Bio-fertilizers',
+  },
+  'chemcat.fertilizer': {
+    AppLang.ml: 'രാസവളം',
+    AppLang.ta: 'உரம்',
+    AppLang.hi: 'उर्वरक',
+    AppLang.en: 'Fertilizers',
+  },
+  'chemcat.nutrient': {
+    AppLang.ml: 'ദ്വിതീയ / സൂക്ഷ്മ മൂലകങ്ങൾ',
+    AppLang.ta: 'இரண்டாம் நிலை / நுண்ணூட்டம்',
+    AppLang.hi: 'द्वितीयक / सूक्ष्म पोषक',
+    AppLang.en: 'Secondary & micronutrients',
+  },
+  'chemcat.organic': {
+    AppLang.ml: 'ജൈവവളം',
+    AppLang.ta: 'இயற்கை உரம்',
+    AppLang.hi: 'जैविक खाद',
+    AppLang.en: 'Organic manures',
+  },
+  'chemcat.lime': {
+    AppLang.ml: 'കുമ്മായം',
+    AppLang.ta: 'சுண்ணாம்பு',
+    AppLang.hi: 'चूना',
+    AppLang.en: 'Lime',
+  },
+  'chemcat.adjuvant': {
+    AppLang.ml: 'പശ / സ്പ്രെഡർ',
+    AppLang.ta: 'ஒட்டி / பரப்பி',
+    AppLang.hi: 'चिपकने वाला / स्प्रेडर',
+    AppLang.en: 'Stickers & spreaders',
+  },
 };

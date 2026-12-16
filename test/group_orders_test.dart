@@ -123,15 +123,27 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('feature-inputs')));
     await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField).first, 'Mancozeb');
-    await tester.testTextInput.receiveAction(TextInputAction.search);
+    await tester.tap(find.byKey(const Key('chem-pick')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('chem-search')), 'Mancozeb');
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('chem-typed')));
     await tester.pumpAndSettle();
     final start = find.byWidgetPredicate(
       (w) =>
           w.key is ValueKey<String> &&
           (w.key! as ValueKey<String>).value.startsWith('group-start-'),
     );
-    await tester.ensureVisible(start.first);
+    await tester.scrollUntilVisible(
+      start.first,
+      200,
+      scrollable: find
+          .ancestor(
+            of: find.byKey(const Key('chem-pick')),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
     await tester.tap(start.first);
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('qty-plus')));

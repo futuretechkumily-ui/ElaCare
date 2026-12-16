@@ -27,7 +27,7 @@ const Map<String, Map<AppLang, String>> notifyStrings = {
     AppLang.en: '{planter} accepted your {price}/kg quote ({lot})',
   },
   'n.lot_new': {
-    AppLang.ml: '{place}-ൽ പുതിയ ഏലം ലോട്ട് {lot}',
+    AppLang.ml: '{place}-ൽ പുതിയ ഏലക്ക ലോട്ട് {lot}',
     AppLang.ta: '{place}-ல் புதிய ஏலம் லாட் {lot}',
     AppLang.hi: '{place} में नया इलायची लॉट {lot}',
     AppLang.en: 'New cardamom lot {lot} at {place}',

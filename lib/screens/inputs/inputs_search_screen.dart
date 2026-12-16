@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../inputs/models.dart';
 import '../../state/app_state.dart';
+import 'chemical_picker.dart';
 import '../common/call_buttons.dart';
 import '../../util/format.dart';
 import '../market/lot_widgets.dart';
@@ -83,10 +84,6 @@ class _InputsSearchScreenState extends State<InputsSearchScreen> {
   @override
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
-    final suggestions = _chemicals
-        .where((c) => c.matches(_query.text))
-        .take(6)
-        .toList();
     return Scaffold(
       appBar: AppBar(
         title: Text(app.t('inputs.title')),
@@ -115,29 +112,26 @@ class _InputsSearchScreenState extends State<InputsSearchScreen> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          TextField(
-            key: const Key('chem-search'),
-            controller: _query,
-            textInputAction: TextInputAction.search,
-            decoration: InputDecoration(
-              labelText: app.t('inputs.search'),
-              prefixIcon: const Icon(Icons.search),
+          InkWell(
+            key: const Key('chem-pick'),
+            borderRadius: BorderRadius.circular(8),
+            onTap: () async {
+              final c = await pickChemical(context, _chemicals);
+              if (c != null && mounted) _search(app, c.name);
+            },
+            child: InputDecorator(
+              decoration: InputDecoration(
+                labelText: app.t('inputs.pick'),
+                helperText: app.t('inputs.pickHint'),
+                prefixIcon: const Icon(Icons.science_outlined),
+                suffixIcon: const Icon(Icons.arrow_drop_down),
+              ),
+              child: Text(
+                _query.text.isEmpty ? '—' : _query.text,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
             ),
-            onChanged: (_) => setState(() {}),
-            onSubmitted: (q) => _search(app, q),
-          ),
-          const SizedBox(height: 8),
-          Wrap(
-            spacing: 8,
-            runSpacing: 4,
-            children: [
-              for (final c in suggestions)
-                ActionChip(
-                  key: Key('chem-${c.id}'),
-                  label: Text(c.name),
-                  onPressed: () => _search(app, c.name),
-                ),
-            ],
           ),
           const SizedBox(height: 8),
           SegmentedButton<OfferSort>(

@@ -27,3 +27,18 @@ Place placeByName(String name) => idukkiPlaces.firstWhere(
   (p) => p.name == name,
   orElse: () => idukkiPlaces.first,
 );
+
+/// The known town nearest to a map point (rough flat-earth distance is fine
+/// at this scale).
+Place nearestPlace(double lat, double lon) {
+  var best = idukkiPlaces.first;
+  var bestD = double.infinity;
+  for (final p in idukkiPlaces) {
+    final d = (p.lat - lat) * (p.lat - lat) + (p.lon - lon) * (p.lon - lon);
+    if (d < bestD) {
+      bestD = d;
+      best = p;
+    }
+  }
+  return best;
+}

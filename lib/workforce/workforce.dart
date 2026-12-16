@@ -201,6 +201,8 @@ class SupabaseWorkforceRepository implements WorkforceRepository {
               .from('farms')
               .select('id')
               .eq('owner_id', ownerId)
+              .order('created_at')
+              .limit(1)
               .maybeSingle())?['id']
           as String?;
 

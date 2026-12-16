@@ -11,8 +11,39 @@ enum LotStatus { open, sold, withdrawn }
 
 enum QuoteStatus { pending, accepted, rejected, countered, expired }
 
-/// Cardamom size grades used in the trade.
-const sizeGrades = ['8 mm bold', '7–8 mm', '6–7 mm', 'Below 6 mm'];
+/// Cardamom size grades used in the trade. "Cardamom bulk" is an ungraded
+/// lot straight from the dryer, which is how most planters sell.
+const sizeGrades = [
+  'Cardamom bulk',
+  '8 mm bold',
+  '7.5–8 mm',
+  '7–8 mm',
+  '7–7.5 mm',
+  '6.5–7 mm',
+  '6–7 mm',
+  'Below 6 mm',
+  'Fruits / rejection',
+  'Splits & seeds',
+];
+
+/// Typical liter weight (g/L) for each grade, used as the form default so a
+/// planter who has no measuring jug can still post. Based on common trade
+/// figures (AGEB ≥435, AGB ≥415, AGS ≥385, AGS1 ≥350); the planter can edit it.
+const typicalLiterWeight = {
+  'Cardamom bulk': 410,
+  '8 mm bold': 450,
+  '7.5–8 mm': 440,
+  '7–8 mm': 430,
+  '7–7.5 mm': 420,
+  '6.5–7 mm': 400,
+  '6–7 mm': 390,
+  'Below 6 mm': 360,
+  'Fruits / rejection': 320,
+  'Splits & seeds': 300,
+};
+
+/// Default moisture (%) of properly dried cardamom (AGMARK limit is 10%).
+const typicalMoisturePct = 10.0;
 
 /// Colour values stored in the database; labels come from the string table.
 const lotColours = ['dark_green', 'light_green', 'mixed'];

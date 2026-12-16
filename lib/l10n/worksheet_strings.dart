@@ -106,7 +106,7 @@ const Map<String, Map<AppLang, String>> worksheetStrings = {
     AppLang.en: 'Nothing written yet',
   },
   'work.picking': {
-    AppLang.ml: 'ഏലം പറിക്കൽ',
+    AppLang.ml: 'ഏലക്ക എടുക്കൽ',
     AppLang.ta: 'ஏலக்காய் பறிப்பு',
     AppLang.hi: 'इलायची तुड़ाई',
     AppLang.en: 'Cardamom picking',
@@ -160,7 +160,7 @@ const Map<String, Map<AppLang, String>> worksheetStrings = {
     AppLang.en: 'Labour',
   },
   'sheet.greenKg': {
-    AppLang.ml: 'ആകെ പച്ച ഏലം (കിലോ)',
+    AppLang.ml: 'ആകെ പച്ച ഏലക്ക (കിലോ)',
     AppLang.ta: 'மொத்த பச்சை ஏலம் (கிலோ)',
     AppLang.hi: 'कुल हरी इलायची (किलो)',
     AppLang.en: 'Total green cardamom (kg)',

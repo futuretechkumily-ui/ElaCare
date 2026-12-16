@@ -123,7 +123,7 @@ const Map<String, Map<AppLang, String>> diaryStrings = {
     AppLang.en: 'Other expense',
   },
   'cat.cardamomSale': {
-    AppLang.ml: 'ഏലം വിൽപ്പന',
+    AppLang.ml: 'ഏലക്ക വിൽപ്പന',
     AppLang.ta: 'ஏலம் விற்பனை',
     AppLang.hi: 'इलायची बिक्री',
     AppLang.en: 'Cardamom sale',

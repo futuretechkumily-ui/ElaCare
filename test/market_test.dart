@@ -150,6 +150,11 @@ void main() {
 
     await tester.tap(find.byKey(const Key('new-lot')));
     await tester.pumpAndSettle();
+    String field(String k) =>
+        tester.widget<TextFormField>(find.byKey(Key(k))).controller!.text;
+    expect(field('lw'), '410'); // Cardamom bulk default
+    expect(field('moisture'), '10');
+    expect(field('asking'), isNotEmpty); // latest auction average
     await tester.tap(find.byKey(const Key('post-lot')));
     await tester.pumpAndSettle();
     expect(

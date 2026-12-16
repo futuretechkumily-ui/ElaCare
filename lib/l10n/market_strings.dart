@@ -3,7 +3,7 @@ import 'strings.dart';
 /// Strings for selling cardamom lots and buyer quotes.
 const Map<String, Map<AppLang, String>> marketStrings = {
   'sell.title': {
-    AppLang.ml: 'ഏലം വിൽക്കുക',
+    AppLang.ml: 'ഏലക്ക വിൽക്കുക',
     AppLang.ta: 'ஏலக்காய் விற்க',
     AppLang.hi: 'इलायची बेचें',
     AppLang.en: 'Sell cardamom',
@@ -31,6 +31,18 @@ const Map<String, Map<AppLang, String>> marketStrings = {
     AppLang.ta: 'லாட் பதிவிடப்பட்டது',
     AppLang.hi: 'लॉट पोस्ट हो गया',
     AppLang.en: 'Lot posted',
+  },
+  'sell.typical': {
+    AppLang.ml: 'സാധാരണ അളവ്, മാറ്റാം',
+    AppLang.ta: 'வழக்கமான அளவு, மாற்றலாம்',
+    AppLang.hi: 'सामान्य मान, बदल सकते हैं',
+    AppLang.en: 'Typical value, you can change it',
+  },
+  'sell.auctionAvg': {
+    AppLang.ml: 'ലേല ശരാശരി വില,',
+    AppLang.ta: 'ஏல சராசரி விலை,',
+    AppLang.hi: 'नीलामी औसत दाम,',
+    AppLang.en: 'Auction average price,',
   },
   'lot.quantity': {
     AppLang.ml: 'അളവ് (കിലോ)',

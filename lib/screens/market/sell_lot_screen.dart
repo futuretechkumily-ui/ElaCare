@@ -3,6 +3,8 @@ import 'dart:typed_data';
 import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../advisory/crop_calendar.dart';
+import '../../auction/auction.dart';
 import '../../market/models.dart';
 import '../../state/app_state.dart';
 import '../../util/format.dart';
@@ -19,14 +21,54 @@ class SellLotScreen extends StatefulWidget {
 class _SellLotScreenState extends State<SellLotScreen> {
   final _form = GlobalKey<FormState>();
   final _qty = TextEditingController();
-  final _lw = TextEditingController();
-  final _moisture = TextEditingController();
+  final _lw = TextEditingController(
+    text: '${typicalLiterWeight[sizeGrades.first]}',
+  );
+  final _moisture = TextEditingController(
+    text: typicalMoisturePct.toStringAsFixed(0),
+  );
   final _asking = TextEditingController();
   final _place = TextEditingController();
   final List<Uint8List> _photos = [];
   String _size = sizeGrades.first;
   String _colour = lotColours.first;
   bool _busy = false;
+  bool _lwEdited = false;
+  bool _askingEdited = false;
+  AuctionPrice? _auction;
+  bool _started = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_started) return;
+    _started = true;
+    _loadDefaults(AppScope.of(context));
+  }
+
+  /// Fills the expected price with the latest auction average (normally
+  /// yesterday's) and the place with the planter's farm place.
+  Future<void> _loadDefaults(AppState app) async {
+    try {
+      final prices = await app.auction.recent(Crop.cardamom, days: 7);
+      if (!mounted || prices.isEmpty) return;
+      setState(() {
+        _auction = prices.first;
+        if (!_askingEdited && _asking.text.isEmpty) {
+          _asking.text = prices.first.avgPrice.round().toString();
+        }
+      });
+    } catch (_) {
+      // No price available offline: the planter types it.
+    }
+  }
+
+  void _setSize(String v) {
+    setState(() {
+      _size = v;
+      if (!_lwEdited) _lw.text = '${typicalLiterWeight[v] ?? ''}';
+    });
+  }
 
   @override
   void dispose() {
@@ -181,7 +223,7 @@ class _SellLotScreenState extends State<SellLotScreen> {
                       for (final s in sizeGrades)
                         DropdownMenuItem(value: s, child: Text(s)),
                     ],
-                    onChanged: (v) => setState(() => _size = v!),
+                    onChanged: (v) => _setSize(v!),
                   ),
                 ),
               ],
@@ -194,8 +236,10 @@ class _SellLotScreenState extends State<SellLotScreen> {
                     key: const Key('lw'),
                     controller: _lw,
                     keyboardType: TextInputType.number,
+                    onChanged: (_) => _lwEdited = true,
                     decoration: InputDecoration(
                       labelText: app.t('lot.literWeight'),
+                      helperText: app.t('sell.typical'),
                     ),
                     validator: (v) => _number(v, app, max: 600),
                   ),
@@ -210,6 +254,7 @@ class _SellLotScreenState extends State<SellLotScreen> {
                     ),
                     decoration: InputDecoration(
                       labelText: app.t('lot.moisture'),
+                      helperText: app.t('sell.typical'),
                     ),
                     validator: (v) => _number(v, app, max: 40),
                   ),
@@ -241,7 +286,15 @@ class _SellLotScreenState extends State<SellLotScreen> {
                     key: const Key('asking'),
                     controller: _asking,
                     keyboardType: TextInputType.number,
-                    decoration: InputDecoration(labelText: app.t('lot.asking')),
+                    onChanged: (_) => _askingEdited = true,
+                    decoration: InputDecoration(
+                      labelText: app.t('lot.asking'),
+                      helperText: _auction == null
+                          ? null
+                          : '${app.t('sell.auctionAvg')} '
+                                '${_auction!.day.day}/${_auction!.day.month}',
+                      helperMaxLines: 2,
+                    ),
                     validator: (v) => _number(v, app, max: 100000),
                   ),
                 ),

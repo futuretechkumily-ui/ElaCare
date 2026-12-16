@@ -61,7 +61,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Joseph'), findsOneWidget);
-    expect(find.text('ഏലം ബയ്യർ'), findsOneWidget);
+    expect(find.text('ഏലക്ക ബയ്യർ'), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('logout')));
     await tester.pumpAndSettle();

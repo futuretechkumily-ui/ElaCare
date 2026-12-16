@@ -82,7 +82,7 @@ const instructions = <Phrase>[
     AppLang.bn: '{block}-এ ছায়া গাছের ডাল ছাঁটুন।',
   }),
   Phrase('dryer', {
-    AppLang.ml: 'പറിച്ച ഏലം ഡ്രയറിൽ ഇടുക.',
+    AppLang.ml: 'പറിച്ച ഏലക്ക ഡ്രയറിൽ ഇടുക.',
     AppLang.ta: 'பறித்த ஏலக்காயை உலர்த்தியில் போடவும்.',
     AppLang.hi: 'तोड़ी हुई इलायची ड्रायर में डालें।',
     AppLang.en: 'Load the harvested cardamom into the dryer.',

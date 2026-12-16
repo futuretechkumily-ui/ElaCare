@@ -1,3 +1,4 @@
+import 'package:highrange_agri/screens/inputs/chemical_picker.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:highrange_agri/app.dart';
 import 'package:highrange_agri/inputs/inputs_repository.dart';
@@ -113,6 +114,8 @@ void main() {
     await tester.tap(find.byKey(const Key('feature-inputs')));
     await tester.pumpAndSettle();
 
+    await tester.tap(find.byKey(const Key('chem-pick')));
+    await tester.pumpAndSettle();
     await tester.enterText(find.byKey(const Key('chem-search')), 'oxychlor');
     await tester.pump();
     await tester.tap(find.byKey(const Key('chem-c1')));
@@ -180,4 +183,35 @@ void main() {
       );
     },
   );
+
+  test('every catalog kind has a label in all four languages', () {
+    for (final c in demoChemicals) {
+      expect(chemicalCategories, contains(c.category), reason: c.name);
+    }
+    for (final cat in chemicalCategories) {
+      for (final lang in coreLangs) {
+        expect(tr('chemcat.$cat', lang), isNot('chemcat.$cat'));
+      }
+    }
+    expect(demoChemicals.map((c) => c.id).toSet().length, demoChemicals.length);
+  });
+
+  testWidgets('planter picks a micronutrient from the full list', (
+    tester,
+  ) async {
+    await pumpAs(tester, planter, DemoInputsRepository());
+    await tester.tap(find.byKey(const Key('feature-inputs')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('chem-pick')));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.byKey(const Key('cat-nutrient')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('cat-nutrient')));
+    await tester.pumpAndSettle();
+    expect(find.text('Borax 10.5% B'), findsOneWidget);
+    expect(find.text('Mancozeb 75% WP'), findsNothing);
+    await tester.tap(find.text('Borax 10.5% B'));
+    await tester.pumpAndSettle();
+    expect(find.text('Borax 10.5% B'), findsOneWidget); // shown in the field
+  });
 }
