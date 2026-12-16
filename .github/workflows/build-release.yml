@@ -1,0 +1,79 @@
+# Builds the signed live app: a Play Store bundle (.aab, Google Play
+# Billing) and a direct-install APK (UPI). Run it by hand:
+# GitHub → Actions → "Build release" → Run workflow.
+#
+# Needs repository secrets (Settings → Secrets and variables → Actions):
+#   ANDROID_KEYSTORE_BASE64  the upload .jks file, base64
+#   KEYSTORE_PASSWORD        keystore password
+#   KEY_PASSWORD             key password (same as keystore if not asked)
+# Optional repository variables (same page, "Variables" tab), for push:
+#   FIREBASE_API_KEY, FIREBASE_APP_ID, FIREBASE_SENDER_ID, FIREBASE_PROJECT_ID
+name: Build release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  SUPABASE_URL: https://yzjilzcvaztyzrhnsque.supabase.co
+  # Publishable key: meant to ship inside the app.
+  SUPABASE_PUBLISHABLE_KEY: sb_publishable_z1fSq8kFXWb2S5rcUebApg_xqncugBy
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.50.3"
+          channel: stable
+          cache: true
+
+      - name: Signing key
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          STORE_PW: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_PW: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE" ]; then echo "::error::ANDROID_KEYSTORE_BASE64 secret is missing"; exit 1; fi
+          echo "$KEYSTORE" | base64 -d > android/app/upload.jks
+          printf 'storePassword=%s\nkeyPassword=%s\nkeyAlias=upload\nstoreFile=upload.jks\n' \
+            "$STORE_PW" "${KEY_PW:-$STORE_PW}" > android/key.properties
+
+      - run: flutter pub get
+      - run: flutter test
+
+      - name: Build
+        env:
+          FIREBASE_API_KEY: ${{ vars.FIREBASE_API_KEY }}
+          FIREBASE_APP_ID: ${{ vars.FIREBASE_APP_ID }}
+          FIREBASE_SENDER_ID: ${{ vars.FIREBASE_SENDER_ID }}
+          FIREBASE_PROJECT_ID: ${{ vars.FIREBASE_PROJECT_ID }}
+        run: |
+          DEFINES="--dart-define=SUPABASE_URL=$SUPABASE_URL \
+            --dart-define=SUPABASE_PUBLISHABLE_KEY=$SUPABASE_PUBLISHABLE_KEY \
+            --dart-define=FIREBASE_API_KEY=$FIREBASE_API_KEY \
+            --dart-define=FIREBASE_APP_ID=$FIREBASE_APP_ID \
+            --dart-define=FIREBASE_SENDER_ID=$FIREBASE_SENDER_ID \
+            --dart-define=FIREBASE_PROJECT_ID=$FIREBASE_PROJECT_ID"
+          flutter build appbundle --release $DEFINES --dart-define=PLAY_BILLING=true
+          flutter build apk --release $DEFINES
+          mkdir -p out
+          cp build/app/outputs/bundle/release/app-release.aab out/ElaCare-play.aab
+          cp build/app/outputs/flutter-apk/app-release.apk out/ElaCare-live.apk
+          rm -f android/app/upload.jks android/key.properties
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ElaCare-release
+          path: out/
+          retention-days: 14
