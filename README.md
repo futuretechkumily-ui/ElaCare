@@ -127,10 +127,46 @@ Migration `0019_plans.sql`, code in `lib/billing/` and `lib/screens/plan/`.
   `--dart-define=UPI_ID=name@bank` (and optionally `UPI_NAME`). An empty
   UPI ID makes the plan screen say it is coming soon.
 - Demo: phone 9000000099 is a planter whose trial is already over.
-- On Google Play, digital plans must use Google Play Billing (or user choice
-  billing in India). Switch the payment step to Play Billing before the
-  Play Store release; keep prices in `lib/billing/billing.dart` and
-  `plan_price()` in the migration in step.
+- Direct-install APKs pay by UPI as above. Play Store builds pay by Google
+  Play Billing instead (next section); the UPI form is hidden there.
+
+## Google Play Billing
+
+Play Store builds must sell the plans through Google Play Billing (Play
+payments policy). Build the Play bundle with `--dart-define=PLAY_BILLING=true`;
+without it the app keeps the UPI flow (for direct APK installs).
+
+Code: `lib/billing/play_store.dart` (in_app_purchase plugin), migration
+`0021_play_billing.sql`, Edge Function `verify-play-purchase`.
+
+1. Play Console → the app → **Monetize → Products → Subscriptions** → create
+   three subscriptions, each with one **auto-renewing, yearly** base plan
+   and **no free-trial offer** (the app gives the trial itself):
+
+   | Product ID | Role | Price |
+   | --- | --- | --- |
+   | `elacare_planter_yearly` | Planter | ₹399 |
+   | `elacare_store_yearly` | Agri store owner | ₹1,999 |
+   | `elacare_buyer_yearly` | Cardamom buyer | ₹2,999 |
+
+   Subscriptions can only be created after an app bundle that includes
+   billing has been uploaded (internal testing is enough).
+2. Google Cloud → the project linked to Play Console → enable **Google Play
+   Android Developer API** → create a service account → Keys → JSON.
+   Play Console → **Users and permissions** → invite the service account
+   email → app permissions: *View financial data* and *Manage orders and
+   subscriptions*.
+3. `supabase secrets set PLAY_SERVICE_ACCOUNT="$(cat play-service-account.json)"`
+   then `supabase functions deploy verify-play-purchase`.
+4. Play Console → **Setup → License testing**: add tester Gmail accounts to
+   buy with test cards (no real charge).
+
+How it works: the app opens Google's payment sheet with the user's account
+id attached; the function asks Google for the purchase (`subscriptionsv2`),
+checks product, owner and state, records the token (one account per token)
+and sets `paid_until` to Google's expiry. When a paid year is over the app
+asks the function to re-check, so renewals and cancellations follow Google.
+A user who buys during the free trial starts the paid year at once.
 
 ## Push notifications
 

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../admin/admin.dart';
 import '../billing/billing.dart';
+import '../billing/play_store.dart';
 import '../advisory/farm.dart';
 import '../auction/auction.dart';
 import '../advisory/weather.dart';
@@ -50,6 +51,7 @@ class AppState extends ChangeNotifier {
     GuideRepository? guide,
     PushService? push,
     BillingRepository? billing,
+    this.play,
     DateTime Function()? clock,
   }) : farms = farms ?? DemoFarmRepository(),
        workforce = workforce ?? DemoWorkforceRepository(),
@@ -70,7 +72,9 @@ class AppState extends ChangeNotifier {
        _adminArg = admin,
        advisory = advisory ?? DemoAdvisoryRepository(),
        inputs = inputs ?? DemoInputsRepository(),
-       weather = weather ?? OpenMeteoSource();
+       weather = weather ?? OpenMeteoSource() {
+    _playSub = play?.purchases.listen(_onPlayPurchase);
+  }
 
   final AuthService auth;
   final MarketRepository market;
@@ -91,6 +95,14 @@ class AppState extends ChangeNotifier {
   final GuideRepository guide;
   final PushService push;
   final BillingRepository billing;
+
+  /// Google Play Billing; set only in Play Store builds (PLAY_BILLING).
+  final PlayStore? play;
+  StreamSubscription<PlayPurchase>? _playSub;
+
+  /// Result of the last Play purchase, for the plan screen:
+  /// 'plan.playPending', 'plan.playOk', 'plan.playFailed' or null.
+  String? playNotice;
 
   /// Current time; tests replace it.
   final DateTime Function() clock;
@@ -136,7 +148,12 @@ class AppState extends ChangeNotifier {
     final p = _profile;
     if (p == null) return;
     try {
-      final s = await billing.mine(p);
+      var s = await billing.mine(p);
+      // A Play subscription may have renewed since we last looked.
+      if (play != null && s.accessAt(clock()) == Access.expired) {
+        await billing.refreshPlay();
+        s = await billing.mine(p);
+      }
       if (_profile?.id != p.id) return;
       _subscription = s;
       notifyListeners();
@@ -159,6 +176,8 @@ class AppState extends ChangeNotifier {
     // Register this phone for push once per login.
     if (p != null && changed) {
       unawaited(push.start(p, onMessage: notifyListeners));
+      // Delivers any Play purchase that was paid but not yet confirmed.
+      if (play != null) unawaited(play!.restore().catchError((_) {}));
     }
   }
 
@@ -168,6 +187,48 @@ class AppState extends ChangeNotifier {
     _profile = null;
     _subscription = null;
     notifyListeners();
+  }
+
+  /// Opens Google Play's payment sheet for the user's yearly plan.
+  Future<void> buyOnPlay() async {
+    final p = _profile;
+    final id = p == null ? null : playProductId(p.role);
+    if (play == null || p == null || id == null) return;
+    playNotice = null;
+    notifyListeners();
+    await play!.buy(id, p.id);
+  }
+
+  Future<void> _onPlayPurchase(PlayPurchase u) async {
+    final p = _profile;
+    switch (u.status) {
+      case PlayPurchaseStatus.pending:
+        playNotice = 'plan.playPending';
+      case PlayPurchaseStatus.canceled:
+        playNotice = null;
+      case PlayPurchaseStatus.error:
+        playNotice = 'plan.playFailed';
+        await play!.complete(u);
+      case PlayPurchaseStatus.purchased:
+        // Keep it unconfirmed until someone is signed in; Google sends it
+        // again on the next restore.
+        if (p == null) return;
+        try {
+          await billing.verifyPlay(p, u.productId, u.token);
+          await play!.complete(u);
+          playNotice = 'plan.playOk';
+          await refreshSubscription();
+        } catch (_) {
+          playNotice = 'plan.playFailed';
+        }
+    }
+    notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _playSub?.cancel();
+    super.dispose();
   }
 
   /// Staff saved a guide correction: redraw every screen.

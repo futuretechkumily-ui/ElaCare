@@ -6,6 +6,7 @@ import 'contact/contact.dart';
 import 'doctor/guide_overrides.dart';
 import 'admin/admin.dart';
 import 'billing/billing.dart';
+import 'billing/play_store.dart';
 import 'advisory/farm.dart';
 import 'auction/auction.dart';
 import 'diary/diary.dart';
@@ -129,6 +130,7 @@ Future<void> main() async {
         guide: guide,
         push: push,
         billing: billing,
+        play: playBilling ? GooglePlayStore() : null,
         weather: CachedWeatherSource(OpenMeteoSource(), store, offline),
         isDemo: isDemo,
       ),

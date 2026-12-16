@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../billing/billing.dart';
+import '../../billing/play_store.dart';
 import '../../state/app_state.dart';
 import '../../state/user_role.dart';
 import '../../util/format.dart';
@@ -291,6 +292,9 @@ class _PayCardState extends State<PayCard> {
                   ),
                 ],
               ),
+            ] else if (app.play != null) ...[
+              const Divider(height: 24),
+              const PlayPayButton(),
             ] else ...[
               const Divider(height: 24),
               Text(app.t('plan.step1')),
@@ -435,6 +439,97 @@ class _PaymentsScreenState extends State<PaymentsScreen> {
           );
         },
       ),
+    );
+  }
+}
+
+/// Play Store builds: one button that opens Google Play's payment sheet.
+/// The price comes from Google, so tax and currency are right.
+class PlayPayButton extends StatefulWidget {
+  const PlayPayButton({super.key});
+
+  @override
+  State<PlayPayButton> createState() => _PlayPayButtonState();
+}
+
+class _PlayPayButtonState extends State<PlayPayButton> {
+  Future<PlayProduct?>? _product;
+  bool _busy = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final app = AppScope.of(context);
+    final id = playProductId(app.profile!.role);
+    _product ??= id == null
+        ? Future.value(null)
+        : app.play!.product(id).catchError((_) => null);
+  }
+
+  Future<void> _buy(AppState app) async {
+    final messenger = ScaffoldMessenger.of(context);
+    setState(() => _busy = true);
+    try {
+      await app.buyOnPlay();
+    } catch (_) {
+      messenger.showSnackBar(SnackBar(content: Text(app.t('plan.playFailed'))));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final app = AppScope.of(context);
+    final color = app.profile!.role.color;
+    final notice = app.playNotice;
+    return FutureBuilder<PlayProduct?>(
+      future: _product,
+      builder: (context, snap) {
+        if (snap.connectionState != ConnectionState.done) {
+          return const Center(child: CircularProgressIndicator());
+        }
+        final product = snap.data;
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (product == null)
+              Text(
+                app.t('plan.playMissing'),
+                key: const Key('play-missing'),
+                style: const TextStyle(color: Color(0xFF8A5A00)),
+              )
+            else
+              FilledButton.icon(
+                key: const Key('pay-play'),
+                style: FilledButton.styleFrom(backgroundColor: color),
+                onPressed: _busy ? null : () => _buy(app),
+                icon: const Icon(Icons.shop),
+                label: Text(
+                  _fill(app.t('plan.payPlay'), {'price': product.price}),
+                ),
+              ),
+            const SizedBox(height: 8),
+            Text(
+              app.t('plan.playNote'),
+              style: const TextStyle(fontSize: 12.5),
+            ),
+            if (notice != null) ...[
+              const SizedBox(height: 8),
+              Text(
+                app.t(notice),
+                key: const Key('play-notice'),
+                style: TextStyle(
+                  fontWeight: FontWeight.w600,
+                  color: notice == 'plan.playFailed'
+                      ? const Color(0xFFB3261E)
+                      : color,
+                ),
+              ),
+            ],
+          ],
+        );
+      },
     );
   }
 }

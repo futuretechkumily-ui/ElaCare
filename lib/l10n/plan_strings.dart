@@ -204,4 +204,43 @@ const planStrings = <String, Map<AppLang, String>>{
     AppLang.hi: 'रेफ़. {ref} का पैसा बैंक में नहीं मिला। सही नंबर फिर डालें।',
     AppLang.en: 'Payment with ref. {ref} was not found in the bank. Please enter the right number.',
   },
+  'plan.payPlay': {
+    AppLang.ml: 'Google Play വഴി {price}/വർഷം അടയ്ക്കുക',
+    AppLang.ta: 'Google Play மூலம் {price}/ஆண்டு செலுத்து',
+    AppLang.hi: 'Google Play से {price}/साल भरें',
+    AppLang.en: 'Subscribe on Google Play, {price}/year',
+  },
+  'plan.playNote': {
+    AppLang.ml: 'എല്ലാ വർഷവും തനിയെ പുതുക്കും. Play Store → Payments & subscriptions-ൽ എപ്പോൾ വേണമെങ്കിലും നിർത്താം.',
+    AppLang.ta: 'ஒவ்வொரு ஆண்டும் தானாகப் புதுப்பிக்கப்படும். Play Store → Payments & subscriptions-இல் எப்போது வேண்டுமானாலும் நிறுத்தலாம்.',
+    AppLang.hi: 'हर साल अपने-आप नवीनीकृत होगा। Play Store → Payments & subscriptions में कभी भी बंद करें।',
+    AppLang.en: 'Renews every year. Cancel any time in Play Store → Payments & subscriptions.',
+  },
+  'plan.playPending': {
+    AppLang.ml:
+        'പേയ്‌മെൻ്റ് Google ഉറപ്പാക്കുന്നു. കഴിഞ്ഞാൽ പ്ലാൻ തനിയെ തുടങ്ങും.',
+    AppLang.ta:
+        'Google பணத்தை உறுதி செய்கிறது. முடிந்ததும் திட்டம் தானாகத் தொடங்கும்.',
+    AppLang.hi:
+        'Google भुगतान की पुष्टि कर रहा है। होते ही प्लान अपने-आप शुरू होगा।',
+    AppLang.en: 'Google is confirming the payment. The plan starts by itself when done.',
+  },
+  'plan.playOk': {
+    AppLang.ml: 'നന്ദി! വാർഷിക പ്ലാൻ ആരംഭിച്ചു.',
+    AppLang.ta: 'நன்றி! ஆண்டுத் திட்டம் தொடங்கியது.',
+    AppLang.hi: 'धन्यवाद! सालाना प्लान शुरू हो गया।',
+    AppLang.en: 'Thank you! Your yearly plan has started.',
+  },
+  'plan.playFailed': {
+    AppLang.ml: 'പേയ്‌മെൻ്റ് ഉറപ്പാക്കാനായില്ല. പണം പോയെങ്കിൽ ആപ്പ് വീണ്ടും തുറക്കുക, അല്ലെങ്കിൽ സഹായ ഇമെയിലിൽ അറിയിക്കുക.',
+    AppLang.ta: 'பணத்தை உறுதி செய்ய முடியவில்லை. பணம் போயிருந்தால் ஆப்பை மீண்டும் திறக்கவும் அல்லது உதவி மின்னஞ்சலில் தெரிவிக்கவும்.',
+    AppLang.hi: 'भुगतान की पुष्टि नहीं हुई। पैसा कटा हो तो ऐप फिर खोलें या सहायता ईमेल पर बताएँ।',
+    AppLang.en: 'Could not confirm the payment. If money was taken, reopen the app or write to the support email.',
+  },
+  'plan.playMissing': {
+    AppLang.ml: 'Google Play പ്ലാൻ ഇപ്പോൾ ലഭ്യമല്ല. കുറച്ച് കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക.',
+    AppLang.ta: 'Google Play திட்டம் இப்போது கிடைக்கவில்லை. சிறிது நேரம் கழித்து முயற்சிக்கவும்.',
+    AppLang.hi: 'Google Play प्लान अभी उपलब्ध नहीं। थोड़ी देर बाद कोशिश करें।',
+    AppLang.en: 'The Google Play plan is not available right now. Please try again later.',
+  },
 };

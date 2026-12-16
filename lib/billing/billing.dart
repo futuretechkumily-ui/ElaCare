@@ -132,12 +132,23 @@ abstract class BillingRepository {
 
   /// Admin: approve (adds one year) or reject a payment.
   Future<void> decide(String paymentId, {required bool approve});
+
+  /// Google Play subscription bought: the server checks [token] with
+  /// Google and sets the paid-until date. Throws [PaymentException].
+  Future<void> verifyPlay(Profile me, String productId, String token);
+
+  /// Re-checks the user's Play subscription with Google (renewals,
+  /// cancellations). Does nothing for users who never bought on Play.
+  Future<void> refreshPlay();
 }
 
 /// Demo: everything in memory. [clock] lets tests move time.
 class DemoBillingRepository implements BillingRepository {
   DemoBillingRepository({DateTime Function()? clock})
     : clock = clock ?? DateTime.now;
+
+  /// Play tokens already used, by user id.
+  final Map<String, String> playTokens = {};
 
   final DateTime Function() clock;
   final Map<String, ({DateTime trialEnds, DateTime? paidUntil})> _subs = {};
@@ -220,6 +231,29 @@ class DemoBillingRepository implements BillingRepository {
       paidUntil: DateTime(from.year + 1, from.month, from.day, from.hour),
     );
   }
+
+  @override
+  Future<void> verifyPlay(Profile me, String productId, String token) async {
+    if (token.isEmpty) throw const PaymentException('other');
+    _playPaid(me, token);
+  }
+
+  @override
+  Future<void> refreshPlay() async {}
+}
+
+extension on DemoBillingRepository {
+  void _playPaid(Profile me, String token) {
+    final owner = playTokens[token];
+    if (owner != null && owner != me.id) throw const PaymentException('other');
+    playTokens[token] = me.id;
+    final now = clock();
+    final s = _subs[me.id] ?? (trialEnds: now, paidUntil: null);
+    _subs[me.id] = (
+      trialEnds: s.trialEnds,
+      paidUntil: DateTime(now.year + 1, now.month, now.day, now.hour),
+    );
+  }
 }
 
 class SupabaseBillingRepository implements BillingRepository {
@@ -273,4 +307,28 @@ class SupabaseBillingRepository implements BillingRepository {
     'admin_decide_payment',
     params: {'p_id': paymentId, 'p_approve': approve},
   );
+
+  @override
+  Future<void> verifyPlay(Profile me, String productId, String token) async {
+    try {
+      final r = await _db.functions.invoke(
+        'verify-play-purchase',
+        body: {'productId': productId, 'token': token},
+      );
+      final j = r.data;
+      if (j is! Map || j['ok'] != true) throw const PaymentException('other');
+    } on FunctionException {
+      throw const PaymentException('other');
+    }
+  }
+
+  @override
+  Future<void> refreshPlay() async {
+    try {
+      await _db.functions.invoke(
+        'verify-play-purchase',
+        body: {'refresh': true},
+      );
+    } catch (_) {}
+  }
 }
