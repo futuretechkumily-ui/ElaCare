@@ -5,6 +5,7 @@ import 'app.dart';
 import 'contact/contact.dart';
 import 'doctor/guide_overrides.dart';
 import 'admin/admin.dart';
+import 'billing/billing.dart';
 import 'advisory/farm.dart';
 import 'auction/auction.dart';
 import 'diary/diary.dart';
@@ -48,6 +49,7 @@ Future<void> main() async {
   ContactRepository? contacts;
   GuideRepository? guide;
   PushService? push;
+  BillingRepository? billing;
   final store = PrefsStore();
   final offline = OfflineStatus();
   final isDemo = _supabaseUrl.isEmpty || _supabaseKey.isEmpty;
@@ -90,6 +92,7 @@ Future<void> main() async {
     worksheet = SupabaseWorksheetRepository(Supabase.instance.client);
     admin = SupabaseAdminRepository(Supabase.instance.client);
     contacts = SupabaseContactRepository(Supabase.instance.client);
+    billing = SupabaseBillingRepository(Supabase.instance.client);
     guide = CachedGuideRepository(
       SupabaseGuideRepository(Supabase.instance.client),
       store,
@@ -125,6 +128,7 @@ Future<void> main() async {
         contacts: contacts,
         guide: guide,
         push: push,
+        billing: billing,
         weather: CachedWeatherSource(OpenMeteoSource(), store, offline),
         isDemo: isDemo,
       ),

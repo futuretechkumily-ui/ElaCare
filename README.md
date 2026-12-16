@@ -49,6 +49,7 @@ In demo mode the market starts with two sample lots, and each new lot gets three
 - [x] **Guide editing without a new APK** (migration 0017): advisors (pill-bottle icon on the advisor home) and admins ("Edit medicines & doses" tile) can correct any disease's signs, what-to-do text, medicines, peak months and "checked by advisor" tick, and any Code product's per-litre dose, waiting days before picking and approval. Saved in `guide_overrides` (staff write, everyone reads, every change kept in `guide_override_history`); phones load it at start-up and keep a copy for offline use. Text written in one language shows in the others until translated (English is used if given). Planters see "Checked by an advisor: date".
 - [x] App icon: green cardamom pod drawn in code (`ElaLogo`). Android adaptive + round + legacy icons, iOS, web, and the 512×512 Play Store icon in `store/play-icon-512.png`. To change it: edit `paintPod` in `lib/screens/common/brand.dart`, then `flutter test tool/icon/render_icon_test.dart && python3 tool/icon/make_icons.py`.
 - [x] Draft privacy policy (`docs/privacy.html`) and terms with the pesticide-advice disclaimer (`docs/terms.html`), linked from the account screen. Fill the address and court-city placeholders, have them reviewed, then turn on GitHub Pages (Settings → Pages → branch `main`, folder `/docs`) so the links work.
+- [x] Free trial and yearly plans with UPI payment and admin payment check (migration 0019; see "Free trial and yearly plans" below)
 - [x] "Powered by FPGCI Pvt Ltd" and support email fpgcipvtltd@gmail.com on the login and home screens
 - [x] Auction prices: cardamom and pepper daily average, highest price, lots sold, day-on-day change and 30-day trend, on the planter home and buyer home. Demo shows clearly labelled sample prices; with Supabase it reads `auction_prices`, filled automatically every evening by the `import-auction` function (see below)
 
@@ -100,6 +101,36 @@ The parser is tested against the page's column layout
 (`node --experimental-strip-types supabase/functions/import-auction/parse_test.ts`).
 If the Spices Board changes the page, the function reports "no rows found" instead of
 saving wrong numbers.
+
+## Free trial and yearly plans
+
+Migration `0019_plans.sql`, code in `lib/billing/` and `lib/screens/plan/`.
+
+| Role | Free trial | Yearly price |
+| --- | --- | --- |
+| Planter | 60 days | ₹399 |
+| Agri store owner | 30 days | ₹1,999 |
+| Cardamom buyer | 30 days | ₹2,999 |
+| Employee, advisor, admin | always free | — |
+
+- The trial starts at the user's first login and is kept on the server by
+  account, so reinstalling the app does not restart it.
+- A thin strip on the home screen shows the days left. When the trial ends
+  the home screen becomes the plan screen; auction prices stay free.
+- Payment is by UPI. The user pays the company UPI ID, then types the
+  12-digit UPI reference number (UTR). The user keeps full use while the
+  admin checks it. Admin home → **Payment check**: match the reference in
+  the bank statement, then Approve (adds one year after the trial or the
+  current paid year) or Reject (the user is told to send the right number).
+- Set the UPI ID at build time: `--dart-define=UPI_ID=name@bank`
+  (and optionally `--dart-define=UPI_NAME="FPGCI Pvt Ltd"`). In GitHub
+  Actions, add a repository variable `UPI_ID`. Without it the plan screen
+  says the UPI ID is coming soon.
+- Demo: phone 9000000099 is a planter whose trial is already over.
+- On Google Play, digital plans must use Google Play Billing (or user choice
+  billing in India). Switch the payment step to Play Billing before the
+  Play Store release; keep prices in `lib/billing/billing.dart` and
+  `plan_price()` in the migration in step.
 
 ## Push notifications
 

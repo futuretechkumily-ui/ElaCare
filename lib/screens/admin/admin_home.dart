@@ -13,6 +13,7 @@ import '../common/brand.dart';
 import '../notify/notifications_screen.dart';
 import '../account/account_screen.dart';
 import '../guide/guide_editor_screen.dart';
+import '../plan/plan_screen.dart';
 
 final _admin = UserRole.admin.color;
 
@@ -235,6 +236,13 @@ class _AdminHomeState extends State<AdminHome> {
                 app.t('admin.announce'),
                 app.t('admin.announceSub'),
                 const AnnounceScreen(),
+              ),
+              tile(
+                'payments',
+                Icons.currency_rupee,
+                app.t('admin.payments'),
+                app.t('admin.paymentsSub'),
+                const PaymentsScreen(),
               ),
               const SizedBox(height: 8),
               Card(

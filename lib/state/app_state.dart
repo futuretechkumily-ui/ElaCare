@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import '../admin/admin.dart';
+import '../billing/billing.dart';
 import '../advisory/farm.dart';
 import '../auction/auction.dart';
 import '../advisory/weather.dart';
@@ -48,6 +49,8 @@ class AppState extends ChangeNotifier {
     ContactRepository? contacts,
     GuideRepository? guide,
     PushService? push,
+    BillingRepository? billing,
+    DateTime Function()? clock,
   }) : farms = farms ?? DemoFarmRepository(),
        workforce = workforce ?? DemoWorkforceRepository(),
        speaker = speaker ?? TtsSpeaker(),
@@ -61,6 +64,8 @@ class AppState extends ChangeNotifier {
        contacts = contacts ?? DemoContactRepository(),
        guide = guide ?? DemoGuideRepository(),
        push = push ?? NoPushService(),
+       billing = billing ?? DemoBillingRepository(),
+       clock = clock ?? DateTime.now,
        _groupsArg = groups,
        _adminArg = admin,
        advisory = advisory ?? DemoAdvisoryRepository(),
@@ -85,6 +90,10 @@ class AppState extends ChangeNotifier {
   final ContactRepository contacts;
   final GuideRepository guide;
   final PushService push;
+  final BillingRepository billing;
+
+  /// Current time; tests replace it.
+  final DateTime Function() clock;
   final GroupOrderRepository? _groupsArg;
   final AdminRepository? _adminArg;
 
@@ -114,6 +123,26 @@ class AppState extends ChangeNotifier {
   Profile? _profile;
   Profile? get profile => _profile;
 
+  Subscription? _subscription;
+
+  /// The signed-in user's plan; null until loaded (or when offline).
+  Subscription? get subscription => _subscription;
+
+  /// What the user may open now. Unknown (not loaded yet, offline) counts
+  /// as allowed, so a farmer in a field without signal is never locked out.
+  Access get access => _subscription?.accessAt(clock()) ?? Access.free;
+
+  Future<void> refreshSubscription() async {
+    final p = _profile;
+    if (p == null) return;
+    try {
+      final s = await billing.mine(p);
+      if (_profile?.id != p.id) return;
+      _subscription = s;
+      notifyListeners();
+    } catch (_) {}
+  }
+
   String t(String key) => tr(key, lang);
 
   void setLanguage(AppLang l) {
@@ -124,7 +153,9 @@ class AppState extends ChangeNotifier {
   void setProfile(Profile? p) {
     final changed = p?.id != _profile?.id;
     _profile = p;
+    if (changed) _subscription = null;
     notifyListeners();
+    if (p != null && changed) unawaited(refreshSubscription());
     // Register this phone for push once per login.
     if (p != null && changed) {
       unawaited(push.start(p, onMessage: notifyListeners));
@@ -135,6 +166,7 @@ class AppState extends ChangeNotifier {
     await push.stop();
     await auth.signOut();
     _profile = null;
+    _subscription = null;
     notifyListeners();
   }
 
@@ -146,6 +178,7 @@ class AppState extends ChangeNotifier {
     await auth.deleteAccount();
     await push.stop();
     _profile = null;
+    _subscription = null;
     notifyListeners();
   }
 }

@@ -32,7 +32,8 @@ jobs:
 
       # Demo mode: no Supabase keys, sample data, OTP 123456.
       # Signed with the debug key, which is fine for testing on your own phone.
-      - run: flutter build apk --release
+      # UPI ID for plan payments: repository variable UPI_ID (optional).
+      - run: flutter build apk --release --dart-define=UPI_ID=${{ vars.UPI_ID }}
 
       - name: Rename
         run: cp build/app/outputs/flutter-apk/app-release.apk ElaCare-demo.apk

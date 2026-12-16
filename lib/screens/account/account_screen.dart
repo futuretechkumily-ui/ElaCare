@@ -5,6 +5,7 @@ import '../../state/app_state.dart';
 import '../../state/user_role.dart';
 import '../common/brand.dart';
 import '../common/call_buttons.dart';
+import '../plan/plan_screen.dart';
 
 /// App-bar button that opens the account screen.
 class AccountButton extends StatelessWidget {
@@ -79,6 +80,21 @@ class AccountScreen extends StatelessWidget {
             title: Text(p.phone),
             subtitle: Text(app.t('account.phone')),
           ),
+          if (app.subscription case final s?)
+            ListTile(
+              key: const Key('account-plan'),
+              leading: const Icon(Icons.workspace_premium_outlined),
+              title: Text(app.t('plan.title')),
+              subtitle: Text(planLine(app, s)),
+              trailing: s.price == null
+                  ? null
+                  : const Icon(Icons.chevron_right),
+              onTap: s.price == null
+                  ? null
+                  : () => Navigator.of(context).push(
+                      MaterialPageRoute(builder: (_) => const PlanScreen()),
+                    ),
+            ),
           const Divider(),
           ListTile(
             leading: const Icon(Icons.mail_outline),

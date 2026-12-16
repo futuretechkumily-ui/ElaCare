@@ -16,6 +16,8 @@ import '../workforce/worker_home.dart';
 import '../notify/notifications_screen.dart';
 import '../../offline/offline.dart';
 import '../account/account_screen.dart';
+import '../plan/plan_screen.dart';
+import '../../billing/billing.dart';
 
 /// One feature tile on a role's home screen.
 class HomeFeature {
@@ -73,6 +75,11 @@ class RoleHome extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
+    if (app.access == Access.expired) return const PlanLockedHome();
+    return TrialFrame(child: _home(context, app));
+  }
+
+  Widget _home(BuildContext context, AppState app) {
     final p = app.profile!;
     if (p.role == UserRole.planter) return const PlanterHome();
     if (p.role == UserRole.storeOwner) return const StorePortalScreen();
