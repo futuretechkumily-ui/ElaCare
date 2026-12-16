@@ -6,8 +6,6 @@
 #   ANDROID_KEYSTORE_BASE64  the upload .jks file, base64
 #   KEYSTORE_PASSWORD        keystore password
 #   KEY_PASSWORD             key password (same as keystore if not asked)
-# Optional repository variables (same page, "Variables" tab), for push:
-#   FIREBASE_API_KEY, FIREBASE_APP_ID, FIREBASE_SENDER_ID, FIREBASE_PROJECT_ID
 name: Build release
 
 on:
@@ -20,6 +18,12 @@ env:
   SUPABASE_URL: https://yzjilzcvaztyzrhnsque.supabase.co
   # Publishable key: meant to ship inside the app.
   SUPABASE_PUBLISHABLE_KEY: sb_publishable_z1fSq8kFXWb2S5rcUebApg_xqncugBy
+  # Firebase Android app "Ela-Care" (project ela-care). These ship inside
+  # the app anyway; the private service account stays in Supabase secrets.
+  FIREBASE_API_KEY: AIzaSyB1ttTlBompt4zVzIv1wWKdF9CZnetnBhs
+  FIREBASE_APP_ID: "1:866276350578:android:cf5b15cf39f845bd6680eb"
+  FIREBASE_SENDER_ID: "866276350578"
+  FIREBASE_PROJECT_ID: ela-care
 
 jobs:
   release:
@@ -53,11 +57,6 @@ jobs:
       - run: flutter test
 
       - name: Build
-        env:
-          FIREBASE_API_KEY: ${{ vars.FIREBASE_API_KEY }}
-          FIREBASE_APP_ID: ${{ vars.FIREBASE_APP_ID }}
-          FIREBASE_SENDER_ID: ${{ vars.FIREBASE_SENDER_ID }}
-          FIREBASE_PROJECT_ID: ${{ vars.FIREBASE_PROJECT_ID }}
         run: |
           DEFINES="--dart-define=SUPABASE_URL=$SUPABASE_URL \
             --dart-define=SUPABASE_PUBLISHABLE_KEY=$SUPABASE_PUBLISHABLE_KEY \
