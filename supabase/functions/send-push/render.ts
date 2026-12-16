@@ -3,8 +3,13 @@
 // strings by test/push_test.dart.
 import templates from "./templates.json" with { type: "json" };
 
-type Lang = "ml" | "ta" | "hi" | "en";
-const T = templates as Record<string, Record<Lang, string>>;
+type Lang = "ml" | "ta" | "hi" | "en" | "or" | "bn";
+const LANGS: string[] = ["ml", "ta", "hi", "en", "or", "bn"];
+const T = templates as unknown as Record<string, Record<Lang, string>>;
+// Labour work type names: code -> language -> name.
+const WORK = (templates as unknown as Record<string, unknown>)["work"] as
+  | Record<string, Record<Lang, string>>
+  | undefined;
 
 export function formatInr(amount: number): string {
   const negative = amount < 0;
@@ -29,7 +34,7 @@ export function render(
   data: Record<string, unknown>,
   lang: string,
 ): { title: string; body: string } | null {
-  const l = (["ml", "ta", "hi", "en"].includes(lang) ? lang : "ml") as Lang;
+  const l = (LANGS.includes(lang) ? lang : "ml") as Lang;
   const template = T[kind]?.[l];
   if (!template) return null;
   const texts = data["texts"] as Record<string, string> | undefined;
@@ -37,6 +42,8 @@ export function render(
   for (const [k, v] of Object.entries(data)) {
     values[k] = (k === "price" || k === "amount") && typeof v === "number"
       ? formatInr(v)
+      : k === "work" && typeof v === "string" && WORK?.[v]
+      ? WORK[v][l]
       : String(v ?? "");
   }
   values["message"] = texts ? (texts[l] ?? texts["en"] ?? "") : "";

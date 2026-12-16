@@ -168,6 +168,31 @@ and sets `paid_until` to Google's expiry. When a paid year is over the app
 asks the function to re-check, so renewals and cancellations follow Google.
 A user who buys during the free trial starts the paid year at once.
 
+## Labour marketplace
+
+Planters post jobs (kind of work, workers, dates, daily wage, food / stay /
+transport, place). Worker group leaders (Employee login → "Worker group:
+find work") add their group: home state, size, skills, expected wage, free
+dates, how far they travel, and a team list (adults only, Aadhaar last 4
+digits at most). The app lists matching groups for a job and matching jobs
+for a group; either side sends an offer, the other accepts, declines or
+counters once. An accepted offer is a booking: only then do both sides see
+each other's phone number. The booking has a work slip, daily attendance
+(planter), "wage paid" (planter) and "wage received" (leader), ratings and
+a complaint button. ElaCare never handles the wage money.
+
+- Migration `0023_labour.sql` (also adds Odia and Bengali to `app_lang`).
+- Minimum wages per kind of work are in the admin's **Labour portal** tile.
+  They start at the Kerala agriculture minimum (₹490 hard / ₹410 light work);
+  confirm the plantation-sector rate with the district labour office.
+- Jobs below the minimum wage are refused. A planter may have 1 open job on
+  the trial and 3 with a paid plan. Workers never pay.
+- Admin verifies groups (call the leader, check the team list) and reads
+  complaints in the same tile.
+- Odia and Bengali: the labour screens, login and worker phrase book are
+  translated; other screens fall back to Hindi. Have a native speaker
+  check these texts before the pilot.
+
 ## Login SMS (MSG91)
 
 Login codes go out through MSG91 using Supabase's *Send SMS hook* (`supabase/functions/sms-hook`).

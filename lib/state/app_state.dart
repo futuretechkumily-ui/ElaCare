@@ -25,6 +25,7 @@ import '../worksheet/worksheet.dart';
 import '../contact/contact.dart';
 import '../doctor/guide_overrides.dart';
 import '../notify/push.dart';
+import '../labour/labour.dart';
 
 /// App-wide state: chosen language and the signed-in profile.
 class AppState extends ChangeNotifier {
@@ -51,6 +52,7 @@ class AppState extends ChangeNotifier {
     GuideRepository? guide,
     PushService? push,
     BillingRepository? billing,
+    LabourRepository? labour,
     this.play,
     DateTime Function()? clock,
   }) : farms = farms ?? DemoFarmRepository(),
@@ -69,6 +71,7 @@ class AppState extends ChangeNotifier {
        billing = billing ?? DemoBillingRepository(),
        clock = clock ?? DateTime.now,
        _groupsArg = groups,
+       _labourArg = labour,
        _adminArg = admin,
        advisory = advisory ?? DemoAdvisoryRepository(),
        inputs = inputs ?? DemoInputsRepository(),
@@ -107,6 +110,11 @@ class AppState extends ChangeNotifier {
   /// Current time; tests replace it.
   final DateTime Function() clock;
   final GroupOrderRepository? _groupsArg;
+  final LabourRepository? _labourArg;
+
+  /// Labour marketplace (jobs, worker groups, bookings).
+  late final LabourRepository labour =
+      _labourArg ?? DemoLabourRepository(clock: clock);
   final AdminRepository? _adminArg;
 
   /// Admin control panel. The demo one shares the demo login's staff list

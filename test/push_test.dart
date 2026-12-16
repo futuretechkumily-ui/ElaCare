@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:highrange_agri/l10n/strings.dart';
+import 'package:highrange_agri/labour/labour.dart';
 import 'package:highrange_agri/market/market_repository.dart';
 import 'package:highrange_agri/notify/push.dart';
 import 'package:highrange_agri/services/auth_service.dart';
@@ -24,6 +25,11 @@ const _kinds = [
   'group_ready',
   'group_placed',
   'announcement',
+  'labour_offer',
+  'labour_counter',
+  'labour_accepted',
+  'labour_declined',
+  'labour_paid',
 ];
 
 /// The texts the send-push Edge Function uses, taken from the app.
@@ -31,6 +37,10 @@ Map<String, Object> _templates() => {
   'app': {for (final l in AppLang.values) l.code: tr('app.name', l)},
   for (final k in _kinds)
     k: {for (final l in AppLang.values) l.code: tr('n.$k', l)},
+  'work': {
+    for (final w in defaultWorkTypes)
+      w.code: {for (final l in AppLang.values) l.code: w.name(l)},
+  },
 };
 
 void main() {

@@ -73,7 +73,7 @@ void main() {
 
   test('ppc rules have all four languages', () {
     for (final r in [...ppcRules, ...expertRules]) {
-      expect(r.keys.toSet(), AppLang.values.toSet());
+      expect(r.keys.toSet().containsAll(coreLangs), isTrue);
     }
   });
 

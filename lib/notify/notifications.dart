@@ -1,6 +1,7 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../l10n/strings.dart';
+import '../labour/labour.dart' show workTypeName;
 import '../services/auth_service.dart';
 import '../state/user_role.dart';
 import '../util/format.dart';
@@ -43,6 +44,10 @@ class AppNotification {
       for (final e in data.entries)
         e.key: switch (e.key) {
           'price' || 'amount' when e.value is num => formatInr(e.value as num),
+          'work' when e.value is String => workTypeName(
+            e.value as String,
+            lang,
+          ),
           _ => '${e.value ?? ''}',
         },
       'message': message,

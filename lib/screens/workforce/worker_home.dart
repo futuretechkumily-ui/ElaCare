@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../state/app_state.dart';
 import '../../workforce/phrasebook.dart';
 import '../../workforce/workforce.dart';
+import '../labour/leader_screen.dart';
 import '../market/lot_widgets.dart';
 import '../notify/notifications_screen.dart';
 import '../../offline/offline.dart';
@@ -108,6 +109,8 @@ class _WorkerHomeState extends State<WorkerHome> {
           ? ListView(
               padding: const EdgeInsets.all(24),
               children: [
+                const LabourGroupCard(),
+                const SizedBox(height: 20),
                 Text(
                   app.t('wf.join'),
                   style: const TextStyle(
@@ -278,9 +281,38 @@ class _WorkerHomeState extends State<WorkerHome> {
                         title: Text(m.textIn(app.lang)),
                       ),
                   ],
+                  const SizedBox(height: 20),
+                  const LabourGroupCard(),
                 ],
               ),
             ),
+    );
+  }
+}
+
+/// Entry to the labour marketplace for a group leader.
+class LabourGroupCard extends StatelessWidget {
+  const LabourGroupCard({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final app = AppScope.of(context);
+    return Card(
+      key: const Key('labour-card'),
+      color: const Color(0xFFF1E9F5),
+      child: ListTile(
+        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+        leading: const Icon(Icons.groups_2_outlined, color: _purple, size: 34),
+        title: Text(
+          app.t('lab.workerTile'),
+          style: const TextStyle(fontWeight: FontWeight.w700),
+        ),
+        subtitle: Text(app.t('lab.workerTileSub')),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () =>
+            Navigator.of(context)
+                .push(MaterialPageRoute(builder: (_) => const LeaderScreen())),
+      ),
     );
   }
 }

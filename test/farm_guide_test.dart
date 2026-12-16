@@ -30,11 +30,11 @@ void main() {
 
   test('every problem and string has all four languages', () {
     for (final p in guideProblems) {
-      for (final l in AppLang.values) {
+      for (final l in coreLangs) {
         expect(p.name[l], isNotNull, reason: '${p.id} ${l.name}');
       }
       if (p.group != null) {
-        for (final l in AppLang.values) {
+        for (final l in coreLangs) {
           expect(tr(p.group!, l), isNot(p.group));
         }
       }

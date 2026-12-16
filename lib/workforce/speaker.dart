@@ -15,6 +15,8 @@ class TtsSpeaker implements Speaker {
     AppLang.ta => 'ta-IN',
     AppLang.hi => 'hi-IN',
     AppLang.en => 'en-IN',
+    AppLang.or => 'or-IN',
+    AppLang.bn => 'bn-IN',
   };
 
   @override

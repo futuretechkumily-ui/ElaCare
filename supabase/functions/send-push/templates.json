@@ -3,90 +3,226 @@
     "ml": "ഏല-കെയർ",
     "ta": "ஏல-கேர்",
     "hi": "एला-केयर",
-    "en": "Ela-Care"
+    "en": "Ela-Care",
+    "or": "ଏଲା-କେୟାର",
+    "bn": "এলা-কেয়ার"
   },
   "quote_new": {
     "ml": "{lot} ലോട്ടിന് പുതിയ വില: {buyer} കിലോയ്ക്ക് {price}",
     "ta": "{lot} லாட்டுக்கு புதிய விலை: {buyer} கிலோவுக்கு {price}",
     "hi": "लॉट {lot} पर नया भाव: {buyer} ने {price}/किलो दिया",
-    "en": "New quote on {lot}: {buyer} offers {price}/kg"
+    "en": "New quote on {lot}: {buyer} offers {price}/kg",
+    "or": "लॉट {lot} पर नया भाव: {buyer} ने {price}/किलो दिया",
+    "bn": "लॉट {lot} पर नया भाव: {buyer} ने {price}/किलो दिया"
   },
   "quote_accepted": {
     "ml": "{planter} നിങ്ങളുടെ {price} വില സ്വീകരിച്ചു ({lot})",
     "ta": "{planter} உங்கள் {price} விலையை ஏற்றார் ({lot})",
     "hi": "{planter} ने आपका {price} भाव मान लिया ({lot})",
-    "en": "{planter} accepted your {price}/kg quote ({lot})"
+    "en": "{planter} accepted your {price}/kg quote ({lot})",
+    "or": "{planter} ने आपका {price} भाव मान लिया ({lot})",
+    "bn": "{planter} ने आपका {price} भाव मान लिया ({lot})"
   },
   "lot_new": {
     "ml": "{place}-ൽ പുതിയ ഏലം ലോട്ട് {lot}",
     "ta": "{place}-ல் புதிய ஏலம் லாட் {lot}",
     "hi": "{place} में नया इलायची लॉट {lot}",
-    "en": "New cardamom lot {lot} at {place}"
+    "en": "New cardamom lot {lot} at {place}",
+    "or": "{place} में नया इलायची लॉट {lot}",
+    "bn": "{place} में नया इलायची लॉट {lot}"
   },
   "booking_new": {
     "ml": "പുതിയ ബുക്കിംഗ്: {planter}, {product} × {qty}",
     "ta": "புதிய முன்பதிவு: {planter}, {product} × {qty}",
     "hi": "नई बुकिंग: {planter}, {product} × {qty}",
-    "en": "New booking: {planter}, {product} × {qty}"
+    "en": "New booking: {planter}, {product} × {qty}",
+    "or": "नई बुकिंग: {planter}, {product} × {qty}",
+    "bn": "नई बुकिंग: {planter}, {product} × {qty}"
   },
   "booking_closed": {
     "ml": "{store}: {product} വാങ്ങൽ പൂർത്തിയായി ({amount})",
     "ta": "{store}: {product} வாங்குதல் முடிந்தது ({amount})",
     "hi": "{store}: {product} की खरीद पूरी ({amount})",
-    "en": "{store}: {product} purchase completed ({amount})"
+    "en": "{store}: {product} purchase completed ({amount})",
+    "or": "{store}: {product} की खरीद पूरी ({amount})",
+    "bn": "{store}: {product} की खरीद पूरी ({amount})"
   },
   "task_new": {
     "ml": "{name}: {message}",
     "ta": "{name}: {message}",
     "hi": "{name}: {message}",
-    "en": "{name}: {message}"
+    "en": "{name}: {message}",
+    "or": "{name}: {message}",
+    "bn": "{name}: {message}"
   },
   "worker_reply": {
     "ml": "{name}: {message}",
     "ta": "{name}: {message}",
     "hi": "{name}: {message}",
-    "en": "{name}: {message}"
+    "en": "{name}: {message}",
+    "or": "{name}: {message}",
+    "bn": "{name}: {message}"
   },
   "advisor_reply": {
     "ml": "നിങ്ങളുടെ ചോദ്യത്തിന് advisor മറുപടി നൽകി",
     "ta": "உங்கள் கேள்விக்கு ஆலோசகர் பதில் அளித்தார்",
     "hi": "आपके सवाल का सलाहकार ने जवाब दिया",
-    "en": "An advisor answered your question"
+    "en": "An advisor answered your question",
+    "or": "आपके सवाल का सलाहकार ने जवाब दिया",
+    "bn": "आपके सवाल का सलाहकार ने जवाब दिया"
   },
   "case_new": {
     "ml": "{name} ഒരു പുതിയ ചോദ്യം അയച്ചു",
     "ta": "{name} புதிய கேள்வி அனுப்பினார்",
     "hi": "{name} ने नया सवाल भेजा",
-    "en": "{name} sent a new question"
+    "en": "{name} sent a new question",
+    "or": "{name} ने नया सवाल भेजा",
+    "bn": "{name} ने नया सवाल भेजा"
   },
   "store_new": {
     "ml": "പുതിയ കട അംഗീകാരത്തിന്: {store}",
     "ta": "ஒப்புதலுக்கு புதிய கடை: {store}",
     "hi": "मंज़ूरी के लिए नई दुकान: {store}",
-    "en": "New store waiting for approval: {store}"
+    "en": "New store waiting for approval: {store}",
+    "or": "मंज़ूरी के लिए नई दुकान: {store}",
+    "bn": "मंज़ूरी के लिए नई दुकान: {store}"
   },
   "store_approved": {
     "ml": "നിങ്ങളുടെ കട {store} അംഗീകരിച്ചു. ഇനി കർഷകർക്ക് കാണാം.",
     "ta": "உங்கள் கடை {store} ஒப்புதல் பெற்றது. விவசாயிகள் பார்க்கலாம்.",
     "hi": "आपकी दुकान {store} मंज़ूर हुई। अब किसान देख सकते हैं।",
-    "en": "Your store {store} is approved. Planters can now see it."
+    "en": "Your store {store} is approved. Planters can now see it.",
+    "or": "आपकी दुकान {store} मंज़ूर हुई। अब किसान देख सकते हैं।",
+    "bn": "आपकी दुकान {store} मंज़ूर हुई। अब किसान देख सकते हैं।"
   },
   "group_ready": {
     "ml": "ഗ്രൂപ്പ് ഓർഡർ ({product}) എടുക്കാൻ തയ്യാർ",
     "ta": "குழு ஆர்டர் ({product}) எடுக்கத் தயார்",
     "hi": "ग्रुप ऑर्डर ({product}) लेने के लिए तैयार",
-    "en": "Group order ({product}) is ready for pickup"
+    "en": "Group order ({product}) is ready for pickup",
+    "or": "ग्रुप ऑर्डर ({product}) लेने के लिए तैयार",
+    "bn": "ग्रुप ऑर्डर ({product}) लेने के लिए तैयार"
   },
   "group_placed": {
     "ml": "പുതിയ ഗ്രൂപ്പ് ഓർഡർ: {product} × {qty}",
     "ta": "புதிய குழு ஆர்டர்: {product} × {qty}",
     "hi": "नया ग्रुप ऑर्डर: {product} × {qty}",
-    "en": "New group order: {product} × {qty}"
+    "en": "New group order: {product} × {qty}",
+    "or": "नया ग्रुप ऑर्डर: {product} × {qty}",
+    "bn": "नया ग्रुप ऑर्डर: {product} × {qty}"
   },
   "announcement": {
     "ml": "📢 {message}",
     "ta": "📢 {message}",
     "hi": "📢 {message}",
-    "en": "📢 {message}"
+    "en": "📢 {message}",
+    "or": "📢 {message}",
+    "bn": "📢 {message}"
+  },
+  "labour_offer": {
+    "ml": "പുതിയ ജോലി ഓഫർ: {work}, {place}, {workers} പേർ, {price}/ദിവസം",
+    "ta": "புதிய வேலை சலுகை: {work}, {place}, {workers} பேர், {price}/நாள்",
+    "hi": "नया काम ऑफ़र: {work}, {place}, {workers} लोग, {price}/दिन",
+    "en": "New job offer: {work} at {place}, {workers} people, {price}/day",
+    "or": "ନୂଆ କାମ ଅଫର: {work}, {place}, {workers} ଜଣ, {price}/ଦିନ",
+    "bn": "নতুন কাজের অফার: {work}, {place}, {workers} জন, {price}/দিন"
+  },
+  "labour_counter": {
+    "ml": "{work} ({place}): തിരിച്ച് പറഞ്ഞ കൂലി {price}/ദിവസം",
+    "ta": "{work} ({place}): எதிர் கூலி {price}/நாள்",
+    "hi": "{work} ({place}): दूसरी मज़दूरी {price}/दिन",
+    "en": "{work} at {place}: counter wage {price}/day",
+    "or": "{work} ({place}): ଅନ୍ୟ ମଜୁରି {price}/ଦିନ",
+    "bn": "{work} ({place}): অন্য মজুরি {price}/দিন"
+  },
+  "labour_accepted": {
+    "ml": "ബുക്കിംഗ് ഉറപ്പായി: {work}, {place}, {price}/ദിവസം. ഫോൺ നമ്പർ ഇപ്പോൾ കാണാം",
+    "ta": "பதிவு உறுதி: {work}, {place}, {price}/நாள்",
+    "hi": "बुकिंग पक्की: {work}, {place}, {price}/दिन। अब फ़ोन नंबर दिखेगा",
+    "en": "Booked: {work} at {place}, {price}/day. Phone numbers are now visible",
+    "or": "ବୁକିଂ ପକ୍କା: {work}, {place}, {price}/ଦିନ। ଏବେ ଫୋନ୍ ନମ୍ବର ଦେଖିପାରିବେ",
+    "bn": "বুকিং পাকা: {work}, {place}, {price}/দিন। এখন ফোন নম্বর দেখা যাবে"
+  },
+  "labour_declined": {
+    "ml": "{work} ({place}) ഓഫർ നിരസിച്ചു",
+    "ta": "{work} ({place}) சலுகை மறுக்கப்பட்டது",
+    "hi": "{work} ({place}) का ऑफ़र मना हुआ",
+    "en": "Offer for {work} at {place} was declined",
+    "or": "{work} ({place}) ଅଫର ମନା ହେଲା",
+    "bn": "{work} ({place}) অফার না করা হয়েছে"
+  },
+  "labour_paid": {
+    "ml": "{planter} ({place}) കൂലി നൽകിയെന്ന് അടയാളപ്പെടുത്തി. കിട്ടിയെങ്കിൽ ഉറപ്പിക്കുക",
+    "ta": "{planter} கூலி கொடுத்ததாகக் குறித்தார்",
+    "hi": "{planter} ({place}) ने मज़दूरी देने का निशान लगाया। मिली हो तो पुष्टि करें",
+    "en": "{planter} ({place}) marked the wage as paid. Confirm if received",
+    "or": "{planter} ({place}) ମଜୁରି ଦେଲେ ବୋଲି ଚିହ୍ନିତ କଲେ। ମିଳିଥିଲେ ନିଶ୍ଚିତ କରନ୍ତୁ",
+    "bn": "{planter} ({place}) মজুরি দিয়েছেন বলে চিহ্নিত করেছেন। পেলে নিশ্চিত করুন"
+  },
+  "work": {
+    "harvest": {
+      "ml": "ഏലക്ക എടുക്കൽ",
+      "ta": "காய் பறிப்பு",
+      "hi": "इलायची तुड़ाई",
+      "en": "Harvesting",
+      "or": "ଅଳେଇଚ ତୋଳା",
+      "bn": "এলাচ তোলা"
+    },
+    "manure": {
+      "ml": "മണ്ണിടൽ / വളമിടൽ",
+      "ta": "மண் / உரம் இடுதல்",
+      "hi": "मिट्टी / खाद डालना",
+      "en": "Manuring / earthing up",
+      "or": "ମାଟି / ସାର ଦେବା",
+      "bn": "মাটি / সার দেওয়া"
+    },
+    "shade": {
+      "ml": "ഷെയ്ഡ് വെട്ട്",
+      "ta": "நிழல் மரம் வெட்டுதல்",
+      "hi": "छाया पेड़ छँटाई",
+      "en": "Shade cutting",
+      "or": "ଛାଇ ଗଛ କଟା",
+      "bn": "ছায়া গাছ ছাঁটা"
+    },
+    "trash": {
+      "ml": "ചിമ്പ് വൃത്തിയാക്കൽ",
+      "ta": "தூர் சுத்தம்",
+      "hi": "पौधे की सफ़ाई",
+      "en": "Trashing / tiller cleaning",
+      "or": "ଗଛ ସଫା",
+      "bn": "গাছ পরিষ্কার"
+    },
+    "weed": {
+      "ml": "കളയെടുപ്പ്",
+      "ta": "களை எடுத்தல்",
+      "hi": "निराई",
+      "en": "Weeding",
+      "or": "ଘାସ ବଛା",
+      "bn": "আগাছা তোলা"
+    },
+    "spray": {
+      "ml": "മരുന്നടി",
+      "ta": "மருந்து தெளிப்பு",
+      "hi": "दवा छिड़काव",
+      "en": "Spraying",
+      "or": "ଔଷଧ ସିଞ୍ଚନ",
+      "bn": "ওষুধ স্প্রে"
+    },
+    "plant": {
+      "ml": "പുതിയ തൈ നടീൽ",
+      "ta": "நடவு",
+      "hi": "पौध रोपाई",
+      "en": "Planting",
+      "or": "ଚାରା ରୋପଣ",
+      "bn": "চারা রোপণ"
+    },
+    "dryer": {
+      "ml": "ഡ്രയർ / ഉണക്കൽ",
+      "ta": "உலர்த்தி",
+      "hi": "ड्रायर / सुखाई",
+      "en": "Dryer / curing",
+      "or": "ଡ୍ରାୟର / ଶୁଖାଇବା",
+      "bn": "ড্রায়ার / শুকানো"
+    }
   }
 }

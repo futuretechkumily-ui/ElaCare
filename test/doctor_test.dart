@@ -17,7 +17,7 @@ void main() {
   test('every disease has name, signs and action in all four languages', () {
     for (final d in diseases) {
       for (final m in [d.name, d.signs, d.action]) {
-        expect(m.keys.toSet(), AppLang.values.toSet(), reason: d.id);
+        expect(m.keys.toSet().containsAll(coreLangs), isTrue, reason: d.id);
       }
     }
   });

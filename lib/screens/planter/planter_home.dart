@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../labour/planter_labour_screen.dart';
 import '../../advisory/crop_calendar.dart';
 import '../../advisory/farm.dart';
 import '../../advisory/places.dart';
@@ -401,6 +402,12 @@ class _PlanterHomeState extends State<PlanterHome> {
             lon: (_farm?.place ?? idukkiPlaces.first).lon,
             defaultCrop: _farm?.crops.keys.first ?? Crop.cardamom,
           ),
+        ),
+        tile(
+          'feature-labour',
+          Icons.engineering_outlined,
+          app.t('lab.planterTile'),
+          PlanterLabourScreen(place: _farm?.place),
         ),
         tile(
           'feature-workers',

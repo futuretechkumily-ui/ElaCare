@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../labour/labour_admin_screen.dart';
 import '../../admin/admin.dart';
 import '../../advisory/crop_calendar.dart';
 import '../../auction/auction.dart';
@@ -236,6 +237,13 @@ class _AdminHomeState extends State<AdminHome> {
                 app.t('admin.announce'),
                 app.t('admin.announceSub'),
                 const AnnounceScreen(),
+              ),
+              tile(
+                'labour',
+                Icons.engineering_outlined,
+                app.t('lab.adminTitle'),
+                app.t('lab.adminSub'),
+                const LabourAdminScreen(),
               ),
               tile(
                 'payments',

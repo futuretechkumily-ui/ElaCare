@@ -23,6 +23,7 @@ import 'services/auth_service.dart';
 import 'soil/soil.dart';
 import 'workforce/workforce.dart';
 import 'worksheet/worksheet.dart';
+import 'labour/labour.dart';
 import 'state/app_state.dart';
 
 /// Run with real backend:
@@ -51,6 +52,7 @@ Future<void> main() async {
   GuideRepository? guide;
   PushService? push;
   BillingRepository? billing;
+  LabourRepository? labour;
   final store = PrefsStore();
   final offline = OfflineStatus();
   final isDemo = _supabaseUrl.isEmpty || _supabaseKey.isEmpty;
@@ -94,6 +96,7 @@ Future<void> main() async {
     admin = SupabaseAdminRepository(Supabase.instance.client);
     contacts = SupabaseContactRepository(Supabase.instance.client);
     billing = SupabaseBillingRepository(Supabase.instance.client);
+    labour = SupabaseLabourRepository(Supabase.instance.client);
     guide = CachedGuideRepository(
       SupabaseGuideRepository(Supabase.instance.client),
       store,
@@ -130,6 +133,7 @@ Future<void> main() async {
         guide: guide,
         push: push,
         billing: billing,
+        labour: labour,
         play: playBilling ? GooglePlayStore() : null,
         weather: CachedWeatherSource(OpenMeteoSource(), store, offline),
         isDemo: isDemo,
