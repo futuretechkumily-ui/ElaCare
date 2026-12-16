@@ -1,5 +1,9 @@
-# Builds an installable demo APK on every push to main.
-# Download it from the "Demo APK" release, or from the run's artifacts.
+# Builds two installable test APKs on every push to main:
+#  - demo APK: sample data, OTP 123456, no internet services needed
+#  - live test APK: the real Supabase project + Firebase push; log in with
+#    the test phone numbers set in Supabase (no SMS sent)
+# Both are signed with the debug key (fine for testing on your own phone).
+# The Play Store build is separate: see build-release.yml.
 name: Build demo APK
 
 on:
@@ -37,10 +41,24 @@ jobs:
       - name: Rename
         run: cp build/app/outputs/flutter-apk/app-release.apk ElaCare-demo.apk
 
+      # Public values only (they ship inside the app anyway).
+      - name: Live test APK
+        run: |
+          flutter build apk --release \
+            --dart-define=SUPABASE_URL=https://yzjilzcvaztyzrhnsque.supabase.co \
+            --dart-define=SUPABASE_PUBLISHABLE_KEY=sb_publishable_z1fSq8kFXWb2S5rcUebApg_xqncugBy \
+            --dart-define=FIREBASE_API_KEY=AIzaSyB1ttTlBompt4zVzIv1wWKdF9CZnetnBhs \
+            --dart-define=FIREBASE_APP_ID=1:866276350578:android:cf5b15cf39f845bd6680eb \
+            --dart-define=FIREBASE_SENDER_ID=866276350578 \
+            --dart-define=FIREBASE_PROJECT_ID=ela-care
+          cp build/app/outputs/flutter-apk/app-release.apk ElaCare-live-test.apk
+
       - uses: actions/upload-artifact@v4
         with:
           name: ElaCare-demo-apk
-          path: ElaCare-demo.apk
+          path: |
+            ElaCare-demo.apk
+            ElaCare-live-test.apk
 
       - name: Publish to the "Demo APK" release
         env:
@@ -50,4 +68,9 @@ jobs:
           gh release create demo-apk ElaCare-demo.apk \
             --title "ElaCare demo APK" \
             --notes "Demo build from ${GITHUB_SHA::7}. Sample data only. Login OTP: 123456." \
+            --prerelease
+          gh release delete live-test-apk --yes --cleanup-tag || true
+          gh release create live-test-apk ElaCare-live-test.apk \
+            --title "ElaCare live test APK" \
+            --notes "Live test build from ${GITHUB_SHA::7}. Uses the real database. Log in with a Supabase test phone number." \
             --prerelease
