@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../advisory/crop_calendar.dart';
@@ -20,11 +21,16 @@ class PhotoCheckScreen extends StatefulWidget {
     required this.lat,
     required this.lon,
     this.initialPhotos = const [],
+    this.pickPhoto,
   });
   final Crop crop;
   final double lat;
   final double lon;
   final List<Uint8List> initialPhotos;
+
+  /// Picks one photo for a requested view. Defaults to the phone camera or
+  /// gallery; tests pass a fake.
+  final Future<Uint8List?> Function(ImageSource source)? pickPhoto;
 
   @override
   State<PhotoCheckScreen> createState() => _PhotoCheckScreenState();
@@ -38,25 +44,200 @@ class _PhotoCheckScreenState extends State<PhotoCheckScreen> {
   PhotoDiagnosis? _result;
   String? _error;
 
-  Future<void> _check(AppState app) async {
+  /// Extra photos the AI asked for, by view.
+  Map<PhotoView, Uint8List> _extra = {};
+
+  Future<Uint8List?> _defaultPick(ImageSource source) async {
+    final file = await ImagePicker().pickImage(
+      source: source,
+      maxWidth: 1600,
+      imageQuality: 80,
+    );
+    return file?.readAsBytes();
+  }
+
+  Future<void> _addExtra(PhotoView view, ImageSource source) async {
+    final bytes = await (widget.pickPhoto ?? _defaultPick)(source);
+    if (bytes == null || !mounted) return;
+    setState(() => _extra = {..._extra, view: bytes});
+  }
+
+  /// First check with the farmer's photos, or a follow-up that adds the
+  /// extra views the AI asked for.
+  Future<void> _check(AppState app, {bool followUp = false}) async {
+    final previous = _result;
     setState(() {
       _busy = true;
       _error = null;
-      _result = null;
+      if (!followUp) {
+        _result = null;
+        _extra = {};
+      }
     });
     try {
       final r = await app.diagnosis.diagnose(
         crop: _crop,
         part: _part,
-        photos: _photos,
+        photos: DiagnosisPhotos(_photos, followUp ? _extra : const {}),
         lang: app.lang,
       );
       if (mounted) setState(() => _result = r);
     } catch (_) {
-      if (mounted) setState(() => _error = app.t('ai.error'));
+      if (mounted) {
+        setState(() {
+          _error = app.t('ai.error');
+          if (followUp) _result = previous;
+        });
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
+  }
+
+  Widget _morePhotos(AppState app, PhotoDiagnosis r) {
+    Widget pickButton(PhotoView v, IconData icon, ImageSource src) =>
+        IconButton.filledTonal(
+          key: Key('ai-view-${v.name}-${src.name}'),
+          onPressed: _busy ? null : () => _addExtra(v, src),
+          icon: Icon(icon),
+          tooltip: app.t('ai.takePhoto'),
+        );
+    return Card(
+      key: const Key('ai-more-photos'),
+      color: const Color(0xFFFFF4E0),
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                const Icon(
+                  Icons.add_a_photo_outlined,
+                  color: Color(0xFFB26A00),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    app.t('ai.needMore'),
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 4),
+            Text(app.t('ai.needMoreHint')),
+            for (final (i, req) in r.photoRequests.indexed) ...[
+              const Divider(height: 20),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          '${i + 1}. ${app.t('view.${req.view.name}')}',
+                          style: const TextStyle(fontWeight: FontWeight.w700),
+                        ),
+                        Text(
+                          app.t('view.${req.view.name}.how'),
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                        if (req.why.isNotEmpty)
+                          Padding(
+                            padding: const EdgeInsets.only(top: 4),
+                            child: Text(
+                              req.why,
+                              style: const TextStyle(
+                                fontStyle: FontStyle.italic,
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  if (_extra[req.view] case final bytes?)
+                    Stack(
+                      children: [
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(8),
+                          child: Image.memory(
+                            bytes,
+                            key: Key('ai-view-${req.view.name}-photo'),
+                            width: 72,
+                            height: 72,
+                            fit: BoxFit.cover,
+                            errorBuilder: (_, _, _) => Container(
+                              width: 72,
+                              height: 72,
+                              color: Colors.black12,
+                              child: const Icon(Icons.image),
+                            ),
+                          ),
+                        ),
+                        Positioned(
+                          right: 0,
+                          top: 0,
+                          child: IconButton.filledTonal(
+                            iconSize: 14,
+                            visualDensity: VisualDensity.compact,
+                            onPressed: () => setState(
+                              () => _extra = {..._extra}..remove(req.view),
+                            ),
+                            icon: const Icon(Icons.close),
+                          ),
+                        ),
+                      ],
+                    )
+                  else
+                    Column(
+                      children: [
+                        pickButton(
+                          req.view,
+                          Icons.photo_camera_outlined,
+                          ImageSource.camera,
+                        ),
+                        pickButton(
+                          req.view,
+                          Icons.photo_library_outlined,
+                          ImageSource.gallery,
+                        ),
+                      ],
+                    ),
+                ],
+              ),
+            ],
+            const SizedBox(height: 12),
+            FilledButton.icon(
+              key: const Key('ai-recheck'),
+              style: FilledButton.styleFrom(
+                backgroundColor: _green,
+                minimumSize: const Size.fromHeight(48),
+              ),
+              onPressed: _extra.isEmpty || _busy
+                  ? null
+                  : () => _check(app, followUp: true),
+              icon: const Icon(Icons.auto_awesome),
+              label: Text(app.t('ai.recheck')),
+            ),
+            if (_extra.isEmpty)
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Text(
+                  app.t('ai.recheckHint'),
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
   }
 
   Color _confColor(Confidence c) => switch (c) {
@@ -138,8 +319,18 @@ class _PhotoCheckScreenState extends State<PhotoCheckScreen> {
             if (!r.isPlant)
               Text(app.t('ai.notPlant'))
             else ...[
+              if (r.needsMorePhotos) ...[
+                _morePhotos(app, r),
+                const SizedBox(height: 16),
+              ],
               Text(
-                app.t(r.matches.isEmpty ? 'ai.healthy' : 'ai.result'),
+                app.t(
+                  r.matches.isEmpty
+                      ? 'ai.healthy'
+                      : r.needsMorePhotos
+                      ? 'ai.firstGuess'
+                      : 'ai.result',
+                ),
                 style: const TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w700,

@@ -1,3 +1,4 @@
+import 'photo_view_strings.dart';
 import 'admin_strings.dart';
 import 'ppc_strings.dart';
 import 'call_strings.dart';
@@ -51,6 +52,7 @@ const Map<String, Map<AppLang, String>> _strings = {
   ...workforceStrings,
   ...auctionStrings,
   ...aiStrings,
+  ...photoViewStrings,
   ...notifyStrings,
   ...offlineStrings,
   ...diaryStrings,
