@@ -414,7 +414,7 @@ const cardamomDiseases = <Disease>[
     months: [3, 4, 5, 6],
     chemicals: ['Beauveria bassiana', 'Metarhizium anisopliae'],
     source: DiseaseSource.both,
-    photos: 2,
+    photos: 4,
     name: {
       AppLang.ml: 'വേരുപുഴു',
       AppLang.ta: 'வேர்ப்புழு',
