@@ -133,6 +133,8 @@ const demoChemicals = <Chemical>[
   Chemical('c27', 'Beauveria bassiana', 'bio', aliases: ['Beauveria']),
   Chemical('c28', 'Metarhizium anisopliae', 'bio', aliases: ['Metarhizium']),
   Chemical('c29', 'Neem cake', 'fertilizer'),
+  Chemical('c30', 'Muriate of potash (MOP)', 'fertilizer', aliases: ['MOP', 'Potash']),
+  Chemical('c31', 'Potassium nitrate 13:0:45', 'fertilizer', aliases: ['13:0:45']),
 ];
 
 /// In-memory catalog with three sample stores.

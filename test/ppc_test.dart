@@ -68,7 +68,7 @@ void main() {
         expect(m, inInclusiveRange(1, 12));
       }
     }
-    expect(diseases.where((d) => d.crop == Crop.cardamom).length, 24);
+    expect(diseases.where((d) => d.crop == Crop.cardamom).length, 25);
   });
 
   test('ppc rules have all four languages', () {
