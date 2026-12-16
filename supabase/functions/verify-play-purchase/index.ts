@@ -11,6 +11,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { googleAccessToken, type ServiceAccount } from "../_shared/google_auth.ts";
 import { checkPurchase } from "./check.ts";
+import { publicKey } from "../_shared/keys.ts";
 
 const PACKAGE = Deno.env.get("PLAY_PACKAGE") ?? "app.elacare.mobile";
 const API = `https://androidpublisher.googleapis.com/androidpublisher/v3/applications/${PACKAGE}/purchases`;
@@ -37,7 +38,7 @@ Deno.serve(async (req) => {
 
   const asUser = createClient(
     Deno.env.get("SUPABASE_URL")!,
-    Deno.env.get("SUPABASE_ANON_KEY")!,
+    publicKey(),
     { global: { headers: { Authorization: req.headers.get("Authorization") ?? "" } } },
   );
   const { data: { user } } = await asUser.auth.getUser();

@@ -7,6 +7,7 @@
 // 3. Deletes the auth user; migration 0016 makes the database delete the
 //    profile and all personal rows (store bookings keep the amount only).
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { publicKey } from "../_shared/keys.ts";
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -27,7 +28,7 @@ Deno.serve(async (req) => {
 
   const asUser = createClient(
     Deno.env.get("SUPABASE_URL")!,
-    Deno.env.get("SUPABASE_ANON_KEY")!,
+    publicKey(),
     { global: { headers: { Authorization: req.headers.get("Authorization") ?? "" } } },
   );
   const { data: { user } } = await asUser.auth.getUser();

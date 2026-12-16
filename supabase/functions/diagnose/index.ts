@@ -13,6 +13,7 @@
 //     photo_requests: [{ view, why }] }   // extra photos needed to be sure; empty on follow_up
 import Anthropic from "npm:@anthropic-ai/sdk";
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { publicKey } from "../_shared/keys.ts";
 
 const LANGS: Record<string, string> = {
   ml: "Malayalam",
@@ -103,7 +104,7 @@ Deno.serve(async (req) => {
   // Only signed-in users may call the model.
   const supabase = createClient(
     Deno.env.get("SUPABASE_URL")!,
-    Deno.env.get("SUPABASE_ANON_KEY")!,
+    publicKey(),
     { global: { headers: { Authorization: req.headers.get("Authorization") ?? "" } } },
   );
   const { data: { user } } = await supabase.auth.getUser();
