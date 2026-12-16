@@ -17,11 +17,15 @@ void main() {
     expect(const Dose.per200L(100, 'ml').forTank(100), 50);
   });
 
-  test('stem borer has the six expert options', () {
+  test('stem borer has the seven expert options', () {
     final sb = guideProblems.firstWhere((p) => p.id == 'stem_borer');
-    expect(sb.remedies, hasLength(6));
-    expect(sb.remedies.first.partners, contains('Thiamethoxam'));
-    expect(sb.remedies.where((r) => r.partnersPending), hasLength(2));
+    expect(sb.remedies, hasLength(7));
+    expect(sb.remedies.first.partners, contains('Thiamethoxam 30% FS'));
+    expect(sb.remedies.where((r) => r.partnersPending), hasLength(3));
+    expect(
+      sb.remedies.first.doses['Chlorantraniliprole 18.5% SC']!.perDrum,
+      '30 ml / 200 L',
+    );
   });
 
   test('every problem and string has all four languages', () {
@@ -72,7 +76,7 @@ void main() {
     await tester.pumpAndSettle();
     await openGuide(tester);
     expect(find.text('Stem borer'), findsOneWidget);
-    expect(find.text('6 remedy options'), findsOneWidget);
+    expect(find.text('7 remedy options'), findsOneWidget);
     await tester.tap(find.byKey(const Key('guide-stem_borer')));
     await tester.pumpAndSettle();
     // Past treatment is asked first.

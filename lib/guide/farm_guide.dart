@@ -45,6 +45,7 @@ class RemedyOption {
     this.partners = const [],
     this.partnersPending = false,
     this.dose,
+    this.doses = const {},
   });
   final String main;
   final List<String> partners;
@@ -54,6 +55,9 @@ class RemedyOption {
 
   /// Null until the expert confirms it.
   final Dose? dose;
+
+  /// Dose of each chemical in the mix, by name (expert notes page 2).
+  final Map<String, Dose> doses;
 
   /// Every chemical named in this option, for store search.
   List<String> get chemicals => [main, ...partners];
@@ -101,20 +105,38 @@ const guideProblems = <GuideProblem>[
       AppLang.hi: 'तना छेदक',
       AppLang.en: 'Stem borer',
     },
-    // Expert notes page 1: six options.
+    // Expert notes page 1: six options; page 2 added doses per 200 L drum
+    // and emamectin benzoate.
     remedies: [
       RemedyOption(
         'Chlorantraniliprole 18.5% SC',
-        partners: ['Imidacloprid 70% WG', 'Thiamethoxam', 'Acetamiprid'],
+        partners: [
+          'Imidacloprid 17.8% SL',
+          'Thiamethoxam 30% FS',
+          'Acetamiprid 20% SP',
+          'Imidacloprid 70% WG',
+        ],
+        doses: {
+          'Chlorantraniliprole 18.5% SC': Dose.per200L(30, 'ml'),
+          'Imidacloprid 17.8% SL': Dose.per200L(70, 'ml'),
+          'Thiamethoxam 30% FS': Dose.per200L(100, 'ml'),
+          'Acetamiprid 20% SP': Dose.per200L(100, 'g'),
+          'Imidacloprid 70% WG': Dose.per200L(30, 'g'),
+        },
       ),
       RemedyOption(
-        'Cyclaniliprole 10%',
+        'Cyclaniliprole 10% DC',
         partners: ['Imidacloprid', 'Acetamiprid', 'Thiamethoxam'],
+        doses: {'Cyclaniliprole 10% DC': Dose.per200L(80, 'ml')},
       ),
-      RemedyOption('Fipronil', partners: ['Chlorantraniliprole']),
+      RemedyOption(
+        'Fipronil 15% + Chlorantraniliprole',
+        dose: Dose.per200L(100, 'ml'),
+      ),
       RemedyOption('Lambda-cyhalothrin', partnersPending: true),
       RemedyOption('Pyriproxyfen', partners: ['Bifenthrin']),
       RemedyOption('Cyantraniliprole', partnersPending: true),
+      RemedyOption('Emamectin benzoate 5%', partnersPending: true),
     ],
   ),
   GuideProblem(

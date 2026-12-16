@@ -198,6 +198,11 @@ void main() {
       ),
     );
     await t.pumpAndSettle();
+    await t.scrollUntilVisible(
+      find.text('അഡ്വൈസറുടെ പുതിയ മരുന്ന്'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('അഡ്വൈസറുടെ പുതിയ മരുന്ന്'), findsOneWidget);
     expect(find.byKey(const Key('edit-disease')), findsNothing);
     await t.scrollUntilVisible(

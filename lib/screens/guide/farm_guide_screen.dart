@@ -189,10 +189,10 @@ class _GuideProblemScreenState extends State<GuideProblemScreen> {
       );
     }
     final h = _history;
-    Widget chem(String name) => ActionChip(
+    Widget chem(String name, [Dose? dose]) => ActionChip(
       key: Key('guide-chem-$name'),
       avatar: const Icon(Icons.storefront_outlined, size: 18, color: _green),
-      label: Text(name),
+      label: Text(dose == null ? name : '$name  ·  ${dose.label}'),
       onPressed: () => Navigator.of(context).push(
         MaterialPageRoute(
           builder: (_) =>
@@ -281,7 +281,7 @@ class _GuideProblemScreenState extends State<GuideProblemScreen> {
                       ),
                     ),
                     const SizedBox(height: 6),
-                    chem(r.main),
+                    chem(r.main, r.doses[r.main]),
                     if (r.partners.isNotEmpty) ...[
                       const SizedBox(height: 4),
                       Text(
@@ -293,7 +293,9 @@ class _GuideProblemScreenState extends State<GuideProblemScreen> {
                       Wrap(
                         spacing: 8,
                         runSpacing: 8,
-                        children: [for (final x in r.partners) chem(x)],
+                        children: [
+                          for (final x in r.partners) chem(x, r.doses[x]),
+                        ],
                       ),
                     ],
                     if (r.partnersPending)
@@ -305,13 +307,14 @@ class _GuideProblemScreenState extends State<GuideProblemScreen> {
                         ),
                       ),
                     const SizedBox(height: 6),
-                    Text(
-                      r.dose == null
-                          ? app.t('guide.doseTbd')
-                          : '${app.t('guide.dose')}: ${r.dose!.label}'
-                                '${r.dose!.litres == 200 ? '' : ' (${r.dose!.perDrum})'}',
-                      style: const TextStyle(fontSize: 13),
-                    ),
+                    if (r.dose != null || r.doses.isEmpty)
+                      Text(
+                        r.dose == null
+                            ? app.t('guide.doseTbd')
+                            : '${app.t('guide.dose')}: ${r.dose!.label}'
+                                  '${r.dose!.litres == 200 ? '' : ' (${r.dose!.perDrum})'}',
+                        style: const TextStyle(fontSize: 13),
+                      ),
                   ],
                 ),
               ),
