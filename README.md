@@ -123,7 +123,7 @@ Migration `0019_plans.sql`, code in `lib/billing/` and `lib/screens/plan/`.
   the bank statement, then Approve (adds one year after the trial or the
   current paid year) or Reject (the user is told to send the right number).
 - Payments go to the UPI ID in `lib/billing/billing.dart` (default
-  `jinukakkattu-9@okaxis`). Change it there, or at build time with
+  `bhqr.3419482A@sib`). Change it there, or at build time with
   `--dart-define=UPI_ID=name@bank` (and optionally `UPI_NAME`). An empty
   UPI ID makes the plan screen say it is coming soon.
 - Demo: phone 9000000099 is a planter whose trial is already over.

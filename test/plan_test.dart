@@ -127,7 +127,7 @@ void main() {
       expect(find.byKey(const Key('trial-banner')), findsNothing);
       expect(find.byKey(const Key('plan-price')), findsOneWidget);
       expect(find.byKey(const Key('pay-upi')), findsOneWidget);
-      expect(find.text('UPI ID: jinukakkattu-9@okaxis'), findsOneWidget);
+      expect(find.text('UPI ID: bhqr.3419482A@sib'), findsOneWidget);
       // Auction prices stay free.
       expect(find.byKey(const Key('locked-auction')), findsOneWidget);
 

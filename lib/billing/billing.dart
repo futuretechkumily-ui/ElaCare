@@ -24,7 +24,7 @@ int? trialDays(UserRole r) => switch (r) {
 ///   --dart-define=UPI_ID=yourname@bank --dart-define=UPI_NAME="FPGCI Pvt Ltd"
 const upiId = String.fromEnvironment(
   'UPI_ID',
-  defaultValue: 'jinukakkattu-9@okaxis',
+  defaultValue: 'bhqr.3419482A@sib',
 );
 const upiName = String.fromEnvironment(
   'UPI_NAME',
