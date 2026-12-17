@@ -4,6 +4,7 @@ import '../../inputs/models.dart';
 import '../../state/app_state.dart';
 import '../common/call_buttons.dart';
 import '../../util/format.dart';
+import '../market/deal_contact.dart';
 import '../market/lot_widgets.dart';
 
 Color bookingStatusColor(BookingStatus s) => switch (s) {
@@ -54,13 +55,18 @@ class MyBookingsScreen extends StatelessWidget {
                           color: bookingStatusColor(b.status),
                         ),
                       ),
-                      if (b.product.store.phone != null)
+                      if (b.status != BookingStatus.cancelled)
                         Padding(
                           padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-                          child: CallButtons(
-                            id: 'booking-${b.id}',
-                            phone: b.product.store.phone!,
-                          ),
+                          child: b.product.store.phone != null
+                              ? CallButtons(
+                                  id: 'booking-${b.id}',
+                                  phone: b.product.store.phone!,
+                                )
+                              : BookingContact(
+                                  bookingId: b.id,
+                                  labelKey: 'call.store',
+                                ),
                         ),
                     ],
                   ),

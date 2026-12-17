@@ -87,11 +87,19 @@ void main() {
       await tester.tap(entry);
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('latest-avg')), findsOneWidget);
-      expect(find.byKey(const Key('trend-chart')), findsOneWidget);
+      // Both of the day's cardamom auctions are shown under the average.
+      expect(find.byKey(const Key('auction-session-0')), findsOneWidget);
+      expect(find.textContaining('(sample)'), findsNWidgets(2));
       expect(
         find.text('Demo: sample prices, not real auction results'),
         findsWidgets,
       );
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('trend-chart')),
+        200,
+        scrollable: find.byType(Scrollable).last,
+      );
+      expect(find.byKey(const Key('trend-chart')), findsOneWidget);
       await tester.tap(find.byKey(const Key('tab-pepper')));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('latest-avg')), findsOneWidget);

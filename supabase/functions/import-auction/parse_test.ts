@@ -34,6 +34,9 @@ assert(Math.abs(d14.avg_price - expected) < 0.01, `weighted avg ${d14.avg_price}
 assert(d14.max_price === 3795, "max of maxes");
 assert(d14.lots_sold === 401, "lots summed");
 assert(d14.quantity_kg === 103665.8, "qty summed");
+assert(d14.sessions!.length === 2, "two auctions kept");
+assert(d14.sessions![1].auctioneer === "RNS SPICES" && d14.sessions![1].avg_price === 2620.81, "second auction");
+assert(d14.sessions![0].min_price === 2310 && d14.sessions![0].arrived_kg === 34158.3, "session details");
 
 const p = parsePepper(pepperHtml);
 assert(p.length === 1, "one pepper row (ungarbled Cochin)");

@@ -5,6 +5,7 @@ import '../../inputs/models.dart';
 import '../../state/app_state.dart';
 import '../../util/format.dart';
 import '../market/lot_widgets.dart';
+import '../market/deal_contact.dart';
 import 'my_bookings_screen.dart';
 import '../notify/notifications_screen.dart';
 import '../../offline/offline.dart';
@@ -212,6 +213,12 @@ class _StorePortalScreenState extends State<StorePortalScreen> {
                               '${app.t(b.mode == BookingMode.pickup ? 'inputs.pickup' : 'inputs.delivery')} · ${formatInr(b.billAmount ?? b.estimate)}',
                               style: Theme.of(context).textTheme.bodySmall,
                             ),
+                            if (b.status != BookingStatus.cancelled)
+                              BookingContact(
+                                key: Key('contact-${b.id}'),
+                                bookingId: b.id,
+                                labelKey: 'call.planter',
+                              ),
                             if (b.status == BookingStatus.reserved) ...[
                               const SizedBox(height: 8),
                               Row(

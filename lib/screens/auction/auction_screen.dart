@@ -224,7 +224,13 @@ class _CropPricesState extends State<_CropPrices> {
                       style: Theme.of(context).textTheme.bodySmall,
                     ),
                     const SizedBox(height: 4),
-                    Text(app.t('auction.avg')),
+                    Text(
+                      app.t(
+                        latest.sessions.length > 1
+                            ? 'auction.dayAvg'
+                            : 'auction.avg',
+                      ),
+                    ),
                     Wrap(
                       crossAxisAlignment: WrapCrossAlignment.center,
                       spacing: 8,
@@ -271,6 +277,8 @@ class _CropPricesState extends State<_CropPrices> {
                 ),
               ),
             ),
+            for (final (i, s) in latest.sessions.indexed)
+              _SessionCard(index: i, session: s),
             const SizedBox(height: 16),
             Text(
               app.t('auction.trend'),
@@ -315,6 +323,67 @@ class _CropPricesState extends State<_CropPrices> {
           ],
         );
       },
+    );
+  }
+}
+
+/// One of the day's auctions: auctioneer, lots, kg and prices.
+class _SessionCard extends StatelessWidget {
+  const _SessionCard({required this.index, required this.session});
+  final int index;
+  final AuctionSession session;
+
+  @override
+  Widget build(BuildContext context) {
+    final app = AppScope.of(context);
+    final s = session;
+    final perKg = app.t('auction.perKg');
+    return Card(
+      key: Key('auction-session-$index'),
+      margin: const EdgeInsets.only(top: 10),
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    app.t('auction.sessionN').replaceAll('{n}', '${index + 1}'),
+                    style: const TextStyle(fontWeight: FontWeight.w700),
+                  ),
+                ),
+                Text(
+                  '${formatInr(s.avgPrice)}$perKg',
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w800,
+                    color: _green,
+                  ),
+                ),
+              ],
+            ),
+            Text(s.auctioneer, style: Theme.of(context).textTheme.bodySmall),
+            const SizedBox(height: 6),
+            Wrap(
+              spacing: 16,
+              runSpacing: 4,
+              children: [
+                Text('${app.t('auction.max')}: ${formatInr(s.maxPrice)}'),
+                if (s.minPrice != null)
+                  Text('${app.t('auction.min')}: ${formatInr(s.minPrice!)}'),
+                Text('${app.t('auction.lots')}: ${s.lots}'),
+                if (s.arrivedKg != null)
+                  Text(
+                    '${app.t('auction.arrived')}: ${formatKg(s.arrivedKg!)}',
+                  ),
+                Text('${app.t('auction.sold')}: ${formatKg(s.soldKg)}'),
+              ],
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

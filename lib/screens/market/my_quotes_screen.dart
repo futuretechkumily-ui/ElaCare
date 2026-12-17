@@ -86,7 +86,7 @@ class _MyQuotesScreenState extends State<MyQuotesScreen> {
                         DropdownMenuItem(
                           value: m,
                           child: Text(
-                            '${(m % 100).toString().padLeft(2, '0')} / ${m ~/ 100}',
+                            '${app.t('month.${m % 100}')} ${m ~/ 100}',
                           ),
                         ),
                     ],

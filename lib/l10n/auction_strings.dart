@@ -68,4 +68,34 @@ const Map<String, Map<AppLang, String>> auctionStrings = {
     AppLang.hi: 'दिन-वार',
     AppLang.en: 'Day by day',
   },
+  'auction.sessionN': {
+    AppLang.ml: '{n}-ാം ലേലം',
+    AppLang.ta: 'ஏலம் {n}',
+    AppLang.hi: 'नीलामी {n}',
+    AppLang.en: 'Auction {n}',
+  },
+  'auction.dayAvg': {
+    AppLang.ml: 'ഇന്നത്തെ ശരാശരി (വിറ്റ കിലോ അനുസരിച്ച്)',
+    AppLang.ta: 'நாள் சராசரி (விற்ற கிலோ படி)',
+    AppLang.hi: 'दिन का औसत (बिके किलो के अनुसार)',
+    AppLang.en: 'Day average (weighted by kg sold)',
+  },
+  'auction.min': {
+    AppLang.ml: 'കുറഞ്ഞ വില',
+    AppLang.ta: 'குறைந்த விலை',
+    AppLang.hi: 'न्यूनतम भाव',
+    AppLang.en: 'Min price',
+  },
+  'auction.arrived': {
+    AppLang.ml: 'വന്നത്',
+    AppLang.ta: 'வந்தது',
+    AppLang.hi: 'आया',
+    AppLang.en: 'Arrived',
+  },
+  'auction.sold': {
+    AppLang.ml: 'വിറ്റത്',
+    AppLang.ta: 'விற்றது',
+    AppLang.hi: 'बिका',
+    AppLang.en: 'Sold',
+  },
 };

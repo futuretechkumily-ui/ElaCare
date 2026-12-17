@@ -54,3 +54,57 @@ class _DealContactState extends State<DealContact> {
     );
   }
 }
+
+/// Phone of the other side of an agri-input booking (store <-> planter).
+class BookingContact extends StatefulWidget {
+  const BookingContact({
+    super.key,
+    required this.bookingId,
+    required this.labelKey,
+  });
+  final String bookingId;
+
+  /// 'call.store' for the planter, 'call.planter' for the store.
+  final String labelKey;
+
+  @override
+  State<BookingContact> createState() => _BookingContactState();
+}
+
+class _BookingContactState extends State<BookingContact> {
+  Future<Contact?>? _f;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _f ??= AppScope.of(context).contacts
+        .bookingContact(widget.bookingId)
+        .catchError((_) => null);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final app = AppScope.of(context);
+    return FutureBuilder<Contact?>(
+      future: _f,
+      builder: (context, snap) {
+        final c = snap.data;
+        if (c == null) return const SizedBox.shrink();
+        return Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                '${app.t(widget.labelKey)}: ${c.name}',
+                style: const TextStyle(fontWeight: FontWeight.w600),
+              ),
+              const SizedBox(height: 4),
+              CallButtons(id: 'booking-${widget.bookingId}', phone: c.phone),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}

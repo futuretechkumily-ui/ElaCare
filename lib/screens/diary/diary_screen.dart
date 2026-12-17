@@ -8,21 +8,6 @@ import '../market/lot_widgets.dart';
 const _green = Color(0xFF1E5B3A);
 const _red = Color(0xFFB3261E);
 
-const _months = [
-  'Jan',
-  'Feb',
-  'Mar',
-  'Apr',
-  'May',
-  'Jun',
-  'Jul',
-  'Aug',
-  'Sep',
-  'Oct',
-  'Nov',
-  'Dec',
-];
-
 IconData _icon(DiaryCategory c) => switch (c) {
   DiaryCategory.fertilizer => Icons.grass,
   DiaryCategory.pesticide => Icons.sanitizer_outlined,
@@ -121,7 +106,7 @@ class _DiaryScreenState extends State<DiaryScreen> {
                     ),
                     Expanded(
                       child: Text(
-                        '${_months[_month.month - 1]} ${_month.year}',
+                        '${app.t('month.${_month.month}')} ${_month.year}',
                         key: const Key('month-label'),
                         textAlign: TextAlign.center,
                         style: const TextStyle(

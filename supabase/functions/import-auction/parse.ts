@@ -9,6 +9,18 @@ export type DayPrice = {
   lots_sold: number | null;
   quantity_kg: number | null;
   source: string;
+  sessions?: Session[] | null;
+};
+
+/** One auction (one auctioneer) on a day. */
+export type Session = {
+  auctioneer: string;
+  lots: number;
+  arrived_kg: number | null;
+  sold_kg: number;
+  max_price: number;
+  min_price: number | null;
+  avg_price: number;
 };
 
 const MONTHS: Record<string, string> = {
@@ -58,17 +70,30 @@ const num = (s: string) => {
  * by quantity sold.
  */
 export function parseCardamom(html: string): DayPrice[] {
-  const byDay = new Map<string, { lots: number; sold: number; value: number; max: number }>();
+  const byDay = new Map<
+    string,
+    { lots: number; sold: number; value: number; max: number; sessions: Session[] }
+  >();
   for (const c of rows(html)) {
     if (c.length < 9) continue;
     const day = isoDay(c[1]);
     const lots = num(c[3]), sold = num(c[5]), max = num(c[6]), avg = num(c[8]);
     if (!day || [lots, sold, max, avg].some(Number.isNaN) || sold <= 0) continue;
-    const d = byDay.get(day) ?? { lots: 0, sold: 0, value: 0, max: 0 };
+    const d = byDay.get(day) ?? { lots: 0, sold: 0, value: 0, max: 0, sessions: [] };
     d.lots += lots;
     d.sold += sold;
     d.value += avg * sold;
     d.max = Math.max(d.max, max);
+    const arrived = num(c[4]), min = num(c[7]);
+    d.sessions.push({
+      auctioneer: c[2],
+      lots,
+      arrived_kg: Number.isNaN(arrived) ? null : arrived,
+      sold_kg: sold,
+      max_price: max,
+      min_price: Number.isNaN(min) ? null : min,
+      avg_price: avg,
+    });
     byDay.set(day, d);
   }
   return [...byDay.entries()].map(([day, d]) => ({
@@ -79,6 +104,7 @@ export function parseCardamom(html: string): DayPrice[] {
     lots_sold: d.lots,
     quantity_kg: Math.round(d.sold * 10) / 10,
     source: "Spices Board e-auction",
+    sessions: d.sessions,
   }));
 }
 
@@ -106,6 +132,7 @@ export function parsePepper(html: string): DayPrice[] {
       lots_sold: null,
       quantity_kg: null,
       source: `Spices Board market price, Kochi ungarbled (${c[5] || "IPSTA"})`,
+      sessions: null,
     });
   }
   return out;

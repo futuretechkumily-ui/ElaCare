@@ -4,6 +4,56 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../advisory/crop_calendar.dart';
 
+/// One auction (one auctioneer) on a day. Spices Board runs two
+/// small-cardamom e-auctions most days.
+class AuctionSession {
+  const AuctionSession({
+    required this.auctioneer,
+    required this.lots,
+    required this.soldKg,
+    required this.maxPrice,
+    required this.avgPrice,
+    this.arrivedKg,
+    this.minPrice,
+  });
+
+  final String auctioneer;
+  final int lots;
+  final double? arrivedKg;
+  final double soldKg;
+  final double maxPrice;
+  final double? minPrice;
+  final double avgPrice;
+
+  factory AuctionSession.fromJson(Map<String, dynamic> j) => AuctionSession(
+    auctioneer: j['auctioneer'] as String? ?? '',
+    lots: (j['lots'] as num?)?.toInt() ?? 0,
+    arrivedKg: (j['arrived_kg'] as num?)?.toDouble(),
+    soldKg: (j['sold_kg'] as num).toDouble(),
+    maxPrice: (j['max_price'] as num).toDouble(),
+    minPrice: (j['min_price'] as num?)?.toDouble(),
+    avgPrice: (j['avg_price'] as num).toDouble(),
+  );
+
+  Map<String, Object?> toJson() => {
+    'auctioneer': auctioneer,
+    'lots': lots,
+    'arrived_kg': arrivedKg,
+    'sold_kg': soldKg,
+    'max_price': maxPrice,
+    'min_price': minPrice,
+    'avg_price': avgPrice,
+  };
+}
+
+/// Day average weighted by kg sold in each auction.
+double weightedAverage(List<AuctionSession> sessions) {
+  final kg = sessions.fold<double>(0, (a, s) => a + s.soldKg);
+  if (kg == 0) return 0;
+  final value = sessions.fold<double>(0, (a, s) => a + s.avgPrice * s.soldKg);
+  return (value / kg * 100).roundToDouble() / 100;
+}
+
 /// One day's auction result for a crop (₹ per kg).
 class AuctionPrice {
   const AuctionPrice({
@@ -14,6 +64,7 @@ class AuctionPrice {
     this.lotsSold,
     this.quantityKg,
     this.source,
+    this.sessions = const [],
   });
 
   final DateTime day;
@@ -24,6 +75,9 @@ class AuctionPrice {
   final double? quantityKg;
   final String? source;
 
+  /// Each auction of the day (empty when only the day total is known).
+  final List<AuctionSession> sessions;
+
   factory AuctionPrice.fromRow(Map<String, dynamic> r) => AuctionPrice(
     day: DateTime.parse(r['day'] as String),
     crop: Crop.values.byName(r['crop'] as String),
@@ -32,6 +86,10 @@ class AuctionPrice {
     lotsSold: r['lots_sold'] as int?,
     quantityKg: (r['quantity_kg'] as num?)?.toDouble(),
     source: r['source'] as String?,
+    sessions: [
+      for (final j in (r['sessions'] as List?) ?? const [])
+        AuctionSession.fromJson(Map<String, dynamic>.from(j as Map)),
+    ],
   );
 }
 
@@ -58,6 +116,8 @@ Map<String, Object?> auctionRow(AuctionPrice p) => {
   'lots_sold': p.lotsSold,
   'quantity_kg': p.quantityKg,
   'source': p.source,
+  if (p.sessions.isNotEmpty)
+    'sessions': [for (final s in p.sessions) s.toJson()],
 };
 
 /// Sample prices for demos. Clearly labelled as sample in the UI.
@@ -86,17 +146,40 @@ class DemoAuctionRepository implements AuctionRepository {
       final day = start.subtract(Duration(days: i));
       if (day.weekday == DateTime.sunday) continue;
       price += (rnd.nextDouble() - 0.45) * swing;
+      if (crop == Crop.cardamom) {
+        final sessions = [
+          for (final (k, name) in _demoAuctioneers(day).indexed)
+            AuctionSession(
+              auctioneer: name,
+              lots: 120 + rnd.nextInt(140),
+              arrivedKg: (30000 + rnd.nextInt(40000)).toDouble() + 600,
+              soldKg: (30000 + rnd.nextInt(40000)).toDouble(),
+              maxPrice: (price * 1.18 + k * 40).roundToDouble(),
+              minPrice: (price * 0.86).roundToDouble(),
+              avgPrice: (price + (k == 0 ? -12 : 14)).roundToDouble(),
+            ),
+        ];
+        out.add(
+          AuctionPrice(
+            day: day,
+            crop: crop,
+            avgPrice: weightedAverage(sessions),
+            maxPrice: sessions.map((s) => s.maxPrice).reduce(max),
+            lotsSold: sessions.fold<int>(0, (a, s) => a + s.lots),
+            quantityKg: sessions.fold<double>(0, (a, s) => a + s.soldKg),
+            source: 'sample',
+            sessions: sessions,
+          ),
+        );
+        continue;
+      }
       out.add(
         AuctionPrice(
           day: day,
           crop: crop,
           avgPrice: price.roundToDouble(),
-          maxPrice: (price * (crop == Crop.cardamom ? 1.18 : 1.06))
-              .roundToDouble(),
-          lotsSold: crop == Crop.cardamom ? 180 + rnd.nextInt(90) : null,
-          quantityKg: crop == Crop.cardamom
-              ? (38000 + rnd.nextInt(30000)).toDouble()
-              : (8000 + rnd.nextInt(6000)).toDouble(),
+          maxPrice: (price * 1.06).roundToDouble(),
+          quantityKg: (8000 + rnd.nextInt(6000)).toDouble(),
           source: 'sample',
         ),
       );
@@ -109,6 +192,10 @@ class DemoAuctionRepository implements AuctionRepository {
     return out.reversed.toList();
   }
 }
+
+List<String> _demoAuctioneers(DateTime day) => day.day.isEven
+    ? const ['Spice More Trading Co (sample)', 'CPMCS Kumily (sample)']
+    : const ['KCPMC Thekkady (sample)', 'Green House Cardamom (sample)'];
 
 /// Reads `auction_prices`, which an admin fills from the daily
 /// Spices Board e-auction report.
