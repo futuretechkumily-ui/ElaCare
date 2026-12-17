@@ -50,12 +50,13 @@ Future<void> _open(WidgetTester t, String key) async {
 }
 
 void main() {
-  test('only the four public roles can be picked at sign-up', () {
+  test('only the public roles can be picked at sign-up', () {
     expect(UserRole.values.where((r) => r.selfSignup), [
       UserRole.planter,
       UserRole.storeOwner,
       UserRole.buyer,
       UserRole.worker,
+      UserRole.dryer,
     ]);
     expect(UserRole.advisor.isStaff && UserRole.admin.isStaff, isTrue);
     expect(UserRoleX.fromDb('admin'), UserRole.admin);

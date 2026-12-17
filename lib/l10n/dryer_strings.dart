@@ -693,7 +693,8 @@ const Map<String, Map<AppLang, String>> dryerStrings = {
     AppLang.en: 'Decline',
   },
   'dry.notApproved': {
-    AppLang.ml: 'Admin approve ചെയ്യുന്നതുവരെ planter-മാർക്ക് finder-ൽ കാണില്ല.',
+    AppLang.ml:
+        'Admin approve ചെയ്യുന്നതുവരെ planter-മാർക്ക് finder-ൽ കാണില്ല.',
     AppLang.ta: 'Admin அங்கீகரிக்கும் வரை விவசாயிகளுக்குத் தெரியாது.',
     AppLang.hi: 'एडमिन मंज़ूरी तक किसानों को नहीं दिखेगा।',
     AppLang.en: 'Planters will see your unit after admin approval.',
@@ -789,10 +790,10 @@ const Map<String, Map<AppLang, String>> dryerStrings = {
     AppLang.en: 'Bag weights (optional, comma separated)',
   },
   'dry.labourPreview': {
-    AppLang.ml: 'കൂലി: {kg} kg × ₹{rate} = ₹{amt}',
-    AppLang.ta: 'கூலி: {kg} கிலோ × ₹{rate} = ₹{amt}',
-    AppLang.hi: 'मज़दूरी: {kg} किलो × ₹{rate} = ₹{amt}',
-    AppLang.en: 'Labour: {kg} kg × ₹{rate} = ₹{amt}',
+    AppLang.ml: 'കൂലി: {kg} kg × ₹{rate} = {amt}',
+    AppLang.ta: 'கூலி: {kg} கிலோ × ₹{rate} = {amt}',
+    AppLang.hi: 'मज़दूरी: {kg} किलो × ₹{rate} = {amt}',
+    AppLang.en: 'Labour: {kg} kg × ₹{rate} = {amt}',
   },
   'dry.saved': {
     AppLang.ml: 'സേവ് ചെയ്തു',
@@ -1419,8 +1420,10 @@ const Map<String, Map<AppLang, String>> dryerStrings = {
     AppLang.en: 'Dry produced kg',
   },
   'n.dryer_received': {
-    AppLang.ml: '{dryer}: നിങ്ങളുടെ {kg} kg പച്ച ഏലക്ക സ്വീകരിച്ചു (receipt #{no})',
-    AppLang.ta: '{dryer}: உங்கள் {kg} கிலோ பச்சை ஏலக்காய் பெறப்பட்டது (ரசீது #{no})',
+    AppLang.ml:
+        '{dryer}: നിങ്ങളുടെ {kg} kg പച്ച ഏലക്ക സ്വീകരിച്ചു (receipt #{no})',
+    AppLang.ta:
+        '{dryer}: உங்கள் {kg} கிலோ பச்சை ஏலக்காய் பெறப்பட்டது (ரசீது #{no})',
     AppLang.hi: '{dryer}: आपकी {kg} किलो हरी इलायची मिली (रसीद #{no})',
     AppLang.en: '{dryer} received your {kg} kg green cardamom (receipt #{no})',
   },

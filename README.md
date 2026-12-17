@@ -130,6 +130,27 @@ Migration `0019_plans.sql`, code in `lib/billing/` and `lib/screens/plan/`.
 - Direct-install APKs pay by UPI as above. Play Store builds pay by Google
   Play Billing instead (next section); the UPI form is hidden there.
 
+## Cardamom dryer
+
+Role `dryer` (migrations 0032 and 0033): yearly plan Rs 1,000 with a 60-day
+trial (Play product `elacare_dryer_yearly`). The owner sets up the unit
+(map point, capacity, labour rate per green kg, ratios, services) and an
+admin approves it under "Dryer approvals" before planters see it.
+
+- Receiving: labour = full green kg x the rate on that day (old receipts keep
+  their rate). Batches by ratio (5:1, 6:1 or custom), dry kg, machine hours.
+- Expenses are the unit's own cost by default; "Close the day" splits them
+  per planter for reports. The "bill expense shares to planters" switch in
+  Settings adds them to the ledger instead (off by default).
+- Closed days are locked; only the owner can reopen. Every change goes to
+  `dryer_audit`.
+- Staff: the owner adds a phone with a role (manager, data entry,
+  accountant); that person signs in as "Cardamom dryer".
+- 15 reports, each shareable on WhatsApp or as a CSV file (opens in Excel).
+- Planters: "Cardamom dryers" (nearby units, today's free space, slot
+  request) and "My drying" (own receipts, batches, deliveries, balance,
+  matched by login or phone number).
+
 ## Google Play Billing
 
 Play Store builds must sell the plans through Google Play Billing (Play

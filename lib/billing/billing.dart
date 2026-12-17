@@ -9,12 +9,13 @@ int? yearlyPrice(UserRole r) => switch (r) {
   UserRole.planter => 399,
   UserRole.storeOwner => 1999,
   UserRole.buyer => 2999,
+  UserRole.dryer => 1000,
   _ => null,
 };
 
 /// Free trial from the first login, per role (plan_trial_days()).
 int? trialDays(UserRole r) => switch (r) {
-  UserRole.planter => 60,
+  UserRole.planter || UserRole.dryer => 60,
   UserRole.storeOwner || UserRole.buyer => 30,
   _ => null,
 };

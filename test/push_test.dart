@@ -31,6 +31,11 @@ const _kinds = [
   'labour_accepted',
   'labour_declined',
   'labour_paid',
+  'dryer_received',
+  'dryer_delivered',
+  'dryer_slot_new',
+  'dryer_slot_reply',
+  'dryer_new',
 ];
 
 /// The texts the send-push Edge Function uses, taken from the app.

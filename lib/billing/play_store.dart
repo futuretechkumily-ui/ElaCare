@@ -14,6 +14,7 @@ const playBilling = bool.fromEnvironment('PLAY_BILLING');
 /// the app gives the free trial itself (migration 0019).
 String? playProductId(UserRole r) => switch (r) {
   UserRole.planter => 'elacare_planter_yearly',
+  UserRole.dryer => 'elacare_dryer_yearly',
   UserRole.storeOwner => 'elacare_store_yearly',
   UserRole.buyer => 'elacare_buyer_yearly',
   _ => null,

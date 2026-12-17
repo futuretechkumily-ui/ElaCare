@@ -13,6 +13,7 @@ import '../advisor/advisor_home.dart';
 import '../common/brand.dart';
 import '../planter/planter_home.dart';
 import '../workforce/worker_home.dart';
+import '../dryer/dryer_home.dart';
 import '../notify/notifications_screen.dart';
 import '../../offline/offline.dart';
 import '../account/account_screen.dart';
@@ -60,6 +61,7 @@ class RoleHome extends StatelessWidget {
     ],
     UserRole.storeOwner: [], // store owner has its own home: StorePortalScreen
     UserRole.worker: [], // worker has its own home: WorkerHome
+    UserRole.dryer: [], // DryerHome
     UserRole.advisor: [], // AdvisorHome
     UserRole.admin: [], // AdminHome
   };
@@ -84,6 +86,7 @@ class RoleHome extends StatelessWidget {
     if (p.role == UserRole.planter) return const PlanterHome();
     if (p.role == UserRole.storeOwner) return const StorePortalScreen();
     if (p.role == UserRole.worker) return const WorkerHome();
+    if (p.role == UserRole.dryer) return const DryerHome();
     if (p.role == UserRole.advisor) return const AdvisorHome();
     if (p.role == UserRole.admin) return const AdminHome();
     final color = p.role.color;

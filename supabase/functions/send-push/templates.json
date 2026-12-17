@@ -167,6 +167,46 @@
     "or": "{planter} ({place}) ମଜୁରି ଦେଲେ ବୋଲି ଚିହ୍ନିତ କଲେ। ମିଳିଥିଲେ ନିଶ୍ଚିତ କରନ୍ତୁ",
     "bn": "{planter} ({place}) মজুরি দিয়েছেন বলে চিহ্নিত করেছেন। পেলে নিশ্চিত করুন"
   },
+  "dryer_received": {
+    "ml": "{dryer}: നിങ്ങളുടെ {kg} kg പച്ച ഏലക്ക സ്വീകരിച്ചു (receipt #{no})",
+    "ta": "{dryer}: உங்கள் {kg} கிலோ பச்சை ஏலக்காய் பெறப்பட்டது (ரசீது #{no})",
+    "hi": "{dryer}: आपकी {kg} किलो हरी इलायची मिली (रसीद #{no})",
+    "en": "{dryer} received your {kg} kg green cardamom (receipt #{no})",
+    "or": "{dryer}: आपकी {kg} किलो हरी इलायची मिली (रसीद #{no})",
+    "bn": "{dryer}: आपकी {kg} किलो हरी इलायची मिली (रसीद #{no})"
+  },
+  "dryer_delivered": {
+    "ml": "{dryer}: {kg} kg ഉണക്ക ഏലക്ക തിരികെ നൽകി",
+    "ta": "{dryer}: {kg} கிலோ உலர் ஏலக்காய் திருப்பப்பட்டது",
+    "hi": "{dryer}: {kg} किलो सूखी इलायची लौटाई गई",
+    "en": "{dryer} returned {kg} kg dry cardamom",
+    "or": "{dryer}: {kg} किलो सूखी इलायची लौटाई गई",
+    "bn": "{dryer}: {kg} किलो सूखी इलायची लौटाई गई"
+  },
+  "dryer_slot_new": {
+    "ml": "{name} {kg} kg ഉണക്കാൻ slot ചോദിച്ചു",
+    "ta": "{name} {kg} கிலோவுக்கு slot கேட்டார்",
+    "hi": "{name} ने {kg} किलो के लिए स्लॉट माँगा",
+    "en": "{name} asked for a slot for {kg} kg",
+    "or": "{name} ने {kg} किलो के लिए स्लॉट माँगा",
+    "bn": "{name} ने {kg} किलो के लिए स्लॉट माँगा"
+  },
+  "dryer_slot_reply": {
+    "ml": "{dryer} നിങ്ങളുടെ slot അപേക്ഷയ്ക്ക് മറുപടി നൽകി",
+    "ta": "{dryer} உங்கள் slot கோரிக்கைக்கு பதில் அளித்தது",
+    "hi": "{dryer} ने आपके स्लॉट अनुरोध का जवाब दिया",
+    "en": "{dryer} answered your slot request",
+    "or": "{dryer} ने आपके स्लॉट अनुरोध का जवाब दिया",
+    "bn": "{dryer} ने आपके स्लॉट अनुरोध का जवाब दिया"
+  },
+  "dryer_new": {
+    "ml": "പുതിയ ഡ്രയർ approval-ന്: {dryer}",
+    "ta": "புதிய உலர்த்தி அங்கீகாரத்திற்கு: {dryer}",
+    "hi": "नया ड्रायर मंज़ूरी के लिए: {dryer}",
+    "en": "New dryer waiting for approval: {dryer}",
+    "or": "नया ड्रायर मंज़ूरी के लिए: {dryer}",
+    "bn": "नया ड्रायर मंज़ूरी के लिए: {dryer}"
+  },
   "work": {
     "harvest": {
       "ml": "ഏലക്ക എടുക്കൽ",

@@ -21,6 +21,7 @@ const _tiles = {
   UserRole.buyer: ['feature-buyerLots', 'feature-myQuotes', 'feature-auction'],
   UserRole.storeOwner: <String>[],
   UserRole.worker: <String>[],
+  UserRole.dryer: <String>[],
   UserRole.advisor: ['advisor-guide'],
   UserRole.admin: [
     'admin-users',

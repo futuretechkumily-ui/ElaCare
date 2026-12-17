@@ -84,6 +84,13 @@ void main() {
           ..setProfile(_planter);
     await tester.pumpWidget(HighRangeApp(state: state));
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('feature-workers')),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.ensureVisible(find.byKey(const Key('feature-workers')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('feature-workers')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('join-code')), findsOneWidget);

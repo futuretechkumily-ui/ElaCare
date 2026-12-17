@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../labour/planter_labour_screen.dart';
+import '../dryer/dryer_planter.dart';
 import '../../advisory/crop_calendar.dart';
 import '../../advisory/farm.dart';
 import '../../advisory/places.dart';
@@ -414,6 +415,21 @@ class _PlanterHomeState extends State<PlanterHome> {
           Icons.engineering_outlined,
           app.t('lab.planterTile'),
           PlanterLabourScreen(place: _farm?.place),
+        ),
+        tile(
+          'feature-dryer',
+          Icons.local_fire_department_outlined,
+          app.t('dry.finder'),
+          DryerFinderScreen(
+            lat: (_farm?.place ?? idukkiPlaces.first).lat,
+            lon: (_farm?.place ?? idukkiPlaces.first).lon,
+          ),
+        ),
+        tile(
+          'feature-mydrying',
+          Icons.inventory_outlined,
+          app.t('dry.myDrying'),
+          const MyDryingScreen(),
         ),
         tile(
           'feature-workers',

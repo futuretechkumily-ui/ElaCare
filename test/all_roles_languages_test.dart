@@ -17,10 +17,13 @@ const _tiles = {
     'feature-sheet',
     'feature-diary',
     'feature-soil',
+    'feature-dryer',
+    'feature-mydrying',
   ],
   UserRole.buyer: ['feature-buyerLots', 'feature-myQuotes', 'feature-auction'],
   UserRole.storeOwner: <String>[],
   UserRole.worker: <String>[],
+  UserRole.dryer: <String>[],
   UserRole.advisor: ['advisor-guide'],
   UserRole.admin: [
     'admin-users',

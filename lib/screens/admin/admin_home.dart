@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../help/help_screen.dart';
+import '../dryer/dryer_planter.dart';
 
 import '../labour/labour_admin_screen.dart';
 import '../../admin/admin.dart';
@@ -232,6 +233,13 @@ class _AdminHomeState extends State<AdminHome> {
                 app.t('ge.title'),
                 app.t('ge.tile'),
                 const GuideEditorScreen(),
+              ),
+              tile(
+                'dryer-approvals',
+                Icons.local_fire_department_outlined,
+                app.t('dry.adminTitle'),
+                app.t('dry.adminSub'),
+                const DryerApprovalsScreen(),
               ),
               tile(
                 'help-videos',

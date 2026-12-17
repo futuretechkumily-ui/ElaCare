@@ -64,6 +64,11 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(find.byKey(const Key('account')));
     await t.pumpAndSettle();
+    await t.scrollUntilVisible(
+      find.byKey(const Key('delete-account')),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     await t.tap(find.byKey(const Key('delete-account')));
     await t.pumpAndSettle();
     final yes = t.widget<FilledButton>(find.byKey(const Key('delete-yes')));
