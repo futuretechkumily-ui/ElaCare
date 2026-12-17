@@ -28,6 +28,7 @@ import '../doctor/guide_overrides.dart';
 import '../notify/push.dart';
 import '../labour/labour.dart';
 import '../help/help.dart';
+import '../dryer/repository.dart';
 
 /// App-wide state: chosen language and the signed-in profile.
 class AppState extends ChangeNotifier {
@@ -56,6 +57,7 @@ class AppState extends ChangeNotifier {
     BillingRepository? billing,
     LabourRepository? labour,
     HelpRepository? help,
+    DryerRepository? dryer,
     AppLock? lock,
     this.play,
     DateTime Function()? clock,
@@ -74,6 +76,7 @@ class AppState extends ChangeNotifier {
        push = push ?? NoPushService(),
        lock = lock ?? AppLock(),
        help = help ?? DemoHelpRepository(),
+       _dryerArg = dryer,
        billing = billing ?? DemoBillingRepository(),
        clock = clock ?? DateTime.now,
        _groupsArg = groups,
@@ -109,6 +112,11 @@ class AppState extends ChangeNotifier {
 
   /// Tutorial video links for Help & Tutorials.
   final HelpRepository help;
+  final DryerRepository? _dryerArg;
+
+  /// Cardamom drying units (dryer ERP + planter finder).
+  late final DryerRepository dryer =
+      _dryerArg ?? DemoDryerRepository(clock: clock);
   final BillingRepository billing;
 
   /// Google Play Billing; set only in Play Store builds (PLAY_BILLING).
