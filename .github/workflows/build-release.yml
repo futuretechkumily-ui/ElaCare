@@ -49,6 +49,7 @@ jobs:
           KEY_PW: ${{ secrets.KEY_PASSWORD }}
         run: |
           if [ -z "$KEYSTORE" ]; then echo "::error::ANDROID_KEYSTORE_BASE64 secret is missing"; exit 1; fi
+          echo "BUILD_NUM=$(( $(date +%s) / 60 ))" >> "$GITHUB_ENV"
           echo "$KEYSTORE" | base64 -d > android/app/upload.jks
           printf 'storePassword=%s\nkeyPassword=%s\nkeyAlias=upload\nstoreFile=upload.jks\n' \
             "$STORE_PW" "${KEY_PW:-$STORE_PW}" > android/key.properties
@@ -64,8 +65,8 @@ jobs:
             --dart-define=FIREBASE_APP_ID=$FIREBASE_APP_ID \
             --dart-define=FIREBASE_SENDER_ID=$FIREBASE_SENDER_ID \
             --dart-define=FIREBASE_PROJECT_ID=$FIREBASE_PROJECT_ID"
-          flutter build appbundle --release $DEFINES --dart-define=PLAY_BILLING=true
-          flutter build apk --release $DEFINES
+          flutter build appbundle --release --build-number=$BUILD_NUM $DEFINES --dart-define=PLAY_BILLING=true
+          flutter build apk --release --build-number=$BUILD_NUM $DEFINES
           mkdir -p out
           cp build/app/outputs/bundle/release/app-release.aab out/ElaCare-play.aab
           cp build/app/outputs/flutter-apk/app-release.apk out/ElaCare-live.apk

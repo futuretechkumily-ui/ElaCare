@@ -2,7 +2,9 @@
 #  - demo APK: sample data, OTP 123456, no internet services needed
 #  - live test APK: the real Supabase project + Firebase push; log in with
 #    the test phone numbers set in Supabase (no SMS sent)
-# Both are signed with the debug key (fine for testing on your own phone).
+# Both are signed with the upload key when the signing secrets are set (so a
+# new APK installs over the old one as an update), else with the debug key.
+# Every build gets a higher version code (minutes since 1970) for the same reason.
 # The Play Store build is separate: see build-release.yml.
 name: Build demo APK
 
@@ -34,9 +36,20 @@ jobs:
       - run: flutter pub get
       - run: flutter test
 
+      - name: Signing key (optional)
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          STORE_PW: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_PW: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          echo "BUILD_NUM=$(( $(date +%s) / 60 ))" >> "$GITHUB_ENV"
+          if [ -z "$KEYSTORE" ]; then echo "No signing secret: using the debug key"; exit 0; fi
+          echo "$KEYSTORE" | base64 -d > android/app/upload.jks
+          printf 'storePassword=%s\nkeyPassword=%s\nkeyAlias=upload\nstoreFile=upload.jks\n' \
+            "$STORE_PW" "${KEY_PW:-$STORE_PW}" > android/key.properties
+
       # Demo mode: no Supabase keys, sample data, OTP 123456.
-      # Signed with the debug key, which is fine for testing on your own phone.
-      - run: flutter build apk --release
+      - run: flutter build apk --release --build-number=$BUILD_NUM
 
       - name: Rename
         run: cp build/app/outputs/flutter-apk/app-release.apk ElaCare-demo.apk
@@ -44,7 +57,7 @@ jobs:
       # Public values only (they ship inside the app anyway).
       - name: Live test APK
         run: |
-          flutter build apk --release \
+          flutter build apk --release --build-number=$BUILD_NUM \
             --dart-define=SUPABASE_URL=https://yzjilzcvaztyzrhnsque.supabase.co \
             --dart-define=SUPABASE_PUBLISHABLE_KEY=sb_publishable_z1fSq8kFXWb2S5rcUebApg_xqncugBy \
             --dart-define=FIREBASE_API_KEY=AIzaSyB1ttTlBompt4zVzIv1wWKdF9CZnetnBhs \
@@ -52,6 +65,10 @@ jobs:
             --dart-define=FIREBASE_SENDER_ID=866276350578 \
             --dart-define=FIREBASE_PROJECT_ID=ela-care
           cp build/app/outputs/flutter-apk/app-release.apk ElaCare-live-test.apk
+
+      - name: Remove signing files
+        if: always()
+        run: rm -f android/app/upload.jks android/key.properties
 
       - uses: actions/upload-artifact@v4
         with:
