@@ -13,6 +13,7 @@ import 'package:highrange_agri/state/user_role.dart';
 const _kinds = [
   'quote_new',
   'quote_accepted',
+  'lot_sold_price',
   'lot_new',
   'booking_new',
   'booking_closed',

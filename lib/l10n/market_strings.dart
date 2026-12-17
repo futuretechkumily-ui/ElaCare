@@ -296,4 +296,65 @@ const Map<String, Map<AppLang, String>> marketStrings = {
     AppLang.hi: 'कुछ गड़बड़ हुई। फिर से कोशिश करें।',
     AppLang.en: 'Something went wrong. Please try again.',
   },
+  'qh.title': {
+    AppLang.ml: 'എന്റെ ഹിസ്റ്ററി',
+    AppLang.ta: 'என் வரலாறு',
+    AppLang.hi: 'मेरा इतिहास',
+    AppLang.en: 'My history',
+  },
+  'qh.quotes': {
+    AppLang.ml: 'ക്വോട്ടുകൾ',
+    AppLang.ta: 'மேற்கோள்கள்',
+    AppLang.hi: 'भाव',
+    AppLang.en: 'Quotes',
+  },
+  'qh.bought': {
+    AppLang.ml: 'വാങ്ങിയവ',
+    AppLang.ta: 'வாங்கியவை',
+    AppLang.hi: 'खरीदे',
+    AppLang.en: 'Bought',
+  },
+  'qh.allMonths': {
+    AppLang.ml: 'എല്ലാ മാസവും',
+    AppLang.ta: 'அனைத்து மாதங்கள்',
+    AppLang.hi: 'सभी महीने',
+    AppLang.en: 'All months',
+  },
+  'qh.total': {
+    AppLang.ml: 'ആകെ',
+    AppLang.ta: 'மொத்தம்',
+    AppLang.hi: 'कुल',
+    AppLang.en: 'Total',
+  },
+  'qh.soldAt': {
+    AppLang.ml: 'ഈ ലോട്ട് വിറ്റ വില (സ്വീകരിച്ച ക്വോട്ട്)',
+    AppLang.ta: 'இந்த லாட் விற்ற விலை (ஏற்ற மேற்கோள்)',
+    AppLang.hi: 'यह लॉट इस दाम पर बिका (स्वीकृत भाव)',
+    AppLang.en: 'This lot sold at (accepted quote)',
+  },
+  'qh.yourQuote': {
+    AppLang.ml: 'നിങ്ങളുടെ ക്വോട്ട്',
+    AppLang.ta: 'உங்கள் மேற்கோள்',
+    AppLang.hi: 'आपका भाव',
+    AppLang.en: 'Your quote',
+  },
+  'qh.withdrawn': {
+    AppLang.ml: 'പ്ലാന്റർ ഈ ലോട്ട് പിൻവലിച്ചു',
+    AppLang.ta: 'விவசாயி இந்த லாட்டை திரும்பப் பெற்றார்',
+    AppLang.hi: 'किसान ने यह लॉट वापस ले लिया',
+    AppLang.en: 'The planter withdrew this lot',
+  },
+  'qh.none': {
+    AppLang.ml: 'ഈ മാസം ഒന്നുമില്ല',
+    AppLang.ta: 'இந்த மாதம் எதுவும் இல்லை',
+    AppLang.hi: 'इस महीने कुछ नहीं',
+    AppLang.en: 'Nothing this month',
+  },
+  'n.lot_sold_price': {
+    AppLang.ml: 'നിങ്ങൾ ക്വോട്ട് ചെയ്ത ലോട്ട് {lot} {price}/കിലോയ്ക്ക് വിറ്റു.',
+    AppLang.ta:
+        'நீங்கள் மேற்கோள் கொடுத்த லாட் {lot} {price}/கிலோவுக்கு விற்றது.',
+    AppLang.hi: 'आपने जिस लॉट {lot} पर भाव दिया था, वह {price}/किलो पर बिका।',
+    AppLang.en: 'Lot {lot} you quoted on sold at {price}/kg.',
+  },
 };

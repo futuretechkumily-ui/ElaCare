@@ -25,6 +25,8 @@ import 'workforce/workforce.dart';
 import 'worksheet/worksheet.dart';
 import 'labour/labour.dart';
 import 'state/app_state.dart';
+import 'state/session.dart';
+import 'security/app_lock.dart';
 
 /// Run with real backend:
 ///   flutter run --dart-define=SUPABASE_URL=... --dart-define=SUPABASE_PUBLISHABLE_KEY=...
@@ -111,33 +113,34 @@ Future<void> main() async {
       await guide.load().timeout(const Duration(seconds: 6));
     } catch (_) {}
   }
-  runApp(
-    HighRangeApp(
-      state: AppState(
-        auth: auth,
-        market: market,
-        farms: farms,
-        inputs: inputs,
-        advisory: advisory,
-        workforce: workforce,
-        auction: auction,
-        diagnosis: diagnosis,
-        notifications: notifications,
-        offline: offline,
-        diary: diary,
-        soil: soil,
-        worksheet: worksheet,
-        groups: groups,
-        admin: admin,
-        contacts: contacts,
-        guide: guide,
-        push: push,
-        billing: billing,
-        labour: labour,
-        play: playBilling ? GooglePlayStore() : null,
-        weather: CachedWeatherSource(OpenMeteoSource(), store, offline),
-        isDemo: isDemo,
-      ),
-    ),
+  final lock = AppLock(store: store, device: LocalDeviceAuth());
+  await lock.load();
+  final state = AppState(
+    lock: lock,
+    auth: auth,
+    market: market,
+    farms: farms,
+    inputs: inputs,
+    advisory: advisory,
+    workforce: workforce,
+    auction: auction,
+    diagnosis: diagnosis,
+    notifications: notifications,
+    offline: offline,
+    diary: diary,
+    soil: soil,
+    worksheet: worksheet,
+    groups: groups,
+    admin: admin,
+    contacts: contacts,
+    guide: guide,
+    push: push,
+    billing: billing,
+    labour: labour,
+    play: playBilling ? GooglePlayStore() : null,
+    weather: CachedWeatherSource(OpenMeteoSource(), store, offline),
+    isDemo: isDemo,
   );
+  await restoreSession(state, store);
+  runApp(HighRangeApp(state: state));
 }

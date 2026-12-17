@@ -129,7 +129,18 @@ void main() {
       expect(find.byKey(const Key('pay-upi')), findsOneWidget);
       expect(find.text('UPI ID: bhqr.3419482A@sib'), findsOneWidget);
       // Auction prices stay free.
+      await t.scrollUntilVisible(
+        find.byKey(const Key('locked-auction')),
+        200,
+        scrollable: find
+            .ancestor(
+              of: find.byKey(const Key('pay-upi')),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
       expect(find.byKey(const Key('locked-auction')), findsOneWidget);
+      await t.ensureVisible(find.byKey(const Key('upi-ref')));
 
       await t.enterText(find.byKey(const Key('upi-ref')), '512345678901');
       await t.tap(find.byKey(const Key('send-ref')));

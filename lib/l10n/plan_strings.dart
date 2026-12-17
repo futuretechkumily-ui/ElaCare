@@ -64,6 +64,26 @@ const planStrings = <String, Map<AppLang, String>>{
     AppLang.hi: 'UPI ID',
     AppLang.en: 'UPI ID',
   },
+  'plan.copyUpi': {
+    AppLang.ml: 'UPI ID കോപ്പി ചെയ്യുക',
+    AppLang.ta: 'UPI ID நகலெடு',
+    AppLang.hi: 'UPI ID कॉपी करें',
+    AppLang.en: 'Copy UPI ID',
+  },
+  'plan.copied': {
+    AppLang.ml:
+        'UPI ID കോപ്പി ചെയ്തു. GPay / PhonePe തുറന്ന് paste ചെയ്ത് പണം അയക്കുക',
+    AppLang.ta:
+        'UPI ID நகலெடுக்கப்பட்டது. GPay / PhonePe-ல் ஒட்டி பணம் அனுப்பவும்',
+    AppLang.hi: 'UPI ID कॉपी हो गया। GPay / PhonePe में पेस्ट करके भुगतान करें',
+    AppLang.en: 'UPI ID copied. Paste it in GPay / PhonePe and pay',
+  },
+  'plan.qrHint': {
+    AppLang.ml: 'Pay ബട്ടൺ പ്രവർത്തിച്ചില്ലെങ്കിൽ: ഈ QR മറ്റൊരു ഫോണിൽ സ്കാൻ ചെയ്യുക, അല്ലെങ്കിൽ screenshot എടുത്ത് GPay-യിൽ "gallery-ൽ നിന്ന് സ്കാൻ" ചെയ്യുക.',
+    AppLang.ta: 'Pay பொத்தான் வேலை செய்யவில்லை என்றால்: இந்த QR-ஐ வேறு போனில் ஸ்கேன் செய்யவும், அல்லது screenshot எடுத்து GPay-ல் gallery-யிலிருந்து ஸ்கேன் செய்யவும்.',
+    AppLang.hi: 'Pay बटन न चले तो: यह QR दूसरे फ़ोन से स्कैन करें, या स्क्रीनशॉट लेकर GPay में गैलरी से स्कैन करें।',
+    AppLang.en: 'If the Pay button does not work: scan this QR from another phone, or take a screenshot and scan it from the gallery in GPay.',
+  },
   'plan.noUpi': {
     AppLang.ml: 'UPI ID ഉടൻ ചേർക്കും. പണം അടയ്ക്കാൻ സഹായത്തിന് ഇമെയിൽ ചെയ്യുക.',
     AppLang.ta: 'UPI ID விரைவில் சேர்க்கப்படும். பணம் செலுத்த உதவிக்கு மின்னஞ்சல் அனுப்பவும்.',

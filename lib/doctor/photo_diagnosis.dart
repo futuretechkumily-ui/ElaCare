@@ -97,11 +97,42 @@ abstract class DiagnosisService {
     required DiagnosisPhotos photos,
     required AppLang lang,
   });
+
+  /// Photo checks left today, or null when unknown (offline).
+  Future<ScanQuota?> quota();
+}
+
+/// Daily AI photo check allowance: free 1, trial or paid plan 4.
+class ScanQuota {
+  const ScanQuota({required this.limit, required this.left});
+  final int limit;
+  final int left;
+
+  factory ScanQuota.fromJson(Map<String, dynamic> j) => ScanQuota(
+    limit: (j['limit'] as num?)?.toInt() ?? 1,
+    left: (j['left'] as num?)?.toInt() ?? 0,
+  );
+}
+
+/// Today's photo checks are used up.
+class ScanLimitException implements Exception {
+  const ScanLimitException(this.limit);
+  final int limit;
 }
 
 /// Demo: no AI call. Returns the guide's likely problems for the chosen part,
 /// marked as a sample so nobody mistakes it for a real diagnosis.
 class DemoDiagnosisService implements DiagnosisService {
+  DemoDiagnosisService({this.dailyLimit = 4});
+
+  /// Same rule as the server for a paid or trial planter.
+  final int dailyLimit;
+  int _used = 0;
+
+  @override
+  Future<ScanQuota?> quota() async =>
+      ScanQuota(limit: dailyLimit, left: dailyLimit - _used);
+
   @override
   Future<PhotoDiagnosis> diagnose({
     required Crop crop,
@@ -109,6 +140,10 @@ class DemoDiagnosisService implements DiagnosisService {
     required DiagnosisPhotos photos,
     required AppLang lang,
   }) async {
+    if (!photos.isFollowUp) {
+      if (_used >= dailyLimit) throw ScanLimitException(dailyLimit);
+      _used++;
+    }
     final pool = diseases
         .where(
           (d) => d.crop == crop && (part == null || d.parts.contains(part)),
@@ -148,13 +183,42 @@ class SupabaseDiagnosisService implements DiagnosisService {
   final SupabaseClient _db;
 
   @override
+  Future<ScanQuota?> quota() async {
+    try {
+      final r = await _db.rpc('scan_status');
+      return ScanQuota.fromJson(Map<String, dynamic>.from(r as Map));
+    } catch (_) {
+      return null;
+    }
+  }
+
+  @override
   Future<PhotoDiagnosis> diagnose({
     required Crop crop,
     PlantPart? part,
     required DiagnosisPhotos photos,
     required AppLang lang,
   }) async {
-    final res = await _db.functions.invoke(
+    final FunctionResponse res;
+    try {
+      res = await _invoke(crop, part, photos, lang);
+    } on FunctionException catch (e) {
+      if (e.status == 429) {
+        final d = e.details is Map ? e.details as Map : const {};
+        throw ScanLimitException((d['limit'] as num?)?.toInt() ?? 1);
+      }
+      rethrow;
+    }
+    return PhotoDiagnosis.fromJson(Map<String, dynamic>.from(res.data as Map));
+  }
+
+  Future<FunctionResponse> _invoke(
+    Crop crop,
+    PlantPart? part,
+    DiagnosisPhotos photos,
+    AppLang lang,
+  ) async {
+    return _db.functions.invoke(
       'diagnose',
       body: {
         'crop': crop.name,
@@ -169,6 +233,5 @@ class SupabaseDiagnosisService implements DiagnosisService {
         'candidates': diagnosisCandidates(crop),
       },
     );
-    return PhotoDiagnosis.fromJson(Map<String, dynamic>.from(res.data as Map));
   }
 }

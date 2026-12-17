@@ -147,10 +147,16 @@ class Quote {
     required this.validUntil,
     required this.status,
     this.pickupDate,
+    this.createdAt,
+    this.outcome,
   });
   final String id;
   final String lotId;
   final String lotCode;
+  final DateTime? createdAt;
+
+  /// What happened to the lot (from the buyer's quote history).
+  final LotOutcome? outcome;
   final String buyerId;
   final String buyerName;
   final double pricePerKg;
@@ -167,16 +173,36 @@ class Quote {
       ? QuoteStatus.expired
       : status;
 
-  Quote copyWith({QuoteStatus? status}) => Quote(
-    id: id,
-    lotId: lotId,
-    lotCode: lotCode,
-    buyerId: buyerId,
-    buyerName: buyerName,
-    pricePerKg: pricePerKg,
-    quantityKg: quantityKg,
-    pickupDate: pickupDate,
-    validUntil: validUntil,
-    status: status ?? this.status,
-  );
+  Quote copyWith({QuoteStatus? status, LotOutcome? outcome, String? lotCode}) =>
+      Quote(
+        id: id,
+        lotId: lotId,
+        lotCode: lotCode ?? this.lotCode,
+        createdAt: createdAt,
+        outcome: outcome ?? this.outcome,
+        buyerId: buyerId,
+        buyerName: buyerName,
+        pricePerKg: pricePerKg,
+        quantityKg: quantityKg,
+        pickupDate: pickupDate,
+        validUntil: validUntil,
+        status: status ?? this.status,
+      );
+}
+
+/// A lot's result as shown to a buyer who quoted on it: grade, size and the
+/// accepted price per kg. Never who sold or who bought.
+class LotOutcome {
+  const LotOutcome({
+    required this.status,
+    this.sizeGrade = '',
+    this.quantityKg,
+    this.soldPrice,
+    this.soldAt,
+  });
+  final LotStatus status;
+  final String sizeGrade;
+  final double? quantityKg;
+  final double? soldPrice;
+  final DateTime? soldAt;
 }

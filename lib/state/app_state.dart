@@ -7,6 +7,7 @@ import '../billing/billing.dart';
 import '../billing/play_store.dart';
 import '../advisory/farm.dart';
 import '../auction/auction.dart';
+import '../security/app_lock.dart';
 import '../advisory/weather.dart';
 import '../diary/diary.dart';
 import '../doctor/advisory_cases.dart';
@@ -53,6 +54,7 @@ class AppState extends ChangeNotifier {
     PushService? push,
     BillingRepository? billing,
     LabourRepository? labour,
+    AppLock? lock,
     this.play,
     DateTime Function()? clock,
   }) : farms = farms ?? DemoFarmRepository(),
@@ -68,6 +70,7 @@ class AppState extends ChangeNotifier {
        contacts = contacts ?? DemoContactRepository(),
        guide = guide ?? DemoGuideRepository(),
        push = push ?? NoPushService(),
+       lock = lock ?? AppLock(),
        billing = billing ?? DemoBillingRepository(),
        clock = clock ?? DateTime.now,
        _groupsArg = groups,
@@ -97,6 +100,9 @@ class AppState extends ChangeNotifier {
   final ContactRepository contacts;
   final GuideRepository guide;
   final PushService push;
+
+  /// Optional PIN / fingerprint lock.
+  final AppLock lock;
   final BillingRepository billing;
 
   /// Google Play Billing; set only in Play Store builds (PLAY_BILLING).

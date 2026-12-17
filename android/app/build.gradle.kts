@@ -70,3 +70,8 @@ kotlin {
 flutter {
     source = "../.."
 }
+
+dependencies {
+    // AppCompat launch theme (local_auth on Android 8 and below).
+    implementation("androidx.appcompat:appcompat:1.7.0")
+}

@@ -13,6 +13,9 @@ import 'package:highrange_agri/state/user_role.dart';
 import 'package:material_ui/material_ui.dart';
 
 class _FakeAi implements DiagnosisService {
+  @override
+  Future<ScanQuota?> quota() async => null;
+
   int calls = 0;
   @override
   Future<PhotoDiagnosis> diagnose({
@@ -268,6 +271,9 @@ void main() {
 }
 
 class _UnsureAi implements DiagnosisService {
+  @override
+  Future<ScanQuota?> quota() async => null;
+
   int calls = 0;
   List<PhotoView> lastExtra = [];
   int lastFirst = 0;

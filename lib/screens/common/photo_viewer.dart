@@ -5,13 +5,13 @@ import 'package:material_ui/material_ui.dart';
 class PhotoViewerScreen extends StatefulWidget {
   const PhotoViewerScreen({
     super.key,
-    required this.photos,
+    required this.images,
     this.initialIndex = 0,
     this.title,
   });
 
-  /// Asset paths.
-  final List<String> photos;
+  /// Photos: assets, network or in-memory images.
+  final List<ImageProvider> images;
   final int initialIndex;
   final String? title;
 
@@ -21,11 +21,23 @@ class PhotoViewerScreen extends StatefulWidget {
     List<String> photos, {
     int index = 0,
     String? title,
+  }) => openImages(
+    context,
+    [for (final p in photos) AssetImage(p)],
+    index: index,
+    title: title,
+  );
+
+  static Future<void> openImages(
+    BuildContext context,
+    List<ImageProvider> images, {
+    int index = 0,
+    String? title,
   }) => Navigator.of(context).push(
     MaterialPageRoute(
       fullscreenDialog: true,
       builder: (_) =>
-          PhotoViewerScreen(photos: photos, initialIndex: index, title: title),
+          PhotoViewerScreen(images: images, initialIndex: index, title: title),
     ),
   );
 
@@ -48,7 +60,7 @@ class _PhotoViewerScreenState extends State<PhotoViewerScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final n = widget.photos.length;
+    final n = widget.images.length;
     return Scaffold(
       key: const Key('photo-viewer'),
       backgroundColor: Colors.black,
@@ -86,7 +98,7 @@ class _PhotoViewerScreenState extends State<PhotoViewerScreen> {
         }),
         itemBuilder: (_, i) => _ZoomablePhoto(
           key: Key('photo-viewer-$i'),
-          asset: widget.photos[i],
+          image: widget.images[i],
           onZoomChanged: (z) {
             if (z != _zoomed) setState(() => _zoomed = z);
           },
@@ -99,10 +111,10 @@ class _PhotoViewerScreenState extends State<PhotoViewerScreen> {
 class _ZoomablePhoto extends StatefulWidget {
   const _ZoomablePhoto({
     super.key,
-    required this.asset,
+    required this.image,
     required this.onZoomChanged,
   });
-  final String asset;
+  final ImageProvider image;
   final ValueChanged<bool> onZoomChanged;
 
   @override
@@ -173,8 +185,8 @@ class _ZoomablePhotoState extends State<_ZoomablePhoto>
         minScale: 1,
         maxScale: 5,
         child: SizedBox.expand(
-          child: Image.asset(
-            widget.asset,
+          child: Image(
+            image: widget.image,
             fit: BoxFit.contain,
             errorBuilder: (_, _, _) => const Center(
               child: Icon(

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/strings.dart';
@@ -28,8 +30,33 @@ class _LoginScreenState extends State<LoginScreen> {
   String? _error;
   bool _busy = false;
 
+  /// Seconds until "Resend OTP" is allowed.
+  int _wait = 0;
+  Timer? _timer;
+
+  void _startTimer() {
+    _timer?.cancel();
+    setState(() => _wait = 30);
+    _timer = Timer.periodic(const Duration(seconds: 1), (t) {
+      if (!mounted) return t.cancel();
+      setState(() => _wait = _wait > 0 ? _wait - 1 : 0);
+      if (_wait == 0) t.cancel();
+    });
+  }
+
+  void _backToPhone() {
+    _timer?.cancel();
+    setState(() {
+      _step = _Step.phone;
+      _otp.clear();
+      _error = null;
+      _wait = 0;
+    });
+  }
+
   @override
   void dispose() {
+    _timer?.cancel();
     _phone.dispose();
     _otp.dispose();
     _name.dispose();
@@ -59,13 +86,16 @@ class _LoginScreenState extends State<LoginScreen> {
       return;
     }
     await app.auth.sendOtp(phone);
+    _otp.clear();
     setState(() => _step = _Step.otp);
+    _startTimer();
   });
 
   Future<void> _verify(AppState app) => _run(() async {
     final phone = _phone.text.replaceAll(RegExp(r'\D'), '');
     final ok = await app.auth.verifyOtp(phone, _otp.text.trim());
     if (!ok) {
+      _otp.clear();
       setState(() => _error = app.t('invalidOtp'));
       return;
     }
@@ -128,7 +158,22 @@ class _LoginScreenState extends State<LoginScreen> {
         ]);
       case _Step.otp:
         children.addAll([
-          Text('+91 ${_phone.text}', style: theme.textTheme.bodyMedium),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  '+91 ${_phone.text}',
+                  style: theme.textTheme.bodyMedium,
+                ),
+              ),
+              TextButton.icon(
+                key: const Key('change-number'),
+                onPressed: _busy ? null : _backToPhone,
+                icon: const Icon(Icons.edit_outlined, size: 18),
+                label: Text(app.t('login.changeNumber')),
+              ),
+            ],
+          ),
           const SizedBox(height: 12),
           TextField(
             key: const Key('otp'),
@@ -144,6 +189,20 @@ class _LoginScreenState extends State<LoginScreen> {
             key: const Key('verify'),
             onPressed: _busy ? null : () => _verify(app),
             child: Text(app.t('verify')),
+          ),
+          const SizedBox(height: 8),
+          Center(
+            child: _wait > 0
+                ? Text(
+                    app.t('login.resendIn').replaceAll('{s}', '$_wait'),
+                    key: const Key('resend-wait'),
+                    style: theme.textTheme.bodySmall,
+                  )
+                : TextButton(
+                    key: const Key('resend-otp'),
+                    onPressed: _busy ? null : () => _sendOtp(app),
+                    child: Text(app.t('login.resend')),
+                  ),
           ),
         ]);
       case _Step.profile:
@@ -208,18 +267,31 @@ class _LoginScreenState extends State<LoginScreen> {
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
       children: children,
     );
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: _step == _Step.phone ? Colors.transparent : null,
-        foregroundColor: _step == _Step.phone ? Colors.white : null,
+    return PopScope(
+      canPop: _step != _Step.otp,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop && _step == _Step.otp) _backToPhone();
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          leading: _step == _Step.otp
+              ? IconButton(
+                  key: const Key('otp-back'),
+                  icon: const Icon(Icons.arrow_back),
+                  onPressed: _backToPhone,
+                )
+              : null,
+          backgroundColor: _step == _Step.phone ? Colors.transparent : null,
+          foregroundColor: _step == _Step.phone ? Colors.white : null,
+        ),
+        extendBodyBehindAppBar: _step == _Step.phone,
+        body: _step == _Step.phone
+            ? PhotoWelcome(
+                brand: BrandBlock(lang: app.lang, onPhoto: true),
+                sheet: children,
+              )
+            : SafeArea(child: form),
       ),
-      extendBodyBehindAppBar: _step == _Step.phone,
-      body: _step == _Step.phone
-          ? PhotoWelcome(
-              brand: BrandBlock(lang: app.lang, onPhoto: true),
-              sheet: children,
-            )
-          : SafeArea(child: form),
     );
   }
 }

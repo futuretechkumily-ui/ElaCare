@@ -2,6 +2,7 @@ import 'l10n/strings.dart';
 
 import 'package:material_ui/material_ui.dart';
 
+import 'screens/common/lock_screen.dart';
 import 'screens/home/role_home.dart';
 import 'screens/language_screen.dart';
 import 'screens/login_screen.dart';
@@ -47,6 +48,27 @@ class HighRangeApp extends StatelessWidget {
               filled: true,
               fillColor: Colors.white,
             ),
+          ),
+          builder: (context, child) => ListenableBuilder(
+            listenable: state.lock,
+            builder: (context, _) {
+              final locked = state.lock.locked && state.profile != null;
+              return Stack(
+                children: [
+                  Offstage(offstage: locked, child: child),
+                  if (locked)
+                    Positioned.fill(
+                      child: HeroControllerScope.none(
+                        child: Navigator(
+                          onGenerateRoute: (_) => MaterialPageRoute(
+                            builder: (_) => const LockScreen(),
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              );
+            },
           ),
           home: !state.hasChosenLanguage
               ? const LanguageScreen()

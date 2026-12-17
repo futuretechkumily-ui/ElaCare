@@ -45,11 +45,11 @@ class RoleHome extends StatelessWidget {
         'ta': 'அருகிலுள்ள லாட்டுகள்',
         'hi': 'आस-पास के लॉट',
       }, route: 'buyerLots'),
-      HomeFeature(Icons.request_quote_outlined, {
-        'en': 'My quotes',
-        'ml': 'എന്റെ ക്വോട്ടുകൾ',
-        'ta': 'என் மேற்கோள்கள்',
-        'hi': 'मेरे भाव',
+      HomeFeature(Icons.history, {
+        'en': 'My quotes & history',
+        'ml': 'എന്റെ ക്വോട്ടുകൾ, ഹിസ്റ്ററി',
+        'ta': 'என் மேற்கோள்கள், வரலாறு',
+        'hi': 'मेरे भाव और इतिहास',
       }, route: 'myQuotes'),
       HomeFeature(Icons.show_chart, {
         'en': 'Auction prices',

@@ -1,4 +1,5 @@
 import 'labour_strings.dart';
+import 'lock_strings.dart';
 import 'photo_view_strings.dart';
 import 'admin_strings.dart';
 import 'ppc_strings.dart';
@@ -91,6 +92,7 @@ const Map<String, Map<AppLang, String>> _strings = {
   ...planStrings,
   ...guideEditStrings,
   ...labourStrings,
+  ...lockStrings,
   'app.name': {
     AppLang.ml: 'ഏല-കെയർ',
     AppLang.ta: 'ஏல-கேர்',
@@ -287,6 +289,30 @@ const Map<String, Map<AppLang, String>> _strings = {
     AppLang.en: 'Enter a 10-digit mobile number',
     AppLang.or: '10 ଅଙ୍କର ମୋବାଇଲ ନମ୍ବର ଦିଅନ୍ତୁ',
     AppLang.bn: '১০ অঙ্কের মোবাইল নম্বর দিন',
+  },
+  'login.changeNumber': {
+    AppLang.ml: 'നമ്പർ മാറ്റുക',
+    AppLang.ta: 'எண்ணை மாற்று',
+    AppLang.hi: 'नंबर बदलें',
+    AppLang.en: 'Change number',
+    AppLang.or: 'ନମ୍ବର ବଦଳାନ୍ତୁ',
+    AppLang.bn: 'নম্বর বদলান',
+  },
+  'login.resend': {
+    AppLang.ml: 'OTP വീണ്ടും അയക്കുക',
+    AppLang.ta: 'OTP மீண்டும் அனுப்பு',
+    AppLang.hi: 'OTP फिर भेजें',
+    AppLang.en: 'Resend OTP',
+    AppLang.or: 'OTP ପୁଣି ପଠାନ୍ତୁ',
+    AppLang.bn: 'আবার OTP পাঠান',
+  },
+  'login.resendIn': {
+    AppLang.ml: '{s} സെക്കൻഡ് കഴിഞ്ഞ് വീണ്ടും അയക്കാം',
+    AppLang.ta: '{s} விநாடிகளில் மீண்டும் அனுப்பலாம்',
+    AppLang.hi: '{s} सेकंड बाद फिर भेज सकते हैं',
+    AppLang.en: 'Resend in {s} s',
+    AppLang.or: '{s} ସେକେଣ୍ଡ ପରେ ପୁଣି ପଠାଇପାରିବେ',
+    AppLang.bn: '{s} সেকেন্ড পরে আবার পাঠাতে পারবেন',
   },
   'invalidOtp': {
     AppLang.ml: 'OTP തെറ്റാണ്',

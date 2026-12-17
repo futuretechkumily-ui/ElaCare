@@ -20,14 +20,40 @@ class ElaLogo extends StatelessWidget {
   /// Draw the rounded green tile behind the pod.
   final bool tile;
 
+  /// The logo: one green cardamom pod (photo), on the green tile.
+  static const asset = 'assets/images/logo_pod.png';
+
   @override
-  Widget build(BuildContext context) => SizedBox(
-    width: size,
-    height: size,
-    child: CustomPaint(painter: _LogoPainter(tile)),
-  );
+  Widget build(BuildContext context) {
+    final pod = Image.asset(
+      asset,
+      height: size * (tile ? 0.8 : 0.96),
+      fit: BoxFit.contain,
+      filterQuality: FilterQuality.medium,
+      errorBuilder: (_, _, _) =>
+          CustomPaint(size: Size.square(size), painter: _LogoPainter(false)),
+    );
+    return SizedBox(
+      width: size,
+      height: size,
+      child: tile
+          ? DecoratedBox(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(size * 0.28),
+                gradient: const LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [Color(0xFF2E7A4C), brandGreen],
+                ),
+              ),
+              child: Center(child: pod),
+            )
+          : Center(child: pod),
+    );
+  }
 }
 
+/// Code-drawn pod, kept as a fallback if the logo image cannot load.
 class _LogoPainter extends CustomPainter {
   _LogoPainter(this.tile);
   final bool tile;
@@ -35,21 +61,6 @@ class _LogoPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size s) {
     final w = s.width;
-    if (tile) {
-      final r = RRect.fromRectAndRadius(
-        Offset.zero & s,
-        Radius.circular(w * 0.28),
-      );
-      canvas.drawRRect(
-        r,
-        Paint()
-          ..shader = const LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [Color(0xFF2E7A4C), brandGreen],
-          ).createShader(Offset.zero & s),
-      );
-    }
     canvas.save();
     canvas.translate(w * 0.5, w * 0.53);
     canvas.rotate(-math.pi / 7);

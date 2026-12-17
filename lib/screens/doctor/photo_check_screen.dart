@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:image_picker/image_picker.dart';
@@ -47,6 +48,24 @@ class _PhotoCheckScreenState extends State<PhotoCheckScreen> {
   /// Extra photos the AI asked for, by view.
   Map<PhotoView, Uint8List> _extra = {};
 
+  ScanQuota? _quota;
+  bool _quotaAsked = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_quotaAsked) return;
+    _quotaAsked = true;
+    _loadQuota(AppScope.of(context));
+  }
+
+  Future<void> _loadQuota(AppState app) async {
+    final q = await app.diagnosis.quota();
+    if (mounted) setState(() => _quota = q);
+  }
+
+  bool get _noneLeft => _quota != null && _quota!.left <= 0;
+
   Future<Uint8List?> _defaultPick(ImageSource source) async {
     final file = await ImagePicker().pickImage(
       source: source,
@@ -82,6 +101,14 @@ class _PhotoCheckScreenState extends State<PhotoCheckScreen> {
         lang: app.lang,
       );
       if (mounted) setState(() => _result = r);
+      unawaited(_loadQuota(app));
+    } on ScanLimitException {
+      if (mounted) {
+        setState(() {
+          _quota = ScanQuota(limit: _quota?.limit ?? 1, left: 0);
+          if (followUp) _result = previous;
+        });
+      }
     } catch (_) {
       if (mounted) {
         setState(() {
@@ -293,7 +320,9 @@ class _PhotoCheckScreenState extends State<PhotoCheckScreen> {
               backgroundColor: _green,
               minimumSize: const Size.fromHeight(48),
             ),
-            onPressed: _photos.isEmpty || _busy ? null : () => _check(app),
+            onPressed: _photos.isEmpty || _busy || _noneLeft
+                ? null
+                : () => _check(app),
             icon: _busy
                 ? const SizedBox(
                     width: 18,
@@ -303,6 +332,23 @@ class _PhotoCheckScreenState extends State<PhotoCheckScreen> {
                 : const Icon(Icons.auto_awesome),
             label: Text(app.t('ai.check')),
           ),
+          if (_quota != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Text(
+                _noneLeft
+                    ? app.t('ai.limit')
+                    : app
+                          .t('ai.left')
+                          .replaceAll('{left}', '${_quota!.left}')
+                          .replaceAll('{limit}', '${_quota!.limit}'),
+                key: const Key('ai-quota'),
+                style: TextStyle(
+                  color: _noneLeft ? Colors.red.shade700 : Colors.black54,
+                  fontSize: 13,
+                ),
+              ),
+            ),
           if (_error != null)
             Padding(
               padding: const EdgeInsets.only(top: 12),

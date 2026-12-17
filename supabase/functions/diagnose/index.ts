@@ -122,6 +122,12 @@ Deno.serve(async (req) => {
   const candidates: { id: string; name: string; signs: string; look_at?: string }[] =
     (body.candidates ?? []).slice(0, 30);
   if (images.length === 0) return json({ error: "no photo" }, 400);
+
+  // Daily limit (migration 0027): free 1, trial/paid 4. Checked here so it
+  // cannot be skipped by an old or changed app.
+  const { data: scan, error: scanErr } = await supabase.rpc("scan_status", { p_follow_up: followUp });
+  if (scanErr) return json({ error: "limit check failed" }, 500);
+  if (!scan?.allowed) return json({ error: "limit", ...scan }, 429);
   const language = LANGS[body.lang] ?? "English";
   const crop = body.crop === "pepper" ? "black pepper" : "small cardamom";
 
@@ -197,6 +203,9 @@ Deno.serve(async (req) => {
       : (result.photo_requests ?? [])
         .filter((r: { view: string }) => r.view in VIEWS && !asked.has(r.view))
         .slice(0, 3);
+    // Count the scan only now that it got an answer.
+    const { data: after } = await supabase.rpc("record_scan", { p_follow_up: followUp });
+    result.scans = after ?? null;
     return json(result);
   } catch {
     return json({ error: "bad model output" }, 502);

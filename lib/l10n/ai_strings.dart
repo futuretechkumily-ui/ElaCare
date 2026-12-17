@@ -91,4 +91,16 @@ const Map<String, Map<AppLang, String>> aiStrings = {
     AppLang.hi: 'कम संभावना',
     AppLang.en: 'Less likely',
   },
+  'ai.left': {
+    AppLang.ml: 'ഇന്ന് {left} ഫോട്ടോ പരിശോധന ബാക്കി (ദിവസം {limit})',
+    AppLang.ta: 'இன்று {left} புகைப்பட சோதனை மீதம் (நாளுக்கு {limit})',
+    AppLang.hi: 'आज {left} फ़ोटो जाँच बाकी (रोज़ {limit})',
+    AppLang.en: '{left} photo checks left today (of {limit} a day)',
+  },
+  'ai.limit': {
+    AppLang.ml: 'ഇന്നത്തെ ഫോട്ടോ പരിശോധന തീർന്നു. നാളെ വീണ്ടും ശ്രമിക്കുക. പ്ലാൻ എടുത്താൽ ദിവസം 4 എണ്ണം വരെ പരിശോധിക്കാം.',
+    AppLang.ta: 'இன்றைய புகைப்பட சோதனை முடிந்தது. நாளை மீண்டும் முயற்சிக்கவும். திட்டத்தில் நாளுக்கு 4 வரை.',
+    AppLang.hi: 'आज की फ़ोटो जाँच पूरी हो गई। कल फिर कोशिश करें। प्लान लेने पर रोज़ 4 तक।',
+    AppLang.en: 'Photo checks for today are used up. Try again tomorrow. With a plan you get up to 4 a day.',
+  },
 };

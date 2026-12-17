@@ -150,14 +150,34 @@ class DemoMarketRepository implements MarketRepository {
       pickupDate: d.pickupDate,
       validUntil: d.validUntil,
       status: QuoteStatus.pending,
+      createdAt: DateTime.now(),
     );
     _quotes.add(q);
     return q;
   }
 
   @override
-  Future<List<Quote>> myQuotes(String buyerId) async =>
-      _quotes.where((q) => q.buyerId == buyerId).toList();
+  Future<List<Quote>> myQuotes(String buyerId) async => [
+    for (final q in _quotes.reversed)
+      if (q.buyerId == buyerId) q.copyWith(outcome: _outcome(q.lotId)),
+  ];
+
+  LotOutcome? _outcome(String lotId) {
+    final lot = _lots.where((l) => l.id == lotId).firstOrNull;
+    if (lot == null) return null;
+    final won = _quotes
+        .where((q) => q.lotId == lotId && q.status == QuoteStatus.accepted)
+        .firstOrNull;
+    return LotOutcome(
+      status: lot.status,
+      sizeGrade: lot.sizeGrade,
+      quantityKg: lot.quantityKg,
+      soldPrice: lot.status == LotStatus.sold ? won?.pricePerKg : null,
+      soldAt: lot.status == LotStatus.sold ? _soldAt[lotId] : null,
+    );
+  }
+
+  final Map<String, DateTime> _soldAt = {};
 
   @override
   Future<void> acceptQuote(Quote quote) async {
@@ -171,6 +191,7 @@ class DemoMarketRepository implements MarketRepository {
     }
     final li = _lots.indexWhere((l) => l.id == quote.lotId);
     if (li >= 0) _lots[li] = _lots[li].copyWith(status: LotStatus.sold);
+    _soldAt[quote.lotId] = DateTime.now();
   }
 }
 
@@ -214,6 +235,9 @@ class SupabaseMarketRepository implements MarketRepository {
         : DateTime.parse(r['pickup_date'] as String),
     validUntil: DateTime.parse(r['valid_until'] as String),
     status: QuoteStatus.values.byName(r['status'] as String),
+    createdAt: r['created_at'] == null
+        ? null
+        : DateTime.parse(r['created_at'] as String),
   );
 
   @override
@@ -309,7 +333,35 @@ class SupabaseMarketRepository implements MarketRepository {
         .select('*, lots(code)')
         .eq('buyer_id', buyerId)
         .order('created_at', ascending: false);
-    return rows.map(_quote).toList();
+    // Sold lots are hidden from buyers by RLS; quote_history() gives the code,
+    // grade and accepted price for lots this buyer quoted on.
+    final history = <String, Map<String, dynamic>>{};
+    try {
+      final h = await _db.rpc('quote_history') as List;
+      for (final r in h.cast<Map<String, dynamic>>()) {
+        history[r['quote_id'] as String] = r;
+      }
+    } catch (_) {}
+    return [
+      for (final row in rows)
+        _withHistory(_quote(row), history[row['id'] as String]),
+    ];
+  }
+
+  Quote _withHistory(Quote q, Map<String, dynamic>? h) {
+    if (h == null) return q;
+    return q.copyWith(
+      lotCode: q.lotCode.isEmpty ? h['lot_code'] as String? : null,
+      outcome: LotOutcome(
+        status: LotStatus.values.byName(h['lot_status'] as String),
+        sizeGrade: (h['size_grade'] as String?) ?? '',
+        quantityKg: (h['lot_qty'] as num?)?.toDouble(),
+        soldPrice: (h['sold_price'] as num?)?.toDouble(),
+        soldAt: h['sold_at'] == null
+            ? null
+            : DateTime.parse(h['sold_at'] as String),
+      ),
+    );
   }
 
   @override

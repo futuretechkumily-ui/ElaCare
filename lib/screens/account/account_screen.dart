@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../common/lock_screen.dart';
+
 import '../../services/auth_service.dart';
 import '../../state/app_state.dart';
 import '../../state/user_role.dart';
@@ -95,6 +97,7 @@ class AccountScreen extends StatelessWidget {
                       MaterialPageRoute(builder: (_) => const PlanScreen()),
                     ),
             ),
+          const AppLockTile(),
           const Divider(),
           ListTile(
             leading: const Icon(Icons.mail_outline),

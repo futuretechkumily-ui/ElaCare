@@ -81,8 +81,9 @@ class _SellLotScreenState extends State<SellLotScreen> {
   Future<void> _addPhoto(ImageSource source) async {
     final file = await ImagePicker().pickImage(
       source: source,
-      maxWidth: 1600,
-      imageQuality: 80,
+      // Big enough for buyers to zoom in on the pods.
+      maxWidth: 2400,
+      imageQuality: 85,
     );
     if (file == null) return;
     final bytes = await file.readAsBytes();

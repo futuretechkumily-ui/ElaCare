@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../common/photo_viewer.dart';
+
 import '../../market/models.dart';
 import '../../state/app_state.dart';
 import '../../util/format.dart';
@@ -31,6 +33,45 @@ class LotPhotoView extends StatelessWidget {
         height: size,
         color: const Color(0xFFDCE7DA),
         child: child,
+      ),
+    );
+  }
+}
+
+ImageProvider? lotImage(LotPhoto p) => p.bytes != null
+    ? MemoryImage(p.bytes!)
+    : p.url != null
+    ? NetworkImage(p.url!)
+    : null;
+
+/// Opens all photos of [lot] full screen: pinch or double-tap to zoom.
+Future<void> openLotPhotos(BuildContext context, Lot lot, {int index = 0}) =>
+    PhotoViewerScreen.openImages(
+      context,
+      [for (final p in lot.photos) ?lotImage(p)],
+      index: index,
+      title: lot.code,
+    );
+
+/// Bigger strip of all lot photos; tap one to zoom.
+class LotPhotoStrip extends StatelessWidget {
+  const LotPhotoStrip({super.key, required this.lot});
+  final Lot lot;
+
+  @override
+  Widget build(BuildContext context) {
+    if (lot.photos.isEmpty) return const SizedBox.shrink();
+    return SizedBox(
+      height: 132,
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        itemCount: lot.photos.length,
+        separatorBuilder: (_, _) => const SizedBox(width: 8),
+        itemBuilder: (context, i) => GestureDetector(
+          key: Key('strip-photo-$i'),
+          onTap: () => openLotPhotos(context, lot, index: i),
+          child: LotPhotoView(photo: lot.photos[i], size: 132),
+        ),
       ),
     );
   }
@@ -134,8 +175,51 @@ class LotCard extends StatelessWidget {
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  LotPhotoView(
-                    photo: lot.photos.isEmpty ? null : lot.photos.first,
+                  GestureDetector(
+                    key: Key('lot-photo-${lot.id}'),
+                    onTap: lot.photos.isEmpty
+                        ? null
+                        : () => openLotPhotos(context, lot),
+                    child: Stack(
+                      children: [
+                        LotPhotoView(
+                          photo: lot.photos.isEmpty ? null : lot.photos.first,
+                        ),
+                        if (lot.photos.isNotEmpty)
+                          Positioned(
+                            right: 4,
+                            bottom: 4,
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 5,
+                                vertical: 2,
+                              ),
+                              decoration: BoxDecoration(
+                                color: Colors.black54,
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  const Icon(
+                                    Icons.zoom_in,
+                                    size: 14,
+                                    color: Colors.white,
+                                  ),
+                                  if (lot.photos.length > 1)
+                                    Text(
+                                      ' ${lot.photos.length}',
+                                      style: const TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 11,
+                                      ),
+                                    ),
+                                ],
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
                   ),
                   const SizedBox(width: 12),
                   Expanded(

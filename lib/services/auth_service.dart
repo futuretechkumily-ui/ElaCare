@@ -42,6 +42,10 @@ class Profile {
 
 /// Phone OTP login and profile storage.
 abstract class AuthService {
+  /// True when a login from an earlier app start is still saved on the
+  /// phone, so the app can open without asking for an OTP again.
+  bool get hasSession;
+
   /// Sends an OTP to an Indian mobile number (10 digits, no +91).
   Future<void> sendOtp(String phone10);
 
@@ -74,6 +78,9 @@ abstract class AuthService {
 
 /// Real backend: Supabase Auth (SMS OTP) + `profiles` table.
 class SupabaseAuthService implements AuthService {
+  @override
+  bool get hasSession => _client.auth.currentSession != null;
+
   SupabaseAuthService(this._client);
   final SupabaseClient _client;
 
@@ -186,6 +193,10 @@ class DemoAuthService implements AuthService {
   Profile? _profile;
 
   static const demoOtp = '123456';
+
+  /// Demo logins are kept in memory only.
+  @override
+  bool get hasSession => false;
 
   @override
   Future<void> sendOtp(String phone10) async => _phone = phone10;

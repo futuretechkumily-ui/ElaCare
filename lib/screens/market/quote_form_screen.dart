@@ -86,6 +86,8 @@ class _QuoteFormScreenState extends State<QuoteFormScreen> {
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
+            LotPhotoStrip(lot: widget.lot),
+            const SizedBox(height: 8),
             LotCard(lot: widget.lot, showOwner: true),
             const SizedBox(height: 12),
             Row(

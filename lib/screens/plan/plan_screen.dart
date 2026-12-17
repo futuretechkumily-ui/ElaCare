@@ -1,4 +1,6 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:qr_flutter/qr_flutter.dart';
 
 import '../../billing/billing.dart';
 import '../../billing/play_store.dart';
@@ -204,6 +206,7 @@ class PayCard extends StatefulWidget {
 class _PayCardState extends State<PayCard> {
   final _ref = TextEditingController();
   bool _busy = false;
+  bool _showQr = false;
 
   @override
   void dispose() {
@@ -319,6 +322,47 @@ class _PayCardState extends State<PayCard> {
                     }),
                   ),
                 ),
+                const SizedBox(height: 8),
+                OutlinedButton.icon(
+                  key: const Key('copy-upi'),
+                  onPressed: () async {
+                    final messenger = ScaffoldMessenger.of(context);
+                    await Clipboard.setData(const ClipboardData(text: upiId));
+                    messenger.showSnackBar(
+                      SnackBar(content: Text(app.t('plan.copied'))),
+                    );
+                  },
+                  icon: const Icon(Icons.copy),
+                  label: Text(app.t('plan.copyUpi')),
+                ),
+                TextButton.icon(
+                  key: const Key('show-qr'),
+                  onPressed: () => setState(() => _showQr = !_showQr),
+                  icon: const Icon(Icons.qr_code_2),
+                  label: const Text('QR'),
+                ),
+                if (_showQr) ...[
+                  const SizedBox(height: 12),
+                  Center(
+                    child: Container(
+                      key: const Key('upi-qr'),
+                      color: Colors.white,
+                      padding: const EdgeInsets.all(8),
+                      child: QrImageView(
+                        data: upiPayUri(
+                          price,
+                          'Ela-Care ${app.profile!.phone}',
+                        ).toString(),
+                        size: 180,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    app.t('plan.qrHint'),
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ],
               ],
               const SizedBox(height: 12),
               Text(app.t('plan.step2')),
