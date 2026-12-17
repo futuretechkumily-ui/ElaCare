@@ -2,8 +2,12 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// Someone the user may call or message on WhatsApp.
 class Contact {
-  const Contact({required this.name, required this.phone});
+  const Contact({required this.name, required this.phone, this.lat, this.lon});
   final String name;
+
+  /// Map point of the other side (farm, shop, home), when they marked one.
+  final double? lat;
+  final double? lon;
 
   /// Phone number as stored (+91…, 91…, or 10 digits).
   final String phone;
@@ -23,6 +27,12 @@ abstract class ContactRepository {
   /// The other side of an agri-input booking: the store for the planter,
   /// the planter for the store. Null when cancelled or not the caller's.
   Future<Contact?> bookingContact(String bookingId);
+
+  /// The signed-in user's own map point (buyers, store owners, leaders...).
+  Future<(double, double)?> myLocation();
+
+  /// Saves the signed-in user's own map point.
+  Future<void> saveMyLocation(double lat, double lon);
 }
 
 class DemoContactRepository implements ContactRepository {
@@ -40,8 +50,21 @@ class DemoContactRepository implements ContactRepository {
       const Contact(name: 'Demo contact', phone: '+919000000100');
 
   @override
-  Future<Contact?> bookingContact(String bookingId) async =>
-      const Contact(name: 'Demo contact', phone: '+919000000101');
+  Future<Contact?> bookingContact(String bookingId) async => const Contact(
+    name: 'Demo contact',
+    phone: '+919000000101',
+    lat: 9.6051,
+    lon: 77.1642,
+  );
+
+  (double, double)? _mine;
+
+  @override
+  Future<(double, double)?> myLocation() async => _mine;
+
+  @override
+  Future<void> saveMyLocation(double lat, double lon) async =>
+      _mine = (lat, lon);
 }
 
 class SupabaseContactRepository implements ContactRepository {
@@ -78,7 +101,33 @@ class SupabaseContactRepository implements ContactRepository {
     final r = rows.first as Map<String, dynamic>;
     final phone = r['phone'] as String?;
     if (phone == null || phone.isEmpty) return null;
-    return Contact(name: (r['name'] as String?) ?? '', phone: phone);
+    return Contact(
+      name: (r['name'] as String?) ?? '',
+      phone: phone,
+      lat: (r['lat'] as num?)?.toDouble(),
+      lon: (r['lon'] as num?)?.toDouble(),
+    );
+  }
+
+  @override
+  Future<(double, double)?> myLocation() async {
+    final uid = _db.auth.currentUser?.id;
+    if (uid == null) return null;
+    final r = await _db
+        .from('profiles')
+        .select('lat, lon')
+        .eq('id', uid)
+        .maybeSingle();
+    final lat = (r?['lat'] as num?)?.toDouble();
+    final lon = (r?['lon'] as num?)?.toDouble();
+    return lat == null || lon == null ? null : (lat, lon);
+  }
+
+  @override
+  Future<void> saveMyLocation(double lat, double lon) async {
+    final uid = _db.auth.currentUser?.id;
+    if (uid == null) return;
+    await _db.from('profiles').update({'lat': lat, 'lon': lon}).eq('id', uid);
   }
 }
 

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../inputs/models.dart';
 import '../../state/app_state.dart';
 import '../common/call_buttons.dart';
+import '../common/location_actions.dart';
 import '../../util/format.dart';
 import '../market/deal_contact.dart';
 import '../market/lot_widgets.dart';
@@ -67,6 +68,17 @@ class MyBookingsScreen extends StatelessWidget {
                                   bookingId: b.id,
                                   labelKey: 'call.store',
                                 ),
+                        ),
+                      if (b.status != BookingStatus.cancelled &&
+                          b.product.store.phone != null)
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                          child: LocationActions(
+                            id: 'store-${b.id}',
+                            lat: b.product.store.lat,
+                            lon: b.product.store.lon,
+                            label: b.product.store.name,
+                          ),
                         ),
                     ],
                   ),

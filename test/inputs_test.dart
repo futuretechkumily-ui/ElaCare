@@ -172,6 +172,11 @@ void main() {
       await tester.enterText(find.byKey(const Key('product-stock')), '12');
       await tester.tap(find.byKey(const Key('save-product')));
       await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.text('Mancozeb 75% WP'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
       expect(find.text('Mancozeb 75% WP'), findsOneWidget);
       expect(
         (await inputs.search(

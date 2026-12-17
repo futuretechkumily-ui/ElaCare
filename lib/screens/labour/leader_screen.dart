@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../advisory/places.dart';
+import '../planter/map_pick_screen.dart';
 import '../../l10n/strings.dart';
 import '../../labour/labour.dart';
 import '../../state/app_state.dart';
@@ -282,6 +283,11 @@ class _GroupFormScreenState extends State<GroupFormScreen> {
   );
   late String _state = widget.group?.homeState ?? 'odisha';
   late String _place = widget.group?.basePlace ?? idukkiPlaces.first.name;
+
+  /// Exact staying point picked on the map (null: centre of the town).
+  late Place? _point = widget.group?.lat != null && widget.group?.lon != null
+      ? Place(widget.group!.basePlace, widget.group!.lat!, widget.group!.lon!)
+      : null;
   late final Set<String> _skills = {...?widget.group?.skills};
   late bool _food = widget.group?.needsFood ?? false;
   late bool _stay = widget.group?.needsStay ?? false;
@@ -330,8 +336,8 @@ class _GroupFormScreenState extends State<GroupFormScreen> {
           needsFood: _food,
           needsStay: _stay,
           basePlace: place.name,
-          lat: place.lat,
-          lon: place.lon,
+          lat: _point?.lat ?? place.lat,
+          lon: _point?.lon ?? place.lon,
           travelKm: km,
           availableFrom: _from,
           availableTo: _to,
@@ -429,7 +435,29 @@ class _GroupFormScreenState extends State<GroupFormScreen> {
             value: _place,
             places: [for (final p in idukkiPlaces) p.name],
             label: app.t('lab.stayingAt'),
-            onChanged: (v) => setState(() => _place = v),
+            onChanged: (v) => setState(() {
+              _place = v;
+              _point = null;
+            }),
+          ),
+          const SizedBox(height: 6),
+          OutlinedButton.icon(
+            key: const Key('grp-map'),
+            icon: const Icon(Icons.map_outlined),
+            label: Text(
+              _point == null ? app.t('loc.markMap') : app.t('loc.marked'),
+            ),
+            onPressed: () async {
+              final picked = await Navigator.of(context).push<Place>(
+                MaterialPageRoute(
+                  builder: (_) => MapPickScreen(
+                    start: _point ?? placeByName(_place),
+                    titleKey: 'loc.markMap',
+                  ),
+                ),
+              );
+              if (picked != null) setState(() => _point = picked);
+            },
           ),
           const SizedBox(height: 10),
           TextField(

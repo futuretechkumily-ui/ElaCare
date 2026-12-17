@@ -6,6 +6,7 @@ import '../../state/app_state.dart';
 import '../../util/format.dart';
 import '../market/lot_widgets.dart';
 import '../market/deal_contact.dart';
+import '../planter/map_pick_screen.dart';
 import 'my_bookings_screen.dart';
 import '../notify/notifications_screen.dart';
 import '../../offline/offline.dart';
@@ -332,6 +333,11 @@ class _StoreSetupScreenState extends State<_StoreSetupScreen> {
   late final _name = TextEditingController(text: widget.initial?.name ?? '');
   late String _place = widget.initial?.place ?? idukkiPlaces.first.name;
   late bool _delivers = widget.initial?.delivers ?? false;
+
+  /// Exact shop point picked on the map (null: centre of the town).
+  late Place? _point = widget.initial == null
+      ? null
+      : Place(widget.initial!.place, widget.initial!.lat, widget.initial!.lon);
   late final _phone = TextEditingController(text: widget.initial?.phone ?? '');
 
   @override
@@ -367,7 +373,31 @@ class _StoreSetupScreenState extends State<_StoreSetupScreen> {
                 for (final p in idukkiPlaces)
                   DropdownMenuItem(value: p.name, child: Text(p.name)),
               ],
-              onChanged: (v) => setState(() => _place = v!),
+              onChanged: (v) => setState(() {
+                _place = v!;
+                _point = null;
+              }),
+            ),
+            const SizedBox(height: 8),
+            OutlinedButton.icon(
+              key: const Key('store-map'),
+              icon: const Icon(Icons.map_outlined),
+              label: Text(
+                _point == null
+                    ? app.t('loc.markMap')
+                    : '${app.t('loc.marked')} (${_point!.lat.toStringAsFixed(4)}, ${_point!.lon.toStringAsFixed(4)})',
+              ),
+              onPressed: () async {
+                final picked = await Navigator.of(context).push<Place>(
+                  MaterialPageRoute(
+                    builder: (_) => MapPickScreen(
+                      start: _point ?? placeByName(_place),
+                      titleKey: 'loc.markMap',
+                    ),
+                  ),
+                );
+                if (picked != null) setState(() => _point = picked);
+              },
             ),
             const SizedBox(height: 14),
             TextFormField(
@@ -407,8 +437,8 @@ class _StoreSetupScreenState extends State<_StoreSetupScreen> {
                     ownerId: app.profile!.id,
                     name: _name.text.trim(),
                     place: place.name,
-                    lat: place.lat,
-                    lon: place.lon,
+                    lat: _point?.lat ?? place.lat,
+                    lon: _point?.lon ?? place.lon,
                     delivers: _delivers,
                     phone: _phone.text.trim().isEmpty
                         ? null

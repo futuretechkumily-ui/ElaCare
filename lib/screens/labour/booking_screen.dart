@@ -5,6 +5,7 @@ import '../../labour/labour.dart';
 import '../../state/app_state.dart';
 import '../../util/format.dart';
 import '../common/call_buttons.dart';
+import '../common/location_actions.dart';
 import 'labour_widgets.dart';
 
 /// A booking in a list, opens [BookingScreen].
@@ -291,6 +292,25 @@ class _BookingScreenState extends State<BookingScreen> {
                 ),
                 const SizedBox(height: 6),
                 CallButtons(id: 'labour', phone: _contact!.phone),
+                if (planter && b.group.lat != null && b.group.lon != null) ...[
+                  const SizedBox(height: 6),
+                  LocationActions(
+                    id: 'labour',
+                    lat: b.group.lat!,
+                    lon: b.group.lon!,
+                    label: b.group.name,
+                  ),
+                ] else if (!planter &&
+                    b.job.lat != null &&
+                    b.job.lon != null) ...[
+                  const SizedBox(height: 6),
+                  LocationActions(
+                    id: 'labour',
+                    lat: b.job.lat!,
+                    lon: b.job.lon!,
+                    label: '${b.job.planterName} · ${b.job.place}',
+                  ),
+                ],
               ],
             ),
           ),

@@ -7,6 +7,7 @@ import '../../state/app_state.dart';
 import '../../state/user_role.dart';
 import '../common/brand.dart';
 import '../common/call_buttons.dart';
+import '../common/location_actions.dart';
 import '../plan/plan_screen.dart';
 
 /// App-bar button that opens the account screen.
@@ -97,6 +98,7 @@ class AccountScreen extends StatelessWidget {
                       MaterialPageRoute(builder: (_) => const PlanScreen()),
                     ),
             ),
+          if (p.role != UserRole.planter) const MyLocationTile(),
           const AppLockTile(),
           const Divider(),
           ListTile(

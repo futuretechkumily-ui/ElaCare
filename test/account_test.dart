@@ -33,9 +33,14 @@ void main() {
       await t.pumpAndSettle();
       await t.tap(find.byKey(const Key('account')));
       await t.pumpAndSettle();
-      expect(find.byKey(const Key('delete-account')), findsOneWidget);
-      expect(find.byKey(const Key('privacy')), findsOneWidget);
-      expect(find.byKey(const Key('terms')), findsOneWidget);
+      for (final k in ['delete-account', 'privacy', 'terms']) {
+        await t.scrollUntilVisible(
+          find.byKey(Key(k)),
+          200,
+          scrollable: find.byType(Scrollable).first,
+        );
+        expect(find.byKey(Key(k)), findsOneWidget);
+      }
     });
   }
 

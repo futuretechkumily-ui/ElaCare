@@ -49,6 +49,7 @@ dependencies:
   qr_flutter: ^4.1.0
   local_auth: ^3.0.4
   crypto: ^3.0.8
+  geolocator: ^14.2.0
 dev_dependencies:
   flutter_test:
     sdk: flutter

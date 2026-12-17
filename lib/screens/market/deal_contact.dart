@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../contact/contact.dart';
 import '../../state/app_state.dart';
 import '../common/call_buttons.dart';
+import '../common/location_actions.dart';
 
 /// Phone of the other side of an accepted quote, with Call / WhatsApp.
 /// Shows nothing until the quote is accepted.
@@ -47,6 +48,15 @@ class _DealContactState extends State<DealContact> {
               ),
               const SizedBox(height: 4),
               CallButtons(id: 'deal-${widget.quoteId}', phone: c.phone),
+              if (c.lat != null && c.lon != null) ...[
+                const SizedBox(height: 6),
+                LocationActions(
+                  id: 'deal-${widget.quoteId}',
+                  lat: c.lat!,
+                  lon: c.lon!,
+                  label: c.name,
+                ),
+              ],
             ],
           ),
         );
@@ -101,6 +111,15 @@ class _BookingContactState extends State<BookingContact> {
               ),
               const SizedBox(height: 4),
               CallButtons(id: 'booking-${widget.bookingId}', phone: c.phone),
+              if (c.lat != null && c.lon != null) ...[
+                const SizedBox(height: 6),
+                LocationActions(
+                  id: 'booking-${widget.bookingId}',
+                  lat: c.lat!,
+                  lon: c.lon!,
+                  label: c.name,
+                ),
+              ],
             ],
           ),
         );

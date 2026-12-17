@@ -1,5 +1,6 @@
 import 'labour_strings.dart';
 import 'lock_strings.dart';
+import 'loc_strings.dart';
 import 'photo_view_strings.dart';
 import 'admin_strings.dart';
 import 'ppc_strings.dart';
@@ -93,6 +94,7 @@ const Map<String, Map<AppLang, String>> _strings = {
   ...guideEditStrings,
   ...labourStrings,
   ...lockStrings,
+  ...locStrings,
   'app.name': {
     AppLang.ml: 'ഏല-കെയർ',
     AppLang.ta: 'ஏல-கேர்',
