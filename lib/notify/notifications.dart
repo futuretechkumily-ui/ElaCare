@@ -146,6 +146,7 @@ class DemoNotificationRepository extends NotificationRepository {
       UserRole.admin => [
         n(1, 'store_new', {'store': 'Nedumkandam Agri Stores'}, 40),
       ],
+      UserRole.dryer => [],
       UserRole.worker => [
         n(1, 'task_new', {
           'name': 'Joseph',

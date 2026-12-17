@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../help/help_screen.dart';
+
 import '../labour/labour_admin_screen.dart';
 import '../../admin/admin.dart';
 import '../../advisory/crop_calendar.dart';
@@ -230,6 +232,13 @@ class _AdminHomeState extends State<AdminHome> {
                 app.t('ge.title'),
                 app.t('ge.tile'),
                 const GuideEditorScreen(),
+              ),
+              tile(
+                'help-videos',
+                Icons.video_library_outlined,
+                app.t('help.videos'),
+                app.t('help.videosSub'),
+                const HelpVideosAdminScreen(),
               ),
               tile(
                 'announce',

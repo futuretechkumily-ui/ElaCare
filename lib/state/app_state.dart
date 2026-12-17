@@ -27,6 +27,7 @@ import '../contact/contact.dart';
 import '../doctor/guide_overrides.dart';
 import '../notify/push.dart';
 import '../labour/labour.dart';
+import '../help/help.dart';
 
 /// App-wide state: chosen language and the signed-in profile.
 class AppState extends ChangeNotifier {
@@ -54,6 +55,7 @@ class AppState extends ChangeNotifier {
     PushService? push,
     BillingRepository? billing,
     LabourRepository? labour,
+    HelpRepository? help,
     AppLock? lock,
     this.play,
     DateTime Function()? clock,
@@ -71,6 +73,7 @@ class AppState extends ChangeNotifier {
        guide = guide ?? DemoGuideRepository(),
        push = push ?? NoPushService(),
        lock = lock ?? AppLock(),
+       help = help ?? DemoHelpRepository(),
        billing = billing ?? DemoBillingRepository(),
        clock = clock ?? DateTime.now,
        _groupsArg = groups,
@@ -103,6 +106,9 @@ class AppState extends ChangeNotifier {
 
   /// Optional PIN / fingerprint lock.
   final AppLock lock;
+
+  /// Tutorial video links for Help & Tutorials.
+  final HelpRepository help;
   final BillingRepository billing;
 
   /// Google Play Billing; set only in Play Store builds (PLAY_BILLING).

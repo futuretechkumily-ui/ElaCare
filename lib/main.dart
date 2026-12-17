@@ -3,6 +3,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'app.dart';
 import 'contact/contact.dart';
+import 'help/help.dart';
 import 'doctor/guide_overrides.dart';
 import 'admin/admin.dart';
 import 'billing/billing.dart';
@@ -51,6 +52,7 @@ Future<void> main() async {
   GroupOrderRepository? groups;
   AdminRepository? admin;
   ContactRepository? contacts;
+  HelpRepository? help;
   GuideRepository? guide;
   PushService? push;
   BillingRepository? billing;
@@ -97,6 +99,7 @@ Future<void> main() async {
     worksheet = SupabaseWorksheetRepository(Supabase.instance.client);
     admin = SupabaseAdminRepository(Supabase.instance.client);
     contacts = SupabaseContactRepository(Supabase.instance.client);
+    help = SupabaseHelpRepository(Supabase.instance.client);
     billing = SupabaseBillingRepository(Supabase.instance.client);
     labour = SupabaseLabourRepository(Supabase.instance.client);
     guide = CachedGuideRepository(
@@ -133,6 +136,7 @@ Future<void> main() async {
     groups: groups,
     admin: admin,
     contacts: contacts,
+    help: help,
     guide: guide,
     push: push,
     billing: billing,

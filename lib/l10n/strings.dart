@@ -1,6 +1,7 @@
 import 'labour_strings.dart';
 import 'lock_strings.dart';
 import 'loc_strings.dart';
+import 'help_strings.dart';
 import 'photo_view_strings.dart';
 import 'admin_strings.dart';
 import 'ppc_strings.dart';
@@ -95,6 +96,7 @@ const Map<String, Map<AppLang, String>> _strings = {
   ...labourStrings,
   ...lockStrings,
   ...locStrings,
+  ...helpStrings,
   'app.name': {
     AppLang.ml: 'ഏല-കെയർ',
     AppLang.ta: 'ஏல-கேர்',
@@ -251,6 +253,18 @@ const Map<String, Map<AppLang, String>> _strings = {
     AppLang.en: 'Field worker',
     AppLang.or: 'ଶ୍ରମିକ / ଗୋଷ୍ଠୀ ମୁଖ୍ୟ',
     AppLang.bn: 'শ্রমিক / দলনেতা',
+  },
+  'role.dryer': {
+    AppLang.ml: 'ഏലക്ക ഡ്രയർ',
+    AppLang.ta: 'ஏலக்காய் உலர்த்தி',
+    AppLang.hi: 'इलायची ड्रायर',
+    AppLang.en: 'Cardamom dryer',
+  },
+  'role.dryer.sub': {
+    AppLang.ml: 'ഏലക്ക ഉണക്കൽ യൂണിറ്റ്',
+    AppLang.ta: 'ஏலக்காய் உலர்த்தும் அலகு',
+    AppLang.hi: 'इलायची सुखाने की यूनिट',
+    AppLang.en: 'Drying unit (service)',
   },
   'home': {
     AppLang.ml: 'ഹോം',

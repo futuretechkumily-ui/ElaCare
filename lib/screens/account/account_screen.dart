@@ -8,6 +8,7 @@ import '../../state/user_role.dart';
 import '../common/brand.dart';
 import '../common/call_buttons.dart';
 import '../common/location_actions.dart';
+import '../help/help_screen.dart';
 import '../plan/plan_screen.dart';
 
 /// App-bar button that opens the account screen.
@@ -82,6 +83,15 @@ class AccountScreen extends StatelessWidget {
             leading: const Icon(Icons.phone_outlined),
             title: Text(p.phone),
             subtitle: Text(app.t('account.phone')),
+          ),
+          ListTile(
+            key: const Key('help'),
+            leading: const Icon(Icons.ondemand_video_outlined),
+            title: Text(app.t('help.title')),
+            subtitle: Text(app.t('help.sub')),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.of(context)
+                .push(MaterialPageRoute(builder: (_) => const HelpScreen())),
           ),
           if (app.subscription case final s?)
             ListTile(
