@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../common/load_error.dart';
+import '../common/load_guard.dart';
 import '../../groups/group_orders.dart';
 import '../../inputs/models.dart';
 import '../../state/app_state.dart';
@@ -99,7 +101,8 @@ class GroupOrdersScreen extends StatefulWidget {
   State<GroupOrdersScreen> createState() => _GroupOrdersScreenState();
 }
 
-class _GroupOrdersScreenState extends State<GroupOrdersScreen> {
+class _GroupOrdersScreenState extends State<GroupOrdersScreen>
+    with LoadGuard<GroupOrdersScreen> {
   List<GroupOrder>? _groups;
 
   @override
@@ -108,11 +111,11 @@ class _GroupOrdersScreenState extends State<GroupOrdersScreen> {
     if (_groups == null) _load();
   }
 
-  Future<void> _load() async {
+  Future<void> _load() => guard(() async {
     final app = AppScope.of(context);
     final g = await app.groups.near(app.profile!.id, widget.lat, widget.lon);
     if (mounted) setState(() => _groups = g);
-  }
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -121,7 +124,9 @@ class _GroupOrdersScreenState extends State<GroupOrdersScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(app.t('grp.title'))),
       body: groups == null
-          ? const Center(child: CircularProgressIndicator())
+          ? (loadError != null
+                ? LoadError(error: loadError!, onRetry: _load)
+                : const Center(child: CircularProgressIndicator()))
           : RefreshIndicator(
               onRefresh: _load,
               child: ListView(

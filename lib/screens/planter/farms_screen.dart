@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../common/load_error.dart';
+import '../common/load_guard.dart';
 import '../../advisory/farm.dart';
 import '../../state/app_state.dart';
 import 'farm_setup_screen.dart';
@@ -13,7 +15,7 @@ class FarmsScreen extends StatefulWidget {
   State<FarmsScreen> createState() => _FarmsScreenState();
 }
 
-class _FarmsScreenState extends State<FarmsScreen> {
+class _FarmsScreenState extends State<FarmsScreen> with LoadGuard<FarmsScreen> {
   List<FarmProfile>? _farms;
   String? _active;
 
@@ -23,7 +25,7 @@ class _FarmsScreenState extends State<FarmsScreen> {
     if (_farms == null) _load();
   }
 
-  Future<void> _load() async {
+  Future<void> _load() => guard(() async {
     final app = AppScope.of(context);
     final all = await app.farms.list(app.profile!.id);
     final active = await app.farms.load(app.profile!.id);
@@ -32,7 +34,7 @@ class _FarmsScreenState extends State<FarmsScreen> {
       _farms = all;
       _active = active?.id;
     });
-  }
+  });
 
   Future<void> _open({FarmProfile? farm}) async {
     final app = AppScope.of(context);
@@ -72,7 +74,9 @@ class _FarmsScreenState extends State<FarmsScreen> {
         label: Text(app.t('farm.add')),
       ),
       body: farms == null
-          ? const Center(child: CircularProgressIndicator())
+          ? (loadError != null
+                ? LoadError(error: loadError!, onRetry: _load)
+                : const Center(child: CircularProgressIndicator()))
           : ListView(
               padding: const EdgeInsets.fromLTRB(12, 12, 12, 96),
               children: [

@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../common/load_error.dart';
+import '../common/load_guard.dart';
 import '../../labour/labour.dart';
 import '../../state/app_state.dart';
 import '../../util/format.dart';
@@ -15,7 +17,8 @@ class LabourAdminScreen extends StatefulWidget {
   State<LabourAdminScreen> createState() => _LabourAdminScreenState();
 }
 
-class _LabourAdminScreenState extends State<LabourAdminScreen> {
+class _LabourAdminScreenState extends State<LabourAdminScreen>
+    with LoadGuard<LabourAdminScreen> {
   bool _loaded = false;
   List<LabourGroup> _groups = const [];
   List<LabourReport> _reports = const [];
@@ -27,7 +30,7 @@ class _LabourAdminScreenState extends State<LabourAdminScreen> {
     if (!_loaded) _load();
   }
 
-  Future<void> _load() async {
+  Future<void> _load() => guard(() async {
     final app = AppScope.of(context);
     final g = await app.labour.allGroups();
     final r = await app.labour.reports();
@@ -40,7 +43,7 @@ class _LabourAdminScreenState extends State<LabourAdminScreen> {
       _reports = r;
       _types = t;
     });
-  }
+  });
 
   Future<void> _wage(WorkType t) async {
     final app = AppScope.of(context);
@@ -82,7 +85,9 @@ class _LabourAdminScreenState extends State<LabourAdminScreen> {
         title: Text(app.t('lab.adminTitle')),
       ),
       body: !_loaded
-          ? const Center(child: CircularProgressIndicator())
+          ? (loadError != null
+                ? LoadError(error: loadError!, onRetry: _load)
+                : const Center(child: CircularProgressIndicator()))
           : ListView(
               padding: const EdgeInsets.all(12),
               children: [

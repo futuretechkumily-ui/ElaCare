@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../common/load_error.dart';
 import '../../market/models.dart';
 import '../../state/app_state.dart';
 import '../../util/format.dart';
@@ -52,7 +53,12 @@ class _MyQuotesScreenState extends State<MyQuotesScreen> {
           future: _quotes,
           builder: (context, snap) {
             if (snap.hasError) {
-              return Center(child: Text(app.t('error.generic')));
+              return LoadError(
+                error: snap.error!,
+                onRetry: () => setState(
+                  () => _quotes = app.market.myQuotes(app.profile!.id),
+                ),
+              );
             }
             if (!snap.hasData) {
               return const Center(child: CircularProgressIndicator());

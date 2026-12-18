@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../common/load_error.dart';
+import '../common/load_guard.dart';
 import '../../l10n/strings.dart';
 import '../../state/app_state.dart';
 import '../../workforce/phrasebook.dart';
@@ -18,7 +20,8 @@ class WorkersScreen extends StatefulWidget {
   State<WorkersScreen> createState() => _WorkersScreenState();
 }
 
-class _WorkersScreenState extends State<WorkersScreen> {
+class _WorkersScreenState extends State<WorkersScreen>
+    with LoadGuard<WorkersScreen> {
   String? _farmId;
   String? _code;
   bool _loading = true;
@@ -40,7 +43,7 @@ class _WorkersScreenState extends State<WorkersScreen> {
     super.dispose();
   }
 
-  Future<void> _load() async {
+  Future<void> _load() => guard(() async {
     final app = AppScope.of(context);
     final farm = await app.workforce.farmOf(app.profile!.id);
     final code = farm == null ? null : await app.workforce.joinCode(farm);
@@ -58,7 +61,7 @@ class _WorkersScreenState extends State<WorkersScreen> {
       _messages = msgs;
       _loading = false;
     });
-  }
+  });
 
   Map<AppLang, String> get _draft => composeInstruction(
     _instruction,
@@ -81,7 +84,9 @@ class _WorkersScreenState extends State<WorkersScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(app.t('workers.title'))),
       body: _loading
-          ? const Center(child: CircularProgressIndicator())
+          ? (loadError != null
+                ? LoadError(error: loadError!, onRetry: _load)
+                : const Center(child: CircularProgressIndicator()))
           : _farmId == null
           ? Center(
               child: Padding(

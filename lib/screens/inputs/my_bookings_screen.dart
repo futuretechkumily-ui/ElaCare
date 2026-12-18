@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../common/load_error.dart';
 import '../../inputs/models.dart';
 import '../../state/app_state.dart';
 import '../common/call_buttons.dart';
@@ -15,8 +16,26 @@ Color bookingStatusColor(BookingStatus s) => switch (s) {
 };
 
 /// Planter's input bookings.
-class MyBookingsScreen extends StatelessWidget {
+class MyBookingsScreen extends StatefulWidget {
   const MyBookingsScreen({super.key});
+
+  @override
+  State<MyBookingsScreen> createState() => _MyBookingsScreenState();
+}
+
+class _MyBookingsScreenState extends State<MyBookingsScreen> {
+  Future<List<Booking>>? _list;
+
+  Future<List<Booking>> _fetch() {
+    final app = AppScope.of(context);
+    return app.inputs.myBookings(app.profile!.id);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _list ??= _fetch();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -24,9 +43,14 @@ class MyBookingsScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text(app.t('inputs.myBookings'))),
       body: FutureBuilder<List<Booking>>(
-        future: app.inputs.myBookings(app.profile!.id),
+        future: _list,
         builder: (context, snap) {
-          if (snap.hasError) return Center(child: Text(app.t('error.generic')));
+          if (snap.hasError) {
+            return LoadError(
+              error: snap.error!,
+              onRetry: () => setState(() => _list = _fetch()),
+            );
+          }
           if (!snap.hasData) {
             return const Center(child: CircularProgressIndicator());
           }

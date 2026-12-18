@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../common/load_error.dart';
+import '../common/load_guard.dart';
 import '../../advisory/crop_calendar.dart';
 import '../../advisory/farm.dart';
 import '../../soil/soil.dart';
@@ -35,7 +37,7 @@ class SoilScreen extends StatefulWidget {
   State<SoilScreen> createState() => _SoilScreenState();
 }
 
-class _SoilScreenState extends State<SoilScreen> {
+class _SoilScreenState extends State<SoilScreen> with LoadGuard<SoilScreen> {
   List<SoilTest>? _tests;
 
   @override
@@ -44,11 +46,11 @@ class _SoilScreenState extends State<SoilScreen> {
     if (_tests == null) _load();
   }
 
-  Future<void> _load() async {
+  Future<void> _load() => guard(() async {
     final app = AppScope.of(context);
     final t = await app.soil.list(app.profile!.id);
     if (mounted) setState(() => _tests = t);
-  }
+  });
 
   void _open(SoilTest t) => Navigator.of(context).push(
     MaterialPageRoute(
@@ -83,7 +85,9 @@ class _SoilScreenState extends State<SoilScreen> {
         label: Text(app.t('soil.add')),
       ),
       body: tests == null
-          ? const Center(child: CircularProgressIndicator())
+          ? (loadError != null
+                ? LoadError(error: loadError!, onRetry: _load)
+                : const Center(child: CircularProgressIndicator()))
           : tests.isEmpty
           ? Center(child: Text(app.t('soil.empty')))
           : ListView(

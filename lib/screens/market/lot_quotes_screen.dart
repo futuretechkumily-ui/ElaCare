@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../common/load_error.dart';
 import '../../market/models.dart';
 import '../../state/app_state.dart';
 import '../../util/format.dart';
@@ -68,7 +69,13 @@ class _LotQuotesScreenState extends State<LotQuotesScreen> {
             const SizedBox(height: 8),
           ];
           if (snap.hasError) {
-            children.add(Text(app.t('error.generic')));
+            children.add(
+              LoadError(
+                error: snap.error!,
+                onRetry: () =>
+                    setState(() => _quotes = app.market.quotesForLot(_lot.id)),
+              ),
+            );
           } else if (!snap.hasData) {
             children.add(const Center(child: CircularProgressIndicator()));
           } else if (snap.data!.isEmpty) {

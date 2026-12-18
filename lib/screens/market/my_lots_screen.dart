@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../common/load_error.dart';
 import '../../market/models.dart';
 import '../../state/app_state.dart';
 import 'lot_quotes_screen.dart';
@@ -46,7 +47,9 @@ class _MyLotsScreenState extends State<MyLotsScreen> {
       body: FutureBuilder<List<Lot>>(
         future: _lots,
         builder: (context, snap) {
-          if (snap.hasError) return Center(child: Text(app.t('error.generic')));
+          if (snap.hasError) {
+            return LoadError(error: snap.error!, onRetry: () => _load(app));
+          }
           if (!snap.hasData) {
             return const Center(child: CircularProgressIndicator());
           }

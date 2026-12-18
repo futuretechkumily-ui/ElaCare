@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../common/load_error.dart';
+import '../common/load_guard.dart';
 import '../../dryer/book.dart';
 import '../../dryer/models.dart';
 import '../../state/app_state.dart';
@@ -209,7 +211,8 @@ class PlanterAccountScreen extends StatefulWidget {
   State<PlanterAccountScreen> createState() => _PlanterAccountScreenState();
 }
 
-class _PlanterAccountScreenState extends State<PlanterAccountScreen> {
+class _PlanterAccountScreenState extends State<PlanterAccountScreen>
+    with LoadGuard<PlanterAccountScreen> {
   DryerBook? _book;
 
   @override
@@ -218,10 +221,10 @@ class _PlanterAccountScreenState extends State<PlanterAccountScreen> {
     _load();
   }
 
-  Future<void> _load() async {
+  Future<void> _load() => guard(() async {
     final b = await AppScope.read(context).dryer.book(widget.dryerId);
     if (mounted) setState(() => _book = b);
-  }
+  });
 
   Future<void> _money({required bool payment}) async {
     final app = AppScope.of(context);
@@ -335,7 +338,9 @@ class _PlanterAccountScreenState extends State<PlanterAccountScreen> {
         title: Text(p == null ? '' : '${p.code}  ${p.name}'),
       ),
       body: book == null || p == null
-          ? const Center(child: CircularProgressIndicator())
+          ? (loadError != null
+                ? LoadError(error: loadError!, onRetry: _load)
+                : const Center(child: CircularProgressIndicator()))
           : _body(context, app, book, p),
     );
   }
@@ -543,7 +548,8 @@ class ExpensesScreen extends StatefulWidget {
   State<ExpensesScreen> createState() => _ExpensesScreenState();
 }
 
-class _ExpensesScreenState extends State<ExpensesScreen> {
+class _ExpensesScreenState extends State<ExpensesScreen>
+    with LoadGuard<ExpensesScreen> {
   DryerBook? _book;
   late DateTime _day = AppScope.read(context).clock();
   AllocationMethod? _method;
@@ -555,7 +561,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
     _load();
   }
 
-  Future<void> _load() async {
+  Future<void> _load() => guard(() async {
     final b = await AppScope.read(context).dryer.book(widget.dryerId);
     if (mounted) {
       setState(() {
@@ -563,7 +569,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
         _method ??= b.dryer.allocation;
       });
     }
-  }
+  });
 
   Future<void> _after() async {
     await widget.onChanged();
@@ -684,7 +690,9 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
               label: Text(app.t('dry.addExpense')),
             ),
       body: book == null
-          ? const Center(child: CircularProgressIndicator())
+          ? (loadError != null
+                ? LoadError(error: loadError!, onRetry: _load)
+                : const Center(child: CircularProgressIndicator()))
           : _body(context, app, book),
     );
   }
@@ -1014,7 +1022,8 @@ class DryerSettingsScreen extends StatefulWidget {
   State<DryerSettingsScreen> createState() => _DryerSettingsScreenState();
 }
 
-class _DryerSettingsScreenState extends State<DryerSettingsScreen> {
+class _DryerSettingsScreenState extends State<DryerSettingsScreen>
+    with LoadGuard<DryerSettingsScreen> {
   Dryer? _dryer;
 
   @override
@@ -1023,10 +1032,10 @@ class _DryerSettingsScreenState extends State<DryerSettingsScreen> {
     _load();
   }
 
-  Future<void> _load() async {
+  Future<void> _load() => guard(() async {
     final b = await AppScope.read(context).dryer.book(widget.dryerId);
     if (mounted) setState(() => _dryer = b.dryer);
-  }
+  });
 
   Future<void> _save(Dryer d) async {
     final app = AppScope.of(context);
@@ -1104,7 +1113,9 @@ class _DryerSettingsScreenState extends State<DryerSettingsScreen> {
         title: Text(app.t('dry.settings')),
       ),
       body: d == null
-          ? const Center(child: CircularProgressIndicator())
+          ? (loadError != null
+                ? LoadError(error: loadError!, onRetry: _load)
+                : const Center(child: CircularProgressIndicator()))
           : ListView(
               children: [
                 ListTile(
@@ -1185,7 +1196,7 @@ class StaffScreen extends StatefulWidget {
   State<StaffScreen> createState() => _StaffScreenState();
 }
 
-class _StaffScreenState extends State<StaffScreen> {
+class _StaffScreenState extends State<StaffScreen> with LoadGuard<StaffScreen> {
   List<DryerStaff>? _staff;
 
   @override
@@ -1194,10 +1205,10 @@ class _StaffScreenState extends State<StaffScreen> {
     _load();
   }
 
-  Future<void> _load() async {
+  Future<void> _load() => guard(() async {
     final s = await AppScope.read(context).dryer.staff(widget.dryerId);
     if (mounted) setState(() => _staff = s);
-  }
+  });
 
   Future<void> _add() async {
     final app = AppScope.of(context);
@@ -1295,7 +1306,9 @@ class _StaffScreenState extends State<StaffScreen> {
         child: const Icon(Icons.person_add_alt_1),
       ),
       body: _staff == null
-          ? const Center(child: CircularProgressIndicator())
+          ? (loadError != null
+                ? LoadError(error: loadError!, onRetry: _load)
+                : const Center(child: CircularProgressIndicator()))
           : ListView(
               children: [
                 Padding(
@@ -1327,9 +1340,25 @@ class _StaffScreenState extends State<StaffScreen> {
   }
 }
 
-class AuditScreen extends StatelessWidget {
+class AuditScreen extends StatefulWidget {
   const AuditScreen({super.key, required this.dryerId});
   final String dryerId;
+
+  @override
+  State<AuditScreen> createState() => _AuditScreenState();
+}
+
+class _AuditScreenState extends State<AuditScreen> {
+  Future<List<DryerAudit>>? _list;
+
+  Future<List<DryerAudit>> _fetch() =>
+      AppScope.read(context).dryer.audit(widget.dryerId);
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _list ??= _fetch();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -1341,8 +1370,14 @@ class AuditScreen extends StatelessWidget {
         title: Text(app.t('dry.audit')),
       ),
       body: FutureBuilder<List<DryerAudit>>(
-        future: app.dryer.audit(dryerId),
+        future: _list,
         builder: (context, snap) {
+          if (snap.hasError) {
+            return LoadError(
+              error: snap.error!,
+              onRetry: () => setState(() => _list = _fetch()),
+            );
+          }
           final list = snap.data;
           if (list == null) {
             return const Center(child: CircularProgressIndicator());

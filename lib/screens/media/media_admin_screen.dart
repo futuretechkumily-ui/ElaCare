@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../common/load_error.dart';
+import '../common/load_guard.dart';
 import '../../media/media.dart';
 import '../../l10n/strings.dart';
 import '../../state/app_state.dart';
@@ -14,7 +16,8 @@ class MediaAdminScreen extends StatefulWidget {
   State<MediaAdminScreen> createState() => _MediaAdminScreenState();
 }
 
-class _MediaAdminScreenState extends State<MediaAdminScreen> {
+class _MediaAdminScreenState extends State<MediaAdminScreen>
+    with LoadGuard<MediaAdminScreen> {
   List<MediaItem>? _items;
   String? _topic;
 
@@ -24,10 +27,10 @@ class _MediaAdminScreenState extends State<MediaAdminScreen> {
     if (_items == null) _load();
   }
 
-  Future<void> _load() async {
+  Future<void> _load() => guard(() async {
     final list = await AppScope.read(context).media.everything();
     if (mounted) setState(() => _items = list);
-  }
+  });
 
   Future<void> _save(MediaItem m) async {
     await AppScope.read(context).media.update(m);
@@ -96,7 +99,9 @@ class _MediaAdminScreenState extends State<MediaAdminScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(app.t('media.admin'))),
       body: items == null
-          ? const Center(child: CircularProgressIndicator())
+          ? (loadError != null
+                ? LoadError(error: loadError!, onRetry: _load)
+                : const Center(child: CircularProgressIndicator()))
           : ListView(
               padding: const EdgeInsets.all(12),
               children: [

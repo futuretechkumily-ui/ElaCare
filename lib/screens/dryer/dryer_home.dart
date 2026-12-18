@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../common/load_error.dart';
+import '../common/load_guard.dart';
 import '../../advisory/places.dart';
 import '../../dryer/book.dart';
 import '../../dryer/models.dart';
@@ -21,7 +23,7 @@ class DryerHome extends StatefulWidget {
   State<DryerHome> createState() => _DryerHomeState();
 }
 
-class _DryerHomeState extends State<DryerHome> {
+class _DryerHomeState extends State<DryerHome> with LoadGuard<DryerHome> {
   bool _loading = true;
   Dryer? _dryer;
   DryerAccess _access = DryerAccess.owner;
@@ -34,7 +36,7 @@ class _DryerHomeState extends State<DryerHome> {
     _load();
   }
 
-  Future<void> _load() async {
+  Future<void> _load() => guard(() async {
     final app = AppScope.read(context);
     final mine = await app.dryer.myDryer(app.profile!);
     DryerBook? book;
@@ -46,7 +48,7 @@ class _DryerHomeState extends State<DryerHome> {
       _access = mine?.$2 ?? DryerAccess.owner;
       _book = book;
     });
-  }
+  });
 
   Future<void> reload() async {
     final d = _dryer;
@@ -73,7 +75,9 @@ class _DryerHomeState extends State<DryerHome> {
     if (_loading) {
       return Scaffold(
         appBar: bar,
-        body: const Center(child: CircularProgressIndicator()),
+        body: loadError != null
+            ? LoadError(error: loadError!, onRetry: _load)
+            : const Center(child: CircularProgressIndicator()),
       );
     }
     if (_dryer == null || _book == null) {

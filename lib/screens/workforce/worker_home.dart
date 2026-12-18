@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../common/load_error.dart';
+import '../common/load_guard.dart';
 import '../../state/app_state.dart';
 import '../../workforce/phrasebook.dart';
 import '../../workforce/workforce.dart';
@@ -20,7 +22,7 @@ class WorkerHome extends StatefulWidget {
   State<WorkerHome> createState() => _WorkerHomeState();
 }
 
-class _WorkerHomeState extends State<WorkerHome> {
+class _WorkerHomeState extends State<WorkerHome> with LoadGuard<WorkerHome> {
   String? _farmId;
   bool _loading = true;
   bool _checkedIn = false;
@@ -40,7 +42,7 @@ class _WorkerHomeState extends State<WorkerHome> {
     super.dispose();
   }
 
-  Future<void> _load() async {
+  Future<void> _load() => guard(() async {
     final app = AppScope.of(context);
     final me = app.profile!;
     final farm = await app.workforce.workerFarm(me.id);
@@ -56,7 +58,7 @@ class _WorkerHomeState extends State<WorkerHome> {
       _checkedIn = inToday;
       _loading = false;
     });
-  }
+  });
 
   Future<void> _join(AppState app) async {
     final ok = await app.workforce.join(_code.text, app.profile!);
@@ -104,7 +106,9 @@ class _WorkerHomeState extends State<WorkerHome> {
       ),
       bottomNavigationBar: OfflineBanner(status: app.offline, lang: app.lang),
       body: _loading
-          ? const Center(child: CircularProgressIndicator())
+          ? (loadError != null
+                ? LoadError(error: loadError!, onRetry: _load)
+                : const Center(child: CircularProgressIndicator()))
           : _farmId == null
           ? ListView(
               padding: const EdgeInsets.all(24),

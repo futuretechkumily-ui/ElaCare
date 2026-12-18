@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../common/load_error.dart';
+import '../common/load_guard.dart';
 import '../help/help_screen.dart';
 import '../dryer/dryer_planter.dart';
 import '../media/media_admin_screen.dart';
@@ -314,7 +316,7 @@ class UsersScreen extends StatefulWidget {
   State<UsersScreen> createState() => _UsersScreenState();
 }
 
-class _UsersScreenState extends State<UsersScreen> {
+class _UsersScreenState extends State<UsersScreen> with LoadGuard<UsersScreen> {
   List<AdminUser>? _users;
   UserRole? _role;
   String _q = '';
@@ -325,10 +327,10 @@ class _UsersScreenState extends State<UsersScreen> {
     if (_users == null) _load();
   }
 
-  Future<void> _load() async {
+  Future<void> _load() => guard(() async {
     final list = await AppScope.of(context).admin.users();
     if (mounted) setState(() => _users = list);
-  }
+  });
 
   Future<void> _toggle(AppState app, AdminUser u) async {
     final block = !u.blocked;
@@ -380,7 +382,9 @@ class _UsersScreenState extends State<UsersScreen> {
     return Scaffold(
       appBar: _bar(context, app.t('admin.users')),
       body: _users == null
-          ? const Center(child: CircularProgressIndicator())
+          ? (loadError != null
+                ? LoadError(error: loadError!, onRetry: _load)
+                : const Center(child: CircularProgressIndicator()))
           : ListView(
               padding: const EdgeInsets.all(12),
               children: [
@@ -467,7 +471,7 @@ class StaffScreen extends StatefulWidget {
   State<StaffScreen> createState() => _StaffScreenState();
 }
 
-class _StaffScreenState extends State<StaffScreen> {
+class _StaffScreenState extends State<StaffScreen> with LoadGuard<StaffScreen> {
   List<AdminUser>? _staff;
   List<StaffInvite> _invites = [];
 
@@ -477,7 +481,7 @@ class _StaffScreenState extends State<StaffScreen> {
     if (_staff == null) _load();
   }
 
-  Future<void> _load() async {
+  Future<void> _load() => guard(() async {
     final admin = AppScope.of(context).admin;
     final users = await admin.users();
     final inv = await admin.invites();
@@ -489,7 +493,7 @@ class _StaffScreenState extends State<StaffScreen> {
       ];
       _invites = inv;
     });
-  }
+  });
 
   Future<void> _add(AppState app) async {
     final added = await showModalBottomSheet<StaffAdded>(
@@ -524,7 +528,9 @@ class _StaffScreenState extends State<StaffScreen> {
         label: Text(app.t('admin.add')),
       ),
       body: _staff == null
-          ? const Center(child: CircularProgressIndicator())
+          ? (loadError != null
+                ? LoadError(error: loadError!, onRetry: _load)
+                : const Center(child: CircularProgressIndicator()))
           : ListView(
               padding: const EdgeInsets.fromLTRB(12, 12, 12, 96),
               children: [

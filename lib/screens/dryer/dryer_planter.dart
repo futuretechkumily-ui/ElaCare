@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../common/load_error.dart';
+import '../common/load_guard.dart';
 import '../../dryer/book.dart';
 import '../../dryer/models.dart';
 import '../../state/app_state.dart';
@@ -18,7 +20,8 @@ class DryerFinderScreen extends StatefulWidget {
   State<DryerFinderScreen> createState() => _DryerFinderScreenState();
 }
 
-class _DryerFinderScreenState extends State<DryerFinderScreen> {
+class _DryerFinderScreenState extends State<DryerFinderScreen>
+    with LoadGuard<DryerFinderScreen> {
   List<DryerListing>? _list;
   List<DryerSlot> _slots = const [];
 
@@ -28,7 +31,7 @@ class _DryerFinderScreenState extends State<DryerFinderScreen> {
     _load();
   }
 
-  Future<void> _load() async {
+  Future<void> _load() => guard(() async {
     final app = AppScope.read(context);
     final list = await app.dryer.finder(widget.lat, widget.lon);
     final slots = await app.dryer.mySlots(app.profile!);
@@ -38,7 +41,7 @@ class _DryerFinderScreenState extends State<DryerFinderScreen> {
         _slots = slots;
       });
     }
-  }
+  });
 
   Future<void> _ask(Dryer d) async {
     final app = AppScope.of(context);
@@ -120,7 +123,9 @@ class _DryerFinderScreenState extends State<DryerFinderScreen> {
         title: Text(app.t('dry.finder')),
       ),
       body: _list == null
-          ? const Center(child: CircularProgressIndicator())
+          ? (loadError != null
+                ? LoadError(error: loadError!, onRetry: _load)
+                : const Center(child: CircularProgressIndicator()))
           : RefreshIndicator(
               onRefresh: _load,
               child: ListView(
@@ -263,8 +268,29 @@ class _DryerFinderScreenState extends State<DryerFinderScreen> {
 }
 
 /// Planter side: own receipts, batches, deliveries and balance at each unit.
-class MyDryingScreen extends StatelessWidget {
+class MyDryingScreen extends StatefulWidget {
   const MyDryingScreen({super.key});
+
+  @override
+  State<MyDryingScreen> createState() => _MyDryingScreenState();
+}
+
+class _MyDryingScreenState extends State<MyDryingScreen> {
+  Future<List<DryerBook>>? _books;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Load once; rebuilding the app state must not restart the query.
+    _books ??= _fetch();
+  }
+
+  Future<List<DryerBook>> _fetch() {
+    final app = AppScope.of(context);
+    return app.dryer.myDrying(app.profile!);
+  }
+
+  void _retry() => setState(() => _books = _fetch());
 
   @override
   Widget build(BuildContext context) {
@@ -276,8 +302,11 @@ class MyDryingScreen extends StatelessWidget {
         title: Text(app.t('dry.myDrying')),
       ),
       body: FutureBuilder<List<DryerBook>>(
-        future: app.dryer.myDrying(app.profile!),
+        future: _books,
         builder: (context, snap) {
+          if (snap.hasError) {
+            return LoadError(error: snap.error!, onRetry: _retry);
+          }
           final books = snap.data;
           if (books == null) {
             return const Center(child: CircularProgressIndicator());
@@ -404,7 +433,8 @@ class DryerApprovalsScreen extends StatefulWidget {
   State<DryerApprovalsScreen> createState() => _DryerApprovalsScreenState();
 }
 
-class _DryerApprovalsScreenState extends State<DryerApprovalsScreen> {
+class _DryerApprovalsScreenState extends State<DryerApprovalsScreen>
+    with LoadGuard<DryerApprovalsScreen> {
   List<Dryer>? _list;
 
   @override
@@ -413,10 +443,10 @@ class _DryerApprovalsScreenState extends State<DryerApprovalsScreen> {
     _load();
   }
 
-  Future<void> _load() async {
+  Future<void> _load() => guard(() async {
     final l = await AppScope.read(context).dryer.pendingDryers();
     if (mounted) setState(() => _list = l);
-  }
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -424,7 +454,9 @@ class _DryerApprovalsScreenState extends State<DryerApprovalsScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(app.t('dry.adminTitle'))),
       body: _list == null
-          ? const Center(child: CircularProgressIndicator())
+          ? (loadError != null
+                ? LoadError(error: loadError!, onRetry: _load)
+                : const Center(child: CircularProgressIndicator()))
           : _list!.isEmpty
           ? Center(child: Text(app.t('dry.none')))
           : ListView(

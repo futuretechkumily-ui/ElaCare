@@ -2,6 +2,8 @@ import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../common/load_error.dart';
+import '../common/load_guard.dart';
 import '../../dryer/book.dart';
 import '../../dryer/models.dart';
 import '../../state/app_state.dart';
@@ -284,7 +286,8 @@ class ReceiptScreen extends StatefulWidget {
   State<ReceiptScreen> createState() => _ReceiptScreenState();
 }
 
-class _ReceiptScreenState extends State<ReceiptScreen> {
+class _ReceiptScreenState extends State<ReceiptScreen>
+    with LoadGuard<ReceiptScreen> {
   DryerBook? _book;
 
   @override
@@ -293,10 +296,10 @@ class _ReceiptScreenState extends State<ReceiptScreen> {
     _load();
   }
 
-  Future<void> _load() async {
+  Future<void> _load() => guard(() async {
     final b = await AppScope.read(context).dryer.book(widget.dryerId);
     if (mounted) setState(() => _book = b);
-  }
+  });
 
   Future<void> _startBatch(DryerReceipt r) async {
     final app = AppScope.of(context);
@@ -382,7 +385,9 @@ class _ReceiptScreenState extends State<ReceiptScreen> {
         title: Text('${app.t('dry.receipt')} #${r?.no ?? ''}'),
       ),
       body: book == null || r == null
-          ? const Center(child: CircularProgressIndicator())
+          ? (loadError != null
+                ? LoadError(error: loadError!, onRetry: _load)
+                : const Center(child: CircularProgressIndicator()))
           : ListView(
               padding: const EdgeInsets.all(16),
               children: [
@@ -586,7 +591,7 @@ class BatchScreen extends StatefulWidget {
   State<BatchScreen> createState() => _BatchScreenState();
 }
 
-class _BatchScreenState extends State<BatchScreen> {
+class _BatchScreenState extends State<BatchScreen> with LoadGuard<BatchScreen> {
   DryerBook? _book;
   final _dry = TextEditingController();
   final _hours = TextEditingController();
@@ -597,7 +602,7 @@ class _BatchScreenState extends State<BatchScreen> {
     _load();
   }
 
-  Future<void> _load() async {
+  Future<void> _load() => guard(() async {
     final b = await AppScope.read(context).dryer.book(widget.dryerId);
     if (!mounted) return;
     final batch = b.batch(widget.batchId);
@@ -608,7 +613,7 @@ class _BatchScreenState extends State<BatchScreen> {
         _hours.text = kgText(batch!.machineHours!);
       }
     });
-  }
+  });
 
   Future<void> _update(DryerBatch b, {BatchStatus? status}) async {
     final app = AppScope.of(context);
@@ -742,7 +747,9 @@ class _BatchScreenState extends State<BatchScreen> {
         title: Text('${app.t('dry.batch')} #${b?.no ?? ''}'),
       ),
       body: book == null || b == null
-          ? const Center(child: CircularProgressIndicator())
+          ? (loadError != null
+                ? LoadError(error: loadError!, onRetry: _load)
+                : const Center(child: CircularProgressIndicator()))
           : ListView(
               padding: const EdgeInsets.all(16),
               children: [

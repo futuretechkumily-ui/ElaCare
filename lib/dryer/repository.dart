@@ -1469,6 +1469,13 @@ class SupabaseDryerRepository implements DryerRepository {
     final out = <DryerBook>[];
     for (final a in accounts) {
       if (a['dryers'] == null) continue;
+      // A unit owner or staff member can read every planter of the unit;
+      // "My drying" shows only the accounts that belong to this user.
+      final phone = a['phone'] as String?;
+      final mine =
+          a['planter_id'] == me.id ||
+          (phone != null && _phone10(phone) == _phone10(me.phone));
+      if (!mine) continue;
       final ref = a['id'] as String;
       final results = await Future.wait([
         _db

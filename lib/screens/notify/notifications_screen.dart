@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../common/load_error.dart';
+import '../common/load_guard.dart';
 import '../../notify/notifications.dart';
 import '../../state/app_state.dart';
 import '../market/lot_widgets.dart';
@@ -69,7 +71,8 @@ class NotificationsScreen extends StatefulWidget {
   State<NotificationsScreen> createState() => _NotificationsScreenState();
 }
 
-class _NotificationsScreenState extends State<NotificationsScreen> {
+class _NotificationsScreenState extends State<NotificationsScreen>
+    with LoadGuard<NotificationsScreen> {
   List<AppNotification>? _items;
 
   @override
@@ -78,7 +81,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     if (_items == null) _load();
   }
 
-  Future<void> _load() async {
+  Future<void> _load() => guard(() async {
     final app = AppScope.of(context);
     final me = app.profile!;
     final items = await app.notifications.list(me);
@@ -86,7 +89,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     setState(() => _items = items);
     // Showing them counts as reading them; keep the bold style for this visit.
     if (items.any((n) => n.unread)) await app.notifications.markAllRead(me);
-  }
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -95,7 +98,9 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(app.t('n.title'))),
       body: items == null
-          ? const Center(child: CircularProgressIndicator())
+          ? (loadError != null
+                ? LoadError(error: loadError!, onRetry: _load)
+                : const Center(child: CircularProgressIndicator()))
           : items.isEmpty
           ? Center(child: Text(app.t('n.empty')))
           : RefreshIndicator(
