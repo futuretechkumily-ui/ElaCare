@@ -20,6 +20,7 @@ import 'inputs/inputs_repository.dart';
 import 'market/market_repository.dart';
 import 'notify/notifications.dart';
 import 'notify/push.dart';
+import 'diagnostics/crash_report.dart';
 import 'offline/offline.dart';
 import 'advisory/weather.dart';
 import 'services/auth_service.dart';
@@ -39,6 +40,7 @@ const _supabaseKey = String.fromEnvironment('SUPABASE_PUBLISHABLE_KEY');
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await CrashReport.init();
   final AuthService auth;
   final MarketRepository market;
   final FarmRepository farms;

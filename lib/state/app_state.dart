@@ -1,3 +1,5 @@
+import '../diagnostics/crash_report.dart';
+
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
@@ -203,6 +205,7 @@ class AppState extends ChangeNotifier {
     final changed = p?.id != _profile?.id;
     _profile = p;
     if (changed) _subscription = null;
+    if (changed) CrashReport.setUser(p?.id, p?.role.name);
     notifyListeners();
     if (p != null && changed) unawaited(refreshSubscription());
     // Register this phone for push once per login.
