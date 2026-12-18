@@ -1,0 +1,142 @@
+[
+ {
+  "id": "capsule_rot",
+  "name": "Capsule rot (Azhukal)",
+  "hint": "Water-soaked, discoloured patches on capsules and young leaves that turn brown, rot and drop."
+ },
+ {
+  "id": "rhizome_rot",
+  "name": "Clump / rhizome rot (Thattamarichil)",
+  "hint": "Tiller bases turn soft and brown, rot with a foul smell and fall over; panicles with green capsules lie on the ground."
+ },
+ {
+  "id": "fusarium",
+  "name": "Fusarium (stem rot, yellowing)",
+  "hint": "Brown/red streaks running up from the tiller base, sheaths dry and peel, leaves yellow, tillers lodge and panicles blight."
+ },
+ {
+  "id": "leaf_blight",
+  "name": "Chenthal (Colletotrichum leaf blight)",
+  "hint": "Long yellow to orange-red streaks along the veins that dry in the middle."
+ },
+ {
+  "id": "tender_leaf_blight",
+  "name": "Tender leaf blight (Phytophthora)",
+  "hint": "Yellow/brown patches on young and middle leaves; tissue dies leaving only the veins; young leaves curl and rot."
+ },
+ {
+  "id": "leaf_blotch",
+  "name": "Leaf blotch",
+  "hint": "Water-soaked patches near leaf tips or the midrib that turn dark brown, with grey mould underneath in wet weather."
+ },
+ {
+  "id": "leaf_rust",
+  "name": "Leaf rust",
+  "hint": "Clusters of small yellow-rust pustules, mostly under the leaf, that later dry."
+ },
+ {
+  "id": "leaf_spot",
+  "name": "Leaf spots",
+  "hint": "Scattered small round spots or streaks along the veins that join and dry."
+ },
+ {
+  "id": "capsule_tip_rot",
+  "name": "Capsule tip rot / ring spot",
+  "hint": "A water-soaked spot at the capsule tip that spreads down until the whole capsule rots, or reddish-brown rings on the rind."
+ },
+ {
+  "id": "damping_off",
+  "name": "Nursery damping off / seedling rot",
+  "hint": "Seedlings rot at the base, wilt and fall; leaf spots and blight on seedlings."
+ },
+ {
+  "id": "katte",
+  "name": "Katte and other virus diseases (mosaic)",
+  "hint": "Green and pale-green stripes (mosaic) on young leaves and stunted plants."
+ },
+ {
+  "id": "bacterial_wilt",
+  "name": "Panicle blight / bacterial wilt complex",
+  "hint": "Panicles and capsules blight and dry; tiller sheaths turn brown and wilt."
+ },
+ {
+  "id": "thrips",
+  "name": "Thrips (Chorippan)",
+  "hint": "Scabby, corky, misshapen capsules with less aroma and a lower price; flowers and young capsules drop."
+ },
+ {
+  "id": "shoot_borer",
+  "name": "Shoot, panicle and capsule borer",
+  "hint": "Bore holes with frass in young panicles, capsules and tillers; the top leaf dries (dead heart)."
+ },
+ {
+  "id": "root_grub",
+  "name": "Root grub",
+  "hint": "C-shaped white grubs in the soil scrape and eat the roots; leaves yellow and dry."
+ },
+ {
+  "id": "nematode",
+  "name": "Root-knot nematode",
+  "hint": "Narrow leaves with thick veins, short internodes in a rosette and stunted plants; knots (galls) on the roots; feeder roots turn brown, rot and die."
+ },
+ {
+  "id": "potash",
+  "name": "Potash (potassium) deficiency",
+  "hint": "Both leaf edges turn yellow, then brown and scorched, while the middle stays green."
+ },
+ {
+  "id": "spider_mite",
+  "name": "Red spider mite",
+  "hint": "Fine webbing and pale specks under the leaf; leaves turn reddish-brown or bronze and dry."
+ },
+ {
+  "id": "scale",
+  "name": "Scale insect (Ooran)",
+  "hint": "A white crust on tiller bases, panicles and capsules; capsules shrivel."
+ },
+ {
+  "id": "whitefly",
+  "name": "Whitefly and sooty mould",
+  "hint": "Tiny white flies under the leaf suck sap and leaves yellow; black sooty mould grows on the sticky honeydew (Jan–Feb)."
+ },
+ {
+  "id": "aphid",
+  "name": "Aphid (spreads katte)",
+  "hint": "Colonies of small dark insects inside the sheaths of older tillers suck sap and spread viruses."
+ },
+ {
+  "id": "shoot_fly",
+  "name": "Shoot fly",
+  "hint": "The central shoot of young tillers dries (dead heart)."
+ },
+ {
+  "id": "hairy_caterpillar",
+  "name": "Hairy caterpillar",
+  "hint": "Caterpillars bunch on shade-tree trunks by day and come down at night to strip the leaves."
+ },
+ {
+  "id": "early_capsule_borer",
+  "name": "Early capsule borer",
+  "hint": "Bores into buds, flowers and young capsules, leaving a big round hole; capsules turn yellow-brown and drop."
+ },
+ {
+  "id": "lace_bug",
+  "name": "Lace wing bug",
+  "hint": "Small bugs under the leaf suck sap, leaving grey spots."
+ },
+ {
+  "id": "_general",
+  "name": "Healthy cardamom / general farm views",
+  "hint": "Healthy plants, clumps, panicles, flowers, capsules, plantation, shade, nursery, drying, harvest scenes with no clear problem."
+ },
+ {
+  "id": "_tutorials",
+  "name": "Work being done (how-to)",
+  "hint": "People doing farm work: planting, spraying, trashing, mulching, applying fertilizer or lime, harvesting, using tools."
+ },
+ {
+  "id": "_other",
+  "name": "Not useful",
+  "hint": "Not cardamom, documents, receipts, screenshots, people only, or impossible to tell."
+ }
+]
