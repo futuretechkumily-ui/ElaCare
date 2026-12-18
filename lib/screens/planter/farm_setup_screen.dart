@@ -245,6 +245,7 @@ class _FarmSetupScreenState extends State<FarmSetupScreen> {
                     ),
                   ],
                 ),
+              if (_on[c]!) const SizedBox(height: 12),
               if (_on[c]!)
                 TextFormField(
                   key: Key('plants-${c.name}'),

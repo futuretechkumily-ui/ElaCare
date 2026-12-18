@@ -577,6 +577,7 @@ class _MembersScreenState extends State<MembersScreen> {
                     labelText: app.t('lab.memberName'),
                   ),
                 ),
+                const SizedBox(height: 12),
                 TextField(
                   key: const Key('m-aadhaar'),
                   controller: aadhaar,
@@ -586,6 +587,7 @@ class _MembersScreenState extends State<MembersScreen> {
                     labelText: app.t('lab.aadhaarLast4'),
                   ),
                 ),
+                const SizedBox(height: 12),
                 TextField(
                   key: const Key('m-athidhi'),
                   controller: athidhi,

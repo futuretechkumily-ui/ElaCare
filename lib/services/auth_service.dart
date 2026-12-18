@@ -65,6 +65,9 @@ abstract class AuthService {
     required String lang,
   });
 
+  /// Saves the app language chosen in My account (used for push texts too).
+  Future<void> saveLanguage(String lang);
+
   Future<void> signOut();
 
   /// Deletes the account and all personal data, then signs out.
@@ -164,6 +167,13 @@ class SupabaseAuthService implements AuthService {
       UserRoleX.fromDb(await _client.rpc('my_invite') as String?);
 
   @override
+  Future<void> saveLanguage(String lang) async {
+    final user = _client.auth.currentUser;
+    if (user == null) return;
+    await _client.from('profiles').update({'language': lang}).eq('id', user.id);
+  }
+
+  @override
   Future<void> signOut() => _client.auth.signOut();
 
   /// The `delete-account` Edge Function removes photos and the auth user;
@@ -234,6 +244,19 @@ class DemoAuthService implements AuthService {
       lang: lang,
     );
     return _profile!;
+  }
+
+  @override
+  Future<void> saveLanguage(String lang) async {
+    final p = _profile;
+    if (p == null) return;
+    _profile = Profile(
+      id: p.id,
+      name: p.name,
+      phone: p.phone,
+      role: p.role,
+      lang: lang,
+    );
   }
 
   @override

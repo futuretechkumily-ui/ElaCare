@@ -1,6 +1,5 @@
 import 'dart:math' as math;
 
-import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/strings.dart';
@@ -439,7 +438,8 @@ const termsUrl = 'https://futuretechkumily-ui.github.io/ElaCare/terms.html';
 const deleteAccountUrl =
     'https://futuretechkumily-ui.github.io/ElaCare/delete-account.html';
 
-/// "Powered by FPGCI Pvt Ltd" and the support email. Tap copies the email.
+/// "Powered by FPGCI Pvt Ltd", shown small on home screens. The support
+/// email lives in Help and Account only (Jinu, 2026-12-18).
 class PoweredBy extends StatelessWidget {
   const PoweredBy({super.key, this.onPhoto = false});
   final bool onPhoto;
@@ -447,32 +447,13 @@ class PoweredBy extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = onPhoto ? Colors.white70 : const Color(0xFF7A867C);
-    final style = TextStyle(fontSize: 11, color: color);
     return Padding(
+      key: const Key('powered-by'),
       padding: const EdgeInsets.symmetric(vertical: 12),
-      child: InkWell(
-        key: const Key('powered-by'),
-        borderRadius: BorderRadius.circular(8),
-        onTap: () async {
-          await Clipboard.setData(const ClipboardData(text: supportEmail));
-          if (!context.mounted) return;
-          ScaffoldMessenger.maybeOf(context)
-              ?.showSnackBar(const SnackBar(content: Text('$supportEmail ✓')));
-        },
-        child: Column(
-          children: [
-            Text('Powered by $companyName', style: style),
-            const SizedBox(height: 2),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(Icons.mail_outline, size: 12, color: color),
-                const SizedBox(width: 4),
-                Text(supportEmail, style: style),
-              ],
-            ),
-          ],
-        ),
+      child: Text(
+        'Powered by $companyName',
+        textAlign: TextAlign.center,
+        style: TextStyle(fontSize: 11, color: color),
       ),
     );
   }

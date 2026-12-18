@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../common/lock_screen.dart';
 
+import '../../l10n/strings.dart';
 import '../../services/auth_service.dart';
 import '../../state/app_state.dart';
 import '../../state/user_role.dart';
@@ -83,6 +84,14 @@ class AccountScreen extends StatelessWidget {
             leading: const Icon(Icons.phone_outlined),
             title: Text(p.phone),
             subtitle: Text(app.t('account.phone')),
+          ),
+          ListTile(
+            key: const Key('account-language'),
+            leading: const Icon(Icons.translate),
+            title: Text(app.t('account.language')),
+            subtitle: Text(app.lang.nativeName),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => pickLanguage(context),
           ),
           ListTile(
             key: const Key('help'),
@@ -211,4 +220,47 @@ class _DeleteDialogState extends State<_DeleteDialog> {
       ],
     );
   }
+}
+
+/// Lets a signed-in user switch the app language; saved on the phone and in
+/// the profile, so notifications follow it too.
+Future<void> pickLanguage(BuildContext context) async {
+  final app = AppScope.read(context);
+  final picked = await showDialog<AppLang>(
+    context: context,
+    builder: (c) => SimpleDialog(
+      title: Text(app.t('account.language')),
+      children: [
+        for (final l in AppLang.values)
+          ListTile(
+            key: Key('lang-${l.code}'),
+            leading: Icon(
+              l == app.lang
+                  ? Icons.radio_button_checked
+                  : Icons.radio_button_off,
+            ),
+            title: Text(l.nativeName),
+            subtitle: Text(l.englishName),
+            onTap: () => Navigator.pop(c, l),
+          ),
+      ],
+    ),
+  );
+  if (picked == null || picked == app.lang) return;
+  app.setLanguage(picked);
+  final p = app.profile;
+  if (p != null) {
+    app.setProfile(
+      Profile(
+        id: p.id,
+        name: p.name,
+        phone: p.phone,
+        role: p.role,
+        lang: picked.code,
+      ),
+    );
+  }
+  try {
+    await app.auth.saveLanguage(picked.code);
+  } catch (_) {}
 }

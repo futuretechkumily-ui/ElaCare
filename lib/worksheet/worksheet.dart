@@ -125,7 +125,15 @@ class WorkerWeek {
 /// day counts as one day, paid the higher wage of that day.
 List<WorkerWeek> weekSummary(List<WorkDay> all, DateTime monday) {
   final start = dayOnly(monday);
-  final end = start.add(const Duration(days: 7));
+  return workerSummary(all, start, start.add(const Duration(days: 7)));
+}
+
+/// Days and wages per worker for days in [start, end).
+List<WorkerWeek> workerSummary(
+  List<WorkDay> all,
+  DateTime start,
+  DateTime end,
+) {
   final byName = <String, WorkerWeek>{};
   for (final e in all) {
     final d = dayOnly(e.day);
@@ -141,6 +149,59 @@ List<WorkerWeek> weekSummary(List<WorkDay> all, DateTime monday) {
     (a, b) =>
         b.days != a.days ? b.days.compareTo(a.days) : a.name.compareTo(b.name),
   );
+}
+
+/// Report period on the daily sheet.
+enum SheetPeriod { week, month, year }
+
+/// First day of the period that holds [d].
+DateTime periodStart(SheetPeriod p, DateTime d) => switch (p) {
+  SheetPeriod.week => weekStart(d),
+  SheetPeriod.month => DateTime(d.year, d.month),
+  SheetPeriod.year => DateTime(d.year),
+};
+
+/// First day after the period starting at [start]; [steps] moves whole periods.
+DateTime periodShift(SheetPeriod p, DateTime start, int steps) => switch (p) {
+  SheetPeriod.week => dayOnly(start).add(Duration(days: 7 * steps)),
+  SheetPeriod.month => DateTime(start.year, start.month + steps),
+  SheetPeriod.year => DateTime(start.year + steps),
+};
+
+/// Wage report for one period: per worker, per kind of work, picking kg.
+class SheetReport {
+  SheetReport(List<WorkDay> all, this.start, this.end) {
+    workers = workerSummary(all, start, end);
+    for (final e in all) {
+      final d = dayOnly(e.day);
+      if (d.isBefore(start) || !d.isBefore(end)) continue;
+      entries++;
+      wagesByType[e.type] = (wagesByType[e.type] ?? 0) + e.labourCost;
+      workerDaysByType[e.type] =
+          (workerDaysByType[e.type] ?? 0) + e.workers.length;
+      if (e.greenKg != null) {
+        greenKg += e.greenKg!;
+        pickingWorkerDays += e.workers.length;
+      }
+      if (e.dryKg != null) dryKg += e.dryKg!;
+    }
+  }
+
+  final DateTime start;
+  final DateTime end;
+  late final List<WorkerWeek> workers;
+  int entries = 0;
+  final Map<WorkType, double> wagesByType = {};
+  final Map<WorkType, int> workerDaysByType = {};
+  double greenKg = 0;
+  double dryKg = 0;
+  int pickingWorkerDays = 0;
+
+  /// Wages paid: one day per worker per date, at that day's higher wage.
+  double get totalWages => workers.fold(0, (a, w) => a + w.wages);
+  int get workerDays => workers.fold(0, (a, w) => a + w.days);
+  double? get kgPerWorkerDay =>
+      pickingWorkerDays == 0 ? null : greenKg / pickingWorkerDays;
 }
 
 /// A reminder from the latest spray or soil work.

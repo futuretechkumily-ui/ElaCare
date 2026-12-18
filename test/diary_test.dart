@@ -6,6 +6,7 @@ import 'package:highrange_agri/market/market_repository.dart';
 import 'package:highrange_agri/services/auth_service.dart';
 import 'package:highrange_agri/state/app_state.dart';
 import 'package:highrange_agri/state/user_role.dart';
+import 'package:highrange_agri/worksheet/worksheet.dart';
 import 'package:material_ui/material_ui.dart';
 
 DiaryEntry _e(DiaryCategory c, double a, DateTime d) =>
@@ -63,6 +64,7 @@ void main() {
             market: DemoMarketRepository(),
             isDemo: true,
             diary: DemoDiaryRepository(today: today),
+            worksheet: DemoWorksheetRepository(seed: false),
           )
           ..setLanguage(AppLang.en)
           ..setProfile(

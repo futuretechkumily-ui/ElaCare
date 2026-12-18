@@ -153,6 +153,7 @@ class AppLockTile extends StatelessWidget {
                 maxLength: 4,
                 decoration: InputDecoration(labelText: app.t('lock.newPin')),
               ),
+              const SizedBox(height: 12),
               TextField(
                 key: const Key('lock-repeat-pin'),
                 controller: second,

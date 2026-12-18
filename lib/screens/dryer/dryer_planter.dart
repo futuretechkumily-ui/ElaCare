@@ -59,6 +59,7 @@ class _DryerFinderScreenState extends State<DryerFinderScreen> {
                   value: day,
                   onChanged: (v) => set(() => day = v),
                 ),
+                const SizedBox(height: 12),
                 TextField(
                   key: const Key('slot-kg'),
                   controller: kg,
@@ -67,6 +68,7 @@ class _DryerFinderScreenState extends State<DryerFinderScreen> {
                   ),
                   decoration: InputDecoration(labelText: app.t('dry.approxKg')),
                 ),
+                const SizedBox(height: 12),
                 TextField(
                   controller: note,
                   decoration: InputDecoration(labelText: app.t('dry.remarks')),

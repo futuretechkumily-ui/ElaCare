@@ -248,6 +248,7 @@ class _DryerSetupFormState extends State<DryerSetupForm> {
           controller: _name,
           decoration: dec('dry.name'),
         ),
+        const SizedBox(height: 12),
         TextField(
           key: const Key('dry-place'),
           controller: _place,
@@ -276,18 +277,21 @@ class _DryerSetupFormState extends State<DryerSetupForm> {
             if (picked != null) setState(() => _point = picked);
           },
         ),
+        const SizedBox(height: 12),
         TextField(
           key: const Key('dry-phone'),
           controller: _phone,
           keyboardType: TextInputType.phone,
           decoration: dec('dry.phone'),
         ),
+        const SizedBox(height: 12),
         TextField(
           key: const Key('dry-capacity'),
           controller: _cap,
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
           decoration: dec('dry.capacity'),
         ),
+        const SizedBox(height: 12),
         TextField(
           key: const Key('dry-rate'),
           controller: _rate,
@@ -295,17 +299,21 @@ class _DryerSetupFormState extends State<DryerSetupForm> {
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
           decoration: dec('dry.ratePerKg'),
         ),
+        const SizedBox(height: 12),
         TextField(
           key: const Key('dry-ratios'),
           controller: _ratios,
           decoration: dec('dry.ratios'),
         ),
+        const SizedBox(height: 12),
         TextField(controller: _methods, decoration: dec('dry.methods')),
+        const SizedBox(height: 12),
         TextField(
           key: const Key('dry-services'),
           controller: _services,
           decoration: dec('dry.services'),
         ),
+        const SizedBox(height: 12),
         TextField(controller: _hours, decoration: dec('dry.hours')),
         const SizedBox(height: 16),
         FilledButton(

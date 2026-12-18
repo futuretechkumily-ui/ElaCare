@@ -236,8 +236,22 @@ India needs TRAI DLT registration first:
 4. `supabase functions deploy sms-hook --no-verify-jwt`
 5. Authentication → Hooks → Add hook → *Send SMS hook*, type HTTPS, URL `https://<project-ref>.supabase.co/functions/v1/sms-hook`, Generate secret; save it as secret `SEND_SMS_HOOK_SECRET` (without `v1,whsec_`).
 
+### Login code on WhatsApp (Meta Cloud API)
+
+The same hook can send the code on WhatsApp instead of (or before) SMS. No DLT is needed for WhatsApp.
+
+1. business.facebook.com: Business portfolio for FPGCI. developers.facebook.com → My Apps → Create app → type *Business* → add the *WhatsApp* product.
+2. WhatsApp → API Setup → *Add phone number*: a number that is **not** active on WhatsApp / WhatsApp Business app (or delete that account first). Verify it by SMS/call. Note the *Phone number ID*.
+3. WhatsApp Manager → Message templates → Create → category **Authentication**, name `elacare_otp`, language English, *Copy code* button. Authentication templates are usually approved within minutes.
+4. WhatsApp Manager → Payment settings: add a card (India authentication messages are charged per message).
+5. Business settings → Users → System users → Add (Admin) → Assign the app and the WhatsApp account (full control) → *Generate token* with `whatsapp_business_messaging` and `whatsapp_business_management`, expiry **Never**.
+6. Supabase → Edge Functions → Secrets: `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_ID`, `OTP_CHANNELS=whatsapp` (or `whatsapp,sms` once MSG91 is live, so SMS is the fallback). Optional: `WHATSAPP_TEMPLATE`, `WHATSAPP_LANG` (`en`), `WHATSAPP_API_VERSION`.
+7. Steps 4–5 of the SMS list above (deploy `sms-hook`, add the Send SMS hook).
+
+Unverified businesses can message a limited number of people a day; finish Meta business verification before a large rollout.
+
 Test phone numbers in the Phone provider settings keep working without SMS.
-Logic test: `node --experimental-strip-types supabase/functions/sms-hook/msg91_test.ts`.
+Logic tests: `node --experimental-strip-types supabase/functions/sms-hook/msg91_test.ts` and `.../whatsapp_test.ts`.
 
 ## Push notifications
 

@@ -44,6 +44,42 @@ const Map<String, Map<AppLang, String>> diaryStrings = {
     AppLang.hi: 'आमदनी',
     AppLang.en: 'Income',
   },
+  'diary.sheetWages': {
+    AppLang.ml: 'കൂലി (ദിവസ ഷീറ്റ്)',
+    AppLang.ta: 'கூலி (தினசரி தாள்)',
+    AppLang.hi: 'मज़दूरी (दैनिक शीट)',
+    AppLang.en: 'Wages (daily sheet)',
+  },
+  'diary.addSheet': {
+    AppLang.ml: 'ദിവസ ഷീറ്റിലെ കൂലിയും ചെലവിൽ ചേർക്കുക',
+    AppLang.ta: 'தினசரி தாள் கூலியையும் செலவில் சேர்',
+    AppLang.hi: 'दैनिक शीट की मज़दूरी भी खर्च में जोड़ें',
+    AppLang.en: 'Add wages from the daily sheet',
+  },
+  'diary.category': {
+    AppLang.ml: 'ഇനം',
+    AppLang.ta: 'வகை',
+    AppLang.hi: 'श्रेणी',
+    AppLang.en: 'Category',
+  },
+  'diary.month': {
+    AppLang.ml: 'മാസം',
+    AppLang.ta: 'மாதம்',
+    AppLang.hi: 'महीना',
+    AppLang.en: 'Month',
+  },
+  'diary.total': {
+    AppLang.ml: 'ആകെ',
+    AppLang.ta: 'மொத்தம்',
+    AppLang.hi: 'कुल',
+    AppLang.en: 'Total',
+  },
+  'diary.byMonth': {
+    AppLang.ml: 'മാസം തിരിച്ച്',
+    AppLang.ta: 'மாத வாரியாக',
+    AppLang.hi: 'महीने के हिसाब से',
+    AppLang.en: 'Month by month',
+  },
   'diary.amount': {
     AppLang.ml: 'തുക (₹)',
     AppLang.ta: 'தொகை (₹)',

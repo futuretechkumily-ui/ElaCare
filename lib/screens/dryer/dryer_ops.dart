@@ -139,31 +139,39 @@ class _ReceiveTabState extends State<ReceiveTab> {
             ),
           ],
         ),
+        const SizedBox(height: 12),
         DayField(
           label: app.t('dry.date'),
           value: _day,
           onChanged: (d) => setState(() => _day = d),
         ),
+        const SizedBox(height: 12),
         TextField(
           key: const Key('rcv-kg'),
           controller: _kg,
           keyboardType: num,
           decoration: dec('dry.greenKg'),
         ),
+        const SizedBox(height: 12),
         TextField(
           key: const Key('rcv-bags'),
           controller: _bags,
           keyboardType: TextInputType.number,
           decoration: dec('dry.bags'),
         ),
+        const SizedBox(height: 12),
         TextField(controller: _weights, decoration: dec('dry.bagWeights')),
+        const SizedBox(height: 12),
         TextField(controller: _quality, decoration: dec('dry.quality')),
+        const SizedBox(height: 12),
         TextField(
           controller: _moisture,
           keyboardType: num,
           decoration: dec('dry.moisture'),
         ),
+        const SizedBox(height: 12),
         TextField(controller: _by, decoration: dec('dry.receivedBy')),
+        const SizedBox(height: 12),
         TextField(controller: _remarks, decoration: dec('dry.remarks')),
         const SizedBox(height: 12),
         Card(
@@ -623,17 +631,20 @@ class _BatchScreenState extends State<BatchScreen> {
                 ),
                 decoration: InputDecoration(labelText: app.t('dry.dry')),
               ),
+              const SizedBox(height: 12),
               TextField(
                 controller: bags,
                 keyboardType: TextInputType.number,
                 decoration: InputDecoration(labelText: app.t('dry.bags')),
               ),
+              const SizedBox(height: 12),
               TextField(
                 controller: by,
                 decoration: InputDecoration(
                   labelText: app.t('dry.deliveredBy'),
                 ),
               ),
+              const SizedBox(height: 12),
               TextField(
                 controller: to,
                 decoration: InputDecoration(
@@ -748,6 +759,7 @@ class _BatchScreenState extends State<BatchScreen> {
                   ),
                   decoration: InputDecoration(labelText: app.t('dry.enterDry')),
                 ),
+                const SizedBox(height: 12),
                 TextField(
                   key: const Key('batch-hours'),
                   controller: _hours,

@@ -653,6 +653,7 @@ class _AddStaffSheetState extends State<_AddStaffSheet> {
               errorText: _error,
             ),
           ),
+          const SizedBox(height: 12),
           TextField(
             key: const Key('staff-name'),
             controller: _name,

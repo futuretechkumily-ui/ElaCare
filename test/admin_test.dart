@@ -188,7 +188,7 @@ void main() {
   ) async {
     await _start(t, _state());
     expect(find.text('Powered by FPGCI Pvt Ltd'), findsOneWidget);
-    expect(find.text('fpgcipvtltd@gmail.com'), findsOneWidget);
+    expect(find.text('fpgcipvtltd@gmail.com'), findsNothing);
     await _otp(t, '9447012345');
     expect(find.byKey(const Key('role-planter')), findsOneWidget);
     expect(find.byKey(const Key('role-advisor')), findsNothing);

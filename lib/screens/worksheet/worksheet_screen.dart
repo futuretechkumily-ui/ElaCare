@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../state/app_state.dart';
 import '../../util/format.dart';
 import '../../worksheet/worksheet.dart';
+import 'sheet_report_screen.dart';
 
 const _green = Color(0xFF1E5B3A);
 const _red = Color(0xFFB3261E);
@@ -102,12 +103,35 @@ class _WorksheetScreenState extends State<WorksheetScreen> {
     await _load();
   }
 
+  void _openReport(List<WorkDay> all, SheetPeriod p) {
+    final app = AppScope.of(context);
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => AppScope(
+          state: app,
+          child: SheetReportScreen(all: all, today: _today, period: p),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
     final all = _all;
     return Scaffold(
-      appBar: AppBar(title: Text(app.t('sheet.title'))),
+      appBar: AppBar(
+        title: Text(app.t('sheet.title')),
+        actions: [
+          if (all != null)
+            IconButton(
+              key: const Key('sheet-report-icon'),
+              tooltip: app.t('sheet.report'),
+              icon: const Icon(Icons.bar_chart),
+              onPressed: () => _openReport(all, SheetPeriod.month),
+            ),
+        ],
+      ),
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('sheet-add'),
         backgroundColor: _green,
@@ -132,6 +156,20 @@ class _WorksheetScreenState extends State<WorksheetScreen> {
                 ..._reminders(app, all),
                 const SizedBox(height: 8),
                 _weekCard(app, all),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 4,
+                  children: [
+                    for (final p in SheetPeriod.values)
+                      OutlinedButton.icon(
+                        key: Key('sheet-report-${p.name}'),
+                        icon: const Icon(Icons.bar_chart, size: 18),
+                        label: Text(app.t('sheet.report.${p.name}')),
+                        onPressed: () => _openReport(all, p),
+                      ),
+                  ],
+                ),
                 const SizedBox(height: 12),
                 Text(
                   app.t('sheet.history'),
@@ -513,6 +551,7 @@ class _WorkFormState extends State<_WorkForm> {
               ),
             ],
           ),
+          const SizedBox(height: 12),
           TextField(
             key: const Key('sheet-wage'),
             controller: _wage,
@@ -539,6 +578,7 @@ class _WorkFormState extends State<_WorkForm> {
               decoration: InputDecoration(labelText: app.t('sheet.greenKg')),
               onChanged: (_) => setState(() {}),
             ),
+            const SizedBox(height: 12),
             TextField(
               key: const Key('sheet-dry'),
               controller: _dry,

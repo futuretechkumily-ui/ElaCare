@@ -1,7 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../diary/diary.dart';
+import '../../dryer/book.dart' show ReportTable;
 import '../../state/app_state.dart';
+import '../../worksheet/worksheet.dart';
+import '../dryer/dryer_widgets.dart' show ReportView, ShareRow, tableText;
 import '../../util/format.dart';
 import '../market/lot_widgets.dart';
 
@@ -30,7 +33,14 @@ class DiaryScreen extends StatefulWidget {
 
 class _DiaryScreenState extends State<DiaryScreen> {
   List<DiaryEntry>? _all;
+  List<WorkDay> _sheet = const [];
   DateTime _month = DateTime(DateTime.now().year, DateTime.now().month);
+
+  /// Whole-year view (Jan–Dec of [_month]'s year) instead of one month.
+  bool _yearMode = false;
+
+  /// Add wages from the daily sheet to the expenses.
+  bool _withSheet = true;
 
   @override
   void didChangeDependencies() {
@@ -41,11 +51,23 @@ class _DiaryScreenState extends State<DiaryScreen> {
   Future<void> _load() async {
     final app = AppScope.of(context);
     final all = await app.diary.list(app.profile!.id);
-    if (mounted) setState(() => _all = all);
+    var sheet = const <WorkDay>[];
+    try {
+      sheet = await app.worksheet.list(app.profile!.id);
+    } catch (_) {}
+    if (mounted) {
+      setState(() {
+        _all = all;
+        _sheet = sheet;
+      });
+    }
   }
 
-  void _shift(int months) =>
-      setState(() => _month = DateTime(_month.year, _month.month + months));
+  void _shift(int steps) => setState(
+    () => _month = _yearMode
+        ? DateTime(_month.year + steps, _month.month)
+        : DateTime(_month.year, _month.month + steps),
+  );
 
   Future<void> _add() async {
     final app = AppScope.of(context);
@@ -63,11 +85,74 @@ class _DiaryScreenState extends State<DiaryScreen> {
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
     final all = _all;
-    final month = all == null ? <DiaryEntry>[] : inMonth(all, _month);
+    final from = _yearMode ? DateTime(_month.year) : _month;
+    final to = _yearMode
+        ? DateTime(_month.year + 1)
+        : DateTime(_month.year, _month.month + 1);
+    final month = all == null
+        ? <DiaryEntry>[]
+        : [
+            for (final e in all)
+              if (!e.day.isBefore(from) && e.day.isBefore(to)) e,
+          ];
     final sum = MonthSummary(month);
-    final maxCat = sum.byCategory.values.fold<double>(
-      0,
-      (a, b) => a > b ? a : b,
+    final sheetWages = SheetReport(_sheet, from, to).totalWages;
+    final useSheet = _withSheet && sheetWages > 0;
+    // Expense rows: diary categories plus daily-sheet wages.
+    final rows = <(String, double)>[
+      for (final e in sum.byCategory.entries)
+        (app.t('cat.${e.key.name}'), e.value),
+      if (useSheet) (app.t('diary.sheetWages'), sheetWages),
+    ]..sort((a, b) => b.$2.compareTo(a.$2));
+    final spent = sum.expense + (useSheet ? sheetWages : 0);
+    final maxCat = rows.fold<double>(0, (a, r) => a > r.$2 ? a : r.$2);
+    String pct(double v) =>
+        spent == 0 ? '0%' : '${(v / spent * 100).toStringAsFixed(1)}%';
+    final label = _yearMode
+        ? '${_month.year}'
+        : '${app.t('month.${_month.month}')} ${_month.year}';
+    final catTable = ReportTable(
+      'diary-cats',
+      [app.t('diary.category'), app.t('diary.amount'), '%'],
+      [
+        for (final r in rows) [r.$1, formatInr(r.$2), pct(r.$2)],
+      ],
+      totals: [app.t('diary.spent'), formatInr(spent), '100%'],
+    );
+    final monthTable = ReportTable(
+      'diary-months',
+      [
+        app.t('diary.month'),
+        app.t('diary.spent'),
+        app.t('diary.earned'),
+        app.t('diary.balance'),
+      ],
+      [
+        if (_yearMode)
+          for (var m = 1; m <= 12; m++)
+            () {
+              final ms = MonthSummary(inMonth(month, DateTime(_month.year, m)));
+              final w = useSheet
+                  ? SheetReport(
+                      _sheet,
+                      DateTime(_month.year, m),
+                      DateTime(_month.year, m + 1),
+                    ).totalWages
+                  : 0.0;
+              return [
+                app.t('month.$m'),
+                formatInr(ms.expense + w),
+                formatInr(ms.income),
+                formatInr(ms.income - ms.expense - w),
+              ];
+            }(),
+      ],
+      totals: [
+        app.t('diary.total'),
+        formatInr(spent),
+        formatInr(sum.income),
+        formatInr(sum.income - spent),
+      ],
     );
     return Scaffold(
       appBar: AppBar(title: Text(app.t('diary.title'))),
@@ -97,6 +182,30 @@ class _DiaryScreenState extends State<DiaryScreen> {
                     ),
                   ],
                 ),
+                const SizedBox(height: 8),
+                SegmentedButton<bool>(
+                  key: const Key('diary-period'),
+                  segments: [
+                    ButtonSegment(
+                      value: false,
+                      label: Text(
+                        app.t('period.month'),
+                        key: const Key('diary-month-mode'),
+                      ),
+                    ),
+                    ButtonSegment(
+                      value: true,
+                      label: Text(
+                        app.t('period.year'),
+                        key: const Key('diary-year-mode'),
+                      ),
+                    ),
+                  ],
+                  selected: {_yearMode},
+                  showSelectedIcon: false,
+                  onSelectionChanged: (v) =>
+                      setState(() => _yearMode = v.first),
+                ),
                 Row(
                   children: [
                     IconButton(
@@ -106,7 +215,7 @@ class _DiaryScreenState extends State<DiaryScreen> {
                     ),
                     Expanded(
                       child: Text(
-                        '${app.t('month.${_month.month}')} ${_month.year}',
+                        label,
                         key: const Key('month-label'),
                         textAlign: TextAlign.center,
                         style: const TextStyle(
@@ -130,12 +239,7 @@ class _DiaryScreenState extends State<DiaryScreen> {
                       spacing: 16,
                       runSpacing: 8,
                       children: [
-                        _stat(
-                          app.t('diary.spent'),
-                          sum.expense,
-                          _red,
-                          'sum-spent',
-                        ),
+                        _stat(app.t('diary.spent'), spent, _red, 'sum-spent'),
                         _stat(
                           app.t('diary.earned'),
                           sum.income,
@@ -144,24 +248,33 @@ class _DiaryScreenState extends State<DiaryScreen> {
                         ),
                         _stat(
                           app.t('diary.balance'),
-                          sum.balance,
-                          sum.balance >= 0 ? _green : _red,
+                          sum.income - spent,
+                          sum.income - spent >= 0 ? _green : _red,
                           'sum-balance',
                         ),
                       ],
                     ),
                   ),
                 ),
-                if (sum.byCategory.isNotEmpty) ...[
+                if (sheetWages > 0)
+                  CheckboxListTile(
+                    key: const Key('diary-with-sheet'),
+                    contentPadding: EdgeInsets.zero,
+                    dense: true,
+                    value: _withSheet,
+                    onChanged: (v) => setState(() => _withSheet = v ?? true),
+                    title: Text(
+                      '${app.t('diary.addSheet')} (${formatInr(sheetWages)})',
+                    ),
+                  ),
+                if (rows.isNotEmpty) ...[
                   const SizedBox(height: 12),
                   Text(
                     app.t('diary.where'),
                     style: const TextStyle(fontWeight: FontWeight.w700),
                   ),
                   const SizedBox(height: 6),
-                  for (final e
-                      in (sum.byCategory.entries.toList()
-                        ..sort((a, b) => b.value.compareTo(a.value))))
+                  for (final r in rows)
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 4),
                       child: Column(
@@ -169,13 +282,29 @@ class _DiaryScreenState extends State<DiaryScreen> {
                         children: [
                           Row(
                             children: [
-                              Expanded(child: Text(app.t('cat.${e.key.name}'))),
-                              Text(formatInr(e.value)),
+                              Expanded(child: Text(r.$1)),
+                              SizedBox(
+                                width: 56,
+                                child: Text(
+                                  pct(r.$2),
+                                  textAlign: TextAlign.end,
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ),
+                              SizedBox(
+                                width: 96,
+                                child: Text(
+                                  formatInr(r.$2),
+                                  textAlign: TextAlign.end,
+                                ),
+                              ),
                             ],
                           ),
                           const SizedBox(height: 3),
                           LinearProgressIndicator(
-                            value: maxCat == 0 ? 0 : e.value / maxCat,
+                            value: maxCat == 0 ? 0 : r.$2 / maxCat,
                             minHeight: 8,
                             borderRadius: BorderRadius.circular(4),
                             color: _red.withValues(alpha: 0.75),
@@ -184,6 +313,32 @@ class _DiaryScreenState extends State<DiaryScreen> {
                         ],
                       ),
                     ),
+                ],
+                if (_yearMode) ...[
+                  const SizedBox(height: 16),
+                  Text(
+                    app.t('diary.byMonth'),
+                    style: const TextStyle(fontWeight: FontWeight.w700),
+                  ),
+                  ReportView(monthTable),
+                ],
+                if (rows.isNotEmpty || sum.income > 0) ...[
+                  const SizedBox(height: 8),
+                  ShareRow(
+                    id: 'diary',
+                    text: [
+                      tableText('${app.t('diary.title')} · $label', catTable),
+                      if (_yearMode)
+                        tableText(app.t('diary.byMonth'), monthTable),
+                      '${app.t('diary.earned')}: ${formatInr(sum.income)}',
+                    ].join('\n'),
+                    csv: [
+                      catTable.toCsv(),
+                      if (_yearMode) ...['', monthTable.toCsv()],
+                    ].join('\n'),
+                    csvName:
+                        'expenses-${_yearMode ? _month.year : '${_month.year}-${_month.month}'}',
+                  ),
                 ],
                 const SizedBox(height: 12),
                 if (month.isEmpty)

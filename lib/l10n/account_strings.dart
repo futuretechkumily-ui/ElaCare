@@ -8,6 +8,12 @@ const accountStrings = <String, Map<AppLang, String>>{
     AppLang.hi: 'मेरा खाता',
     AppLang.en: 'My account',
   },
+  'account.language': {
+    AppLang.ml: 'ആപ്പിന്റെ ഭാഷ',
+    AppLang.ta: 'செயலியின் மொழி',
+    AppLang.hi: 'ऐप की भाषा',
+    AppLang.en: 'App language',
+  },
   'account.phone': {
     AppLang.ml: 'ഫോൺ',
     AppLang.ta: 'தொலைபேசி',

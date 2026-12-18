@@ -294,6 +294,7 @@ class _JobFormScreenState extends State<JobFormScreen> {
             value: _transport,
             onChanged: (v) => setState(() => _transport = v),
           ),
+          const SizedBox(height: 12),
           TextField(
             key: const Key('job-note'),
             controller: _note,

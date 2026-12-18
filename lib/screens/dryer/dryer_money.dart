@@ -30,20 +30,24 @@ Future<String?> addPlanterDialog(BuildContext context, String dryerId) async {
               controller: name,
               decoration: InputDecoration(labelText: app.t('dry.planter')),
             ),
+            const SizedBox(height: 12),
             TextField(
               key: const Key('np-phone'),
               controller: phone,
               keyboardType: TextInputType.phone,
               decoration: InputDecoration(labelText: app.t('dry.phone')),
             ),
+            const SizedBox(height: 12),
             TextField(
               controller: place,
               decoration: InputDecoration(labelText: app.t('dry.place')),
             ),
+            const SizedBox(height: 12),
             TextField(
               controller: address,
               decoration: InputDecoration(labelText: app.t('dry.address')),
             ),
+            const SizedBox(height: 12),
             TextField(
               controller: opening,
               keyboardType: const TextInputType.numberWithOptions(
@@ -262,6 +266,7 @@ class _PlanterAccountScreenState extends State<PlanterAccountScreen> {
                     labelText: app.t(payment ? 'dry.note' : 'dry.chargeDesc'),
                   ),
                 ),
+                const SizedBox(height: 12),
                 DayField(
                   label: app.t('dry.date'),
                   value: day,
@@ -594,6 +599,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                   ],
                   onChanged: (v) => set(() => cat = v ?? cat),
                 ),
+                const SizedBox(height: 12),
                 TextField(
                   key: const Key('exp-amount'),
                   controller: amount,
@@ -602,10 +608,12 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                   ),
                   decoration: InputDecoration(labelText: app.t('dry.amount')),
                 ),
+                const SizedBox(height: 12),
                 TextField(
                   controller: note,
                   decoration: InputDecoration(labelText: app.t('dry.note')),
                 ),
+                const SizedBox(height: 12),
                 DropdownButtonFormField<String>(
                   initialValue: method,
                   decoration: InputDecoration(labelText: app.t('dry.method')),
@@ -942,6 +950,7 @@ class _ReportsScreenState extends State<ReportsScreen> {
                     ),
                   ],
                 ),
+                const SizedBox(height: 12),
                 DropdownButtonFormField<String?>(
                   key: const Key('report-planter'),
                   initialValue: planterRef,
@@ -1047,6 +1056,7 @@ class _DryerSettingsScreenState extends State<DryerSettingsScreen> {
                 ),
                 decoration: InputDecoration(labelText: app.t('dry.ratePerKg')),
               ),
+              const SizedBox(height: 12),
               DayField(
                 label: app.t('dry.effectiveFrom'),
                 value: from,
@@ -1208,12 +1218,14 @@ class _StaffScreenState extends State<StaffScreen> {
                   controller: name,
                   decoration: InputDecoration(labelText: app.t('dry.name')),
                 ),
+                const SizedBox(height: 12),
                 TextField(
                   key: const Key('staff-phone'),
                   controller: phone,
                   keyboardType: TextInputType.phone,
                   decoration: InputDecoration(labelText: app.t('dry.phone')),
                 ),
+                const SizedBox(height: 12),
                 DropdownButtonFormField<DryerAccess>(
                   initialValue: role,
                   items: [
