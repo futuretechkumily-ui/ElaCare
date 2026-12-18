@@ -324,11 +324,8 @@ String receiptText(DryerBook book, DryerReceipt r, String Function(String) t) {
       '${t('dry.quality')}: ${r.quality}',
     if (r.moisture != null) '${t('dry.moisture')}: ${kgText(r.moisture!)}',
     '${t('dry.labour')}: ${kgText(r.greenKg)} × ₹${kgText(r.labourRate)} = ${inr(r.labour)}',
-    if (r.photos.any((x) => x.url != null)) ...[
-      '${t('dry.weighPhotos')}:',
-      for (final x in r.photos)
-        if (x.url != null) x.url!,
-    ],
+    if (r.photos.isNotEmpty)
+      '${t('dry.weighPhotos')}: ${r.photos.length} (${t('dry.seeInApp')})',
     '- ElaCare',
   ].join('\n');
 }

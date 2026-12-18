@@ -11,8 +11,9 @@ import '../../util/format.dart';
 import '../common/photo_strip.dart';
 import 'dryer_money.dart';
 import 'dryer_widgets.dart';
+import 'receipt_card.dart';
 
-/// Receiving form: planter, green kg, bags, quality; labour shown live.
+/// Receiving form: planter, green kg, bags, moisture; labour shown live.
 class ReceiveTab extends StatefulWidget {
   const ReceiveTab({super.key, required this.book, required this.onChanged});
   final DryerBook book;
@@ -170,8 +171,6 @@ class _ReceiveTabState extends State<ReceiveTab> {
         const SizedBox(height: 12),
         TextField(controller: _weights, decoration: dec('dry.bagWeights')),
         const SizedBox(height: 12),
-        TextField(controller: _quality, decoration: dec('dry.quality')),
-        const SizedBox(height: 12),
         TextField(
           controller: _moisture,
           keyboardType: num,
@@ -306,55 +305,50 @@ class _ReceiptScreenState extends State<ReceiptScreen>
     final book = _book!;
     final left = book.unbatchedGreen(r);
     final kg = TextEditingController(text: kgText(left));
-    var ratio = book.dryer.ratios.isEmpty ? 6.0 : book.dryer.ratios.last;
+    // The unit's usual ratio is kept for its reports; the planter's
+    // actual yield comes from the dry kg weighed at the end.
+    final ratio = book.dryer.ratios.isEmpty ? 6.0 : book.dryer.ratios.last;
+    final name = book.planterName(r.planterRef);
     final ok = await showDialog<bool>(
       context: context,
-      builder: (c) => StatefulBuilder(
-        builder: (c, set) => AlertDialog(
-          title: Text(app.t('dry.startBatch')),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              TextField(
-                key: const Key('batch-kg'),
-                controller: kg,
-                keyboardType: const TextInputType.numberWithOptions(
-                  decimal: true,
-                ),
-                decoration: InputDecoration(labelText: app.t('dry.greenKg')),
-                onChanged: (_) => set(() {}),
-              ),
-              const SizedBox(height: 8),
-              Wrap(
-                spacing: 6,
-                children: [
-                  for (final x in book.dryer.ratios)
-                    ChoiceChip(
-                      key: Key('ratio-${kgText(x)}'),
-                      label: Text(ratioLabel(x)),
-                      selected: ratio == x,
-                      onSelected: (_) => set(() => ratio = x),
-                    ),
-                ],
-              ),
-              const SizedBox(height: 8),
-              Text(
-                '${app.t('dry.expectedDry')}: ${kgText(expectedDry(parseNumber(kg.text) ?? 0, ratio))}',
-              ),
-            ],
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(c, false),
-              child: Text(app.t('cancel.short')),
+      builder: (c) => AlertDialog(
+        title: Text(app.t('dry.startBatch')),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              app
+                  .t('dry.startDryingMsg')
+                  .replaceAll('{name}', name)
+                  .replaceAll('{kg}', kgText(left)),
+              key: const Key('batch-msg'),
             ),
-            FilledButton(
-              key: const Key('batch-ok'),
-              onPressed: () => Navigator.pop(c, true),
-              child: Text(app.t('dry.startBatch')),
+            const SizedBox(height: 12),
+            TextField(
+              key: const Key('batch-kg'),
+              controller: kg,
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
+              decoration: InputDecoration(
+                labelText: app.t('dry.greenKg'),
+                helperText: app.t('dry.startDryingPart'),
+              ),
             ),
           ],
         ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(c, false),
+            child: Text(app.t('cancel.short')),
+          ),
+          FilledButton(
+            key: const Key('batch-ok'),
+            onPressed: () => Navigator.pop(c, true),
+            child: Text(app.t('dry.startNow')),
+          ),
+        ],
       ),
     );
     final green = parseNumber(kg.text);
@@ -391,24 +385,7 @@ class _ReceiptScreenState extends State<ReceiptScreen>
           : ListView(
               padding: const EdgeInsets.all(16),
               children: [
-                Card(
-                  child: Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: Text(
-                      receiptText(book, r, app.t),
-                      key: const Key('receipt-text'),
-                    ),
-                  ),
-                ),
-                if (r.photos.isNotEmpty) ...[
-                  ReceiptPhotos(receipt: r, size: 96),
-                  const SizedBox(height: 8),
-                ],
-                ShareRow(
-                  id: 'receipt',
-                  text: receiptText(book, r, app.t),
-                  phone: book.planter(r.planterRef)?.phone,
-                ),
+                ReceiptShare(book: book, receipt: r),
                 const SizedBox(height: 12),
                 ListTile(
                   contentPadding: EdgeInsets.zero,
@@ -464,8 +441,8 @@ class BatchTile extends StatelessWidget {
           '${app.t('dry.batch')} #${b.no}  •  ${book.planterName(b.planterRef)}',
         ),
         subtitle: Text(
-          '${kgText(b.greenKg)} kg  •  ${ratioLabel(b.ratio)}  •  ${app.t('dry.expected')} ${kgText(b.expected)}'
-          '${b.dryKg == null ? '' : '  •  ${app.t('dry.actual')} ${kgText(b.dryKg!)}'}',
+          '${app.t('dry.greenKg')} ${kgText(b.greenKg)}'
+          '${b.dryKg == null ? '' : '  •  ${app.t('dry.actual')} ${kgText(b.dryKg!)} kg'}',
         ),
         trailing: StatusChip(b.status),
         onTap: () => Navigator.of(context).push(

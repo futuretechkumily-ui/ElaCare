@@ -9,6 +9,7 @@ import '../../util/format.dart';
 import '../common/call_buttons.dart';
 import '../common/location_actions.dart';
 import 'dryer_widgets.dart';
+import 'receipt_card.dart';
 
 /// Planter side: nearby dryers with today's free space, rate and contact.
 class DryerFinderScreen extends StatefulWidget {
@@ -361,6 +362,25 @@ class _MyDryingScreenState extends State<MyDryingScreen> {
             key: Key('my-receipt-${r.no}'),
             dense: true,
             contentPadding: EdgeInsets.zero,
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => AppScope(
+                  state: app,
+                  child: Scaffold(
+                    appBar: AppBar(
+                      backgroundColor: dryerColor,
+                      foregroundColor: Colors.white,
+                      title: Text('${app.t('dry.receiptNo')} ${r.no}'),
+                    ),
+                    body: ListView(
+                      padding: const EdgeInsets.all(12),
+                      children: [ReceiptCard(book: book, receipt: r)],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            trailing: const Icon(Icons.receipt_long_outlined),
             leading: const Icon(Icons.move_to_inbox_outlined),
             title: Text(
               '${app.t('dry.receipt')} #${r.no}  •  ${kgText(r.greenKg)} kg',

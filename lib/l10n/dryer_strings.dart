@@ -27,7 +27,7 @@ const Map<String, Map<AppLang, String>> dryerStrings = {
     AppLang.en: 'Opening balance',
   },
   'dry.receiptNo': {
-    AppLang.ml: 'Receipt നമ്പർ',
+    AppLang.ml: 'രസീത് നമ്പർ',
     AppLang.ta: 'ரசீது எண்',
     AppLang.hi: 'रसीद नं.',
     AppLang.en: 'Receipt no.',
@@ -39,7 +39,7 @@ const Map<String, Map<AppLang, String>> dryerStrings = {
     AppLang.en: 'Date',
   },
   'dry.planter': {
-    AppLang.ml: 'Planter',
+    AppLang.ml: 'പ്ലാന്റർ',
     AppLang.ta: 'விவசாயி',
     AppLang.hi: 'किसान',
     AppLang.en: 'Planter',
@@ -57,7 +57,7 @@ const Map<String, Map<AppLang, String>> dryerStrings = {
     AppLang.en: 'Bags',
   },
   'dry.quality': {
-    AppLang.ml: 'Quality',
+    AppLang.ml: 'ഗുണനിലവാരം',
     AppLang.ta: 'தரம்',
     AppLang.hi: 'गुणवत्ता',
     AppLang.en: 'Quality',
@@ -75,19 +75,19 @@ const Map<String, Map<AppLang, String>> dryerStrings = {
     AppLang.en: 'Total',
   },
   'dry.receipts': {
-    AppLang.ml: 'Receipts',
+    AppLang.ml: 'രസീതുകൾ',
     AppLang.ta: 'ரசீதுகள்',
     AppLang.hi: 'रसीदें',
     AppLang.en: 'Receipts',
   },
   'dry.ratio': {
-    AppLang.ml: 'Ratio',
+    AppLang.ml: 'അനുപാതം',
     AppLang.ta: 'விகிதம்',
     AppLang.hi: 'अनुपात',
     AppLang.en: 'Ratio',
   },
   'dry.batchesN': {
-    AppLang.ml: 'Batch എണ്ണം',
+    AppLang.ml: 'ഉണക്കൽ എണ്ണം',
     AppLang.ta: 'தொகுதிகள்',
     AppLang.hi: 'बैच',
     AppLang.en: 'Batches',
@@ -105,7 +105,7 @@ const Map<String, Map<AppLang, String>> dryerStrings = {
     AppLang.en: 'Actual dry kg',
   },
   'dry.yield': {
-    AppLang.ml: 'Yield %',
+    AppLang.ml: 'ഉണക്ക് %',
     AppLang.ta: 'மகசூல் %',
     AppLang.hi: 'उपज %',
     AppLang.en: 'Yield %',
@@ -117,7 +117,7 @@ const Map<String, Map<AppLang, String>> dryerStrings = {
     AppLang.en: 'Difference kg',
   },
   'dry.batchNo': {
-    AppLang.ml: 'Batch നമ്പർ',
+    AppLang.ml: 'ഉണക്കൽ നമ്പർ',
     AppLang.ta: 'தொகுதி எண்',
     AppLang.hi: 'बैच नं.',
     AppLang.en: 'Batch no.',
@@ -483,19 +483,19 @@ const Map<String, Map<AppLang, String>> dryerStrings = {
     AppLang.en: 'Daily green receiving',
   },
   'dry.r.planterReceiving': {
-    AppLang.ml: 'Planter തിരിച്ചുള്ള വരവ്',
+    AppLang.ml: 'പ്ലാന്റർ തിരിച്ചുള്ള വരവ്',
     AppLang.ta: 'விவசாயி வாரியான வரவு',
     AppLang.hi: 'किसान-वार आमद',
     AppLang.en: 'Planter-wise receiving',
   },
   'dry.r.batches': {
-    AppLang.ml: 'Batch തിരിച്ചുള്ള ഉണക്കൽ',
+    AppLang.ml: 'ഓരോ ഉണക്കലും',
     AppLang.ta: 'தொகுதி வாரியான உலர்த்தல்',
     AppLang.hi: 'बैच-वार सुखाई',
     AppLang.en: 'Batch-wise drying',
   },
   'dry.r.ratio': {
-    AppLang.ml: 'Ratio വിശകലനം (5:1 / 6:1)',
+    AppLang.ml: 'അനുപാതം (5:1 / 6:1)',
     AppLang.ta: 'விகித பகுப்பாய்வு',
     AppLang.hi: 'अनुपात विश्लेषण',
     AppLang.en: 'Drying ratio analysis',
@@ -513,7 +513,7 @@ const Map<String, Map<AppLang, String>> dryerStrings = {
     AppLang.en: 'Monthly production',
   },
   'dry.r.labour': {
-    AppLang.ml: 'കൂലി report',
+    AppLang.ml: 'കൂലി കണക്ക്',
     AppLang.ta: 'கூலி அறிக்கை',
     AppLang.hi: 'मज़दूरी रिपोर्ट',
     AppLang.en: 'Labour charge report',
@@ -531,13 +531,13 @@ const Map<String, Map<AppLang, String>> dryerStrings = {
     AppLang.en: 'Expense allocation',
   },
   'dry.r.ledger': {
-    AppLang.ml: 'Planter ledger',
+    AppLang.ml: 'പ്ലാന്റർ കണക്ക് പുസ്തകം',
     AppLang.ta: 'விவசாயி கணக்கு',
     AppLang.hi: 'किसान खाता',
     AppLang.en: 'Planter ledger',
   },
   'dry.r.stock': {
-    AppLang.ml: 'Stock ബാക്കി',
+    AppLang.ml: 'ബാക്കി സ്റ്റോക്ക്',
     AppLang.ta: 'இருப்பு நிலுவை',
     AppLang.hi: 'स्टॉक बैलेंस',
     AppLang.en: 'Stock balance',
@@ -567,7 +567,7 @@ const Map<String, Map<AppLang, String>> dryerStrings = {
     AppLang.en: 'Monthly business performance',
   },
   'dry.nav.dash': {
-    AppLang.ml: 'Dashboard',
+    AppLang.ml: 'ഡാഷ്ബോർഡ്',
     AppLang.ta: 'டாஷ்போர்டு',
     AppLang.hi: 'डैशबोर्ड',
     AppLang.en: 'Dashboard',
@@ -579,13 +579,13 @@ const Map<String, Map<AppLang, String>> dryerStrings = {
     AppLang.en: 'Receive',
   },
   'dry.nav.batches': {
-    AppLang.ml: 'Batches',
+    AppLang.ml: 'ഉണക്കൽ',
     AppLang.ta: 'தொகுதிகள்',
     AppLang.hi: 'बैच',
     AppLang.en: 'Batches',
   },
   'dry.nav.planters': {
-    AppLang.ml: 'Planters',
+    AppLang.ml: 'പ്ലാന്റർമാർ',
     AppLang.ta: 'விவசாயிகள்',
     AppLang.hi: 'किसान',
     AppLang.en: 'Planters',
@@ -621,13 +621,13 @@ const Map<String, Map<AppLang, String>> dryerStrings = {
     AppLang.en: 'Dry stock kg',
   },
   'dry.dash.planters': {
-    AppLang.ml: 'Planter accounts',
+    AppLang.ml: 'പ്ലാന്റർ കണക്കുകൾ',
     AppLang.ta: 'விவசாயி கணக்குகள்',
     AppLang.hi: 'किसान खाते',
     AppLang.en: 'Planter accounts',
   },
   'dry.dash.pendingDel': {
-    AppLang.ml: 'കൊടുക്കാനുള്ള batches',
+    AppLang.ml: 'തിരികെ കൊടുക്കാനുള്ള ഉണക്കൽ',
     AppLang.ta: 'விநியோக நிலுவை',
     AppLang.hi: 'बाकी डिलीवरी',
     AppLang.en: 'Pending deliveries',
@@ -833,16 +833,16 @@ const Map<String, Map<AppLang, String>> dryerStrings = {
     AppLang.en: 'Share as Excel (CSV)',
   },
   'dry.receipt': {
-    AppLang.ml: 'Receipt',
+    AppLang.ml: 'രസീത്',
     AppLang.ta: 'ரசீது',
     AppLang.hi: 'रसीद',
     AppLang.en: 'Receipt',
   },
   'dry.startBatch': {
-    AppLang.ml: 'Batch തുടങ്ങുക',
-    AppLang.ta: 'தொகுதி தொடங்கு',
-    AppLang.hi: 'बैच शुरू करें',
-    AppLang.en: 'Start batch',
+    AppLang.ml: 'ഉണക്കാൻ തുടങ്ങുക',
+    AppLang.ta: 'உலர்த்தத் தொடங்கு',
+    AppLang.hi: 'सुखाना शुरू करें',
+    AppLang.en: 'Start drying',
   },
   'dry.unbatched': {
     AppLang.ml: 'ഉണക്കാൻ ഇടാനുള്ള പച്ച kg',
@@ -851,10 +851,10 @@ const Map<String, Map<AppLang, String>> dryerStrings = {
     AppLang.en: 'Green kg not yet in a batch',
   },
   'dry.batch': {
-    AppLang.ml: 'Batch',
-    AppLang.ta: 'தொகுதி',
-    AppLang.hi: 'बैच',
-    AppLang.en: 'Batch',
+    AppLang.ml: 'ഉണക്കൽ',
+    AppLang.ta: 'உலர்த்தல்',
+    AppLang.hi: 'सुखाई',
+    AppLang.en: 'Drying',
   },
   'dry.enterDry': {
     AppLang.ml: 'കിട്ടിയ ഉണക്ക kg',
@@ -869,7 +869,7 @@ const Map<String, Map<AppLang, String>> dryerStrings = {
     AppLang.en: 'Machine hours',
   },
   'dry.update': {
-    AppLang.ml: 'Update',
+    AppLang.ml: 'പുതുക്കുക',
     AppLang.ta: 'புதுப்பி',
     AppLang.hi: 'अपडेट',
     AppLang.en: 'Update',
@@ -899,7 +899,7 @@ const Map<String, Map<AppLang, String>> dryerStrings = {
     AppLang.en: 'Received by',
   },
   'dry.delivery': {
-    AppLang.ml: 'Delivery',
+    AppLang.ml: 'തിരികെ നൽകൽ',
     AppLang.ta: 'விநியோகம்',
     AppLang.hi: 'डिलीवरी',
     AppLang.en: 'Delivery',
@@ -929,7 +929,7 @@ const Map<String, Map<AppLang, String>> dryerStrings = {
     AppLang.en: 'Opening balance ₹',
   },
   'dry.ledger': {
-    AppLang.ml: 'Ledger',
+    AppLang.ml: 'കണക്ക് പുസ്തകം',
     AppLang.ta: 'கணக்கு',
     AppLang.hi: 'खाता',
     AppLang.en: 'Ledger',
@@ -953,7 +953,7 @@ const Map<String, Map<AppLang, String>> dryerStrings = {
     AppLang.en: 'What for (e.g. transport, grading)',
   },
   'dry.shareStatement': {
-    AppLang.ml: 'Statement അയയ്ക്കുക',
+    AppLang.ml: 'കണക്ക് അയയ്ക്കുക',
     AppLang.ta: 'அறிக்கை அனுப்பு',
     AppLang.hi: 'स्टेटमेंट भेजें',
     AppLang.en: 'Send statement',
@@ -1043,13 +1043,13 @@ const Map<String, Map<AppLang, String>> dryerStrings = {
     AppLang.en: 'No expenses on this day',
   },
   'dry.reports': {
-    AppLang.ml: 'Reports',
+    AppLang.ml: 'റിപ്പോർട്ടുകൾ',
     AppLang.ta: 'அறிக்கைகள்',
     AppLang.hi: 'रिपोर्ट',
     AppLang.en: 'Reports',
   },
   'dry.settings': {
-    AppLang.ml: 'Settings',
+    AppLang.ml: 'സെറ്റിംഗ്സ്',
     AppLang.ta: 'அமைப்புகள்',
     AppLang.hi: 'सेटिंग्स',
     AppLang.en: 'Settings',
@@ -1145,7 +1145,7 @@ const Map<String, Map<AppLang, String>> dryerStrings = {
     AppLang.en: 'To',
   },
   'dry.err.green_stock_exceeded': {
-    AppLang.ml: 'Receipt-ലുള്ളതിനേക്കാൾ കൂടുതൽ പച്ച kg ഇടാൻ പറ്റില്ല.',
+    AppLang.ml: 'രസീതിലുള്ളതിനേക്കാൾ കൂടുതൽ പച്ച kg ഉണക്കാൻ ഇടാൻ പറ്റില്ല.',
     AppLang.ta: 'ரசீதில் உள்ளதை விட அதிகம் போட முடியாது.',
     AppLang.hi: 'रसीद से ज़्यादा हरा किलो नहीं डाल सकते।',
     AppLang.en: 'More green kg than the receipt holds.',
@@ -1163,7 +1163,7 @@ const Map<String, Map<AppLang, String>> dryerStrings = {
     AppLang.en: 'Lower than what was already delivered.',
   },
   'dry.err.green_below_batched': {
-    AppLang.ml: 'Batch-ൽ ഇട്ടതിനേക്കാൾ കുറവ് ആകാൻ പാടില്ല.',
+    AppLang.ml: 'ഉണക്കാൻ ഇട്ടതിനേക്കാൾ കുറവ് ആകാൻ പാടില്ല.',
     AppLang.ta: 'தொகுதியில் உள்ளதை விட குறைவாக இருக்க முடியாது.',
     AppLang.hi: 'बैच से कम नहीं हो सकता।',
     AppLang.en: 'Lower than the kg already in batches.',
@@ -1175,7 +1175,7 @@ const Map<String, Map<AppLang, String>> dryerStrings = {
     AppLang.en: 'Enter the actual dry kg first.',
   },
   'dry.err.batch_not_dried': {
-    AppLang.ml: 'ഈ batch ഇതുവരെ ഉണങ്ങിയിട്ടില്ല.',
+    AppLang.ml: 'ഈ ഉണക്കൽ ഇതുവരെ തീർന്നിട്ടില്ല.',
     AppLang.ta: 'இந்த தொகுதி இன்னும் உலரவில்லை.',
     AppLang.hi: 'यह बैच अभी सूखा नहीं।',
     AppLang.en: 'This batch has no dry weight yet.',
@@ -1379,7 +1379,7 @@ const Map<String, Map<AppLang, String>> dryerStrings = {
     AppLang.en: '{n} bags',
   },
   'dry.report': {
-    AppLang.ml: 'Report',
+    AppLang.ml: 'റിപ്പോർട്ട്',
     AppLang.ta: 'அறிக்கை',
     AppLang.hi: 'रिपोर्ट',
     AppLang.en: 'Report',

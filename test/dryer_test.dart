@@ -275,20 +275,25 @@ void main() {
       await t.pumpAndSettle();
       await t.tap(find.byKey(const Key('rcv-save')));
       await t.pumpAndSettle();
-      expect(find.byKey(const Key('receipt-text')), findsOneWidget);
+      expect(find.byKey(const Key('receipt-card-1')), findsOneWidget);
+      await t.ensureVisible(find.byKey(const Key('share-wa-receipt')));
+      await t.pumpAndSettle();
       await t.tap(find.byKey(const Key('share-wa-receipt')));
       expect(
         opened.single.toString(),
         startsWith('https://wa.me/919100000001?text='),
       );
 
-      // Start a 6:1 batch.
+      // Start drying (the unit's 6:1 ratio is kept for reports).
+      await t.ensureVisible(find.byKey(const Key('start-batch')));
+      await t.pumpAndSettle();
       await t.tap(find.byKey(const Key('start-batch')));
       await t.pumpAndSettle();
-      await t.tap(find.byKey(const Key('ratio-6')));
-      await t.pumpAndSettle();
-      expect(find.text('Expected dry kg: 100'), findsOneWidget);
+      expect(find.byKey(const Key('batch-msg')), findsOneWidget);
+      expect(find.byKey(const Key('ratio-6')), findsNothing);
       await t.tap(find.byKey(const Key('batch-ok')));
+      await t.pumpAndSettle();
+      await t.ensureVisible(find.byKey(const Key('batch-1')));
       await t.pumpAndSettle();
       await t.tap(find.byKey(const Key('batch-1')));
       await t.pumpAndSettle();
@@ -312,7 +317,7 @@ void main() {
       await t.pumpAndSettle();
       Navigator.of(t.element(find.byKey(const Key('batch-dry')))).pop();
       await t.pumpAndSettle();
-      Navigator.of(t.element(find.byKey(const Key('receipt-text')))).pop();
+      Navigator.of(t.element(find.byKey(const Key('receipt-card-1')))).pop();
       await t.pumpAndSettle();
 
       // Planter account shows stock and balance.
