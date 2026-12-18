@@ -1,3 +1,5 @@
+import '../common/voice_widgets.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../state/app_state.dart';
@@ -776,7 +778,13 @@ class _WorkFormState extends State<_WorkForm> {
           TextField(
             key: const Key('sheet-note'),
             controller: _note,
-            decoration: InputDecoration(labelText: app.t('sheet.note')),
+            decoration: InputDecoration(
+              labelText: app.t('sheet.note'),
+              suffixIcon: MicButton(
+                key: const Key('mic-sheet-note'),
+                controller: _note,
+              ),
+            ),
           ),
           const SizedBox(height: 16),
           FilledButton(

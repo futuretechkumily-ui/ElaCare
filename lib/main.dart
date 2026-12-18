@@ -21,6 +21,8 @@ import 'market/market_repository.dart';
 import 'notify/notifications.dart';
 import 'notify/push.dart';
 import 'diagnostics/crash_report.dart';
+import 'voice/voice_input.dart';
+import 'family/family.dart';
 import 'offline/offline.dart';
 import 'advisory/weather.dart';
 import 'services/auth_service.dart';
@@ -60,6 +62,7 @@ Future<void> main() async {
   MediaRepository? media;
   DryerRepository? dryer;
   GuideRepository? guide;
+  FamilyRepository? family;
   PushService? push;
   BillingRepository? billing;
   LabourRepository? labour;
@@ -110,6 +113,7 @@ Future<void> main() async {
     dryer = SupabaseDryerRepository(Supabase.instance.client);
     billing = SupabaseBillingRepository(Supabase.instance.client);
     labour = SupabaseLabourRepository(Supabase.instance.client);
+    family = SupabaseFamilyRepository(Supabase.instance.client);
     guide = CachedGuideRepository(
       SupabaseGuideRepository(Supabase.instance.client),
       store,
@@ -152,9 +156,13 @@ Future<void> main() async {
     billing: billing,
     labour: labour,
     play: playBilling ? GooglePlayStore() : null,
+    voice: PhoneVoiceInput(),
+    family: family,
+    prefs: store,
     weather: CachedWeatherSource(OpenMeteoSource(), store, offline),
     isDemo: isDemo,
   );
+  await state.loadPrefs();
   await restoreSession(state, store);
   runApp(HighRangeApp(state: state));
 }

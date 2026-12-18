@@ -1,3 +1,5 @@
+import '../common/voice_widgets.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../advisory/places.dart';
@@ -315,7 +317,10 @@ class _JobFormScreenState extends State<JobFormScreen> {
             key: const Key('job-note'),
             controller: _note,
             maxLength: 300,
-            decoration: InputDecoration(labelText: app.t('lab.note')),
+            decoration: InputDecoration(
+              labelText: app.t('lab.note'),
+              suffixIcon: MicButton(controller: _note),
+            ),
           ),
           const SizedBox(height: 8),
           Text(

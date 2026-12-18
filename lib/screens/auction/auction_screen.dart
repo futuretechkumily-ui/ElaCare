@@ -1,3 +1,5 @@
+import '../common/voice_widgets.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../advisory/crop_calendar.dart';
@@ -89,11 +91,18 @@ class _AuctionSummaryCardState extends State<AuctionSummaryCard> {
                           ),
                         ),
                       ),
+                      if (data != null)
+                        SpeakButton(
+                          key: const Key('speak-price'),
+                          text: () => priceSpeech(app, data),
+                        ),
                       const Icon(Icons.chevron_right),
                     ],
                   ),
                   const SizedBox(height: 8),
-                  if (data == null)
+                  if (snap.hasError)
+                    Text(app.t('err.load'))
+                  else if (data == null)
                     const LinearProgressIndicator()
                   else
                     Row(
@@ -141,6 +150,23 @@ class _AuctionSummaryCardState extends State<AuctionSummaryCard> {
       ),
     );
   }
+}
+
+/// The latest prices as one sentence to read aloud.
+String priceSpeech(AppState app, List<List<AuctionPrice>> data) {
+  final parts = <String>[];
+  for (final (i, c) in Crop.values.indexed) {
+    if (i >= data.length || data[i].isEmpty) continue;
+    final p = data[i].first;
+    parts.add(
+      app
+          .t('voice.price')
+          .replaceAll('{crop}', app.t('crop.${c.name}'))
+          .replaceAll('{date}', formatDate(p.day))
+          .replaceAll('{price}', '${p.avgPrice.round()}'),
+    );
+  }
+  return parts.isEmpty ? app.t('auction.empty') : parts.join('. ');
 }
 
 /// Full price view: latest result, 30-day chart and daily list per crop.

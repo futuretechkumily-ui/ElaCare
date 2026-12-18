@@ -1,3 +1,5 @@
+import '../common/voice_widgets.dart';
+
 import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
@@ -382,6 +384,14 @@ class DiseaseScreen extends StatelessWidget {
       appBar: AppBar(
         title: Text(_l(d.name, app)),
         actions: [
+          SpeakButton(
+            key: const Key('speak-disease'),
+            text: () => [
+              _l(d.name, app),
+              '${app.t('doctor.signs')}: ${_l(d.signs, app)}',
+              '${app.t('doctor.whatToDo')}: ${_l(d.action, app)}',
+            ].join('. '),
+          ),
           if (staff)
             IconButton(
               key: const Key('edit-disease'),
@@ -606,7 +616,13 @@ class _AskAdvisorState extends State<_AskAdvisor> {
           key: const Key('case-note'),
           controller: _note,
           maxLines: 3,
-          decoration: InputDecoration(labelText: app.t('doctor.note')),
+          decoration: InputDecoration(
+            labelText: app.t('doctor.note'),
+            suffixIcon: MicButton(
+              key: const Key('mic-case-note'),
+              controller: _note,
+            ),
+          ),
         ),
         if (_error != null)
           Padding(

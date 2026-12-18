@@ -369,6 +369,8 @@ void main() {
         300,
         scrollable: find.byType(Scrollable).first,
       );
+      await t.ensureVisible(tile);
+      await t.pumpAndSettle();
       await t.tap(tile);
       await t.pumpAndSettle();
       expect(find.text('600 kg free today'), findsOneWidget);

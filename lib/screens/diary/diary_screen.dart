@@ -1,3 +1,5 @@
+import '../common/voice_widgets.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../diary/diary.dart';
@@ -493,7 +495,10 @@ class _EntryFormState extends State<_EntryForm> {
             const SizedBox(height: 8),
             TextField(
               controller: _note,
-              decoration: InputDecoration(labelText: app.t('diary.note')),
+              decoration: InputDecoration(
+                labelText: app.t('diary.note'),
+                suffixIcon: MicButton(controller: _note),
+              ),
             ),
             const SizedBox(height: 8),
             OutlinedButton.icon(

@@ -1,3 +1,5 @@
+import '../common/voice_widgets.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../common/load_error.dart';
@@ -226,7 +228,13 @@ class _WorkersScreenState extends State<WorkersScreen>
                   TextField(
                     key: const Key('block'),
                     controller: _block,
-                    decoration: InputDecoration(labelText: app.t('wf.block')),
+                    decoration: InputDecoration(
+                      labelText: app.t('wf.block'),
+                      suffixIcon: MicButton(
+                        controller: _block,
+                        onDone: () => setState(() {}),
+                      ),
+                    ),
                     onChanged: (_) => setState(() {}),
                   ),
                   const SizedBox(height: 10),

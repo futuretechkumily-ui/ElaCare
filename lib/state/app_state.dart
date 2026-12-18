@@ -1,5 +1,3 @@
-import '../diagnostics/crash_report.dart';
-
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
@@ -32,6 +30,9 @@ import '../labour/labour.dart';
 import '../help/help.dart';
 import '../media/media.dart';
 import '../dryer/repository.dart';
+import '../diagnostics/crash_report.dart';
+import '../voice/voice_input.dart';
+import '../family/family.dart';
 
 /// App-wide state: chosen language and the signed-in profile.
 class AppState extends ChangeNotifier {
@@ -63,6 +64,10 @@ class AppState extends ChangeNotifier {
     MediaRepository? media,
     DryerRepository? dryer,
     AppLock? lock,
+    VoiceInput? voice,
+    FamilyRepository? family,
+    this.prefs,
+    bool simpleHome = false,
     this.play,
     DateTime Function()? clock,
   }) : farms = farms ?? DemoFarmRepository(),
@@ -79,6 +84,10 @@ class AppState extends ChangeNotifier {
        guide = guide ?? DemoGuideRepository(),
        push = push ?? NoPushService(),
        lock = lock ?? AppLock(),
+       voice = voice ?? FakeVoiceInput(),
+       family = family ?? DemoFamilyRepository(),
+       // ignore: prefer_initializing_formals
+       _simpleHome = simpleHome,
        help = help ?? DemoHelpRepository(),
        media = media ?? DemoMediaRepository(),
        _dryerArg = dryer,
@@ -114,6 +123,60 @@ class AppState extends ChangeNotifier {
 
   /// Optional PIN / fingerprint lock.
   final AppLock lock;
+
+  /// Speech to text for the mic buttons.
+  final VoiceInput voice;
+
+  /// Family helpers (a son or supervisor manages the account).
+  final FamilyRepository family;
+
+  /// The helper's own profile while they manage someone else's account.
+  Profile? _ownProfile;
+
+  /// True while a helper manages someone else's account.
+  bool get acting => _ownProfile != null;
+
+  /// The helper's own profile while acting, else null.
+  Profile? get ownProfile => _ownProfile;
+
+  /// Opens [ownerId]'s account on this phone as their helper.
+  Future<void> actFor(String ownerId) async {
+    final me = _ownProfile ?? _profile;
+    final owner = await family.startActing(ownerId);
+    _ownProfile = me;
+    setProfile(owner);
+  }
+
+  /// Back to the helper's own account.
+  Future<void> stopActing() async {
+    final me = _ownProfile;
+    if (me == null) return;
+    await family.stopActing();
+    _ownProfile = null;
+    setProfile(me);
+  }
+
+  /// Saved settings of this phone (simple home etc.). Null in tests.
+  final KeyValueStore? prefs;
+
+  bool _simpleHome;
+
+  /// Big-button planter home with the rest under "More".
+  bool get simpleHome => _simpleHome;
+
+  void setSimpleHome(bool on) {
+    _simpleHome = on;
+    notifyListeners();
+    unawaited(prefs?.write('simple_home', on ? '1' : '0') ?? Future.value());
+  }
+
+  /// Reads saved settings; the simple home is on unless turned off.
+  Future<void> loadPrefs() async {
+    try {
+      final v = await prefs?.read('simple_home');
+      _simpleHome = v != '0';
+    } catch (_) {}
+  }
 
   /// Tutorial video links for Help & Tutorials.
   final HelpRepository help;
@@ -217,6 +280,10 @@ class AppState extends ChangeNotifier {
   }
 
   Future<void> signOut() async {
+    if (_ownProfile != null) {
+      await family.stopActing();
+      _ownProfile = null;
+    }
     await push.stop();
     await auth.signOut();
     _profile = null;

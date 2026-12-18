@@ -1,4 +1,5 @@
 import 'batch5_strings.dart';
+import 'batch6_strings.dart';
 import 'labour_strings.dart';
 import 'lock_strings.dart';
 import 'loc_strings.dart';
@@ -103,6 +104,7 @@ const Map<String, Map<AppLang, String>> _strings = {
   ...dryerStrings,
   ...mediaStrings,
   ...batch5Strings,
+  ...batch6Strings,
   'app.name': {
     AppLang.ml: 'ഏല-കെയർ',
     AppLang.ta: 'ஏல-கேர்',

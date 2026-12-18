@@ -111,7 +111,7 @@ class SupabaseContactRepository implements ContactRepository {
 
   @override
   Future<(double, double)?> myLocation() async {
-    final uid = _db.auth.currentUser?.id;
+    final uid = _db.headers['x-act-as'] ?? _db.auth.currentUser?.id;
     if (uid == null) return null;
     final r = await _db
         .from('profiles')
@@ -125,7 +125,7 @@ class SupabaseContactRepository implements ContactRepository {
 
   @override
   Future<void> saveMyLocation(double lat, double lon) async {
-    final uid = _db.auth.currentUser?.id;
+    final uid = _db.headers['x-act-as'] ?? _db.auth.currentUser?.id;
     if (uid == null) return;
     await _db.from('profiles').update({'lat': lat, 'lon': lon}).eq('id', uid);
   }

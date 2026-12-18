@@ -1,3 +1,5 @@
+import '../common/voice_widgets.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../inputs/models.dart';
@@ -88,6 +90,11 @@ class _PickerSheetState extends State<_PickerSheet> {
               decoration: InputDecoration(
                 labelText: app.t('inputs.search'),
                 prefixIcon: const Icon(Icons.search),
+                suffixIcon: MicButton(
+                  key: const Key('mic-chem-search'),
+                  controller: _q,
+                  onDone: () => setState(() {}),
+                ),
               ),
               onChanged: (_) => setState(() {}),
             ),

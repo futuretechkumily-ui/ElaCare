@@ -855,7 +855,7 @@ class SupabaseDryerRepository implements DryerRepository {
 
   /// Weighing photo into bucket dryer-photos, under the uploader's folder.
   Future<String> _upload(String dryerId, Uint8List bytes, int i) async {
-    final uid = _db.auth.currentUser?.id ?? 'anon';
+    final uid = _db.headers['x-act-as'] ?? _db.auth.currentUser?.id ?? 'anon';
     final path =
         '$uid/$dryerId/${DateTime.now().millisecondsSinceEpoch}_$i.jpg';
     await _db.storage

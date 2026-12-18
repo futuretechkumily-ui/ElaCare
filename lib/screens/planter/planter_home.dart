@@ -24,6 +24,8 @@ import 'farms_screen.dart';
 import '../notify/notifications_screen.dart';
 import '../../offline/offline.dart';
 import '../account/account_screen.dart';
+import '../common/voice_widgets.dart';
+import '../family/family_screen.dart';
 
 const _green = Color(0xFF1E5B3A);
 
@@ -42,6 +44,8 @@ class _PlanterHomeState extends State<PlanterHome> {
   FarmProfile? _farm;
   bool _loadingFarm = true;
   Future<Forecast>? _forecast;
+  bool _showMore = false;
+  String _sayNow = '';
 
   DateTime get _now => widget.clock?.call() ?? DateTime.now();
 
@@ -127,6 +131,10 @@ class _PlanterHomeState extends State<PlanterHome> {
           ],
         ),
         actions: [
+          SpeakButton(
+            key: const Key('speak-home'),
+            text: () => _sayNow.isEmpty ? app.t('voice.homeEmpty') : _sayNow,
+          ),
           const NotificationBell(),
           IconButton(
             tooltip: app.t('farm.title'),
@@ -164,11 +172,16 @@ class _PlanterHomeState extends State<PlanterHome> {
                       trailing: const Icon(Icons.chevron_right),
                       onTap: _editFarm,
                     ),
-                  )
-                else ...[
+                  ),
+                if (app.simpleHome) ...[
+                  _bigButtons(app),
+                  const SizedBox(height: 8),
+                ],
+                if (_farm != null) ...[
                   FutureBuilder<Forecast>(
                     future: _forecast,
                     builder: (context, snap) {
+                      if (snap.hasError) return const SizedBox.shrink();
                       if (!snap.hasData) {
                         return const Card(
                           child: SizedBox(
@@ -196,7 +209,23 @@ class _PlanterHomeState extends State<PlanterHome> {
                 const SizedBox(height: 8),
                 const AuctionSummaryCard(),
                 const SizedBox(height: 8),
-                _shortcuts(app),
+                if (!app.simpleHome || _showMore)
+                  _shortcuts(app)
+                else
+                  OutlinedButton.icon(
+                    key: const Key('home-more'),
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: const Size.fromHeight(56),
+                      foregroundColor: _green,
+                      textStyle: const TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    icon: const Icon(Icons.apps),
+                    label: Text(app.t('home.more')),
+                    onPressed: () => setState(() => _showMore = true),
+                  ),
                 const PoweredBy(),
               ],
             ),
@@ -211,6 +240,16 @@ class _PlanterHomeState extends State<PlanterHome> {
         ? 0
         : now.map((h) => h.rainChance).reduce((a, b) => a > b ? a : b);
     final postpone = advice.status == SprayStatus.postpone;
+    _sayNow = [
+      if (current != null)
+        app
+            .t('voice.weather')
+            .replaceAll('{t}', '${current.tempC.round()}')
+            .replaceAll('{rain}', '${maxRain.round()}'),
+      app.t(postpone ? 'spray.postpone' : 'spray.go'),
+      app.t(advice.reasonKey ?? 'spray.dryHours'),
+      if (advice.fungalRisk) app.t('risk.fungal'),
+    ].join('. ');
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -358,6 +397,103 @@ class _PlanterHomeState extends State<PlanterHome> {
     );
   }
 
+  void _open(Widget screen) =>
+      Navigator.of(context).push(MaterialPageRoute(builder: (_) => screen));
+
+  /// Four big picture buttons for the simple home.
+  Widget _bigButtons(AppState app) {
+    final place = _farm?.place ?? idukkiPlaces.first;
+    Widget big(
+      String key,
+      IconData icon,
+      String label,
+      Color bg,
+      Widget Function() screen,
+    ) => Expanded(
+      child: Padding(
+        padding: const EdgeInsets.all(4),
+        child: Material(
+          color: bg,
+          borderRadius: BorderRadius.circular(18),
+          child: InkWell(
+            key: Key(key),
+            borderRadius: BorderRadius.circular(18),
+            onTap: () => _open(screen()),
+            child: SizedBox(
+              height: 128,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(icon, size: 52, color: Colors.white),
+                  const SizedBox(height: 8),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 6),
+                    child: Text(
+                      label,
+                      textAlign: TextAlign.center,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 17,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    return Column(
+      key: const Key('big-buttons'),
+      children: [
+        Row(
+          children: [
+            big(
+              'big-price',
+              Icons.currency_rupee,
+              app.t('home.bigPrice'),
+              const Color(0xFF1E5B3A),
+              () => const AuctionScreen(),
+            ),
+            big(
+              'big-doctor',
+              Icons.local_florist_outlined,
+              app.t('home.bigDoctor'),
+              const Color(0xFF9B2C2C),
+              () => CropDoctorScreen(
+                lat: place.lat,
+                lon: place.lon,
+                defaultCrop: _farm?.crops.keys.first ?? Crop.cardamom,
+              ),
+            ),
+          ],
+        ),
+        Row(
+          children: [
+            big(
+              'big-sell',
+              Icons.sell_outlined,
+              app.t('home.bigSell'),
+              const Color(0xFF8A5A12),
+              () => const MyLotsScreen(),
+            ),
+            big(
+              'big-sheet',
+              Icons.fact_check_outlined,
+              app.t('home.bigSheet'),
+              const Color(0xFF24507F),
+              () => const WorksheetScreen(),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
   Widget _shortcuts(AppState app) {
     Widget tile(String key, IconData icon, String title, Widget? screen) =>
         Card(
@@ -448,6 +584,12 @@ class _PlanterHomeState extends State<PlanterHome> {
           Icons.menu_book_outlined,
           app.t('diary.title'),
           const DiaryScreen(),
+        ),
+        tile(
+          'feature-family',
+          Icons.family_restroom,
+          app.t('fam.title'),
+          const FamilyScreen(),
         ),
         tile(
           'feature-soil',

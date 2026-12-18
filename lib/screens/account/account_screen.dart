@@ -11,6 +11,7 @@ import '../common/call_buttons.dart';
 import '../common/location_actions.dart';
 import '../help/help_screen.dart';
 import '../plan/plan_screen.dart';
+import '../family/family_screen.dart';
 
 /// App-bar button that opens the account screen.
 class AccountButton extends StatelessWidget {
@@ -117,6 +118,28 @@ class AccountScreen extends StatelessWidget {
                       MaterialPageRoute(builder: (_) => const PlanScreen()),
                     ),
             ),
+          if (!p.role.isStaff)
+            ListTile(
+              key: const Key('account-family'),
+              leading: const Icon(Icons.family_restroom),
+              title: Text(app.t('fam.title')),
+              subtitle: Text(app.t('fam.sub')),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.of(
+                context,
+              ).push(MaterialPageRoute(builder: (_) => const FamilyScreen())),
+            ),
+          if (p.role == UserRole.planter)
+            ListTile(
+              key: const Key('account-simple-home'),
+              leading: const Icon(Icons.grid_view),
+              title: Text(app.t('home.simpleSetting')),
+              subtitle: Text(app.t('home.simpleSettingSub')),
+              trailing: Switch(
+                value: app.simpleHome,
+                onChanged: app.setSimpleHome,
+              ),
+            ),
           if (p.role != UserRole.planter) const MyLocationTile(),
           const AppLockTile(),
           const Divider(),
@@ -152,18 +175,19 @@ class AccountScreen extends StatelessWidget {
               nav.popUntil((r) => r.isFirst);
             },
           ),
-          ListTile(
-            key: const Key('delete-account'),
-            leading: const Icon(
-              Icons.delete_forever_outlined,
-              color: Color(0xFFB3261E),
+          if (!app.acting)
+            ListTile(
+              key: const Key('delete-account'),
+              leading: const Icon(
+                Icons.delete_forever_outlined,
+                color: Color(0xFFB3261E),
+              ),
+              title: Text(
+                app.t('account.delete'),
+                style: const TextStyle(color: Color(0xFFB3261E)),
+              ),
+              onTap: () => _delete(context, app),
             ),
-            title: Text(
-              app.t('account.delete'),
-              style: const TextStyle(color: Color(0xFFB3261E)),
-            ),
-            onTap: () => _delete(context, app),
-          ),
           const SizedBox(height: 16),
           const PoweredBy(),
         ],
