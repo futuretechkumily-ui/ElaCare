@@ -86,6 +86,8 @@ class Lot {
     this.moisturePct,
     this.askingPrice,
     this.photos = const [],
+    this.lastActivityAt,
+    this.autoClosed = false,
   });
   final String id;
   final String code;
@@ -102,7 +104,23 @@ class Lot {
   final LotStatus status;
   final DateTime createdAt;
 
-  Lot copyWith({LotStatus? status}) => Lot(
+  /// Last new quote, answer or edit; an open lot with nothing for
+  /// [lotIdleLimit] closes by itself.
+  final DateTime? lastActivityAt;
+
+  /// Closed by the app because nothing happened for 3 days.
+  final bool autoClosed;
+
+  DateTime get activeAt => lastActivityAt ?? createdAt;
+
+  /// When an open lot will close by itself.
+  DateTime get closesAt => activeAt.add(lotIdleLimit);
+
+  Lot copyWith({
+    LotStatus? status,
+    DateTime? lastActivityAt,
+    bool? autoClosed,
+  }) => Lot(
     id: id,
     code: code,
     planterId: planterId,
@@ -117,8 +135,16 @@ class Lot {
     photos: photos,
     status: status ?? this.status,
     createdAt: createdAt,
+    lastActivityAt: lastActivityAt ?? this.lastActivityAt,
+    autoClosed: autoClosed ?? this.autoClosed,
   );
 }
+
+/// An open lot with no new quote, answer or edit for this long closes.
+const lotIdleLimit = Duration(days: 3);
+
+/// The planter is warned this long before the lot closes.
+const lotWarnBefore = Duration(hours: 12);
 
 class QuoteDraft {
   const QuoteDraft({

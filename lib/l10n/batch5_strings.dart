@@ -309,4 +309,50 @@ const Map<String, Map<AppLang, String>> batch5Strings = {
     AppLang.hi: 'इस भाषा की आवाज़ फ़ोन में नहीं है। Settings → Text-to-speech में डाउनलोड करें।',
     AppLang.en: 'This phone has no voice for that language. Download it in Settings → Text-to-speech.',
   },
+  'lots.autoClosed': {
+    AppLang.ml:
+        '3 ദിവസമായി ഒരു activity-യും ഇല്ലാത്തതിനാൽ ഈ ലോട്ട് തനിയെ close ആയി.',
+    AppLang.ta:
+        '3 நாட்களாக எந்த செயல்பாடும் இல்லாததால் இந்த லாட் தானாக மூடப்பட்டது.',
+    AppLang.hi:
+        '3 दिन से कोई गतिविधि नहीं थी, इसलिए यह लॉट अपने-आप बंद हो गया।',
+    AppLang.en: 'This lot closed by itself: no activity for 3 days.',
+  },
+  'lots.reopen': {
+    AppLang.ml: 'വീണ്ടും തുറക്കുക',
+    AppLang.ta: 'மீண்டும் திற',
+    AppLang.hi: 'फिर से खोलें',
+    AppLang.en: 'Open again',
+  },
+  'lots.closingSoon': {
+    AppLang.ml:
+        'ഒരു activity-യും ഇല്ല: ഈ ലോട്ട് {h} മണിക്കൂറിനുള്ളിൽ close ആകും.',
+    AppLang.ta: 'செயல்பாடு இல்லை: இந்த லாட் {h} மணி நேரத்தில் மூடப்படும்.',
+    AppLang.hi: 'कोई गतिविधि नहीं: यह लॉट {h} घंटे में बंद हो जाएगा।',
+    AppLang.en: 'No activity: this lot closes in {h} hours.',
+  },
+  'lots.keepOpen': {
+    AppLang.ml: 'തുറന്നുവെക്കുക (3 ദിവസം കൂടി)',
+    AppLang.ta: 'திறந்து வை (இன்னும் 3 நாள்)',
+    AppLang.hi: 'खुला रखें (3 दिन और)',
+    AppLang.en: 'Keep open (3 more days)',
+  },
+  'lots.reopened': {
+    AppLang.ml: 'ലോട്ട് 3 ദിവസത്തേക്ക് കൂടി തുറന്നു.',
+    AppLang.ta: 'லாட் இன்னும் 3 நாட்களுக்கு திறக்கப்பட்டது.',
+    AppLang.hi: 'लॉट 3 दिन के लिए फिर खुल गया।',
+    AppLang.en: 'The lot is open for 3 more days.',
+  },
+  'n.lot_closing': {
+    AppLang.ml: 'ലോട്ട് {lot}: 3 ദിവസമായി activity ഇല്ല, {hours} മണിക്കൂറിനുള്ളിൽ close ആകും. തുറന്നുവെക്കാൻ "എന്റെ ലോട്ടുകൾ" നോക്കുക.',
+    AppLang.ta: 'லாட் {lot}: 3 நாட்களாக செயல்பாடு இல்லை, {hours} மணி நேரத்தில் மூடப்படும். திறந்து வைக்க "என் லாட்கள்" பார்க்கவும்.',
+    AppLang.hi: 'लॉट {lot}: 3 दिन से कोई गतिविधि नहीं, {hours} घंटे में बंद होगा। खुला रखने के लिए "मेरे लॉट" देखें।',
+    AppLang.en: 'Lot {lot}: no activity for 3 days, it closes in {hours} hours. Open "My lots" to keep it open.',
+  },
+  'n.lot_auto_closed': {
+    AppLang.ml: 'ലോട്ട് {lot} 3 ദിവസമായി activity ഇല്ലാത്തതിനാൽ close ആയി. വീണ്ടും തുറക്കാൻ "എന്റെ ലോട്ടുകൾ" നോക്കുക.',
+    AppLang.ta: 'லாட் {lot} 3 நாட்களாக செயல்பாடு இல்லாததால் மூடப்பட்டது. மீண்டும் திறக்க "என் லாட்கள்" பார்க்கவும்.',
+    AppLang.hi: 'लॉट {lot} 3 दिन से कोई गतिविधि न होने से बंद हो गया। फिर खोलने के लिए "मेरे लॉट" देखें।',
+    AppLang.en: 'Lot {lot} closed: no activity for 3 days. Open "My lots" to open it again.',
+  },
 };

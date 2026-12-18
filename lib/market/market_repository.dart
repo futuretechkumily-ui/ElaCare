@@ -16,6 +16,9 @@ abstract class MarketRepository {
 
   /// Accepts [quote]: the lot becomes sold and other pending quotes are rejected.
   Future<void> acceptQuote(Quote quote);
+
+  /// Planter opens a lot again after it closed (by itself or by them).
+  Future<void> reopenLot(Lot lot);
 }
 
 /// In-memory market with sample data so every role has something to show.
@@ -95,15 +98,46 @@ class DemoMarketRepository implements MarketRepository {
     }
   }
 
-  @override
-  Future<List<Lot>> myLots(String planterId) async =>
-      _lots.where((l) => l.planterId == planterId).toList()
-        ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
+  /// Same rule as the server job: open lots idle for 3 days close.
+  void _autoClose() {
+    final now = _now();
+    for (var i = 0; i < _lots.length; i++) {
+      final l = _lots[i];
+      if (l.status == LotStatus.open && !now.isBefore(l.closesAt)) {
+        _lots[i] = l.copyWith(status: LotStatus.withdrawn, autoClosed: true);
+      }
+    }
+  }
+
+  void _touch(String lotId) {
+    final i = _lots.indexWhere((l) => l.id == lotId);
+    if (i >= 0) _lots[i] = _lots[i].copyWith(lastActivityAt: _now());
+  }
 
   @override
-  Future<List<Lot>> openLots() async =>
-      _lots.where((l) => l.status == LotStatus.open).toList()
-        ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
+  Future<void> reopenLot(Lot lot) async {
+    final i = _lots.indexWhere((l) => l.id == lot.id);
+    if (i < 0) return;
+    _lots[i] = _lots[i].copyWith(
+      status: LotStatus.open,
+      autoClosed: false,
+      lastActivityAt: _now(),
+    );
+  }
+
+  @override
+  Future<List<Lot>> myLots(String planterId) async {
+    _autoClose();
+    return _lots.where((l) => l.planterId == planterId).toList()
+      ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
+  }
+
+  @override
+  Future<List<Lot>> openLots() async {
+    _autoClose();
+    return _lots.where((l) => l.status == LotStatus.open).toList()
+      ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
+  }
 
   @override
   Future<Lot> createLot(LotDraft d, Profile planter) async {
@@ -153,6 +187,7 @@ class DemoMarketRepository implements MarketRepository {
       createdAt: DateTime.now(),
     );
     _quotes.add(q);
+    _touch(lot.id);
     return q;
   }
 
@@ -220,7 +255,15 @@ class SupabaseMarketRepository implements MarketRepository {
     ],
     status: LotStatus.values.byName(r['status'] as String),
     createdAt: DateTime.parse(r['created_at'] as String),
+    lastActivityAt: r['last_activity_at'] == null
+        ? null
+        : DateTime.parse(r['last_activity_at'] as String),
+    autoClosed: r['auto_closed'] as bool? ?? false,
   );
+
+  @override
+  Future<void> reopenLot(Lot lot) =>
+      _db.from('lots').update({'status': 'open'}).eq('id', lot.id);
 
   Quote _quote(Map<String, dynamic> r) => Quote(
     id: r['id'] as String,

@@ -63,6 +63,7 @@ class _MyLotsScreenState extends State<MyLotsScreen> {
                 for (final lot in lots)
                   LotCard(
                     lot: lot,
+                    footer: _lifeFooter(app, lot),
                     onTap: () async {
                       await Navigator.of(context).push(
                         MaterialPageRoute(
@@ -78,5 +79,66 @@ class _MyLotsScreenState extends State<MyLotsScreen> {
         },
       ),
     );
+  }
+
+  /// Auto close: a warning with "keep open" near the end, and "open
+  /// again" after the lot closed by itself.
+  Widget? _lifeFooter(AppState app, Lot lot) {
+    final now = app.clock();
+    if (lot.status == LotStatus.withdrawn && lot.autoClosed) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            app.t('lots.autoClosed'),
+            key: Key('lot-auto-closed-${lot.id}'),
+            style: const TextStyle(color: Color(0xFF9B2C2C)),
+          ),
+          const SizedBox(height: 6),
+          OutlinedButton.icon(
+            key: Key('lot-reopen-${lot.id}'),
+            icon: const Icon(Icons.refresh),
+            label: Text(app.t('lots.reopen')),
+            onPressed: () => _reopen(app, lot),
+          ),
+        ],
+      );
+    }
+    if (lot.status != LotStatus.open) return null;
+    final left = lot.closesAt.difference(now);
+    if (left > lotWarnBefore) return null;
+    final hours = left.isNegative ? 0 : (left.inMinutes / 60).ceil();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          app.t('lots.closingSoon').replaceAll('{h}', '$hours'),
+          key: Key('lot-closing-${lot.id}'),
+          style: const TextStyle(color: Color(0xFF8A5A00)),
+        ),
+        const SizedBox(height: 6),
+        FilledButton.tonalIcon(
+          key: Key('lot-keep-${lot.id}'),
+          icon: const Icon(Icons.timer_outlined),
+          label: Text(app.t('lots.keepOpen')),
+          onPressed: () => _reopen(app, lot),
+        ),
+      ],
+    );
+  }
+
+  Future<void> _reopen(AppState app, Lot lot) async {
+    try {
+      await app.market.reopenLot(lot);
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(app.t('error.generic'))));
+      return;
+    }
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(app.t('lots.reopened'))));
+    _load(app);
   }
 }

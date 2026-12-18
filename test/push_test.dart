@@ -36,6 +36,8 @@ const _kinds = [
   'dryer_slot_new',
   'dryer_slot_reply',
   'dryer_new',
+  'lot_closing',
+  'lot_auto_closed',
 ];
 
 /// The texts the send-push Edge Function uses, taken from the app.
