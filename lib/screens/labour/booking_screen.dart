@@ -32,7 +32,7 @@ class BookingTile extends StatelessWidget {
       child: ListTile(
         leading: const Icon(Icons.handshake_outlined),
         title: Text(
-          '${typeName(app, types, b.job.workType)} · ${planterSide ? b.group.name : b.job.planterName}',
+          '${jobName(app, types, b.job)} · ${planterSide ? b.group.name : b.job.planterName}',
         ),
         subtitle: Text(
           '${b.workers} ${app.t('lab.people')} · ${wageText(app, b.wage)}\n${dateRange(b.job.startDate, b.job.endDate)} · ${app.t('lab.booking.${b.status.name}')}',
@@ -241,7 +241,7 @@ class _BookingScreenState extends State<BookingScreen> {
               ),
             ),
             const Divider(),
-            row('lab.workType', typeName(app, _types, j.workType)),
+            row('lab.workType', jobName(app, _types, j)),
             row('lab.planter', j.planterName),
             row('lab.group', '${b.group.name} (${b.group.leaderName})'),
             row('lab.place', j.place),

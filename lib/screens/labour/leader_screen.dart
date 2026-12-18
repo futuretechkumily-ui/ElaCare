@@ -230,7 +230,7 @@ class _LeaderScreenState extends State<LeaderScreen> {
                         OfferTile(
                           offer: o,
                           title:
-                              '${typeName(app, _types, _jobs[o.jobId]!.workType)} · ${_jobs[o.jobId]!.planterName} · ${_jobs[o.jobId]!.place}',
+                              '${jobName(app, _types, _jobs[o.jobId]!)} · ${_jobs[o.jobId]!.planterName} · ${_jobs[o.jobId]!.place}',
                           planterSide: false,
                           onAction: (a) => _act(o, a),
                         ),

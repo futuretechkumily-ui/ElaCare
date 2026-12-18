@@ -5,6 +5,9 @@ import '../l10n/strings.dart';
 /// Reads text aloud in the given language.
 abstract class Speaker {
   Future<void> speak(String text, AppLang lang);
+
+  /// Whether the phone has a voice for [lang].
+  Future<bool> canSpeak(AppLang lang);
 }
 
 class TtsSpeaker implements Speaker {
@@ -20,6 +23,16 @@ class TtsSpeaker implements Speaker {
   };
 
   @override
+  Future<bool> canSpeak(AppLang lang) async {
+    try {
+      final ok = await _tts.isLanguageAvailable(locale(lang));
+      return ok == true || ok == 1;
+    } catch (_) {
+      return true;
+    }
+  }
+
+  @override
   Future<void> speak(String text, AppLang lang) async {
     await _tts.stop();
     await _tts.setLanguage(locale(lang));
@@ -31,6 +44,13 @@ class TtsSpeaker implements Speaker {
 /// Does nothing; used in tests.
 class SilentSpeaker implements Speaker {
   final List<(String, AppLang)> spoken = [];
+
+  /// Languages this fake phone has no voice for.
+  final Set<AppLang> missing = {};
+
+  @override
+  Future<bool> canSpeak(AppLang lang) async => !missing.contains(lang);
+
   @override
   Future<void> speak(String text, AppLang lang) async =>
       spoken.add((text, lang));

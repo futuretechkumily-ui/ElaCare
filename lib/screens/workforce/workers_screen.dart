@@ -28,7 +28,10 @@ class _WorkersScreenState extends State<WorkersScreen>
   List<FarmWorker> _team = const [];
   List<WorkerMessage> _messages = const [];
   Phrase _instruction = instructions.first;
-  Phrase? _deadline = deadlines.first;
+  Phrase? _deadline = deadlines.firstWhere((d) => d.id == 'noon');
+  final Set<Phrase> _extras = {};
+  TimeOfDay? _time;
+  DateTime? _date;
   final _block = TextEditingController(text: 'Block A');
 
   @override
@@ -67,7 +70,59 @@ class _WorkersScreenState extends State<WorkersScreen>
     _instruction,
     block: _block.text.trim(),
     deadline: _deadline,
+    extras: [
+      for (final e in extras)
+        if (_extras.contains(e)) e,
+    ],
+    time: _time == null ? '' : _timeText(_time!),
+    date: _date == null ? '' : _dateText(_date!),
   );
+
+  static String _dateText(DateTime d) =>
+      '${d.day.toString().padLeft(2, '0')}-${d.month.toString().padLeft(2, '0')}-${d.year}';
+
+  static String _timeText(TimeOfDay t) {
+    final h = t.hourOfPeriod == 0 ? 12 : t.hourOfPeriod;
+    final m = t.minute.toString().padLeft(2, '0');
+    return '$h:$m ${t.period == DayPeriod.am ? 'AM' : 'PM'}';
+  }
+
+  Future<void> _pickTimed(AppState app, Phrase d) async {
+    if (d.id == 'by_time') {
+      final t = await showTimePicker(
+        context: context,
+        initialTime: _time ?? const TimeOfDay(hour: 15, minute: 0),
+      );
+      if (t == null || !mounted) return;
+      setState(() {
+        _time = t;
+        _deadline = d;
+      });
+    } else {
+      final now = app.clock();
+      final day = await showDatePicker(
+        context: context,
+        initialDate: _date ?? now.add(const Duration(days: 1)),
+        firstDate: DateTime(now.year, now.month, now.day),
+        lastDate: now.add(const Duration(days: 60)),
+      );
+      if (day == null || !mounted) return;
+      setState(() {
+        _date = day;
+        _deadline = d;
+      });
+    }
+  }
+
+  Future<void> _play(AppState app, String text, AppLang lang) async {
+    if (!await app.speaker.canSpeak(lang)) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(app.t('wf.noVoice'))));
+      return;
+    }
+    await app.speaker.speak(text, lang);
+  }
 
   Future<void> _send(AppState app) async {
     await app.workforce.send(_farmId!, app.profile!, _draft);
@@ -175,15 +230,62 @@ class _WorkersScreenState extends State<WorkersScreen>
                     onChanged: (_) => setState(() {}),
                   ),
                   const SizedBox(height: 10),
+                  Text(
+                    app.t('wf.when'),
+                    style: Theme.of(context).textTheme.titleSmall,
+                  ),
+                  const SizedBox(height: 4),
                   Wrap(
                     spacing: 8,
+                    runSpacing: 4,
                     children: [
                       for (final d in deadlines)
                         ChoiceChip(
+                          key: Key('when-${d.id}'),
                           label: Text(app.t('phrase.${d.id}')),
                           selected: _deadline == d,
                           onSelected: (on) =>
                               setState(() => _deadline = on ? d : null),
+                        ),
+                      for (final d in timedDeadlines)
+                        ChoiceChip(
+                          key: Key('when-${d.id}'),
+                          avatar: Icon(
+                            d.id == 'by_time' ? Icons.schedule : Icons.event,
+                            size: 18,
+                          ),
+                          label: Text(
+                            _deadline == d
+                                ? (d.id == 'by_time'
+                                      ? _timeText(_time!)
+                                      : _dateText(_date!))
+                                : app.t('phrase.${d.id}'),
+                          ),
+                          selected: _deadline == d,
+                          onSelected: (on) => on
+                              ? _pickTimed(app, d)
+                              : setState(() => _deadline = null),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  Text(
+                    app.t('wf.extras'),
+                    style: Theme.of(context).textTheme.titleSmall,
+                  ),
+                  const SizedBox(height: 4),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 4,
+                    children: [
+                      for (final e in extras)
+                        FilterChip(
+                          key: Key('extra-${e.id}'),
+                          label: Text(app.t('phrase.${e.id}')),
+                          selected: _extras.contains(e),
+                          onSelected: (on) => setState(
+                            () => on ? _extras.add(e) : _extras.remove(e),
+                          ),
                         ),
                     ],
                   ),
@@ -215,6 +317,37 @@ class _WorkersScreenState extends State<WorkersScreen>
                             color: _purple,
                           ),
                         ),
+                        const Divider(height: 20),
+                        Row(
+                          children: [
+                            const Icon(Icons.volume_up_outlined, size: 18),
+                            const SizedBox(width: 6),
+                            Text(
+                              app.t('wf.playAloud'),
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ],
+                        ),
+                        Text(
+                          app.t('wf.listenHint'),
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                        const SizedBox(height: 6),
+                        Wrap(
+                          spacing: 6,
+                          runSpacing: 4,
+                          children: [
+                            for (final l in _playOrder)
+                              ActionChip(
+                                key: Key('play-${l.code}'),
+                                avatar: const Icon(Icons.play_arrow, size: 18),
+                                label: Text(l.nativeName),
+                                onPressed: () => _play(app, draft[l]!, l),
+                              ),
+                          ],
+                        ),
                       ],
                     ),
                   ),
@@ -231,6 +364,16 @@ class _WorkersScreenState extends State<WorkersScreen>
     );
   }
 }
+
+/// Workers' languages first: they are the ones who listen.
+const _playOrder = [
+  AppLang.hi,
+  AppLang.ta,
+  AppLang.or,
+  AppLang.bn,
+  AppLang.ml,
+  AppLang.en,
+];
 
 class _Bubble extends StatelessWidget {
   const _Bubble({required this.message});
@@ -292,6 +435,22 @@ class _Bubble extends StatelessWidget {
                     color: mine ? Colors.white : _green,
                   ),
                 ],
+                const SizedBox(width: 4),
+                PopupMenuButton<AppLang>(
+                  key: Key('bubble-play-${m.id}'),
+                  tooltip: app.t('wf.playAloud'),
+                  padding: EdgeInsets.zero,
+                  icon: Icon(
+                    Icons.volume_up_outlined,
+                    size: 18,
+                    color: mine ? Colors.white : _purple,
+                  ),
+                  onSelected: (l) => app.speaker.speak(m.textIn(l), l),
+                  itemBuilder: (_) => [
+                    for (final l in _playOrder)
+                      PopupMenuItem(value: l, child: Text(l.nativeName)),
+                  ],
+                ),
               ],
             ),
           ],

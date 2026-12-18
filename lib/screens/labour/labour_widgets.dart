@@ -126,6 +126,13 @@ String skillsText(AppState app, List<WorkType> types, List<String> codes) => [
         .name(app.lang),
 ].where((s) => s.isNotEmpty).join(', ');
 
+/// Work name shown for a job: the planter's own words for "other work".
+String jobName(AppState app, List<WorkType> types, LabourJob j) {
+  final c = j.customWork?.trim() ?? '';
+  if (j.workType == otherWork && c.isNotEmpty) return c;
+  return typeName(app, types, j.workType);
+}
+
 String typeName(AppState app, List<WorkType> types, String code) {
   for (final t in types) {
     if (t.code == code) return t.name(app.lang);
@@ -249,7 +256,7 @@ class JobCard extends StatelessWidget {
                 children: [
                   Expanded(
                     child: Text(
-                      typeName(app, types, j.workType),
+                      jobName(app, types, j),
                       style: const TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w700,

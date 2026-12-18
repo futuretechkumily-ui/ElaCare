@@ -33,7 +33,13 @@ void phone(WidgetTester tester) {
 
 void main() {
   test('every phrase exists in all four languages', () {
-    for (final p in [...instructions, ...deadlines, ...replies]) {
+    for (final p in [
+      ...instructions,
+      ...deadlines,
+      ...replies,
+      ...extras,
+      ...timedDeadlines,
+    ]) {
       expect(p.text.keys.toSet(), AppLang.values.toSet(), reason: p.id);
     }
     final msg = composeInstruction(

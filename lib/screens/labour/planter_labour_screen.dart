@@ -141,6 +141,7 @@ class _JobFormScreenState extends State<JobFormScreen> {
     text: '${widget.types.first.minWage + 60}',
   );
   final _note = TextEditingController();
+  final _custom = TextEditingController();
   late String _place = (widget.place ?? idukkiPlaces.first).name;
   DateTime? _start;
   bool _food = false, _stay = false, _transport = false;
@@ -152,6 +153,7 @@ class _JobFormScreenState extends State<JobFormScreen> {
     _days.dispose();
     _wage.dispose();
     _note.dispose();
+    _custom.dispose();
     super.dispose();
   }
 
@@ -187,6 +189,7 @@ class _JobFormScreenState extends State<JobFormScreen> {
           lat: place.lat,
           lon: place.lon,
           note: _note.text.trim().isEmpty ? null : _note.text.trim(),
+          customWork: _type == otherWork ? _custom.text.trim() : null,
         ),
         limit: jobLimit(paid: app.access == Access.paid),
       );
@@ -224,6 +227,19 @@ class _JobFormScreenState extends State<JobFormScreen> {
             ],
             onChanged: (v) => setState(() => _type = v ?? _type),
           ),
+          if (_type == otherWork) ...[
+            const SizedBox(height: 10),
+            TextField(
+              key: const Key('job-custom'),
+              controller: _custom,
+              maxLength: 60,
+              textCapitalization: TextCapitalization.sentences,
+              decoration: InputDecoration(
+                labelText: app.t('lab.customWork'),
+                hintText: app.t('lab.customWorkHint'),
+              ),
+            ),
+          ],
           const SizedBox(height: 10),
           TextField(
             key: const Key('job-workers'),
@@ -448,7 +464,7 @@ class _JobDetailScreenState extends State<JobDetailScreen> {
       appBar: AppBar(
         backgroundColor: labourGreen,
         foregroundColor: Colors.white,
-        title: Text(j == null ? '' : typeName(app, _types, j.workType)),
+        title: Text(j == null ? '' : jobName(app, _types, j)),
       ),
       body: !_loaded
           ? const Center(child: CircularProgressIndicator())

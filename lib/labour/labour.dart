@@ -153,7 +153,23 @@ const defaultWorkTypes = <WorkType>[
       AppLang.bn: 'ড্রায়ার / শুকানো',
     },
   ),
+  WorkType(
+    code: otherWork,
+    minWage: 410,
+    sort: 99,
+    names: {
+      AppLang.ml: 'മറ്റ് ജോലി (ടൈപ്പ് ചെയ്യുക)',
+      AppLang.ta: 'வேறு வேலை (தட்டச்சு செய்க)',
+      AppLang.hi: 'अन्य काम (लिखें)',
+      AppLang.en: 'Other work (type it)',
+      AppLang.or: 'ଅନ୍ୟ କାମ (ଲେଖନ୍ତୁ)',
+      AppLang.bn: 'অন্য কাজ (লিখুন)',
+    },
+  ),
 ];
+
+/// Work type code for a job the planter names in their own words.
+const otherWork = 'other';
 
 /// Name of a work code in [lang] using the default list (for notifications).
 String workTypeName(String code, AppLang lang) {
@@ -291,6 +307,7 @@ class LabourJob {
     this.note,
     this.status = JobStatus.open,
     this.planterRating,
+    this.customWork,
   });
 
   final String id;
@@ -310,6 +327,9 @@ class LabourJob {
   final String? note;
   final JobStatus status;
   final double? planterRating;
+
+  /// The planter's own name for the work when [workType] is [otherWork].
+  final String? customWork;
 
   DateTime get endDate => startDate.add(Duration(days: days - 1));
 
@@ -331,6 +351,7 @@ class LabourJob {
     note: note,
     status: status ?? this.status,
     planterRating: planterRating,
+    customWork: customWork,
   );
 }
 
@@ -349,6 +370,7 @@ class JobDraft {
     this.lat,
     this.lon,
     this.note,
+    this.customWork,
   });
   final String workType;
   final int workersNeeded;
@@ -362,6 +384,7 @@ class JobDraft {
   final double? lat;
   final double? lon;
   final String? note;
+  final String? customWork;
 }
 
 /// A group profile as the leader fills it in.
@@ -556,7 +579,9 @@ double? jobDistanceKm(LabourJob job, LabourGroup g) {
 /// distance the group travels.
 bool isMatch(LabourJob job, LabourGroup g) {
   if (g.hidden) return false;
-  if (!g.skills.contains(job.workType)) return false;
+  if (job.workType != otherWork && !g.skills.contains(job.workType)) {
+    return false;
+  }
   if (!datesOverlap(job, g)) return false;
   final km = jobDistanceKm(job, g);
   if (km != null && km > g.travelKm) return false;
@@ -650,6 +675,10 @@ void checkJob(
     (t) => t.code == d.workType,
     orElse: () => throw const LabourRuleError('lab.err.type'),
   );
+  final custom = d.customWork?.trim() ?? '';
+  if (d.workType == otherWork && (custom.length < 2 || custom.length > 60)) {
+    throw const LabourRuleError('lab.err.customWork');
+  }
   if (wt.payBasis == PayBasis.day && d.wage < wt.minWage) {
     throw LabourRuleError('lab.err.minWage', wt.minWage);
   }
@@ -868,6 +897,7 @@ class DemoLabourRepository implements LabourRepository {
       planterId: planter.id,
       planterName: planter.name,
       workType: d.workType,
+      customWork: d.workType == otherWork ? d.customWork?.trim() : null,
       workersNeeded: d.workersNeeded,
       startDate: _day(d.startDate),
       days: d.days,
@@ -1366,6 +1396,7 @@ class SupabaseLabourRepository implements LabourRepository {
         planterId: r['planter_id'] as String,
         planterName: (r['planter_name'] as String?) ?? '',
         workType: r['work_type'] as String,
+        customWork: r['custom_work'] as String?,
         workersNeeded: r['workers_needed'] as int,
         startDate: DateTime.parse(r['start_date'] as String),
         days: r['days'] as int,
@@ -1437,6 +1468,7 @@ class SupabaseLabourRepository implements LabourRepository {
           .insert({
             'planter_id': planter.id,
             'work_type': d.workType,
+            if (d.workType == otherWork) 'custom_work': d.customWork?.trim(),
             'workers_needed': d.workersNeeded,
             'start_date': _dateStr(d.startDate),
             'days': d.days,
