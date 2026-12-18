@@ -5,6 +5,7 @@
 //
 //   node wa.mjs create            create the "elacare_otp" authentication template
 //   node wa.mjs status            show the template's review status
+//   node wa.mjs check             show token scopes, account review and display-name status
 //   node wa.mjs test 9961144235   send a test code 123456 to that number
 import { readFileSync } from "node:fs";
 
@@ -30,7 +31,7 @@ function loadEnv() {
   return env;
 }
 
-async function call(method, path, token, body) {
+async function call(method, path, token, body, soft = false) {
   const res = await fetch(`https://graph.facebook.com/${VERSION}/${path}`, {
     method,
     headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
@@ -39,8 +40,9 @@ async function call(method, path, token, body) {
   const json = await res.json().catch(() => ({}));
   if (!res.ok) {
     const e = json.error || {};
-    console.error(`Error ${res.status}: ${e.message || "unknown"}`);
+    console.error(`Error ${res.status}: ${e.message || "unknown"} (code ${e.code ?? "-"}, subcode ${e.error_subcode ?? "-"})`);
     if (e.error_user_msg) console.error(e.error_user_msg);
+    if (soft) return null;
     process.exit(1);
   }
   return json;
@@ -73,6 +75,24 @@ if (cmd === "create") {
   const r = await call("GET", `${need("WHATSAPP_WABA_ID")}/message_templates?name=${NAME}&fields=name,status,language,category`, token);
   if (!r.data?.length) console.log("No template named elacare_otp yet.");
   for (const t of r.data ?? []) console.log(`${t.name} (${t.language}, ${t.category}): ${t.status}`);
+} else if (cmd === "check") {
+  // Shows why template creation may be blocked. Never prints the token.
+  const dbg = await call("GET", `debug_token?input_token=${encodeURIComponent(token)}`, token, null, true);
+  if (dbg?.data) {
+    const d = dbg.data;
+    console.log(`Token: valid=${d.is_valid}, type=${d.type}, expires=${d.expires_at ? new Date(d.expires_at * 1000).toISOString() : "never"}`);
+    console.log(`Scopes: ${(d.scopes ?? []).join(", ")}`);
+    for (const g of d.granular_scopes ?? []) console.log(`  ${g.scope}: ${(g.target_ids ?? ["all"]).join(", ")}`);
+  }
+  const waba = need("WHATSAPP_WABA_ID");
+  const w = await call("GET", `${waba}?fields=name,account_review_status,business_verification_status,ownership_type,currency`, token, null, true);
+  if (w) console.log(`WABA ${waba}: ${JSON.stringify(w)}`);
+  if (env.WHATSAPP_PHONE_ID) {
+    const ph = await call("GET", `${env.WHATSAPP_PHONE_ID}?fields=display_phone_number,verified_name,name_status,new_name_status,code_verification_status,quality_rating,status,platform_type`, token, null, true);
+    if (ph) console.log(`Phone: ${JSON.stringify(ph)}`);
+  }
+  const ph2 = await call("GET", `${waba}/phone_numbers?fields=id,display_phone_number,verified_name,name_status`, token, null, true);
+  if (ph2) console.log(`Numbers on this WABA: ${JSON.stringify(ph2.data)}`);
 } else if (cmd === "test") {
   const digits = (process.argv[3] || "").replace(/\D/g, "");
   if (digits.length < 10) {
@@ -95,5 +115,5 @@ if (cmd === "create") {
   });
   console.log(`Sent to ${to}: ${r.messages?.[0]?.id ? "OK" : JSON.stringify(r)}`);
 } else {
-  console.log("Use: node wa.mjs create | status | test <phone>");
+  console.log("Use: node wa.mjs create | status | check | test <phone>");
 }
