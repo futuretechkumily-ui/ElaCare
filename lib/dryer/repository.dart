@@ -1,7 +1,9 @@
 import 'dart:math';
+import 'dart:typed_data';
 
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../market/models.dart' show LotPhoto;
 import '../services/auth_service.dart';
 import 'book.dart';
 import 'models.dart';
@@ -69,6 +71,7 @@ abstract class DryerRepository {
     double? moisture,
     String? receivedBy,
     String? remarks,
+    List<Uint8List> photos = const [],
   });
 
   Future<DryerBatch> addBatch(
@@ -416,6 +419,7 @@ class DemoDryerRepository implements DryerRepository {
     double? moisture,
     String? receivedBy,
     String? remarks,
+    List<Uint8List> photos = const [],
   }) async {
     final u = _u(dryerId);
     _openDay(u, receivedAt);
@@ -432,6 +436,7 @@ class DemoDryerRepository implements DryerRepository {
       labourRate: _rateOn(u, receivedAt),
       receivedBy: receivedBy,
       remarks: remarks,
+      photos: [for (final b in photos) LotPhoto(bytes: b)],
     );
     u.receipts.add(r);
     _log(u, 'insert', 'dryer_receipts', '#${r.no} ${r.greenKg} kg');
@@ -848,6 +853,21 @@ class SupabaseDryerRepository implements DryerRepository {
   SupabaseDryerRepository(this._db);
   final SupabaseClient _db;
 
+  /// Weighing photo into bucket dryer-photos, under the uploader's folder.
+  Future<String> _upload(String dryerId, Uint8List bytes, int i) async {
+    final uid = _db.auth.currentUser?.id ?? 'anon';
+    final path =
+        '$uid/$dryerId/${DateTime.now().millisecondsSinceEpoch}_$i.jpg';
+    await _db.storage
+        .from('dryer-photos')
+        .uploadBinary(
+          path,
+          bytes,
+          fileOptions: const FileOptions(contentType: 'image/jpeg'),
+        );
+    return _db.storage.from('dryer-photos').getPublicUrl(path);
+  }
+
   Future<T> _guard<T>(Future<T> Function() f) async {
     try {
       return await f();
@@ -1049,6 +1069,10 @@ class SupabaseDryerRepository implements DryerRepository {
     labourRate: _num(r['labour_rate']),
     receivedBy: r['received_by'] as String?,
     remarks: r['remarks'] as String?,
+    photos: [
+      for (final u in (r['photos'] as List?) ?? const [])
+        LotPhoto(url: u as String),
+    ],
   );
 
   DryerBatch _batch(Map<String, dynamic> r) => DryerBatch(
@@ -1145,10 +1169,16 @@ class SupabaseDryerRepository implements DryerRepository {
     double? moisture,
     String? receivedBy,
     String? remarks,
+    List<Uint8List> photos = const [],
   }) => _guard(() async {
+    final urls = <String>[];
+    for (var i = 0; i < photos.length; i++) {
+      urls.add(await _upload(dryerId, photos[i], i));
+    }
     final r = await _db
         .from('dryer_receipts')
         .insert({
+          if (urls.isNotEmpty) 'photos': urls,
           'dryer_id': dryerId,
           'planter_ref': planterRef,
           'received_at': receivedAt.toUtc().toIso8601String(),

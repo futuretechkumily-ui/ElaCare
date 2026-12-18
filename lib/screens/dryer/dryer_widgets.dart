@@ -11,6 +11,8 @@ import '../../dryer/repository.dart';
 import '../../state/app_state.dart';
 import '../../util/format.dart';
 import '../common/call_buttons.dart';
+import '../common/photo_viewer.dart';
+import '../market/lot_widgets.dart';
 
 const dryerColor = Color(0xFF8A4B12);
 
@@ -322,6 +324,43 @@ String receiptText(DryerBook book, DryerReceipt r, String Function(String) t) {
       '${t('dry.quality')}: ${r.quality}',
     if (r.moisture != null) '${t('dry.moisture')}: ${kgText(r.moisture!)}',
     '${t('dry.labour')}: ${kgText(r.greenKg)} × ₹${kgText(r.labourRate)} = ${inr(r.labour)}',
+    if (r.photos.any((x) => x.url != null)) ...[
+      '${t('dry.weighPhotos')}:',
+      for (final x in r.photos)
+        if (x.url != null) x.url!,
+    ],
     '- ElaCare',
   ].join('\n');
+}
+
+/// Weighing-scale photos of a receipt; tap one to zoom.
+class ReceiptPhotos extends StatelessWidget {
+  const ReceiptPhotos({super.key, required this.receipt, this.size = 72});
+  final DryerReceipt receipt;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final photos = receipt.photos;
+    if (photos.isEmpty) return const SizedBox.shrink();
+    return SizedBox(
+      height: size,
+      child: ListView.separated(
+        key: Key('receipt-photos-${receipt.no}'),
+        scrollDirection: Axis.horizontal,
+        itemCount: photos.length,
+        separatorBuilder: (_, _) => const SizedBox(width: 6),
+        itemBuilder: (context, i) => GestureDetector(
+          key: Key('receipt-photo-${receipt.no}-$i'),
+          onTap: () => PhotoViewerScreen.openImages(
+            context,
+            [for (final p in photos) ?lotImage(p)],
+            index: i,
+            title: '#${receipt.no}',
+          ),
+          child: LotPhotoView(photo: photos[i], size: size),
+        ),
+      ),
+    );
+  }
 }

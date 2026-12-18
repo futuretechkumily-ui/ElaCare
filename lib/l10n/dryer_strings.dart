@@ -783,6 +783,25 @@ const Map<String, Map<AppLang, String>> dryerStrings = {
     AppLang.hi: 'टिप्पणी',
     AppLang.en: 'Remarks',
   },
+  'dry.weighPhotos': {
+    AppLang.ml: 'തൂക്കത്തിന്റെ ഫോട്ടോകൾ',
+    AppLang.ta: 'எடை புகைப்படங்கள்',
+    AppLang.hi: 'तौल की फ़ोटो',
+    AppLang.en: 'Weighing photos',
+  },
+  'dry.weighPhotosHint': {
+    AppLang.ml: 'ത്രാസിലെ ഓരോ തൂക്കത്തിന്റെയും ഫോട്ടോ എടുക്കുക (10 വരെ). പ്ലാന്റർക്ക് ഉടനെ കാണാം.',
+    AppLang.ta: 'தராசில் ஒவ்வொரு எடையின் புகைப்படம் (10 வரை). விவசாயி உடனே பார்க்கலாம்.',
+    AppLang.hi:
+        'तराज़ू पर हर तौल की फ़ोटो लें (10 तक)। किसान तुरंत देख सकते हैं।',
+    AppLang.en: 'Photo of each weighing on the scale (up to 10). The planter sees them at once.',
+  },
+  'dry.addPhoto': {
+    AppLang.ml: 'ഫോട്ടോ',
+    AppLang.ta: 'புகைப்படம்',
+    AppLang.hi: 'फ़ोटो',
+    AppLang.en: 'Photo',
+  },
   'dry.bagWeights': {
     AppLang.ml: 'ചാക്ക് തൂക്കങ്ങൾ (optional, comma)',
     AppLang.ta: 'மூட்டை எடைகள் (விருப்பம்)',

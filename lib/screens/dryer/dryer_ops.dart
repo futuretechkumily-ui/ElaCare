@@ -1,9 +1,12 @@
+import 'dart:typed_data';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../dryer/book.dart';
 import '../../dryer/models.dart';
 import '../../state/app_state.dart';
 import '../../util/format.dart';
+import '../common/photo_strip.dart';
 import 'dryer_money.dart';
 import 'dryer_widgets.dart';
 
@@ -27,6 +30,7 @@ class _ReceiveTabState extends State<ReceiveTab> {
   final _moisture = TextEditingController();
   final _by = TextEditingController();
   final _remarks = TextEditingController();
+  var _photos = <Uint8List>[];
   bool _saving = false;
 
   @override
@@ -68,9 +72,11 @@ class _ReceiveTabState extends State<ReceiveTab> {
         moisture: parseNumber(_moisture.text),
         receivedBy: _by.text.trim().isEmpty ? null : _by.text.trim(),
         remarks: _remarks.text.trim().isEmpty ? null : _remarks.text.trim(),
+        photos: _photos,
       );
       await widget.onChanged();
       if (!mounted) return;
+      setState(() => _photos = []);
       for (final c in [_kg, _bags, _weights, _quality, _moisture, _remarks]) {
         c.clear();
       }
@@ -188,6 +194,23 @@ class _ReceiveTabState extends State<ReceiveTab> {
               style: const TextStyle(fontWeight: FontWeight.w700),
             ),
           ),
+        ),
+        const SizedBox(height: 12),
+        Text(
+          app.t('dry.weighPhotos'),
+          style: const TextStyle(fontWeight: FontWeight.w600),
+        ),
+        Text(
+          app.t('dry.weighPhotosHint'),
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
+        const SizedBox(height: 6),
+        PhotoStrip(
+          key: const Key('rcv-photos'),
+          photos: _photos,
+          max: 10,
+          addLabel: app.t('dry.addPhoto'),
+          onChanged: (v) => setState(() => _photos = v),
         ),
         const SizedBox(height: 12),
         FilledButton(
@@ -372,6 +395,10 @@ class _ReceiptScreenState extends State<ReceiptScreen> {
                     ),
                   ),
                 ),
+                if (r.photos.isNotEmpty) ...[
+                  ReceiptPhotos(receipt: r, size: 96),
+                  const SizedBox(height: 8),
+                ],
                 ShareRow(
                   id: 'receipt',
                   text: receiptText(book, r, app.t),

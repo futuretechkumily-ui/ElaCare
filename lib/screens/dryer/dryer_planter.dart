@@ -336,8 +336,17 @@ class MyDryingScreen extends StatelessWidget {
             title: Text(
               '${app.t('dry.receipt')} #${r.no}  •  ${kgText(r.greenKg)} kg',
             ),
-            subtitle: Text(
-              '${dayText(r.receivedAt)}  •  ${app.t('dry.labour')} ${inr(r.labour)}',
+            subtitle: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  '${dayText(r.receivedAt)}  •  ${app.t('dry.labour')} ${inr(r.labour)}',
+                ),
+                if (r.photos.isNotEmpty) ...[
+                  const SizedBox(height: 4),
+                  ReceiptPhotos(receipt: r),
+                ],
+              ],
             ),
           ),
         for (final b in book.batches.where((b) => b.planterRef == p.id))

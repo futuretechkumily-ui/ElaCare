@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:highrange_agri/app.dart';
 import 'package:highrange_agri/dryer/book.dart';
@@ -56,6 +58,35 @@ void main() {
       expect(expectedDry(600, 5), 120);
       expect(ratioLabel(5.5), '5.5:1');
       expect(yieldPct(600, 101), closeTo(16.83, 0.01));
+    });
+
+    testWidgets('weighing photos stay with the receipt and open on tap', (
+      tester,
+    ) async {
+      final png = base64Decode(
+        'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==',
+      );
+      final (repo, id) = await _unit();
+      final p = await repo.addPlanter(id, name: 'Vishnu', phone: '9100000001');
+      await repo.addReceipt(
+        id,
+        planterRef: p.id,
+        receivedAt: _clock(),
+        greenKg: 120,
+        bags: 3,
+        photos: [png, png, png],
+      );
+      final book = await repo.book(id);
+      final r = book.receipts.single;
+      expect(r.photos.length, 3);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(body: ReceiptPhotos(receipt: r)),
+        ),
+      );
+      expect(find.byKey(const Key('receipt-photo-1-2')), findsOneWidget);
+      // Bytes-only (demo) photos add no links to the WhatsApp text.
+      expect(receiptText(book, r, _t), isNot(contains('http')));
     });
 
     test('receive, batch, over-batch blocked, deliver, ledger', () async {

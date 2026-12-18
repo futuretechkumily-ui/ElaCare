@@ -3,6 +3,8 @@
 /// labour/service charge on GREEN kg received. See migration 0033.
 library;
 
+import '../market/models.dart' show LotPhoto;
+
 /// Round money to paise.
 double money(num v) => (v * 100).roundToDouble() / 100;
 
@@ -220,11 +222,15 @@ class DryerReceipt {
     required this.labourRate,
     this.receivedBy,
     this.remarks,
+    this.photos = const [],
   });
   final String id;
   final int no;
   final String planterRef;
   final DateTime receivedAt;
+
+  /// Weighing-scale photos (one load is often weighed in parts).
+  final List<LotPhoto> photos;
   final double greenKg;
   final int bags;
   final List<double> bagWeights;
