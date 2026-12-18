@@ -30,6 +30,9 @@ class _FlakyAuction implements AuctionRepository {
 
   @override
   Future<void> save(AuctionPrice price) async {}
+
+  @override
+  Future<bool> importNow() async => false;
 }
 
 /// Demo workforce that can lose signal.

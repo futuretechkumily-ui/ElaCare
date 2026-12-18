@@ -150,6 +150,9 @@ class CachedAuctionRepository implements AuctionRepository {
 
   @override
   Future<void> save(AuctionPrice price) => inner.save(price);
+
+  @override
+  Future<bool> importNow() => inner.importNow();
 }
 
 // ---------- Workforce (workers are often out of signal in the estate) ----------

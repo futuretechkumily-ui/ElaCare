@@ -106,6 +106,10 @@ abstract class AuctionRepository {
 
   /// Admin enters or corrects one day's result (same day + crop replaces it).
   Future<void> save(AuctionPrice price);
+
+  /// Admin: fetch today's prices from the Spices Board site now.
+  /// False when the automatic import is not set up.
+  Future<bool> importNow();
 }
 
 Map<String, Object?> auctionRow(AuctionPrice p) => {
@@ -127,6 +131,9 @@ class DemoAuctionRepository implements AuctionRepository {
 
   /// Prices the demo admin typed in, by crop and day.
   final Map<(Crop, DateTime), AuctionPrice> _entered = {};
+
+  @override
+  Future<bool> importNow() async => false;
 
   @override
   Future<void> save(AuctionPrice price) async {
@@ -217,4 +224,8 @@ class SupabaseAuctionRepository implements AuctionRepository {
   @override
   Future<void> save(AuctionPrice price) =>
       _db.from('auction_prices').upsert(auctionRow(price));
+
+  @override
+  Future<bool> importNow() async =>
+      (await _db.rpc('admin_import_auction')) == true;
 }

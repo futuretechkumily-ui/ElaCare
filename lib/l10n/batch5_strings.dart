@@ -35,4 +35,30 @@ const Map<String, Map<AppLang, String>> batch5Strings = {
     AppLang.hi: 'फिर कोशिश करें',
     AppLang.en: 'Try again',
   },
+  'admin.importNow': {
+    AppLang.ml: 'ലേല വില ഇപ്പോൾ എടുക്കുക',
+    AppLang.ta: 'ஏல விலையை இப்போது எடு',
+    AppLang.hi: 'नीलामी भाव अभी लाएँ',
+    AppLang.en: 'Fetch auction prices now',
+  },
+  'admin.importNowSub': {
+    AppLang.ml: 'Spices Board സൈറ്റിൽ നിന്ന് ഇന്നത്തെ വില ഉടനെ എടുക്കും. സാധാരണ ദിവസം 3 തവണ തനിയെ എടുക്കും (വൈകുന്നേരം 7, രാത്രി 10, രാവിലെ 9).',
+    AppLang.ta: 'Spices Board தளத்திலிருந்து இன்றைய விலையை இப்போதே எடுக்கும். வழக்கமாக நாளுக்கு 3 முறை தானாக எடுக்கும் (மாலை 7, இரவு 10, காலை 9).',
+    AppLang.hi: 'Spices Board साइट से आज का भाव तुरंत लाएगा। आम तौर पर दिन में 3 बार अपने-आप आता है (शाम 7, रात 10, सुबह 9)।',
+    AppLang.en: 'Gets today\'s prices from the Spices Board site right away. It also runs by itself 3 times a day (7 PM, 10 PM, 9 AM).',
+  },
+  'admin.importStarted': {
+    AppLang.ml:
+        'വില എടുക്കാൻ തുടങ്ങി. ഒരു മിനിറ്റ് കഴിഞ്ഞ് ലേല വില സ്ക്രീൻ നോക്കുക.',
+    AppLang.ta: 'விலை எடுக்கத் தொடங்கியது. ஒரு நிமிடம் கழித்து ஏல விலை திரையைப் பார்க்கவும்.',
+    AppLang.hi: 'भाव लाना शुरू हुआ। एक मिनट बाद नीलामी भाव स्क्रीन देखें।',
+    AppLang.en: 'Import started. Check the auction screen in a minute.',
+  },
+  'admin.importOff': {
+    AppLang.ml: 'തനിയെ വില എടുക്കുന്ന സംവിധാനം (cron) സെറ്റ് ചെയ്തിട്ടില്ല. വില താഴെ കൈകൊണ്ട് ചേർക്കാം.',
+    AppLang.ta: 'தானியங்கி விலை இறக்குமதி அமைக்கப்படவில்லை. கீழே கைமுறையாக சேர்க்கலாம்.',
+    AppLang.hi: 'अपने-आप भाव लाने की व्यवस्था (cron) सेट नहीं है। नीचे हाथ से भाव डालें।',
+    AppLang.en:
+        'Automatic import (cron) is not set up. Enter the price by hand below.',
+  },
 };

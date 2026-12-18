@@ -807,6 +807,17 @@ class _AuctionEntryScreenState extends State<AuctionEntryScreen> {
     Navigator.pop(context);
   }
 
+  Future<void> _importNow(AppState app) async {
+    var ok = false;
+    try {
+      ok = await app.auction.importNow();
+    } catch (_) {
+      ok = false;
+    }
+    if (!mounted) return;
+    _toast(context, app.t(ok ? 'admin.importStarted' : 'admin.importOff'));
+  }
+
   @override
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
@@ -819,6 +830,16 @@ class _AuctionEntryScreenState extends State<AuctionEntryScreen> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          Card(
+            child: ListTile(
+              key: const Key('auction-import-now'),
+              leading: const Icon(Icons.cloud_download_outlined),
+              title: Text(app.t('admin.importNow')),
+              subtitle: Text(app.t('admin.importNowSub')),
+              onTap: () => _importNow(app),
+            ),
+          ),
+          const SizedBox(height: 12),
           Text(app.t('admin.auctionSub')),
           const SizedBox(height: 12),
           SegmentedButton<Crop>(
