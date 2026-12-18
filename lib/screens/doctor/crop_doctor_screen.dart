@@ -15,6 +15,7 @@ import 'photo_check_screen.dart';
 import 'ppc_widgets.dart';
 import '../common/call_buttons.dart';
 import '../../contact/contact.dart';
+import '../guide/articles_screen.dart';
 import '../guide/farm_guide_screen.dart';
 import '../market/lot_widgets.dart';
 import '../guide/guide_editor_screen.dart';
@@ -152,6 +153,21 @@ class _SymptomCheckerState extends State<_SymptomChecker> {
                     FarmGuideScreen(lat: widget.lat, lon: widget.lon),
               ),
             ),
+          ),
+        ),
+        Card(
+          child: ListTile(
+            key: const Key('articles-entry'),
+            leading: const Icon(Icons.article_outlined, color: _green),
+            title: Text(
+              app.t('articles.title'),
+              style: const TextStyle(fontWeight: FontWeight.w700),
+            ),
+            subtitle: Text(app.t('articles.hint')),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.of(
+              context,
+            ).push(MaterialPageRoute(builder: (_) => const ArticlesScreen())),
           ),
         ),
         const SizedBox(height: 12),

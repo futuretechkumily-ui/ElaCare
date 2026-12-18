@@ -84,7 +84,11 @@ void main() {
 
     await tester.tap(find.byKey(const Key('feature-doctor')));
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.byKey(const Key('part-capsule')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('part-capsule')));
+    await tester.ensureVisible(find.byKey(const Key('symptom-rotting')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('symptom-rotting')));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(

@@ -158,6 +158,34 @@ const Map<String, Map<AppLang, String>> guideStrings = {
     AppLang.hi: 'विकल्प',
     AppLang.en: 'Option',
   },
+  'guide.withAll': {
+    AppLang.ml: 'ഇതിനൊപ്പം ഇവയെല്ലാം ചേർത്ത്',
+    AppLang.ta: 'இதனுடன் இவை அனைத்தையும் சேர்த்து',
+    AppLang.hi: 'इसके साथ ये सभी मिलाकर',
+    AppLang.en: 'mixed with all of',
+  },
+  'guide.limeFirst': {
+    AppLang.ml: 'ആദ്യം: എല്ലാ തോട്ടത്തിലും മണ്ണ് പരിശോധിച്ച് കുമ്മായമോ ഡോളമൈറ്റോ ഇടുക (ഏപ്രിൽ–മെയ്).',
+    AppLang.ta: 'முதலில்: ஒவ்வொரு தோட்டத்திலும் மண் பரிசோதனை செய்து சுண்ணாம்பு அல்லது டோலமைட் இடவும் (ஏப்ரல்–மே).',
+    AppLang.hi:
+        'पहले: हर बागान में मिट्टी जाँच कर चूना या डोलोमाइट डालें (अप्रैल–मई)।',
+    AppLang.en: 'First: test the soil and give lime or dolomite in every farm (April–May).',
+  },
+  'articles.title': {
+    AppLang.ml: 'എക്സ്പെർട്ട് ലേഖനങ്ങൾ',
+    AppLang.ta: 'நிபுணர் கட்டுரைகள்',
+    AppLang.hi: 'विशेषज्ञ लेख',
+    AppLang.en: 'Expert articles',
+  },
+  'articles.hint': {
+    AppLang.ml:
+        'മഴക്കാല അഴുകൽ, കുമിൾനാശിനി തരങ്ങൾ, നടീൽ മുതൽ വിളവ് വരെ, സ്യൂഡോമോണസ്',
+    AppLang.ta: 'மழைக்கால அழுகல், பூஞ்சைக் கொல்லி வகைகள், நடவு முதல் அறுவடை, சூடோமோனாஸ்',
+    AppLang.hi:
+        'बारिश में सड़न, फफूंदनाशक प्रकार, रोपाई से तुड़ाई, स्यूडोमोनास',
+    AppLang.en:
+        'Rainy-season rot, fungicide types, planting to harvest, Pseudomonas',
+  },
   'guide.with': {
     AppLang.ml: 'ഇതിനൊപ്പം',
     AppLang.ta: 'இதனுடன்',

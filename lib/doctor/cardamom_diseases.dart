@@ -98,10 +98,10 @@ const cardamomDiseases = <Disease>[
       AppLang.en: 'Brown/red streaks running up from the tiller base, sheaths dry and peel, leaves yellow, tillers lodge and panicles blight. Worst in 4–6 year old plantations.',
     },
     action: {
-      AppLang.ml: 'കോഡിൽ രാസമരുന്ന് ഇല്ല. ആവശ്യത്തിന് തണൽ, വേനലിൽ നന, പുതയിടൽ. ട്രൈക്കോഡെർമ ഹാർസിയാനവും സ്യൂഡോമോണസും (1–2%) കമ്പോസ്റ്റിനൊപ്പം മണ്ണിൽ. എക്സ്പെർട്ട്: സീസൺ അനുസരിച്ച് 3–4 പ്രതിരോധ ഡോസ് (മെയ്–ജൂൺ, കനത്ത മഴയ്ക്ക് ശേഷമുള്ള വെയിൽ, നവം–ഡിസം മഞ്ഞ്); ഡോസ് അഡ്വൈസർ നൽകും.',
-      AppLang.ta: 'குறியீட்டில் ரசாயன மருந்து இல்லை. போதுமான நிழல், கோடையில் நீர், மூடாக்கு. டிரைக்கோடெர்மா, சூடோமோனாஸ் (1–2%) உரத்துடன் மண்ணில். நிபுணர்: பருவப்படி 3–4 தடுப்பு அளவுகள்; அளவை ஆலோசகர் தருவார்.',
-      AppLang.hi: 'कोड में कोई रासायनिक दवा नहीं। पर्याप्त छाया, गर्मी में सिंचाई, मल्चिंग। ट्राइकोडर्मा और स्यूडोमोनास (1–2%) खाद के साथ मिट्टी में। विशेषज्ञ: मौसम के अनुसार 3–4 बचाव खुराक; मात्रा सलाहकार देंगे।',
-      AppLang.en: 'The Code gives no chemical. Keep enough shade, irrigate in summer and mulch. Apply Trichoderma harzianum and Pseudomonas fluorescens (1–2%) to the soil with compost. Expert: 3–4 preventive rounds by season (May–June, sun after heavy rain, Nov–Dec mist); the advisor will give doses.',
+      AppLang.ml: 'കോഡിൽ രാസമരുന്ന് ഇല്ല. ആവശ്യത്തിന് തണൽ, വേനലിൽ നന, പുതയിടൽ. ട്രൈക്കോഡെർമ ഹാർസിയാനവും സ്യൂഡോമോണസും (1–2%) കമ്പോസ്റ്റിനൊപ്പം മണ്ണിൽ. എക്സ്പെർട്ട്: സീസൺ അനുസരിച്ച് 3–4 പ്രതിരോധ ഡോസ് (മെയ്–ജൂൺ, കനത്ത മഴയ്ക്ക് ശേഷമുള്ള വെയിൽ, നവം–ഡിസം മഞ്ഞ്); മരുന്നും അളവും: കീട, രോഗ ഗൈഡിൽ ഫ്യൂസേറിയം കാണുക.',
+      AppLang.ta: 'குறியீட்டில் ரசாயன மருந்து இல்லை. போதுமான நிழல், கோடையில் நீர், மூடாக்கு. டிரைக்கோடெர்மா, சூடோமோனாஸ் (1–2%) உரத்துடன் மண்ணில். நிபுணர்: பருவப்படி 3–4 தடுப்பு அளவுகள்; மருந்தும் அளவும்: பூச்சி, நோய் வழிகாட்டியில் ஃபியூசேரியம் பார்க்கவும்.',
+      AppLang.hi: 'कोड में कोई रासायनिक दवा नहीं। पर्याप्त छाया, गर्मी में सिंचाई, मल्चिंग। ट्राइकोडर्मा और स्यूडोमोनास (1–2%) खाद के साथ मिट्टी में। विशेषज्ञ: मौसम के अनुसार 3–4 बचाव खुराक; दवा और मात्रा: कीट-रोग गाइड में फ्यूजेरियम देखें।',
+      AppLang.en: 'The Code gives no chemical. Keep enough shade, irrigate in summer and mulch. Apply Trichoderma harzianum and Pseudomonas fluorescens (1–2%) to the soil with compost. Expert: 3–4 preventive rounds by season (May–June, sun after heavy rain, Nov–Dec mist); products and doses: see Fusarium in the pest & disease guide.',
     },
   ),
   Disease(

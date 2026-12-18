@@ -59,8 +59,8 @@ class FarmGuideScreen extends StatelessWidget {
         );
       }
       group = p.group;
-      final subtitle = p.remedies.isNotEmpty
-          ? '${p.remedies.length} ${app.t('guide.options')}'
+      final subtitle = p.options.isNotEmpty
+          ? '${p.options.length} ${app.t('guide.options')}'
           : p.items.isNotEmpty
           ? p.items.join(', ')
           : app.t('guide.pending');
@@ -77,6 +77,19 @@ class FarmGuideScreen extends StatelessWidget {
                     GuideProblemScreen(problem: p, lat: lat, lon: lon),
               ),
             ),
+          ),
+        ),
+      );
+    }
+    if (c != GuideCategory.insect) {
+      rows.insert(
+        0,
+        Card(
+          key: const Key('guide-lime-first'),
+          color: const Color(0xFFFFF4E0),
+          child: ListTile(
+            leading: const Icon(Icons.priority_high, color: _green),
+            title: Text(app.t('guide.limeFirst')),
           ),
         ),
       );
@@ -182,7 +195,8 @@ class _GuideProblemScreenState extends State<GuideProblemScreen> {
     final p = widget.problem;
     final lat = widget.lat;
     final lon = widget.lon;
-    if (p.remedies.isNotEmpty && _history == null) {
+    final options = p.options;
+    if (options.isNotEmpty && _history == null) {
       return Scaffold(
         appBar: AppBar(title: Text(_l(p.name, app))),
         body: _askHistory(app),
@@ -240,7 +254,16 @@ class _GuideProblemScreenState extends State<GuideProblemScreen> {
               ),
             const SizedBox(height: 8),
           ],
-          if (p.remedies.isEmpty && p.items.isEmpty)
+          if (p.notes.isNotEmpty)
+            Card(
+              key: const Key('guide-notes'),
+              color: const Color(0xFFE8F1EA),
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Text(_l(p.notes, app)),
+              ),
+            ),
+          if (options.isEmpty && p.items.isEmpty && p.notes.isEmpty)
             Card(
               child: ListTile(
                 key: const Key('guide-pending'),
@@ -260,12 +283,12 @@ class _GuideProblemScreenState extends State<GuideProblemScreen> {
               children: [for (final i in p.items) chem(i)],
             ),
           ],
-          if (p.remedies.isNotEmpty)
+          if (options.isNotEmpty)
             Padding(
               padding: const EdgeInsets.only(bottom: 8),
               child: Text(app.t('guide.tapToFind')),
             ),
-          for (final (i, r) in p.remedies.indexed)
+          for (final (i, r) in options.indexed)
             Card(
               key: Key('guide-option-${i + 1}'),
               child: Padding(
@@ -285,7 +308,9 @@ class _GuideProblemScreenState extends State<GuideProblemScreen> {
                     if (r.partners.isNotEmpty) ...[
                       const SizedBox(height: 4),
                       Text(
-                        r.partners.length > 1
+                        r.together
+                            ? app.t('guide.withAll')
+                            : r.partners.length > 1
                             ? app.t('guide.oneOf')
                             : app.t('guide.with'),
                       ),
@@ -306,8 +331,16 @@ class _GuideProblemScreenState extends State<GuideProblemScreen> {
                           style: const TextStyle(fontStyle: FontStyle.italic),
                         ),
                       ),
+                    if (r.note.isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 6),
+                        child: Text(
+                          _l(r.note, app),
+                          style: const TextStyle(fontSize: 13),
+                        ),
+                      ),
                     const SizedBox(height: 6),
-                    if (r.dose != null || r.doses.isEmpty)
+                    if (r.dose != null || r.doses.isEmpty && r.note.isEmpty)
                       Text(
                         r.dose == null
                             ? app.t('guide.doseTbd')
