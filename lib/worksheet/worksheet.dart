@@ -267,11 +267,98 @@ List<String> recentPurchases(
   return out;
 }
 
+/// A person on the daily sheet, with an optional phone for statements.
+class SheetPerson {
+  const SheetPerson({required this.name, this.phone});
+  final String name;
+  final String? phone;
+
+  factory SheetPerson.fromRow(Map<String, dynamic> r) =>
+      SheetPerson(name: r['name'] as String, phone: r['phone'] as String?);
+}
+
+/// Money given to a worker before pay day.
+class Advance {
+  const Advance({
+    required this.id,
+    required this.worker,
+    required this.day,
+    required this.amount,
+    this.note = '',
+  });
+  final String id;
+  final String worker;
+  final DateTime day;
+  final double amount;
+  final String note;
+
+  factory Advance.fromRow(Map<String, dynamic> r) => Advance(
+    id: r['id'] as String,
+    worker: r['worker_name'] as String,
+    day: DateTime.parse(r['day'] as String),
+    amount: (r['amount'] as num).toDouble(),
+    note: r['note'] as String? ?? '',
+  );
+}
+
+/// One worker's account for days in [start, end): days, wages, advances.
+class WorkerStatement {
+  WorkerStatement({
+    required this.name,
+    required List<WorkDay> all,
+    required List<Advance> advances,
+    required this.start,
+    required this.end,
+  }) {
+    final w = workerSummary(
+      all,
+      start,
+      end,
+    ).where((x) => x.name == name).firstOrNull;
+    days = w?.days ?? 0;
+    wages = w?.wages ?? 0;
+    for (final e in all) {
+      final d = dayOnly(e.day);
+      if (d.isBefore(start) || !d.isBefore(end)) continue;
+      if (e.workers.contains(name)) entries.add(e);
+    }
+    entries.sort((a, b) => a.day.compareTo(b.day));
+    this.advances = [
+      for (final a in advances)
+        if (a.worker == name &&
+            !dayOnly(a.day).isBefore(start) &&
+            dayOnly(a.day).isBefore(end))
+          a,
+    ]..sort((a, b) => a.day.compareTo(b.day));
+  }
+
+  final String name;
+  final DateTime start;
+  final DateTime end;
+  late final int days;
+  late final double wages;
+  final List<WorkDay> entries = [];
+  late final List<Advance> advances;
+
+  double get advanceTotal => advances.fold(0, (a, b) => a + b.amount);
+
+  /// Still to pay the worker (negative: the worker owes back).
+  double get balance => wages - advanceTotal;
+}
+
 abstract class WorksheetRepository {
   /// Newest first.
   Future<List<WorkDay>> list(String ownerId);
   Future<void> add(String ownerId, WorkDay entry);
+  Future<void> update(String ownerId, WorkDay entry);
   Future<void> delete(String id);
+
+  Future<List<SheetPerson>> people(String ownerId);
+  Future<void> savePerson(String ownerId, SheetPerson p);
+
+  Future<List<Advance>> advances(String ownerId);
+  Future<void> addAdvance(String ownerId, Advance a);
+  Future<void> deleteAdvance(String id);
 }
 
 class DemoWorksheetRepository implements WorksheetRepository {
@@ -280,6 +367,8 @@ class DemoWorksheetRepository implements WorksheetRepository {
   final DateTime _today;
   final bool seed;
   final Map<String, List<WorkDay>> _byOwner = {};
+  final Map<String, Map<String, SheetPerson>> _people = {};
+  final Map<String, List<Advance>> _advances = {};
   int _next = 1;
 
   static const _crew = ['Raju', 'Murugan', 'Selvi', 'Lakshmi', 'Anil'];
@@ -337,9 +426,47 @@ class DemoWorksheetRepository implements WorksheetRepository {
       _of(ownerId).add(entry.withId('w${_next++}'));
 
   @override
+  Future<void> update(String ownerId, WorkDay entry) async {
+    final l = _of(ownerId);
+    final i = l.indexWhere((e) => e.id == entry.id);
+    if (i >= 0) l[i] = entry;
+  }
+
+  @override
   Future<void> delete(String id) async {
     for (final l in _byOwner.values) {
       l.removeWhere((e) => e.id == id);
+    }
+  }
+
+  @override
+  Future<List<SheetPerson>> people(String ownerId) async =>
+      (_people[ownerId] ?? const {}).values.toList();
+
+  @override
+  Future<void> savePerson(String ownerId, SheetPerson p) async =>
+      (_people[ownerId] ??= {})[p.name] = p;
+
+  @override
+  Future<List<Advance>> advances(String ownerId) async =>
+      List.of(_advances[ownerId] ?? const []);
+
+  @override
+  Future<void> addAdvance(String ownerId, Advance a) async =>
+      (_advances[ownerId] ??= []).add(
+        Advance(
+          id: 'a${_next++}',
+          worker: a.worker,
+          day: a.day,
+          amount: a.amount,
+          note: a.note,
+        ),
+      );
+
+  @override
+  Future<void> deleteAdvance(String id) async {
+    for (final l in _advances.values) {
+      l.removeWhere((a) => a.id == id);
     }
   }
 }
@@ -364,5 +491,52 @@ class SupabaseWorksheetRepository implements WorksheetRepository {
       _db.from('work_days').insert(e.toRow(ownerId));
 
   @override
+  Future<void> update(String ownerId, WorkDay e) =>
+      _db.from('work_days').update(e.toRow(ownerId)).eq('id', e.id);
+
+  @override
   Future<void> delete(String id) => _db.from('work_days').delete().eq('id', id);
+
+  @override
+  Future<List<SheetPerson>> people(String ownerId) async {
+    final rows = await _db
+        .from('sheet_people')
+        .select()
+        .eq('owner_id', ownerId)
+        .order('name');
+    return [for (final r in rows) SheetPerson.fromRow(r)];
+  }
+
+  @override
+  Future<void> savePerson(String ownerId, SheetPerson p) =>
+      _db.from('sheet_people').upsert({
+        'owner_id': ownerId,
+        'name': p.name,
+        'phone': p.phone,
+      }, onConflict: 'owner_id,name');
+
+  @override
+  Future<List<Advance>> advances(String ownerId) async {
+    final rows = await _db
+        .from('sheet_advances')
+        .select()
+        .eq('owner_id', ownerId)
+        .order('day', ascending: false)
+        .limit(2000);
+    return [for (final r in rows) Advance.fromRow(r)];
+  }
+
+  @override
+  Future<void> addAdvance(String ownerId, Advance a) =>
+      _db.from('sheet_advances').insert({
+        'owner_id': ownerId,
+        'worker_name': a.worker,
+        'day': dayOnly(a.day).toIso8601String().substring(0, 10),
+        'amount': a.amount,
+        'note': a.note,
+      });
+
+  @override
+  Future<void> deleteAdvance(String id) =>
+      _db.from('sheet_advances').delete().eq('id', id);
 }

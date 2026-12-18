@@ -4,6 +4,7 @@ import '../../state/app_state.dart';
 import '../../util/format.dart';
 import '../../worksheet/worksheet.dart';
 import 'sheet_report_screen.dart';
+import 'worker_accounts_screen.dart';
 
 const _green = Color(0xFF1E5B3A);
 const _red = Color(0xFFB3261E);
@@ -71,7 +72,11 @@ class _WorksheetScreenState extends State<WorksheetScreen> {
     return names;
   }
 
-  Future<void> _add() async {
+  Future<void> _add() => _openForm();
+
+  Future<void> _edit(WorkDay e) => _openForm(initial: e);
+
+  Future<void> _openForm({WorkDay? initial}) async {
     final app = AppScope.of(context);
     final known = await _knownWorkers();
     List<String> bought = const [];
@@ -94,13 +99,62 @@ class _WorksheetScreenState extends State<WorksheetScreen> {
             knownWorkers: known,
             bought: bought,
             wage: lastWage,
+            initial: initial,
           ),
         ),
       ),
     );
     if (entry == null) return;
-    await app.worksheet.add(app.profile!.id, entry);
+    if (initial == null) {
+      await app.worksheet.add(app.profile!.id, entry);
+    } else {
+      await app.worksheet.update(app.profile!.id, entry.withId(initial.id));
+    }
     await _load();
+  }
+
+  Future<void> _confirmDelete(WorkDay e) async {
+    final app = AppScope.of(context);
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: Text(app.t('sheet.deleteQ')),
+        content: Text(
+          '${app.t('work.${e.type.name}')} · ${_date(e.day)}\n'
+          '${app.t('sheet.deleteNote')}',
+        ),
+        actions: [
+          TextButton(
+            key: const Key('delete-no'),
+            onPressed: () => Navigator.pop(c, false),
+            child: Text(app.t('sheet.keep')),
+          ),
+          FilledButton(
+            key: const Key('delete-yes'),
+            style: FilledButton.styleFrom(
+              backgroundColor: const Color(0xFF9B2C2C),
+            ),
+            onPressed: () => Navigator.pop(c, true),
+            child: Text(app.t('sheet.deleteYes')),
+          ),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    await app.worksheet.delete(e.id);
+    await _load();
+  }
+
+  Future<void> _openPeople(List<WorkDay> all) async {
+    final app = AppScope.of(context);
+    await Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => AppScope(
+          state: app,
+          child: WorkerAccountsScreen(all: all, today: _today),
+        ),
+      ),
+    );
   }
 
   void _openReport(List<WorkDay> all, SheetPeriod p) {
@@ -123,6 +177,13 @@ class _WorksheetScreenState extends State<WorksheetScreen> {
       appBar: AppBar(
         title: Text(app.t('sheet.title')),
         actions: [
+          if (all != null)
+            IconButton(
+              key: const Key('sheet-people'),
+              tooltip: app.t('sheet.accounts'),
+              icon: const Icon(Icons.people_alt_outlined),
+              onPressed: () => _openPeople(all),
+            ),
           if (all != null)
             IconButton(
               key: const Key('sheet-report-icon'),
@@ -168,6 +229,12 @@ class _WorksheetScreenState extends State<WorksheetScreen> {
                         label: Text(app.t('sheet.report.${p.name}')),
                         onPressed: () => _openReport(all, p),
                       ),
+                    FilledButton.tonalIcon(
+                      key: const Key('sheet-accounts'),
+                      icon: const Icon(Icons.people_alt_outlined, size: 18),
+                      label: Text(app.t('sheet.accounts')),
+                      onPressed: () => _openPeople(all),
+                    ),
                   ],
                 ),
                 const SizedBox(height: 12),
@@ -370,13 +437,23 @@ class _WorksheetScreenState extends State<WorksheetScreen> {
         title: Text('${app.t('work.${e.type.name}')} · ${_date(e.day)}'),
         subtitle: Text(lines.join('\n')),
         isThreeLine: lines.length > 1,
-        trailing: IconButton(
-          key: Key('delete-${e.id}'),
-          icon: const Icon(Icons.delete_outline),
-          onPressed: () async {
-            await AppScope.of(context).worksheet.delete(e.id);
-            await _load();
-          },
+        onTap: () => _edit(e),
+        trailing: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            IconButton(
+              key: Key('edit-${e.id}'),
+              tooltip: app.t('sheet.edit'),
+              icon: const Icon(Icons.edit_outlined),
+              onPressed: () => _edit(e),
+            ),
+            IconButton(
+              key: Key('delete-${e.id}'),
+              tooltip: app.t('sheet.deleteYes'),
+              icon: const Icon(Icons.delete_outline),
+              onPressed: () => _confirmDelete(e),
+            ),
+          ],
         ),
       ),
     );
@@ -389,30 +466,54 @@ class _WorkForm extends StatefulWidget {
     required this.knownWorkers,
     required this.bought,
     required this.wage,
+    this.initial,
   });
   final DateTime today;
   final List<String> knownWorkers;
   final List<String> bought;
   final double wage;
 
+  /// Entry being edited; null for a new one.
+  final WorkDay? initial;
+
   @override
   State<_WorkForm> createState() => _WorkFormState();
 }
 
 class _WorkFormState extends State<_WorkForm> {
-  WorkType _type = WorkType.picking;
-  late DateTime _day = widget.today;
-  late final List<String> _names = List.of(widget.knownWorkers);
-  final Set<String> _present = {};
-  late final Set<String> _products = widget.bought.toSet();
-  late final _wage = TextEditingController(text: _kg(widget.wage));
-  final _green = TextEditingController();
-  final _dry = TextEditingController();
+  late WorkType _type = widget.initial?.type ?? WorkType.picking;
+  late DateTime _day = widget.initial?.day ?? widget.today;
+  late final List<String> _names = [
+    ...widget.knownWorkers,
+    for (final n in widget.initial?.workers ?? const <String>[])
+      if (!widget.knownWorkers.contains(n)) n,
+  ];
+  late final Set<String> _present = {...?widget.initial?.workers};
+  late final Set<String> _products = {
+    ...(widget.initial == null ? widget.bought : widget.initial!.products),
+  };
+  late final List<String> _productList = [
+    ...widget.bought,
+    for (final p in widget.initial?.products ?? const <String>[])
+      if (!widget.bought.contains(p)) p,
+  ];
+  late final _wage = TextEditingController(
+    text: _kg(widget.initial?.wage ?? widget.wage),
+  );
+  late final _green = TextEditingController(
+    text: widget.initial?.greenKg == null ? '' : _kg(widget.initial!.greenKg!),
+  );
+  late final _dry = TextEditingController(
+    text: widget.initial?.dryKg == null ? '' : _kg(widget.initial!.dryKg!),
+  );
   final _newWorker = TextEditingController();
+  final _newPhone = TextEditingController();
   final _otherProduct = TextEditingController();
-  final _note = TextEditingController();
+  late final _note = TextEditingController(text: widget.initial?.note ?? '');
   late final _remind = TextEditingController(
-    text: '${defaultRemindDays(_type) ?? ''}',
+    text: widget.initial == null
+        ? '${defaultRemindDays(_type) ?? ''}'
+        : '${widget.initial!.remindDays ?? ''}',
   );
 
   @override
@@ -422,6 +523,7 @@ class _WorkFormState extends State<_WorkForm> {
       _green,
       _dry,
       _newWorker,
+      _newPhone,
       _otherProduct,
       _note,
       _remind,
@@ -439,10 +541,19 @@ class _WorkFormState extends State<_WorkForm> {
   void _addWorker() {
     final n = _newWorker.text.trim();
     if (n.isEmpty) return;
+    final phone = _newPhone.text.replaceAll(RegExp(r'[^0-9+]'), '');
+    if (phone.length >= 10) {
+      final app = AppScope.of(context);
+      // Saved at once so the worker's statement can go to this number.
+      app.worksheet
+          .savePerson(app.profile!.id, SheetPerson(name: n, phone: phone))
+          .catchError((_) {});
+    }
     setState(() {
       if (!_names.contains(n)) _names.add(n);
       _present.add(n);
       _newWorker.clear();
+      _newPhone.clear();
     });
   }
 
@@ -463,7 +574,7 @@ class _WorkFormState extends State<_WorkForm> {
       dryKg: _type == WorkType.picking ? parseNumber(_dry.text) : null,
       products: _type == WorkType.spraying
           ? [
-              for (final p in widget.bought)
+              for (final p in _productList)
                 if (_products.contains(p)) p,
               if (other.isNotEmpty) other,
             ]
@@ -479,7 +590,9 @@ class _WorkFormState extends State<_WorkForm> {
     final draft = _build();
     final avg = draft?.kgPerWorker;
     return Scaffold(
-      appBar: AppBar(title: Text(app.t('sheet.add'))),
+      appBar: AppBar(
+        title: Text(app.t(widget.initial == null ? 'sheet.add' : 'sheet.edit')),
+      ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
         children: [
@@ -533,13 +646,28 @@ class _WorkFormState extends State<_WorkForm> {
             ],
           ),
           Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(
+                flex: 3,
                 child: TextField(
                   key: const Key('new-worker'),
                   controller: _newWorker,
                   decoration: InputDecoration(
                     labelText: app.t('sheet.addWorker'),
+                  ),
+                  onSubmitted: (_) => _addWorker(),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                flex: 2,
+                child: TextField(
+                  key: const Key('new-worker-phone'),
+                  controller: _newPhone,
+                  keyboardType: TextInputType.phone,
+                  decoration: InputDecoration(
+                    labelText: app.t('sheet.phoneOpt'),
                   ),
                   onSubmitted: (_) => _addWorker(),
                 ),
@@ -604,21 +732,21 @@ class _WorkFormState extends State<_WorkForm> {
               app.t('sheet.bought'),
               style: const TextStyle(fontWeight: FontWeight.w700),
             ),
-            if (widget.bought.isEmpty)
+            if (_productList.isEmpty)
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 4),
                 child: Text(app.t('sheet.noBought')),
               ),
-            for (var i = 0; i < widget.bought.length; i++)
+            for (var i = 0; i < _productList.length; i++)
               CheckboxListTile(
                 key: Key('product-$i'),
                 contentPadding: EdgeInsets.zero,
-                value: _products.contains(widget.bought[i]),
-                title: Text(widget.bought[i]),
+                value: _products.contains(_productList[i]),
+                title: Text(_productList[i]),
                 onChanged: (v) => setState(
                   () => v == true
-                      ? _products.add(widget.bought[i])
-                      : _products.remove(widget.bought[i]),
+                      ? _products.add(_productList[i])
+                      : _products.remove(_productList[i]),
                 ),
               ),
             TextField(
