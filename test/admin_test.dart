@@ -45,6 +45,8 @@ Future<void> _name(WidgetTester t, String name) async {
 
 Future<void> _open(WidgetTester t, String key) async {
   await t.scrollUntilVisible(find.byKey(Key(key)), 200);
+  await t.ensureVisible(find.byKey(Key(key)));
+  await t.pumpAndSettle();
   await t.tap(find.byKey(Key(key)));
   await t.pumpAndSettle();
 }

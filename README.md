@@ -130,6 +130,16 @@ Migration `0019_plans.sql`, code in `lib/billing/` and `lib/screens/plan/`.
 - Direct-install APKs pay by UPI as above. Play Store builds pay by Google
   Play Billing instead (next section); the UPI form is hidden there.
 
+## Photo / video library (Cloudflare R2)
+
+Migration 0034 adds the `media` table. Files live in a public Cloudflare R2
+bucket (`elacare-media`); long videos on YouTube (unlisted). The app shows
+thumbnails (Crop Doctor problem pages by topic, Help screen `_tutorials`)
+and loads the medium photo on tap and the full file on zoom or "HD"
+(cached on the phone). Every file carries the "Ela-Care" watermark, added
+by the PC script in `tool/media-upload` (see its README). Admin >
+"Photo / video library" edits captions, hides items or marks them paid-only.
+
 ## Cardamom dryer
 
 Role `dryer` (migrations 0032 and 0033): yearly plan Rs 1,000 with a 60-day

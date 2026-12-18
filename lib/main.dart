@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'app.dart';
 import 'contact/contact.dart';
 import 'help/help.dart';
+import 'media/media.dart';
 import 'dryer/repository.dart';
 import 'doctor/guide_overrides.dart';
 import 'admin/admin.dart';
@@ -54,6 +55,7 @@ Future<void> main() async {
   AdminRepository? admin;
   ContactRepository? contacts;
   HelpRepository? help;
+  MediaRepository? media;
   DryerRepository? dryer;
   GuideRepository? guide;
   PushService? push;
@@ -102,6 +104,7 @@ Future<void> main() async {
     admin = SupabaseAdminRepository(Supabase.instance.client);
     contacts = SupabaseContactRepository(Supabase.instance.client);
     help = SupabaseHelpRepository(Supabase.instance.client);
+    media = SupabaseMediaRepository(Supabase.instance.client);
     dryer = SupabaseDryerRepository(Supabase.instance.client);
     billing = SupabaseBillingRepository(Supabase.instance.client);
     labour = SupabaseLabourRepository(Supabase.instance.client);
@@ -140,6 +143,7 @@ Future<void> main() async {
     admin: admin,
     contacts: contacts,
     help: help,
+    media: media,
     dryer: dryer,
     guide: guide,
     push: push,

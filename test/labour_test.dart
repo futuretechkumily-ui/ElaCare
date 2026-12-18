@@ -442,6 +442,8 @@ void main() {
         300,
         scrollable: find.byType(Scrollable).first,
       );
+      await tester.ensureVisible(find.byKey(const Key('admin-labour')));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('admin-labour')));
       await tester.pumpAndSettle();
       await tester.scrollUntilVisible(

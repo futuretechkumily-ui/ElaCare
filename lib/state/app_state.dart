@@ -28,6 +28,7 @@ import '../doctor/guide_overrides.dart';
 import '../notify/push.dart';
 import '../labour/labour.dart';
 import '../help/help.dart';
+import '../media/media.dart';
 import '../dryer/repository.dart';
 
 /// App-wide state: chosen language and the signed-in profile.
@@ -57,6 +58,7 @@ class AppState extends ChangeNotifier {
     BillingRepository? billing,
     LabourRepository? labour,
     HelpRepository? help,
+    MediaRepository? media,
     DryerRepository? dryer,
     AppLock? lock,
     this.play,
@@ -76,6 +78,7 @@ class AppState extends ChangeNotifier {
        push = push ?? NoPushService(),
        lock = lock ?? AppLock(),
        help = help ?? DemoHelpRepository(),
+       media = media ?? DemoMediaRepository(),
        _dryerArg = dryer,
        billing = billing ?? DemoBillingRepository(),
        clock = clock ?? DateTime.now,
@@ -112,6 +115,7 @@ class AppState extends ChangeNotifier {
 
   /// Tutorial video links for Help & Tutorials.
   final HelpRepository help;
+  final MediaRepository media;
   final DryerRepository? _dryerArg;
 
   /// Cardamom drying units (dryer ERP + planter finder).

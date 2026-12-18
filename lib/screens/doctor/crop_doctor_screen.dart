@@ -2,6 +2,9 @@ import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../media/media.dart';
+import '../media/media_widgets.dart';
+
 import '../../advisory/crop_calendar.dart';
 import '../../doctor/advisory_cases.dart';
 import '../../doctor/diseases.dart';
@@ -394,6 +397,7 @@ class DiseaseScreen extends StatelessWidget {
                 color: d.urgent ? _red : _green,
               ),
             ),
+          MediaGallery(topic: mediaTopic(d.id), title: _l(d.name, app)),
           const SizedBox(height: 12),
           Wrap(
             spacing: 6,

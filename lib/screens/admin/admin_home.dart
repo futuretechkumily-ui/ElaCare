@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../help/help_screen.dart';
 import '../dryer/dryer_planter.dart';
+import '../media/media_admin_screen.dart';
 
 import '../labour/labour_admin_screen.dart';
 import '../../admin/admin.dart';
@@ -240,6 +241,13 @@ class _AdminHomeState extends State<AdminHome> {
                 app.t('dry.adminTitle'),
                 app.t('dry.adminSub'),
                 const DryerApprovalsScreen(),
+              ),
+              tile(
+                'media-library',
+                Icons.photo_library_outlined,
+                app.t('media.admin'),
+                app.t('media.adminSub'),
+                const MediaAdminScreen(),
               ),
               tile(
                 'help-videos',

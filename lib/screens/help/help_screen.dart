@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../media/media_widgets.dart';
+
 import '../../help/help.dart';
 import '../../help/help_guides.dart';
 import '../../l10n/strings.dart';
@@ -42,6 +44,7 @@ class _HelpScreenState extends State<HelpScreen> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          const MediaGallery(topic: '_tutorials'),
           Card(
             key: const Key('help-walkthrough'),
             child: ListTile(
