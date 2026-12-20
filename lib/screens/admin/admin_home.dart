@@ -22,6 +22,9 @@ import '../account/account_screen.dart';
 import '../guide/guide_editor_screen.dart';
 import '../plan/plan_screen.dart';
 import '../support/support_screens.dart';
+import '../auction/price_tools_screens.dart';
+import '../posts/posts_screens.dart';
+import '../trust/admin_reports_screen.dart';
 
 final _admin = UserRole.admin.color;
 
@@ -34,6 +37,66 @@ AppBar _bar(BuildContext context, String title) => AppBar(
   foregroundColor: Colors.white,
   title: Text(title),
 );
+
+/// New users, plans, trade and open jobs at a glance.
+class _ActivityCard extends StatelessWidget {
+  const _ActivityCard({required this.stats});
+  final AdminStats stats;
+
+  @override
+  Widget build(BuildContext context) {
+    final app = AppScope.of(context);
+    return Card(
+      key: const Key('admin-activity'),
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              app.t('admin.activity'),
+              style: const TextStyle(fontWeight: FontWeight.w700),
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final k in adminExtraStats)
+                  if (stats.extra[k] != null)
+                    SizedBox(
+                      width: 104,
+                      child: Column(
+                        key: Key('act-$k'),
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            k == 'deal_value_30d'
+                                ? formatInr(stats.extra[k]!)
+                                : k == 'deal_kg_30d'
+                                ? '${stats.extra[k]!.round()} kg'
+                                : '${stats.extra[k]!.round()}',
+                            style: TextStyle(
+                              fontSize: 17,
+                              fontWeight: FontWeight.w800,
+                              color: _admin,
+                            ),
+                          ),
+                          Text(
+                            app.t('admin.x.$k'),
+                            style: Theme.of(context).textTheme.bodySmall,
+                          ),
+                        ],
+                      ),
+                    ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
 
 /// Admin control panel: numbers on top, then one tile per job.
 class AdminHome extends StatefulWidget {
@@ -191,6 +254,7 @@ class _AdminHomeState extends State<AdminHome> {
                     ],
                   ),
                 ),
+              if (s != null && s.extra.isNotEmpty) _ActivityCard(stats: s),
               tile(
                 'users',
                 Icons.manage_accounts_outlined,
@@ -212,6 +276,15 @@ class _AdminHomeState extends State<AdminHome> {
                 app.t('gst.adminTitle'),
                 app.t('gst.adminSub'),
                 const AdminGstScreen(),
+                badge: (s?.extra['gst_pending'] ?? 0).toInt(),
+              ),
+              tile(
+                'reports',
+                Icons.report_outlined,
+                app.t('report.adminTitle'),
+                app.t('report.adminSub'),
+                const AdminReportsScreen(),
+                badge: (s?.extra['reports_open'] ?? 0).toInt(),
               ),
               tile(
                 'staff',
@@ -245,6 +318,20 @@ class _AdminHomeState extends State<AdminHome> {
                 app.t('admin.auction'),
                 app.t('admin.auctionSub'),
                 const AuctionEntryScreen(),
+              ),
+              tile(
+                'auction-schedule',
+                Icons.event_outlined,
+                app.t('sched.admin'),
+                app.t('sched.adminSub'),
+                const AuctionScheduleAdminScreen(),
+              ),
+              tile(
+                'posts',
+                Icons.newspaper_outlined,
+                app.t('post.title'),
+                app.t('post.adminSub'),
+                const PostsScreen(),
               ),
               tile(
                 'guide',
@@ -650,7 +737,11 @@ class _AddStaffSheetState extends State<_AddStaffSheet> {
           const SizedBox(height: 12),
           SegmentedButton<UserRole>(
             segments: [
-              for (final r in [UserRole.advisor, UserRole.admin])
+              for (final r in [
+                UserRole.advisor,
+                UserRole.officer,
+                UserRole.admin,
+              ])
                 ButtonSegment(
                   value: r,
                   icon: Icon(r.icon),

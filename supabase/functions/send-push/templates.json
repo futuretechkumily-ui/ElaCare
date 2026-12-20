@@ -271,6 +271,54 @@
     "or": "ElaCare टीम का जवाब: {text}",
     "bn": "ElaCare टीम का जवाब: {text}"
   },
+  "post_new": {
+    "ml": "പുതിയ അറിയിപ്പ്: {title}",
+    "ta": "புதிய அறிவிப்பு: {title}",
+    "hi": "नई सूचना: {title}",
+    "en": "New notice: {title}",
+    "or": "नई सूचना: {title}",
+    "bn": "नई सूचना: {title}"
+  },
+  "todo_today": {
+    "ml": "ഇന്നത്തെ പണി ({n}): {titles}",
+    "ta": "இன்றைய வேலை ({n}): {titles}",
+    "hi": "आज के काम ({n}): {titles}",
+    "en": "Today's work ({n}): {titles}",
+    "or": "आज के काम ({n}): {titles}",
+    "bn": "आज के काम ({n}): {titles}"
+  },
+  "price_alert": {
+    "ml": "ഏലക്ക ലേല ശരാശരി {price} ({day}). നിങ്ങൾ വെച്ച പരിധി {limit} എത്തി",
+    "ta": "ஏலக்காய் ஏல சராசரி {price} ({day}). நீங்கள் வைத்த வரம்பு {limit} எட்டியது",
+    "hi": "इलायची नीलामी औसत {price} ({day})। आपकी सीमा {limit} पूरी हुई",
+    "en": "Auction average {price} ({day}) reached your alert of {limit}",
+    "or": "इलायची नीलामी औसत {price} ({day})। आपकी सीमा {limit} पूरी हुई",
+    "bn": "इलायची नीलामी औसत {price} ({day})। आपकी सीमा {limit} पूरी हुई"
+  },
+  "weather_alert": {
+    "ml": "നാളെ ({day}) {place}: മഴ {rain} mm, കാറ്റ് {gust} km/h വരെ. മരുന്നടിയും വളമിടലും മാറ്റിവെക്കുക",
+    "ta": "நாளை ({day}) {place}: மழை {rain} mm, காற்று {gust} km/h வரை. தெளிப்பு, உரம் இடுவதைத் தள்ளிப்போடவும்",
+    "hi": "कल ({day}) {place}: बारिश {rain} mm, हवा {gust} km/h तक। छिड़काव और खाद टालें",
+    "en": "Tomorrow ({day}) at {place}: up to {rain} mm rain, wind {gust} km/h. Put off spraying and fertiliser",
+    "or": "कल ({day}) {place}: बारिश {rain} mm, हवा {gust} km/h तक। छिड़काव और खाद टालें",
+    "bn": "कल ({day}) {place}: बारिश {rain} mm, हवा {gust} km/h तक। छिड़काव और खाद टालें"
+  },
+  "report_new": {
+    "ml": "പുതിയ പരാതി: {name} ({by} അയച്ചത്)",
+    "ta": "புதிய புகார்: {name} ({by} அனுப்பியது)",
+    "hi": "नई शिकायत: {name} ({by} ने भेजी)",
+    "en": "New complaint about {name} (from {by})",
+    "or": "नई शिकायत: {name} ({by} ने भेजी)",
+    "bn": "नई शिकायत: {name} ({by} ने भेजी)"
+  },
+  "report_closed": {
+    "ml": "{name} എന്നവരെക്കുറിച്ചുള്ള പരാതി admin പരിശോധിച്ചു. {note}",
+    "ta": "{name} பற்றிய புகாரை admin பார்த்தார். {note}",
+    "hi": "{name} के बारे में शिकायत admin ने देखी। {note}",
+    "en": "The admin has looked into your complaint about {name}. {note}",
+    "or": "{name} के बारे में शिकायत admin ने देखी। {note}",
+    "bn": "{name} के बारे में शिकायत admin ने देखी। {note}"
+  },
   "work": {
     "harvest": {
       "ml": "ഏലക്ക എടുക്കൽ",

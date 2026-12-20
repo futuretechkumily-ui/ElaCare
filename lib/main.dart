@@ -25,6 +25,10 @@ import 'voice/voice_input.dart';
 import 'family/family.dart';
 import 'account/extras.dart';
 import 'support/support.dart';
+import 'posts/posts.dart';
+import 'todo/todo.dart';
+import 'auction/price_tools.dart';
+import 'trust/trust.dart';
 import 'offline/offline.dart';
 import 'advisory/weather.dart';
 import 'services/auth_service.dart';
@@ -67,6 +71,10 @@ Future<void> main() async {
   FamilyRepository? family;
   ExtrasRepository? extras;
   SupportRepository? support;
+  PostsRepository? posts;
+  TodoRepository? todo;
+  PriceToolsRepository? priceTools;
+  TrustRepository? trust;
   PushService? push;
   BillingRepository? billing;
   LabourRepository? labour;
@@ -120,6 +128,10 @@ Future<void> main() async {
     family = SupabaseFamilyRepository(Supabase.instance.client);
     extras = SupabaseExtrasRepository(Supabase.instance.client);
     support = SupabaseSupportRepository(Supabase.instance.client);
+    posts = SupabasePostsRepository(Supabase.instance.client);
+    todo = SupabaseTodoRepository(Supabase.instance.client);
+    priceTools = SupabasePriceToolsRepository(Supabase.instance.client);
+    trust = SupabaseTrustRepository(Supabase.instance.client);
     guide = CachedGuideRepository(
       SupabaseGuideRepository(Supabase.instance.client),
       store,
@@ -166,6 +178,10 @@ Future<void> main() async {
     family: family,
     extras: extras,
     support: support,
+    posts: posts,
+    todo: todo,
+    priceTools: priceTools,
+    trust: trust,
     prefs: store,
     weather: CachedWeatherSource(OpenMeteoSource(), store, offline),
     isDemo: isDemo,

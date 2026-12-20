@@ -44,6 +44,12 @@ const _kinds = [
   'referral_joined',
   'support_new',
   'support_reply',
+  'post_new',
+  'todo_today',
+  'price_alert',
+  'weather_alert',
+  'report_new',
+  'report_closed',
 ];
 
 /// The texts the send-push Edge Function uses, taken from the app.

@@ -4,12 +4,22 @@ import '../../contact/contact.dart';
 import '../../state/app_state.dart';
 import '../common/call_buttons.dart';
 import '../common/location_actions.dart';
+import '../../trust/trust.dart';
+import '../trust/trust_widgets.dart';
 
 /// Phone of the other side of an accepted quote, with Call / WhatsApp.
 /// Shows nothing until the quote is accepted.
 class DealContact extends StatefulWidget {
-  const DealContact({super.key, required this.quoteId, required this.labelKey});
+  const DealContact({
+    super.key,
+    required this.quoteId,
+    required this.labelKey,
+    this.b2b = false,
+  });
   final String quoteId;
+
+  /// A B2B deal: also offers the GST tax invoice.
+  final bool b2b;
 
   /// 'call.dealer' for the planter, 'call.planter' for the buyer.
   final String labelKey;
@@ -57,6 +67,12 @@ class _DealContactState extends State<DealContact> {
                   label: c.name,
                 ),
               ],
+              const SizedBox(height: 6),
+              TrustActions(
+                context_: TrustContext.deal,
+                ref: widget.quoteId,
+                invoiceQuoteId: widget.b2b ? widget.quoteId : null,
+              ),
             ],
           ),
         );
@@ -120,6 +136,11 @@ class _BookingContactState extends State<BookingContact> {
                   label: c.name,
                 ),
               ],
+              const SizedBox(height: 6),
+              TrustActions(
+                context_: TrustContext.booking,
+                ref: widget.bookingId,
+              ),
             ],
           ),
         );

@@ -7,6 +7,8 @@ import '../../auction/auction.dart';
 import '../../state/app_state.dart';
 import '../../util/format.dart';
 import '../market/lot_widgets.dart';
+import '../../auction/price_tools.dart';
+import 'price_tools_screens.dart';
 
 const _green = Color(0xFF1E5B3A);
 const _red = Color(0xFFB3261E);
@@ -213,6 +215,16 @@ class AuctionScreen extends StatelessWidget {
       child: Scaffold(
         appBar: AppBar(
           title: Text(app.t('auction.title')),
+          actions: [
+            IconButton(
+              key: const Key('price-alerts'),
+              tooltip: app.t('pa.title'),
+              icon: const Icon(Icons.notifications_active_outlined),
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const PriceAlertsScreen()),
+              ),
+            ),
+          ],
           bottom: TabBar(
             tabs: [
               for (final c in Crop.values)
@@ -238,11 +250,20 @@ class _CropPrices extends StatefulWidget {
 
 class _CropPricesState extends State<_CropPrices> {
   Future<List<AuctionPrice>>? _data;
+  Future<List<AuctionSlot>>? _slots;
+  PriceRange _range = PriceRange.m1;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _data ??= AppScope.of(context).auction.recent(widget.crop);
+    final app = AppScope.of(context);
+    // Enough auction days for "ALL" (about four years).
+    _data ??= app.auction.recent(widget.crop, days: 1200);
+    if (widget.crop == Crop.cardamom) {
+      _slots ??= app.priceTools
+          .schedule(app.clock())
+          .catchError((_) => const <AuctionSlot>[]);
+    }
   }
 
   @override
@@ -259,6 +280,7 @@ class _CropPricesState extends State<_CropPrices> {
         }
         if (list.isEmpty) return Center(child: Text(app.t('auction.empty')));
         final latest = list.first;
+        final shown = pricesInRange(list, _range);
         return ListView(
           padding: const EdgeInsets.all(16),
           children: [
@@ -337,18 +359,33 @@ class _CropPricesState extends State<_CropPrices> {
             ),
             for (final (i, s) in latest.sessions.indexed)
               _SessionCard(index: i, session: s),
+            if (_slots != null) AuctionScheduleCard(slots: _slots!),
             const SizedBox(height: 16),
             Text(
               app.t('auction.trend'),
               style: const TextStyle(fontWeight: FontWeight.w700),
             ),
+            const SizedBox(height: 6),
+            Wrap(
+              spacing: 6,
+              children: [
+                for (final r in PriceRange.values)
+                  ChoiceChip(
+                    key: Key('range-${r.label}'),
+                    label: Text(r.label),
+                    selected: _range == r,
+                    onSelected: (_) => setState(() => _range = r),
+                  ),
+              ],
+            ),
             const SizedBox(height: 8),
+            RangeSummary(prices: shown),
             SizedBox(
               height: 160,
               child: CustomPaint(
                 key: const Key('trend-chart'),
                 painter: _TrendPainter([
-                  for (final p in list.reversed) p.avgPrice,
+                  for (final p in shown.reversed) p.avgPrice,
                 ]),
                 child: const SizedBox.expand(),
               ),
@@ -358,7 +395,7 @@ class _CropPricesState extends State<_CropPrices> {
               app.t('auction.history'),
               style: const TextStyle(fontWeight: FontWeight.w700),
             ),
-            for (final (i, p) in list.indexed)
+            for (final (i, p) in shown.take(90).indexed)
               ListTile(
                 dense: true,
                 contentPadding: EdgeInsets.zero,

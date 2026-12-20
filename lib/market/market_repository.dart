@@ -3,12 +3,15 @@ import 'dart:typed_data';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../services/auth_service.dart';
+import '../state/user_role.dart';
 import 'models.dart';
 
 /// Cardamom lots and buyer quotes.
 abstract class MarketRepository {
   Future<List<Lot>> myLots(String planterId);
-  Future<List<Lot>> openLots();
+
+  /// Open lots of one kind that the signed-in user may quote on.
+  Future<List<Lot>> openLots({String kind = lotKindPlanter});
   Future<Lot> createLot(LotDraft draft, Profile planter);
   Future<List<Quote>> quotesForLot(String lotId);
   Future<Quote> submitQuote(QuoteDraft draft, Profile buyer);
@@ -68,6 +71,23 @@ class DemoMarketRepository implements MarketRepository {
         status: LotStatus.open,
         createdAt: now.subtract(const Duration(hours: 5)),
       ),
+      // A dealer's lot for B2B buyers from other states.
+      Lot(
+        id: _id(),
+        code: 'EC-2001',
+        planterId: 'demo-dealer-bodi',
+        planterName: 'Bodi Spices',
+        place: 'Bodinayakanur',
+        quantityKg: 1500,
+        sizeGrade: '8 mm bold',
+        colour: 'dark_green',
+        literWeight: 430,
+        moisturePct: 9,
+        askingPrice: 2690,
+        status: LotStatus.open,
+        createdAt: now.subtract(const Duration(hours: 2)),
+        kind: lotKindB2b,
+      ),
     ]);
   }
 
@@ -75,11 +95,16 @@ class DemoMarketRepository implements MarketRepository {
   void _addSampleQuotes(Lot lot) {
     final base = lot.askingPrice ?? 2350;
     final valid = _now().add(const Duration(hours: 8));
-    final samples = [
-      ('Malanadu Spices', base + 10),
-      ('Bodi Cardamom Traders', base - 15),
-      ('Puttady Green Gold', base - 40),
-    ];
+    final samples = lot.isB2b
+        ? [
+            ('Delhi Spice House', base + 25),
+            ('Mumbai Masala Traders', base - 10),
+          ]
+        : [
+            ('Malanadu Spices', base + 10),
+            ('Bodi Cardamom Traders', base - 15),
+            ('Puttady Green Gold', base - 40),
+          ];
     for (final (name, price) in samples) {
       _quotes.add(
         Quote(
@@ -133,9 +158,11 @@ class DemoMarketRepository implements MarketRepository {
   }
 
   @override
-  Future<List<Lot>> openLots() async {
+  Future<List<Lot>> openLots({String kind = lotKindPlanter}) async {
     _autoClose();
-    return _lots.where((l) => l.status == LotStatus.open).toList()
+    return _lots
+        .where((l) => l.status == LotStatus.open && l.kind == kind)
+        .toList()
       ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
   }
 
@@ -156,6 +183,7 @@ class DemoMarketRepository implements MarketRepository {
       photos: [for (final b in d.photos) LotPhoto(bytes: b)],
       status: LotStatus.open,
       createdAt: _now(),
+      kind: d.kind,
     );
     _lots.add(lot);
     _addSampleQuotes(lot);
@@ -171,6 +199,9 @@ class DemoMarketRepository implements MarketRepository {
   Future<Quote> submitQuote(QuoteDraft d, Profile buyer) async {
     final lot = _lots.firstWhere((l) => l.id == d.lotId);
     if (lot.planterId == buyer.id) throw StateError('own_lot');
+    if (lot.isB2b != (buyer.role == UserRole.b2b)) {
+      throw StateError('wrong_market');
+    }
     _quotes.removeWhere(
       (q) => q.lotId == d.lotId && q.buyerId == buyer.id,
     ); // one quote per buyer per lot
@@ -260,6 +291,7 @@ class SupabaseMarketRepository implements MarketRepository {
         ? null
         : DateTime.parse(r['last_activity_at'] as String),
     autoClosed: r['auto_closed'] as bool? ?? false,
+    kind: (r['kind'] as String?) ?? lotKindPlanter,
   );
 
   @override
@@ -295,11 +327,12 @@ class SupabaseMarketRepository implements MarketRepository {
   }
 
   @override
-  Future<List<Lot>> openLots() async {
+  Future<List<Lot>> openLots({String kind = lotKindPlanter}) async {
     final rows = await _db
         .from('lots')
         .select()
         .eq('status', 'open')
+        .eq('kind', kind)
         .order('created_at', ascending: false);
     return rows.map(_lot).toList();
   }
@@ -335,6 +368,7 @@ class SupabaseMarketRepository implements MarketRepository {
           'moisture_pct': d.moisturePct,
           'asking_price': d.askingPrice,
           'photos': urls,
+          'kind': d.kind,
         })
         .select()
         .single();

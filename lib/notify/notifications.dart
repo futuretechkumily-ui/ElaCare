@@ -43,7 +43,10 @@ class AppNotification {
     final values = <String, String>{
       for (final e in data.entries)
         e.key: switch (e.key) {
-          'price' || 'amount' when e.value is num => formatInr(e.value as num),
+          'price' ||
+          'amount' ||
+          'limit' when e.value is num => formatInr(e.value as num),
+          'day' when e.value is String => _dayMonth(e.value as String),
           'work' when e.value is String => workTypeName(
             e.value as String,
             lang,
@@ -58,6 +61,12 @@ class AppNotification {
       (m) => values[m[1]] ?? '',
     );
   }
+}
+
+/// "2026-12-21" -> "21/12" (dates in notification texts).
+String _dayMonth(String iso) {
+  final d = DateTime.tryParse(iso);
+  return d == null ? iso : '${d.day}/${d.month}';
 }
 
 abstract class NotificationRepository {
@@ -132,6 +141,12 @@ class DemoNotificationRepository extends NotificationRepository {
           'price': 2510,
         }, 20),
         n(2, 'lot_new', {'lot': 'EC-1003', 'place': 'Vandanmedu'}, 90),
+      ],
+      UserRole.b2b => [
+        n(1, 'lot_new', {'lot': 'EC-2001', 'place': 'Bodinayakanur'}, 30),
+      ],
+      UserRole.officer => [
+        n(1, 'case_new', {'name': 'Joseph Mathew'}, 30),
       ],
       UserRole.storeOwner => [
         n(1, 'booking_new', {

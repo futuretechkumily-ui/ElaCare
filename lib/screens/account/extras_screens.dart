@@ -339,6 +339,7 @@ class _GstScreenState extends State<GstScreen> {
   late Future<GstInfo> _load;
   final _gst = TextEditingController();
   final _name = TextEditingController();
+  final _licence = TextEditingController();
   bool _busy = false;
   bool _edit = false;
 
@@ -353,6 +354,7 @@ class _GstScreenState extends State<GstScreen> {
   void dispose() {
     _gst.dispose();
     _name.dispose();
+    _licence.dispose();
     super.dispose();
   }
 
@@ -365,7 +367,12 @@ class _GstScreenState extends State<GstScreen> {
     }
     setState(() => _busy = true);
     try {
-      await app.extras.submitGst(app.profile!, g, _name.text);
+      await app.extras.submitGst(
+        app.profile!,
+        g,
+        _name.text,
+        licence: _licence.text,
+      );
       if (!mounted) return;
       _toast(context, app.t('gst.sent'));
       setState(() {
@@ -417,13 +424,19 @@ class _GstScreenState extends State<GstScreen> {
                     [
                       if (g.gstin != null) g.gstin!,
                       if (g.legalName != null) g.legalName!,
+                      if (g.licenceNo != null)
+                        '${app.t('b2b.licence')}: ${g.licenceNo}',
                       if (g.note != null) '${app.t('gst.note')}: ${g.note}',
                     ].join('\n').ifEmpty(app.t('gst.needed')),
                   ),
                 ),
               ),
               const SizedBox(height: 8),
-              Text(app.t('gst.why')),
+              Text(
+                app.t(
+                  app.profile!.role == UserRole.b2b ? 'b2b.gstWhy' : 'gst.why',
+                ),
+              ),
               const SizedBox(height: 16),
               if (showForm) ...[
                 TextField(
@@ -449,6 +462,17 @@ class _GstScreenState extends State<GstScreen> {
                     border: const OutlineInputBorder(),
                   ),
                 ),
+                if (app.profile!.role == UserRole.b2b) ...[
+                  const SizedBox(height: 12),
+                  TextField(
+                    key: const Key('gst-licence'),
+                    controller: _licence,
+                    decoration: InputDecoration(
+                      labelText: app.t('b2b.licence'),
+                      border: const OutlineInputBorder(),
+                    ),
+                  ),
+                ],
                 const SizedBox(height: 16),
                 FilledButton.icon(
                   key: const Key('gst-submit'),
@@ -463,6 +487,7 @@ class _GstScreenState extends State<GstScreen> {
                     _edit = true;
                     _gst.text = g.gstin ?? '';
                     _name.text = g.legalName ?? '';
+                    _licence.text = g.licenceNo ?? '';
                   }),
                   icon: const Icon(Icons.edit_outlined),
                   label: Text(app.t('gst.change')),
@@ -511,6 +536,7 @@ class _GstBannerState extends State<GstBanner> {
           return const SizedBox.shrink();
         }
         final pending = g.status == GstStatus.pending;
+        final b2b = app.profile!.role == UserRole.b2b;
         return Card(
           key: const Key('gst-banner'),
           color: pending ? Colors.orange.shade50 : Colors.red.shade50,
@@ -519,7 +545,13 @@ class _GstBannerState extends State<GstBanner> {
               pending ? Icons.hourglass_top : Icons.warning_amber,
               color: pending ? Colors.orange.shade800 : Colors.red.shade700,
             ),
-            title: Text(app.t(pending ? 'gst.bannerPending' : 'gst.banner')),
+            title: Text(
+              app.t(
+                pending
+                    ? (b2b ? 'b2b.bannerPending' : 'gst.bannerPending')
+                    : (b2b ? 'b2b.banner' : 'gst.banner'),
+              ),
+            ),
             trailing: const Icon(Icons.chevron_right),
             onTap: () async {
               await Navigator.of(context)

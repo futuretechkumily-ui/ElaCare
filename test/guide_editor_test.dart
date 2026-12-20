@@ -234,6 +234,8 @@ void main() {
           )
           .first,
     );
+    await t.ensureVisible(tile);
+    await t.pumpAndSettle();
     await t.tap(tile);
     await t.pumpAndSettle();
     await t.tap(find.byKey(const Key('ge-product-coc')));

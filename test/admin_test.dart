@@ -59,8 +59,13 @@ void main() {
       UserRole.buyer,
       UserRole.worker,
       UserRole.dryer,
+      UserRole.b2b,
     ]);
     expect(UserRole.advisor.isStaff && UserRole.admin.isStaff, isTrue);
+    expect(UserRole.officer.isStaff, isTrue);
+    expect(UserRole.officer.isExpert, isFalse);
+    expect(UserRoleX.fromDb('officer'), UserRole.officer);
+    expect(UserRoleX.fromDb('b2b'), UserRole.b2b);
     expect(UserRoleX.fromDb('admin'), UserRole.admin);
   });
 

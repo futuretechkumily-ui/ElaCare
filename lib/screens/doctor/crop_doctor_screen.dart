@@ -365,7 +365,7 @@ class DiseaseScreen extends StatelessWidget {
       (x) => x.id == disease.id,
       orElse: () => disease,
     );
-    final staff = app.profile?.role.isStaff ?? false;
+    final staff = app.profile?.role.isExpert ?? false;
     Widget section(String title, String body) => Padding(
       padding: const EdgeInsets.only(top: 16),
       child: Column(

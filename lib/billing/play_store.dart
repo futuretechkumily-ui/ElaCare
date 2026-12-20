@@ -17,6 +17,7 @@ String? playProductId(UserRole r) => switch (r) {
   UserRole.dryer => 'elacare_dryer_yearly',
   UserRole.storeOwner => 'elacare_store_yearly',
   UserRole.buyer => 'elacare_buyer_yearly',
+  UserRole.b2b => 'elacare_b2b_yearly',
   _ => null,
 };
 

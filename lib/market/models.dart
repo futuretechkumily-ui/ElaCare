@@ -59,6 +59,7 @@ class LotDraft {
     this.moisturePct,
     this.askingPrice,
     this.photos = const [],
+    this.kind = lotKindPlanter,
   });
   final double quantityKg;
   final String sizeGrade;
@@ -68,7 +69,16 @@ class LotDraft {
   final double? moisturePct;
   final double? askingPrice;
   final List<Uint8List> photos;
+
+  /// [lotKindPlanter] or [lotKindB2b].
+  final String kind;
 }
+
+/// A planter's lot, for local dealers.
+const lotKindPlanter = 'planter';
+
+/// A dealer's lot for B2B buyers from other states (migration 0043).
+const lotKindB2b = 'b2b';
 
 class Lot {
   const Lot({
@@ -88,6 +98,7 @@ class Lot {
     this.photos = const [],
     this.lastActivityAt,
     this.autoClosed = false,
+    this.kind = lotKindPlanter,
   });
   final String id;
   final String code;
@@ -110,6 +121,11 @@ class Lot {
 
   /// Closed by the app because nothing happened for 3 days.
   final bool autoClosed;
+
+  /// [lotKindPlanter] or [lotKindB2b].
+  final String kind;
+
+  bool get isB2b => kind == lotKindB2b;
 
   DateTime get activeAt => lastActivityAt ?? createdAt;
 
@@ -137,6 +153,7 @@ class Lot {
     createdAt: createdAt,
     lastActivityAt: lastActivityAt ?? this.lastActivityAt,
     autoClosed: autoClosed ?? this.autoClosed,
+    kind: kind,
   );
 }
 

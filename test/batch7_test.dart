@@ -205,6 +205,12 @@ void main() {
       final extras = DemoExtrasRepository();
       final s = _state(_dealer, extras: extras);
       await _open(t, s, const NotifySettingsScreen());
+      await t.scrollUntilVisible(
+        find.byKey(const Key('ns-km-50')),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await t.pumpAndSettle();
       await t.tap(find.byKey(const Key('ns-km-50')));
       await t.pumpAndSettle();
       expect((await extras.notifySettings(_dealer)).lotAlertKm, 50);

@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../trust/trust.dart';
+import '../trust/trust_widgets.dart';
 import '../account/extras_screens.dart';
 
 import '../common/load_error.dart';
@@ -135,6 +137,7 @@ class _DryerFinderScreenState extends State<DryerFinderScreen>
                 key: const Key('dryer-finder'),
                 padding: const EdgeInsets.all(12),
                 children: [
+                  const InviteDryerCard(),
                   if (_slots.isNotEmpty) ...[
                     Text(
                       app.t('dry.mySlots'),
@@ -219,6 +222,8 @@ class _DryerFinderScreenState extends State<DryerFinderScreen>
                     ),
                   ),
                 ),
+                RatingBadge(userId: d.ownerId),
+                const SizedBox(width: 8),
                 if (l.km != null)
                   Text(
                     app
@@ -445,6 +450,16 @@ class _MyDryingScreenState extends State<MyDryingScreen> {
         label: book.dryer.name,
       ),
     );
+    if (book.receipts.isNotEmpty) {
+      children.addAll([
+        const SizedBox(height: 6),
+        TrustActions(
+          context_: TrustContext.dryer,
+          ref: book.dryer.id,
+          targetId: book.dryer.ownerId,
+        ),
+      ]);
+    }
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(12),
@@ -518,6 +533,34 @@ class _DryerApprovalsScreenState extends State<DryerApprovalsScreen>
                   ),
               ],
             ),
+    );
+  }
+}
+
+/// "My dryer is not on ElaCare": WhatsApp invite with the app link. When
+/// the dryer joins and adds this planter's phone, the kg and money show
+/// in My drying by themselves.
+class InviteDryerCard extends StatelessWidget {
+  const InviteDryerCard({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final app = AppScope.of(context);
+    return Card(
+      color: const Color(0xFFFFF4E0),
+      child: ListTile(
+        key: const Key('invite-dryer'),
+        leading: const Icon(Icons.person_add_alt_1_outlined, color: dryerColor),
+        title: Text(app.t('dry.invite')),
+        subtitle: Text(app.t('dry.inviteSub')),
+        trailing: const Icon(Icons.share_outlined),
+        onTap: () => shareText(
+          app
+              .t('dry.inviteText')
+              .replaceAll('{name}', app.profile?.name ?? '')
+              .replaceAll('{link}', appDownloadUrl),
+        ),
+      ),
     );
   }
 }

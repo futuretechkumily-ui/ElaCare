@@ -8,7 +8,7 @@ import '../state/user_role.dart';
 int? yearlyPrice(UserRole r) => switch (r) {
   UserRole.planter => 399,
   UserRole.storeOwner => 1999,
-  UserRole.buyer => 2999,
+  UserRole.buyer || UserRole.b2b => 2999,
   UserRole.dryer => 1000,
   _ => null,
 };
@@ -16,7 +16,7 @@ int? yearlyPrice(UserRole r) => switch (r) {
 /// Free trial from the first login, per role (plan_trial_days()).
 int? trialDays(UserRole r) => switch (r) {
   UserRole.planter || UserRole.dryer => 60,
-  UserRole.storeOwner || UserRole.buyer => 30,
+  UserRole.storeOwner || UserRole.buyer || UserRole.b2b => 30,
   _ => null,
 };
 

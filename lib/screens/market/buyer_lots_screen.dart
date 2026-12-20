@@ -8,7 +8,10 @@ import 'quote_form_screen.dart';
 
 /// Buyer browses open lots and quotes a price.
 class BuyerLotsScreen extends StatefulWidget {
-  const BuyerLotsScreen({super.key});
+  const BuyerLotsScreen({super.key, this.kind = lotKindPlanter});
+
+  /// [lotKindB2b] for B2B buyers: dealers' lots.
+  final String kind;
 
   @override
   State<BuyerLotsScreen> createState() => _BuyerLotsScreenState();
@@ -20,7 +23,7 @@ class _BuyerLotsScreenState extends State<BuyerLotsScreen> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _lots ??= AppScope.of(context).market.openLots();
+    _lots ??= AppScope.of(context).market.openLots(kind: widget.kind);
   }
 
   @override
@@ -28,14 +31,20 @@ class _BuyerLotsScreenState extends State<BuyerLotsScreen> {
     final app = AppScope.of(context);
     const brown = Color(0xFF5A3D0E);
     return Scaffold(
-      appBar: AppBar(title: Text(app.t('buyer.lots'))),
+      appBar: AppBar(
+        title: Text(
+          app.t(widget.kind == lotKindB2b ? 'b2b.lots' : 'buyer.lots'),
+        ),
+      ),
       body: FutureBuilder<List<Lot>>(
         future: _lots,
         builder: (context, snap) {
           if (snap.hasError) {
             return LoadError(
               error: snap.error!,
-              onRetry: () => setState(() => _lots = app.market.openLots()),
+              onRetry: () => setState(() {
+                _lots = app.market.openLots(kind: widget.kind);
+              }),
             );
           }
           if (!snap.hasData) {
@@ -46,10 +55,22 @@ class _BuyerLotsScreenState extends State<BuyerLotsScreen> {
             for (final l in snap.data!)
               if (l.planterId != app.profile?.id) l,
           ];
-          if (lots.isEmpty) return Center(child: Text(app.t('buyer.noLots')));
+          if (lots.isEmpty) {
+            return Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Text(
+                  app.t(
+                    widget.kind == lotKindB2b ? 'b2b.noGst' : 'buyer.noLots',
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+              ),
+            );
+          }
           return RefreshIndicator(
             onRefresh: () async => setState(() {
-              _lots = app.market.openLots();
+              _lots = app.market.openLots(kind: widget.kind);
             }),
             child: ListView(
               padding: const EdgeInsets.all(16),

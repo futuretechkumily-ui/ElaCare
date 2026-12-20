@@ -36,6 +36,10 @@ import '../family/family.dart';
 import '../account/extras.dart';
 import 'user_role.dart';
 import '../support/support.dart';
+import '../posts/posts.dart';
+import '../todo/todo.dart';
+import '../auction/price_tools.dart';
+import '../trust/trust.dart';
 
 /// App-wide state: chosen language and the signed-in profile.
 class AppState extends ChangeNotifier {
@@ -71,6 +75,10 @@ class AppState extends ChangeNotifier {
     FamilyRepository? family,
     ExtrasRepository? extras,
     SupportRepository? support,
+    PostsRepository? posts,
+    TodoRepository? todo,
+    PriceToolsRepository? priceTools,
+    TrustRepository? trust,
     this.prefs,
     bool simpleHome = false,
     this.play,
@@ -93,6 +101,10 @@ class AppState extends ChangeNotifier {
        family = family ?? DemoFamilyRepository(),
        extras = extras ?? DemoExtrasRepository(),
        support = support ?? DemoSupportRepository(),
+       posts = posts ?? DemoPostsRepository(),
+       todo = todo ?? DemoTodoRepository(),
+       priceTools = priceTools ?? DemoPriceToolsRepository(),
+       trust = trust ?? DemoTrustRepository(),
        // ignore: prefer_initializing_formals
        _simpleHome = simpleHome,
        help = help ?? DemoHelpRepository(),
@@ -142,6 +154,18 @@ class AppState extends ChangeNotifier {
 
   /// Chat with the ElaCare support team (admins).
   final SupportRepository support;
+
+  /// Knowledge posts and official notices (Batch 8).
+  final PostsRepository posts;
+
+  /// The planter's work plan / to-do calendar.
+  final TodoRepository todo;
+
+  /// Price alerts and the auction schedule.
+  final PriceToolsRepository priceTools;
+
+  /// Ratings, complaints and B2B tax invoices.
+  final TrustRepository trust;
 
   bool _planterView = false;
 

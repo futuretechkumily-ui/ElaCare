@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../trust/trust_widgets.dart';
 import '../common/load_error.dart';
 import '../../market/models.dart';
 import '../../state/app_state.dart';
@@ -110,12 +111,19 @@ class _LotQuotesScreenState extends State<LotQuotesScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        Text(
-                          q.buyerName,
-                          style: const TextStyle(
-                            fontSize: 15,
-                            fontWeight: FontWeight.w700,
-                          ),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                q.buyerName,
+                                style: const TextStyle(
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ),
+                            RatingBadge(userId: q.buyerId),
+                          ],
                         ),
                         const SizedBox(height: 4),
                         Wrap(
@@ -174,6 +182,7 @@ class _LotQuotesScreenState extends State<LotQuotesScreen> {
                             key: Key('deal-${q.id}'),
                             quoteId: q.id,
                             labelKey: 'call.dealer',
+                            b2b: widget.lot.isB2b,
                           ),
                       ],
                     ),

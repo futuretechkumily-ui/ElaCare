@@ -16,6 +16,8 @@ const notifyCategories = [
   'advisor',
   'news',
   'prices',
+  'todo',
+  'weather',
 ];
 
 /// Which groups make sense for a role (the settings screen shows only these).
@@ -29,10 +31,15 @@ List<String> notifyCategoriesFor(UserRole role) => switch (role) {
     'advisor',
     'news',
     'prices',
+    'todo',
+    'weather',
   ],
-  UserRole.buyer => ['lots', 'deals', 'news', 'prices'],
-  UserRole.storeOwner => ['store', 'news', 'prices'],
-  UserRole.dryer => ['dryer', 'news', 'prices'],
+  // Dealers, stores and dryers may use the planter screens for free, so
+  // they can also get work-plan and weather messages.
+  UserRole.buyer => ['lots', 'deals', 'news', 'prices', 'todo', 'weather'],
+  UserRole.b2b => ['lots', 'deals', 'news', 'prices'],
+  UserRole.storeOwner => ['store', 'news', 'prices', 'todo', 'weather'],
+  UserRole.dryer => ['dryer', 'news', 'prices', 'todo', 'weather'],
   UserRole.worker => ['workers', 'labour', 'news'],
   _ => ['advisor', 'news'],
 };
@@ -59,6 +66,7 @@ class GstInfo {
     this.gstin,
     this.legalName,
     this.note,
+    this.licenceNo,
     this.userId,
     this.userName,
     this.phone,
@@ -69,6 +77,9 @@ class GstInfo {
   final String? gstin;
   final String? legalName;
   final String? note;
+
+  /// Spices Board dealer licence (B2B buyers).
+  final String? licenceNo;
 
   // Admin list only.
   final String? userId;
@@ -82,10 +93,16 @@ class GstInfo {
   /// The user may quote (a GST number is given and not rejected).
   bool get canTrade =>
       status == GstStatus.pending || status == GstStatus.verified;
+
+  /// A B2B buyer trades only after the admin verified the number; a
+  /// dealer may start while it is being checked.
+  bool canTradeAs(UserRole role) =>
+      role == UserRole.b2b ? status == GstStatus.verified : canTrade;
 }
 
-/// Roles that must give a GST number before trading (Jinu, 2026-12-20).
-bool needsGst(UserRole role) => role == UserRole.buyer;
+/// Roles that must give a GST number before trading (Jinu, 2026-12-20):
+/// cardamom dealers and B2B buyers.
+bool needsGst(UserRole role) => role.isTrader;
 
 const _gstChars = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
@@ -155,6 +172,8 @@ class ExtrasException implements Exception {
 
 const _knownCodes = [
   'gst_invalid',
+  'wrong_market',
+  'b2b_dealer_only',
   'gst_taken',
   'gst_required',
   'own_lot',
@@ -181,7 +200,13 @@ abstract class ExtrasRepository {
   Future<GstInfo> myGst(Profile me);
 
   /// Returns the new status. Throws [ExtrasException] gst_invalid / gst_taken.
-  Future<GstStatus> submitGst(Profile me, String gstin, String legalName);
+  /// [licence]: Spices Board dealer licence number (B2B buyers).
+  Future<GstStatus> submitGst(
+    Profile me,
+    String gstin,
+    String legalName, {
+    String? licence,
+  });
   Future<List<GstInfo>> adminGstList({GstStatus? status});
   Future<void> adminDecideGst(String userId, bool ok, String note);
 
@@ -250,8 +275,9 @@ class DemoExtrasRepository implements ExtrasRepository {
   Future<GstStatus> submitGst(
     Profile me,
     String gstin,
-    String legalName,
-  ) async {
+    String legalName, {
+    String? licence,
+  }) async {
     final g = gstin.replaceAll(RegExp(r'\s'), '').toUpperCase();
     if (!gstinValid(g)) throw const ExtrasException('gst_invalid');
     for (final e in _gst.entries) {
@@ -262,7 +288,10 @@ class DemoExtrasRepository implements ExtrasRepository {
       }
     }
     final old = _gst[me.id];
-    if (old?.status == GstStatus.verified && old?.gstin == g) {
+    final lic = (licence ?? '').trim().isEmpty ? null : licence!.trim();
+    if (old?.status == GstStatus.verified &&
+        old?.gstin == g &&
+        (lic == null || lic == old?.licenceNo)) {
       return GstStatus.verified;
     }
     _who[me.id] = me;
@@ -270,6 +299,7 @@ class DemoExtrasRepository implements ExtrasRepository {
       status: GstStatus.pending,
       gstin: g,
       legalName: legalName.trim().isEmpty ? null : legalName.trim(),
+      licenceNo: lic ?? old?.licenceNo,
       submittedAt: DateTime.now(),
     );
     return GstStatus.pending;
@@ -284,6 +314,7 @@ class DemoExtrasRepository implements ExtrasRepository {
           gstin: e.value.gstin,
           legalName: e.value.legalName,
           note: e.value.note,
+          licenceNo: e.value.licenceNo,
           userId: e.key,
           userName: _who[e.key]?.name,
           phone: _who[e.key]?.phone,
@@ -301,6 +332,7 @@ class DemoExtrasRepository implements ExtrasRepository {
       gstin: g.gstin,
       legalName: g.legalName,
       note: note.trim().isEmpty ? null : note.trim(),
+      licenceNo: g.licenceNo,
       submittedAt: g.submittedAt,
     );
   }
@@ -402,18 +434,27 @@ class SupabaseExtrasRepository implements ExtrasRepository {
       gstin: r['gstin'] as String?,
       legalName: r['legal_name'] as String?,
       note: r['note'] as String?,
+      licenceNo: r['licence_no'] as String?,
     );
   }
 
   @override
-  Future<GstStatus> submitGst(Profile me, String gstin, String legalName) =>
-      _call(() async {
-        final s = await _db.rpc(
-          'submit_gstin',
-          params: {'p_gstin': gstin, 'p_name': legalName},
-        );
-        return _status(s as String?);
-      });
+  Future<GstStatus> submitGst(
+    Profile me,
+    String gstin,
+    String legalName, {
+    String? licence,
+  }) => _call(() async {
+    final s = await _db.rpc(
+      'submit_gstin',
+      params: {
+        'p_gstin': gstin,
+        'p_name': legalName,
+        if ((licence ?? '').trim().isNotEmpty) 'p_licence': licence!.trim(),
+      },
+    );
+    return _status(s as String?);
+  });
 
   @override
   Future<List<GstInfo>> adminGstList({GstStatus? status}) async {
@@ -428,6 +469,7 @@ class SupabaseExtrasRepository implements ExtrasRepository {
           gstin: r['gstin'] as String?,
           legalName: r['legal_name'] as String?,
           note: r['note'] as String?,
+          licenceNo: r['licence_no'] as String?,
           userId: r['user_id'] as String?,
           userName: r['name'] as String?,
           phone: r['phone'] as String?,

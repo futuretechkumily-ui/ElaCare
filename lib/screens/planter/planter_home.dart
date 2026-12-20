@@ -28,6 +28,8 @@ import '../../offline/offline.dart';
 import '../account/account_screen.dart';
 import '../common/voice_widgets.dart';
 import '../family/family_screen.dart';
+import '../posts/posts_screens.dart';
+import '../todo/todo_screens.dart';
 
 const _green = Color(0xFF1E5B3A);
 
@@ -228,6 +230,8 @@ class _PlanterHomeState extends State<PlanterHome> {
                     label: Text(app.t('home.more')),
                     onPressed: () => setState(() => _showMore = true),
                   ),
+                const SizedBox(height: 8),
+                const LatestPostCard(),
                 const PoweredBy(),
               ],
             ),
@@ -582,6 +586,12 @@ class _PlanterHomeState extends State<PlanterHome> {
           const WorksheetScreen(),
         ),
         tile(
+          'feature-todo',
+          Icons.event_note_outlined,
+          app.t('todo.title'),
+          WorkPlanScreen(farm: _farm),
+        ),
+        tile(
           'feature-diary',
           Icons.menu_book_outlined,
           app.t('diary.title'),
@@ -610,6 +620,12 @@ class _PlanterHomeState extends State<PlanterHome> {
             lat: (_farm?.place ?? idukkiPlaces.first).lat,
             lon: (_farm?.place ?? idukkiPlaces.first).lon,
           ),
+        ),
+        tile(
+          'feature-posts',
+          Icons.campaign_outlined,
+          app.t('post.title'),
+          const PostsScreen(),
         ),
       ],
     );

@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../account/extras.dart';
 import '../../advisory/crop_calendar.dart';
 import '../../auction/auction.dart';
 import '../../market/models.dart';
@@ -12,7 +13,10 @@ import 'lot_widgets.dart';
 
 /// Planter posts a cardamom lot: photos, quantity, quality and asking price.
 class SellLotScreen extends StatefulWidget {
-  const SellLotScreen({super.key});
+  const SellLotScreen({super.key, this.kind = lotKindPlanter});
+
+  /// [lotKindB2b]: a dealer's lot for B2B buyers from other states.
+  final String kind;
 
   @override
   State<SellLotScreen> createState() => _SellLotScreenState();
@@ -124,6 +128,7 @@ class _SellLotScreenState extends State<SellLotScreen> {
           moisturePct: parseNumber(_moisture.text),
           askingPrice: parseNumber(_asking.text),
           photos: List.of(_photos),
+          kind: widget.kind,
         ),
         app.profile!,
       );
@@ -131,8 +136,20 @@ class _SellLotScreenState extends State<SellLotScreen> {
         SnackBar(content: Text('${app.t('sell.posted')}: ${lot.code}')),
       );
       nav.pop(lot);
-    } catch (_) {
-      messenger.showSnackBar(SnackBar(content: Text(app.t('error.generic'))));
+    } catch (e) {
+      final err = mapDbError(e);
+      final code = err is ExtrasException ? err.code : null;
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(
+            code == 'gst_required'
+                ? app.t('gst.needed')
+                : code == 'b2b_dealer_only'
+                ? app.t('b2b.wrongMarket')
+                : app.t('error.generic'),
+          ),
+        ),
+      );
       if (mounted) setState(() => _busy = false);
     }
   }
@@ -142,7 +159,11 @@ class _SellLotScreenState extends State<SellLotScreen> {
     final app = AppScope.of(context);
     const gap = SizedBox(height: 14);
     return Scaffold(
-      appBar: AppBar(title: Text(app.t('sell.title'))),
+      appBar: AppBar(
+        title: Text(
+          app.t(widget.kind == lotKindB2b ? 'b2b.sell' : 'sell.title'),
+        ),
+      ),
       body: Form(
         key: _form,
         child: ListView(

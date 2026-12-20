@@ -187,6 +187,8 @@ void main() {
       200,
       scrollable: find.byType(Scrollable).first,
     );
+    await t.ensureVisible(find.byKey(const Key('admin-media-library')));
+    await t.pumpAndSettle();
     await t.tap(find.byKey(const Key('admin-media-library')));
     await t.pumpAndSettle();
     expect(find.byType(MediaAdminScreen), findsOneWidget);

@@ -78,6 +78,8 @@ class _QuoteFormScreenState extends State<QuoteFormScreen> {
                 ? app.t('gst.needed')
                 : code == 'own_lot'
                 ? app.t('pv.ownLot')
+                : code == 'wrong_market'
+                ? app.t('b2b.wrongMarket')
                 : app.t('error.generic'),
           ),
           action: code == 'gst_required'

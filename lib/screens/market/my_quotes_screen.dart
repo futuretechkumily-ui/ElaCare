@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../common/load_error.dart';
 import '../../market/models.dart';
 import '../../state/app_state.dart';
+import '../../state/user_role.dart';
 import '../../util/format.dart';
 import 'deal_contact.dart';
 import 'lot_widgets.dart';
@@ -193,7 +194,11 @@ class _QuoteCard extends StatelessWidget {
           if (status == QuoteStatus.accepted)
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-              child: DealContact(quoteId: q.id, labelKey: 'call.planter'),
+              child: DealContact(
+                quoteId: q.id,
+                labelKey: 'call.planter',
+                b2b: app.profile?.role == UserRole.b2b,
+              ),
             ),
         ],
       ),

@@ -9,7 +9,11 @@ import 'sell_lot_screen.dart';
 
 /// Planter's lots, newest first. Tap a lot to see buyer quotes.
 class MyLotsScreen extends StatefulWidget {
-  const MyLotsScreen({super.key});
+  const MyLotsScreen({super.key, this.kind = lotKindPlanter});
+
+  /// Shows only lots of this kind (a dealer's B2B lots are kept apart
+  /// from lots they post in planter view).
+  final String kind;
 
   @override
   State<MyLotsScreen> createState() => _MyLotsScreenState();
@@ -18,29 +22,40 @@ class MyLotsScreen extends StatefulWidget {
 class _MyLotsScreenState extends State<MyLotsScreen> {
   Future<List<Lot>>? _lots;
 
+  Future<List<Lot>> _fetch(AppState app) async => [
+    for (final l in await app.market.myLots(app.profile!.id))
+      if (l.kind == widget.kind) l,
+  ];
+
   void _load(AppState app) => setState(() {
-    _lots = app.market.myLots(app.profile!.id);
+    _lots = _fetch(app);
   });
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _lots ??= AppScope.of(context).market
-        .myLots(AppScope.of(context).profile!.id);
+    _lots ??= _fetch(AppScope.of(context));
   }
 
   @override
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(app.t('lots.mine'))),
+      appBar: AppBar(
+        title: Text(
+          app.t(widget.kind == lotKindB2b ? 'b2b.myLots' : 'lots.mine'),
+        ),
+      ),
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('new-lot'),
         icon: const Icon(Icons.add_a_photo_outlined),
-        label: Text(app.t('sell.title')),
+        label: Text(
+          app.t(widget.kind == lotKindB2b ? 'b2b.sell' : 'sell.title'),
+        ),
         onPressed: () async {
-          await Navigator.of(context)
-              .push(MaterialPageRoute(builder: (_) => const SellLotScreen()));
+          await Navigator.of(context).push(
+            MaterialPageRoute(builder: (_) => SellLotScreen(kind: widget.kind)),
+          );
           _load(app);
         },
       ),

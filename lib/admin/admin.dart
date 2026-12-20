@@ -84,8 +84,12 @@ class AdminStats {
     required this.pendingStores,
     required this.invites,
     required this.openLots,
+    this.extra = const {},
   });
   final Map<UserRole, int> byRole;
+
+  /// Activity numbers from admin_stats() (keys in [adminExtraStats]).
+  final Map<String, num> extra;
   final int blocked;
   final int openCases;
   final int pendingStores;
@@ -104,8 +108,31 @@ class AdminStats {
     pendingStores: (j['pending_stores'] as num? ?? 0).toInt(),
     invites: (j['invites'] as num? ?? 0).toInt(),
     openLots: (j['open_lots'] as num? ?? 0).toInt(),
+    extra: {
+      for (final k in adminExtraStats)
+        if (j[k] is num) k: j[k] as num,
+    },
   );
 }
+
+/// Activity numbers the admin home shows, in order.
+const adminExtraStats = [
+  'new_today',
+  'new_7d',
+  'new_30d',
+  'paid',
+  'trial',
+  'lots_7d',
+  'deals_30d',
+  'deal_kg_30d',
+  'deal_value_30d',
+  'gst_pending',
+  'support_open',
+  'reports_open',
+  'dryers_pending',
+  'scans_today',
+  'posts_7d',
+];
 
 /// What happened when the admin added a staff member.
 enum StaffAdded {
@@ -280,6 +307,23 @@ class DemoAdminRepository implements AdminRepository {
       pendingStores: _pending.length,
       invites: (await invites()).length,
       openLots: 3,
+      extra: const {
+        'new_today': 2,
+        'new_7d': 9,
+        'new_30d': 31,
+        'paid': 12,
+        'trial': 19,
+        'lots_7d': 6,
+        'deals_30d': 4,
+        'deal_kg_30d': 820,
+        'deal_value_30d': 1984000,
+        'gst_pending': 1,
+        'support_open': 1,
+        'reports_open': 0,
+        'dryers_pending': 1,
+        'scans_today': 5,
+        'posts_7d': 2,
+      },
     );
   }
 

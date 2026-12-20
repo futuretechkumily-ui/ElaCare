@@ -40,8 +40,11 @@ export function render(
   const texts = data["texts"] as Record<string, string> | undefined;
   const values: Record<string, string> = {};
   for (const [k, v] of Object.entries(data)) {
-    values[k] = (k === "price" || k === "amount") && typeof v === "number"
+    values[k] = (k === "price" || k === "amount" || k === "limit") &&
+        typeof v === "number"
       ? formatInr(v)
+      : k === "day" && typeof v === "string" && /^\d{4}-\d{2}-\d{2}/.test(v)
+      ? `${Number(v.slice(8, 10))}/${Number(v.slice(5, 7))}`
       : k === "work" && typeof v === "string" && WORK?.[v]
       ? WORK[v][l]
       : String(v ?? "");

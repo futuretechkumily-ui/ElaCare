@@ -19,6 +19,8 @@ const LOUD = new Set([
   "lot_new",
   "support_new",
   "support_reply",
+  "price_alert",
+  "weather_alert",
 ]);
 
 function b64url(bytes: Uint8Array | string): string {
