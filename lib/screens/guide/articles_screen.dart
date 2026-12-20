@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../common/voice_widgets.dart';
+
 import '../../guide/articles.dart';
 import '../../l10n/strings.dart';
 import '../../state/app_state.dart';
@@ -100,7 +102,16 @@ class ArticleScreen extends StatelessWidget {
       rows.add(const SizedBox(height: 6));
     }
     return Scaffold(
-      appBar: AppBar(title: Text(_l(article.title, app))),
+      appBar: AppBar(
+        title: Text(_l(article.title, app)),
+        actions: [
+          SpeakButton(
+            key: const Key('speak-article'),
+            text: () =>
+                speechOf('${_l(article.title, app)}\n${_l(article.body, app)}'),
+          ),
+        ],
+      ),
       body: ListView(
         key: Key('article-body-${article.id}'),
         padding: const EdgeInsets.all(16),

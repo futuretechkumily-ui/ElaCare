@@ -40,6 +40,13 @@ class Dose {
 
 /// One way to treat a problem: a main active chemical, mixed with
 /// [partners] (one of them when there are several).
+const _neemNote = {
+  AppLang.ml: 'വേപ്പെണ്ണ ppm അനുസരിച്ച്, 200 ലിറ്റർ ഡ്രമ്മിന്: 300 ppm – 400 ml, 1500 ppm – 300 ml, 10000 ppm – 100 ml. വേനലിൽ തണ്ടുതുരപ്പൻ, ചൊറി (thrips), വെള്ളീച്ച മരുന്നിന്റെ കൂടെ ചേർക്കാം. (വിദഗ്ധൻ, 20-12-2026; ഉറപ്പാക്കുന്നു)',
+  AppLang.ta: 'வேப்ப எண்ணெய் ppm படி, 200 லிட்டர் டிரம்முக்கு: 300 ppm – 400 ml, 1500 ppm – 300 ml, 10000 ppm – 100 ml. கோடையில் தண்டு துளைப்பான், த்ரிப்ஸ், வெள்ளை ஈ மருந்துடன் சேர்க்கலாம்.',
+  AppLang.hi: 'नीम तेल ppm के अनुसार, 200 लीटर ड्रम के लिए: 300 ppm – 400 ml, 1500 ppm – 300 ml, 10000 ppm – 100 ml। गर्मी में तना छेदक, थ्रिप्स, सफ़ेद मक्खी की दवा के साथ मिलाएँ।',
+  AppLang.en: 'Neem oil by strength, per 200 L drum: 300 ppm – 400 ml, 1500 ppm – 300 ml, 10000 ppm – 100 ml. In summer it can be added to the stem borer, thrips and whitefly sprays. (Expert, 20-12-2026; being confirmed)',
+};
+
 class RemedyOption {
   const RemedyOption(
     this.main, {
@@ -385,6 +392,7 @@ const guideProblems = <GuideProblem>[
         partners: ['Neem oil'],
         together: true,
         doses: {'Lambda-cyhalothrin + Thiamethoxam': Dose.per200L(50, 'ml')},
+        note: _neemNote,
       ),
     ],
   ),
@@ -402,10 +410,8 @@ const guideProblems = <GuideProblem>[
         'Imidacloprid 17.8% SL',
         partners: ['Neem oil'],
         together: true,
-        doses: {
-          'Imidacloprid 17.8% SL': Dose.per200L(30, 'ml'),
-          'Neem oil': Dose.per200L(200, 'ml'),
-        },
+        doses: {'Imidacloprid 17.8% SL': Dose.per200L(30, 'ml')},
+        note: _neemNote,
       ),
       RemedyOption(
         'Acetamiprid 20% SP',

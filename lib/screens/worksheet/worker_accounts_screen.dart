@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../util/wa_format.dart';
+
 import '../../l10n/strings.dart';
 import '../../state/app_state.dart';
 import '../../util/format.dart';
@@ -50,9 +52,10 @@ String statementText(
       ? dayOnly(s.entries.first.day)
       : s.start;
   final lines = <String>[
-    '*${employer.isEmpty ? 'ElaCare' : employer}* · ${t('acc.title')}',
-    '${s.name} · ${_d(from)} – ${_d(lastDay)}',
-    '',
+    waHeader(
+      '${employer.isEmpty ? 'Ela-Care' : employer} · ${t('acc.title')}',
+      '${s.name} · ${_d(from)} – ${_d(lastDay)}',
+    ),
     '${t('acc.days')}: ${s.days}',
     '${t('acc.wages')}: ${formatInr(s.wages)}',
   ];
@@ -82,7 +85,7 @@ String statementText(
     }
   }
   lines.add('');
-  lines.add('- ElaCare');
+  lines.add(waFooter);
   return lines.join('\n');
 }
 

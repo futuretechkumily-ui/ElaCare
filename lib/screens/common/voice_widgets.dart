@@ -99,6 +99,13 @@ class SpeakButton extends StatelessWidget {
   }
 }
 
+/// Plain text for reading aloud: drops "## " headings marks and bullets.
+String speechOf(String text) => text
+    .split('\n')
+    .map((l) => l.replaceFirst(RegExp(r'^(## |• |- )'), '').trim())
+    .where((l) => l.isNotEmpty)
+    .join('.\n');
+
 /// Speaks [text] in the app language, or says the phone has no voice.
 Future<void> speakText(BuildContext context, String text) async {
   final app = AppScope.of(context);

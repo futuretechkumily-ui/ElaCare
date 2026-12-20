@@ -23,6 +23,8 @@ import 'notify/push.dart';
 import 'diagnostics/crash_report.dart';
 import 'voice/voice_input.dart';
 import 'family/family.dart';
+import 'account/extras.dart';
+import 'support/support.dart';
 import 'offline/offline.dart';
 import 'advisory/weather.dart';
 import 'services/auth_service.dart';
@@ -63,6 +65,8 @@ Future<void> main() async {
   DryerRepository? dryer;
   GuideRepository? guide;
   FamilyRepository? family;
+  ExtrasRepository? extras;
+  SupportRepository? support;
   PushService? push;
   BillingRepository? billing;
   LabourRepository? labour;
@@ -114,6 +118,8 @@ Future<void> main() async {
     billing = SupabaseBillingRepository(Supabase.instance.client);
     labour = SupabaseLabourRepository(Supabase.instance.client);
     family = SupabaseFamilyRepository(Supabase.instance.client);
+    extras = SupabaseExtrasRepository(Supabase.instance.client);
+    support = SupabaseSupportRepository(Supabase.instance.client);
     guide = CachedGuideRepository(
       SupabaseGuideRepository(Supabase.instance.client),
       store,
@@ -158,6 +164,8 @@ Future<void> main() async {
     play: playBilling ? GooglePlayStore() : null,
     voice: PhoneVoiceInput(),
     family: family,
+    extras: extras,
+    support: support,
     prefs: store,
     weather: CachedWeatherSource(OpenMeteoSource(), store, offline),
     isDemo: isDemo,

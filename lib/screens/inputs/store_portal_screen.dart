@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../account/extras_screens.dart';
+
 import '../../advisory/places.dart';
 import '../../inputs/models.dart';
 import '../../state/app_state.dart';
@@ -106,6 +108,7 @@ class _StorePortalScreenState extends State<StorePortalScreen> {
         foregroundColor: Colors.white,
         title: Text(_store?.name ?? app.t('store.portal')),
         actions: [
+          const PlanterViewButton(),
           const NotificationBell(),
           if (_store != null)
             IconButton(

@@ -1,6 +1,9 @@
 import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
+
+import '../../util/wa_format.dart';
+
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -314,20 +317,22 @@ String inr(num v) => formatInr(v);
 /// Receipt message for the planter.
 String receiptText(DryerBook book, DryerReceipt r, String Function(String) t) {
   final p = book.planter(r.planterRef);
-  return [
-    '*${book.dryer.name}*',
-    '${t('dry.receipt')} #${r.no}  ${dayText(r.receivedAt)}',
-    '${t('dry.planter')}: ${p?.name ?? ''} (${p?.code ?? ''})',
-    '${t('dry.greenKg')}: ${kgText(r.greenKg)}',
-    '${t('dry.bags')}: ${r.bags}',
-    if (r.quality != null && r.quality!.isNotEmpty)
-      '${t('dry.quality')}: ${r.quality}',
-    if (r.moisture != null) '${t('dry.moisture')}: ${kgText(r.moisture!)}',
-    '${t('dry.labour')}: ${kgText(r.greenKg)} × ₹${kgText(r.labourRate)} = ${inr(r.labour)}',
-    if (r.photos.isNotEmpty)
-      '${t('dry.weighPhotos')}: ${r.photos.length} (${t('dry.seeInApp')})',
-    '- ElaCare',
-  ].join('\n');
+  return waCard(
+    title: book.dryer.name,
+    subtitle: '${t('dry.receipt')} #${r.no} · ${dayText(r.receivedAt)}',
+    rows: [
+      '${t('dry.planter')}: ${p?.name ?? ''} (${p?.code ?? ''})',
+      '${t('dry.greenKg')}: ${kgText(r.greenKg)}',
+      '${t('dry.bags')}: ${r.bags}',
+      if (r.quality != null && r.quality!.isNotEmpty)
+        '${t('dry.quality')}: ${r.quality}',
+      if (r.moisture != null) '${t('dry.moisture')}: ${kgText(r.moisture!)}',
+      if (r.photos.isNotEmpty)
+        '${t('dry.weighPhotos')}: ${r.photos.length} (${t('dry.seeInApp')})',
+    ],
+    total:
+        '${t('dry.labour')}: ${kgText(r.greenKg)} × ₹${kgText(r.labourRate)} = ${inr(r.labour)}',
+  );
 }
 
 /// Weighing-scale photos of a receipt; tap one to zoom.

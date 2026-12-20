@@ -12,6 +12,15 @@ type ServiceAccount = { client_email: string; private_key: string; project_id: s
 
 let cached: { token: string; until: number } | null = null;
 
+// Kinds that need the user's attention at once (Jinu, 2026-12-20).
+const LOUD = new Set([
+  "quote_new",
+  "quote_accepted",
+  "lot_new",
+  "support_new",
+  "support_reply",
+]);
+
 function b64url(bytes: Uint8Array | string): string {
   const b = typeof bytes === "string" ? new TextEncoder().encode(bytes) : bytes;
   let s = "";
@@ -105,7 +114,17 @@ Deno.serve(async (req) => {
             token,
             notification: text,
             data: { kind: String(row.kind), id: String(row.id) },
-            android: { priority: "high" },
+            android: {
+              priority: "high",
+              // Sound and vibration; deals and new lots also pop up on top.
+              notification: {
+                sound: "default",
+                default_vibrate_timings: true,
+                notification_priority: LOUD.has(String(row.kind))
+                  ? "PRIORITY_MAX"
+                  : "PRIORITY_DEFAULT",
+              },
+            },
           },
         }),
       },

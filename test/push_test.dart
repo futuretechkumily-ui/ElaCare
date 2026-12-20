@@ -38,6 +38,12 @@ const _kinds = [
   'dryer_new',
   'lot_closing',
   'lot_auto_closed',
+  'gst_new',
+  'gst_verified',
+  'gst_rejected',
+  'referral_joined',
+  'support_new',
+  'support_reply',
 ];
 
 /// The texts the send-push Edge Function uses, taken from the app.

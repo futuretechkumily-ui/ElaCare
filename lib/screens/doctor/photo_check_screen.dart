@@ -4,6 +4,8 @@ import 'dart:typed_data';
 import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../common/voice_widgets.dart';
+
 import '../../advisory/crop_calendar.dart';
 import '../../doctor/diseases.dart';
 import '../../doctor/photo_diagnosis.dart';
@@ -278,7 +280,22 @@ class _PhotoCheckScreenState extends State<PhotoCheckScreen> {
     final app = AppScope.of(context);
     final r = _result;
     return Scaffold(
-      appBar: AppBar(title: Text(app.t('ai.title'))),
+      appBar: AppBar(
+        title: Text(app.t('ai.title')),
+        actions: [
+          if (r != null && r.isPlant)
+            SpeakButton(
+              key: const Key('speak-ai'),
+              text: () => [
+                app.t(r.matches.isEmpty ? 'ai.healthy' : 'ai.result'),
+                for (final m in r.matches)
+                  '${m.disease.name[app.lang] ?? m.disease.name[AppLang.en]!}, '
+                      '${app.t('conf.${m.confidence.name}')}. ${m.reason}',
+                if (r.advice.isNotEmpty) r.advice,
+              ].join('.\n'),
+            ),
+        ],
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [

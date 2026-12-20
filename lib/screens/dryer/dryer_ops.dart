@@ -2,6 +2,8 @@ import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../util/wa_format.dart';
+
 import '../common/load_error.dart';
 import '../common/load_guard.dart';
 import '../../dryer/book.dart';
@@ -694,13 +696,15 @@ class _BatchScreenState extends State<BatchScreen> with LoadGuard<BatchScreen> {
       await _load();
       if (!mounted || d == null) return;
       final p = book.planter(b.planterRef);
-      final text = [
-        '*${book.dryer.name}*',
-        '${app.t('dry.delivery')} #${d!.no}  ${dayText(d!.deliveredOn)}',
-        '${app.t('dry.planter')}: ${p?.name ?? ''}',
-        '${app.t('dry.batch')} #${b.no}: ${kgText(dry)} kg ${app.t('dry.dry')}',
-        '- ElaCare',
-      ].join('\n');
+      final text = waCard(
+        title: book.dryer.name,
+        subtitle:
+            '${app.t('dry.delivery')} #${d!.no} · ${dayText(d!.deliveredOn)}',
+        rows: [
+          '${app.t('dry.planter')}: ${p?.name ?? ''}',
+          '${app.t('dry.batch')} #${b.no}: ${kgText(dry)} kg ${app.t('dry.dry')}',
+        ],
+      );
       await showDialog<void>(
         context: context,
         builder: (c) => AlertDialog(

@@ -41,7 +41,11 @@ class _BuyerLotsScreenState extends State<BuyerLotsScreen> {
           if (!snap.hasData) {
             return const Center(child: CircularProgressIndicator());
           }
-          final lots = snap.data!;
+          // A dealer's own lots (posted in planter view) are not for quoting.
+          final lots = [
+            for (final l in snap.data!)
+              if (l.planterId != app.profile?.id) l,
+          ];
           if (lots.isEmpty) return Center(child: Text(app.t('buyer.noLots')));
           return RefreshIndicator(
             onRefresh: () async => setState(() {

@@ -139,12 +139,12 @@ void main() {
         throwsA(
           isA<LabourRuleError>()
               .having((e) => e.key, 'key', 'lab.err.minWage')
-              .having((e) => e.value, 'value', 490),
+              .having((e) => e.value, 'value', 570),
         ),
       );
-      // Weeding is light work: ₹410 is allowed.
+      // ₹570 is the minimum for every day job, weeding too (Jinu, 20-12).
       checkJob(
-        _draft(wage: 410, type: 'weed'),
+        _draft(wage: 570, type: 'weed'),
         defaultWorkTypes,
         openJobs: 0,
         limit: 1,
@@ -223,7 +223,7 @@ void main() {
         group.id,
         const GroupMember(name: 'Ram', aadhaarLast4: '1234'),
       );
-      final job = await repo.postJob(_joseph, _draft(wage: 520), limit: 1);
+      final job = await repo.postJob(_joseph, _draft(wage: 580), limit: 1);
       expect(
         () => repo.postJob(_joseph, _draft(), limit: 1),
         throwsA(isA<LabourRuleError>()),
@@ -232,7 +232,7 @@ void main() {
       final matches = matchGroups(job, await repo.groups());
       expect(matches.map((m) => m.group.id), contains(group.id));
 
-      final offer = await repo.makeOffer(_joseph, job.id, group.id, 520, 20);
+      final offer = await repo.makeOffer(_joseph, job.id, group.id, 580, 20);
       expect(offer.fromPlanter, isTrue);
       expect(offer.planterToAct, isFalse);
       // The planter cannot answer their own offer.
@@ -245,7 +245,7 @@ void main() {
         () => repo.respond(_bikash, offer.id, 'counter', wage: 300),
         throwsA(isA<LabourRuleError>()),
       );
-      await repo.respond(_bikash, offer.id, 'counter', wage: 560);
+      await repo.respond(_bikash, offer.id, 'counter', wage: 600);
       final countered = (await repo.offersForJob(job.id)).single;
       expect(countered.status, OfferStatus.countered);
       expect(countered.planterToAct, isTrue);
@@ -268,9 +268,9 @@ void main() {
         20,
       );
       var b = (await repo.booking(bookingId, 'p'))!;
-      expect(b.wage, 560);
+      expect(b.wage, 600);
       expect(b.workerDays, 38);
-      expect(b.amountDue, 38 * 560);
+      expect(b.amountDue, 38 * 600);
 
       expect(
         () => repo.rate(_joseph, bookingId, 5),
@@ -333,6 +333,8 @@ void main() {
         300,
         scrollable: find.byType(Scrollable).first,
       );
+      await tester.ensureVisible(find.byKey(const Key('feature-labour')));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('feature-labour')));
       await tester.pumpAndSettle();
       expect(find.text('Find workers'), findsOneWidget);
@@ -353,7 +355,7 @@ void main() {
       await tester.tap(find.byKey(const Key('job-save')));
       await tester.pumpAndSettle();
       expect(
-        find.text('Wage cannot be below the minimum wage (₹490)'),
+        find.text('Wage cannot be below the minimum wage (₹570)'),
         findsOneWidget,
       );
 

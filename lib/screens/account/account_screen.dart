@@ -12,6 +12,7 @@ import '../common/location_actions.dart';
 import '../help/help_screen.dart';
 import '../plan/plan_screen.dart';
 import '../family/family_screen.dart';
+import 'extras_screens.dart';
 
 /// App-bar button that opens the account screen.
 class AccountButton extends StatelessWidget {
@@ -140,6 +141,7 @@ class AccountScreen extends StatelessWidget {
                 onChanged: app.setSimpleHome,
               ),
             ),
+          const AccountExtrasTiles(),
           if (p.role != UserRole.planter) const MyLocationTile(),
           const AppLockTile(),
           const Divider(),

@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../account/extras_screens.dart';
+
 import '../common/load_error.dart';
 import '../common/load_guard.dart';
 import '../../dryer/book.dart';
@@ -161,16 +163,26 @@ class _DryerFinderScreenState extends State<DryerFinderScreen>
                       ),
                     const Divider(),
                   ],
-                  if (_list!.isEmpty)
+                  const PlanterRadiusBar(),
+                  if (_near(app).isEmpty)
                     Padding(
                       padding: const EdgeInsets.all(24),
                       child: Center(child: Text(app.t('dry.none'))),
                     ),
-                  for (final l in _list!) _card(context, app, l, now),
+                  for (final l in _near(app)) _card(context, app, l, now),
                 ],
               ),
             ),
     );
+  }
+
+  /// Dryers within the planter's chosen distance (unknown distance stays).
+  List<DryerListing> _near(AppState app) {
+    final km = app.radiusKm;
+    return [
+      for (final l in _list!)
+        if (km == null || l.km == null || l.km! <= km) l,
+    ];
   }
 
   Widget _card(

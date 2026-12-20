@@ -128,6 +128,10 @@ class _AuctionSummaryCardState extends State<AuctionSummaryCard> {
                                     ),
                                   ),
                                   ChangeBadge(dayChangePercent(data[i])),
+                                  AuctionDayLine(
+                                    key: Key('auction-day-${c.name}'),
+                                    day: data[i].first.day,
+                                  ),
                                 ],
                               ],
                             ),
@@ -147,6 +151,34 @@ class _AuctionSummaryCardState extends State<AuctionSummaryCard> {
             },
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// "Auction of 17-12-2026": so an old price is never taken for today's.
+/// Orange when the newest result is older than yesterday.
+class AuctionDayLine extends StatelessWidget {
+  const AuctionDayLine({super.key, required this.day});
+  final DateTime day;
+
+  @override
+  Widget build(BuildContext context) {
+    final app = AppScope.of(context);
+    final now = app.clock();
+    final today = DateTime(now.year, now.month, now.day);
+    final d = DateTime(day.year, day.month, day.day);
+    final age = today.difference(d).inDays;
+    final old = age > 1;
+    return Text(
+      [
+        app.t('auction.dayOf').replaceAll('{date}', formatDate(day)),
+        if (old) app.t('auction.notNew'),
+      ].join(' · '),
+      style: TextStyle(
+        fontSize: 11.5,
+        color: old ? Colors.orange.shade900 : Colors.black54,
+        fontWeight: old ? FontWeight.w600 : null,
       ),
     );
   }

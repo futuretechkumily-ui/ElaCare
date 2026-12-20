@@ -170,6 +170,7 @@ class DemoMarketRepository implements MarketRepository {
   @override
   Future<Quote> submitQuote(QuoteDraft d, Profile buyer) async {
     final lot = _lots.firstWhere((l) => l.id == d.lotId);
+    if (lot.planterId == buyer.id) throw StateError('own_lot');
     _quotes.removeWhere(
       (q) => q.lotId == d.lotId && q.buyerId == buyer.id,
     ); // one quote per buyer per lot

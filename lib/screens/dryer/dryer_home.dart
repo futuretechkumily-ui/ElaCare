@@ -8,6 +8,7 @@ import '../../dryer/models.dart';
 import '../../state/app_state.dart';
 import '../../util/format.dart';
 import '../account/account_screen.dart';
+import '../account/extras_screens.dart';
 import '../common/brand.dart';
 import '../notify/notifications_screen.dart';
 import '../planter/map_pick_screen.dart';
@@ -70,7 +71,7 @@ class _DryerHomeState extends State<DryerHome> with LoadGuard<DryerHome> {
       backgroundColor: dryerColor,
       foregroundColor: Colors.white,
       title: Text(_dryer?.name ?? app.t('role.dryer')),
-      actions: const [NotificationBell(), AccountButton()],
+      actions: const [PlanterViewButton(), NotificationBell(), AccountButton()],
     );
     if (_loading) {
       return Scaffold(

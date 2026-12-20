@@ -223,6 +223,54 @@
     "or": "लॉट {lot} 3 दिन से कोई गतिविधि न होने से बंद हो गया। फिर खोलने के लिए \"मेरे लॉट\" देखें।",
     "bn": "लॉट {lot} 3 दिन से कोई गतिविधि न होने से बंद हो गया। फिर खोलने के लिए \"मेरे लॉट\" देखें।"
   },
+  "gst_new": {
+    "ml": "{name} GST നമ്പർ നൽകി: {gstin}. പരിശോധിക്കുക.",
+    "ta": "{name} GST எண் கொடுத்தார்: {gstin}. சரிபார்க்கவும்.",
+    "hi": "{name} ने GST नंबर दिया: {gstin}। जाँच करें।",
+    "en": "{name} added GST number {gstin}. Please check.",
+    "or": "{name} ने GST नंबर दिया: {gstin}। जाँच करें।",
+    "bn": "{name} ने GST नंबर दिया: {gstin}। जाँच करें।"
+  },
+  "gst_verified": {
+    "ml": "നിങ്ങളുടെ GST നമ്പർ {gstin} ഉറപ്പാക്കി.",
+    "ta": "உங்கள் GST எண் {gstin} உறுதி செய்யப்பட்டது.",
+    "hi": "आपका GST नंबर {gstin} सत्यापित हुआ।",
+    "en": "Your GST number {gstin} is verified.",
+    "or": "आपका GST नंबर {gstin} सत्यापित हुआ।",
+    "bn": "आपका GST नंबर {gstin} सत्यापित हुआ।"
+  },
+  "gst_rejected": {
+    "ml": "GST നമ്പർ {gstin} സ്വീകരിച്ചില്ല. {note}",
+    "ta": "GST எண் {gstin} ஏற்கப்படவில்லை. {note}",
+    "hi": "GST नंबर {gstin} अस्वीकार। {note}",
+    "en": "GST number {gstin} was not accepted. {note}",
+    "or": "GST नंबर {gstin} अस्वीकार। {note}",
+    "bn": "GST नंबर {gstin} अस्वीकार। {note}"
+  },
+  "referral_joined": {
+    "ml": "{name} നിങ്ങളുടെ കോഡ് ഉപയോഗിച്ച് ചേർന്നു. {days} ദിവസം സൗജന്യം!",
+    "ta": "{name} உங்கள் குறியீட்டுடன் சேர்ந்தார். {days} நாள் இலவசம்!",
+    "hi": "{name} आपके कोड से जुड़े। {days} दिन मुफ़्त!",
+    "en": "{name} joined with your code. {days} free days!",
+    "or": "{name} आपके कोड से जुड़े। {days} दिन मुफ़्त!",
+    "bn": "{name} आपके कोड से जुड़े। {days} दिन मुफ़्त!"
+  },
+  "support_new": {
+    "ml": "{name} Support-ൽ: {text}",
+    "ta": "{name} Support-ல்: {text}",
+    "hi": "{name} Support में: {text}",
+    "en": "{name} on support: {text}",
+    "or": "{name} Support में: {text}",
+    "bn": "{name} Support में: {text}"
+  },
+  "support_reply": {
+    "ml": "ElaCare ടീം മറുപടി നൽകി: {text}",
+    "ta": "ElaCare குழு பதில்: {text}",
+    "hi": "ElaCare टीम का जवाब: {text}",
+    "en": "ElaCare team replied: {text}",
+    "or": "ElaCare टीम का जवाब: {text}",
+    "bn": "ElaCare टीम का जवाब: {text}"
+  },
   "work": {
     "harvest": {
       "ml": "ഏലക്ക എടുക്കൽ",

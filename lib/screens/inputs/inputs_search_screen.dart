@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../account/extras_screens.dart';
+
 import '../../inputs/models.dart';
 import '../../state/app_state.dart';
 import 'chemical_picker.dart';
@@ -150,7 +152,8 @@ class _InputsSearchScreenState extends State<InputsSearchScreen> {
             selected: {_sort},
             onSelectionChanged: (s) => setState(() => _sort = s.first),
           ),
-          const SizedBox(height: 12),
+          const PlanterRadiusBar(),
+          const SizedBox(height: 4),
           if (_results != null)
             FutureBuilder<List<ProductOffer>>(
               future: _results,
@@ -159,7 +162,11 @@ class _InputsSearchScreenState extends State<InputsSearchScreen> {
                 if (!snap.hasData) {
                   return const Center(child: CircularProgressIndicator());
                 }
-                final offers = sortOffers(snap.data!, _sort);
+                final km = app.radiusKm;
+                final offers = sortOffers([
+                  for (final o in snap.data!)
+                    if (km == null || o.distanceKm <= km) o,
+                ], _sort);
                 if (offers.isEmpty) {
                   return Padding(
                     padding: const EdgeInsets.all(24),

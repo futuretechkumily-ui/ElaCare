@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../util/wa_format.dart';
+
 import '../common/load_error.dart';
 import '../common/load_guard.dart';
 import '../../dryer/book.dart';
@@ -355,16 +357,18 @@ class _PlanterAccountScreenState extends State<PlanterAccountScreen>
     final bal = book.balance(p.id);
     final all = DayRange(DateTime(2024), app.clock());
     final table = book.report('ledger', all, planterRef: p.id, t: app.t);
-    final statement = [
-      '*${book.dryer.name}*',
-      '${p.code}  ${p.name}',
-      '${app.t('dry.dash.pending')}: ${kgText(book.pendingDrying(planterRef: p.id))}',
-      '${app.t('dry.dash.dryStock')}: ${kgText(book.dryStock(planterRef: p.id))}',
-      for (final l in ledger.reversed.take(10).toList().reversed)
-        '${dayText(l.date)}  ${l.text}  ${l.debit > 0 ? '+${inr(l.debit)}' : '-${inr(l.credit)}'}',
-      '${app.t('dry.balance')}: ${inr(bal)}',
-      '- ElaCare',
-    ].join('\n');
+    final statement = waCard(
+      title: book.dryer.name,
+      subtitle: '${p.code} · ${p.name}',
+      rows: [
+        '${app.t('dry.dash.pending')}: ${kgText(book.pendingDrying(planterRef: p.id))}',
+        '${app.t('dry.dash.dryStock')}: ${kgText(book.dryStock(planterRef: p.id))}',
+        '',
+        for (final l in ledger.reversed.take(10).toList().reversed)
+          '${dayText(l.date)}  ${l.text}  ${l.debit > 0 ? '+${inr(l.debit)}' : '-${inr(l.credit)}'}',
+      ],
+      total: '${app.t('dry.balance')}: ${inr(bal)}',
+    );
     return ListView(
       padding: const EdgeInsets.all(12),
       children: [

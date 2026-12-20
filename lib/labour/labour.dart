@@ -47,11 +47,11 @@ class WorkType {
 }
 
 /// Same list as the migration. Wages: Kerala agriculture minimum
-/// (₹490 hard / ₹410 light); the admin must confirm the plantation rate.
+/// raised to ₹570 for all day work (Jinu, 2026-12-20); the admin can change it.
 const defaultWorkTypes = <WorkType>[
   WorkType(
     code: 'harvest',
-    minWage: 490,
+    minWage: 570,
     sort: 1,
     names: {
       AppLang.ml: 'ഏലക്ക എടുക്കൽ',
@@ -64,7 +64,7 @@ const defaultWorkTypes = <WorkType>[
   ),
   WorkType(
     code: 'manure',
-    minWage: 490,
+    minWage: 570,
     sort: 2,
     names: {
       AppLang.ml: 'മണ്ണിടൽ / വളമിടൽ',
@@ -77,7 +77,7 @@ const defaultWorkTypes = <WorkType>[
   ),
   WorkType(
     code: 'shade',
-    minWage: 490,
+    minWage: 570,
     sort: 3,
     names: {
       AppLang.ml: 'ഷെയ്ഡ് വെട്ട്',
@@ -90,7 +90,7 @@ const defaultWorkTypes = <WorkType>[
   ),
   WorkType(
     code: 'trash',
-    minWage: 490,
+    minWage: 570,
     sort: 4,
     names: {
       AppLang.ml: 'ചിമ്പ് വൃത്തിയാക്കൽ',
@@ -103,7 +103,7 @@ const defaultWorkTypes = <WorkType>[
   ),
   WorkType(
     code: 'weed',
-    minWage: 410,
+    minWage: 570,
     sort: 5,
     names: {
       AppLang.ml: 'കളയെടുപ്പ്',
@@ -116,7 +116,7 @@ const defaultWorkTypes = <WorkType>[
   ),
   WorkType(
     code: 'spray',
-    minWage: 490,
+    minWage: 570,
     sort: 6,
     names: {
       AppLang.ml: 'മരുന്നടി',
@@ -129,7 +129,7 @@ const defaultWorkTypes = <WorkType>[
   ),
   WorkType(
     code: 'plant',
-    minWage: 490,
+    minWage: 570,
     sort: 7,
     names: {
       AppLang.ml: 'പുതിയ തൈ നടീൽ',
@@ -142,7 +142,7 @@ const defaultWorkTypes = <WorkType>[
   ),
   WorkType(
     code: 'dryer',
-    minWage: 410,
+    minWage: 570,
     sort: 8,
     names: {
       AppLang.ml: 'ഡ്രയർ / ഉണക്കൽ',
@@ -155,7 +155,7 @@ const defaultWorkTypes = <WorkType>[
   ),
   WorkType(
     code: otherWork,
-    minWage: 410,
+    minWage: 570,
     sort: 99,
     names: {
       AppLang.ml: 'മറ്റ് ജോലി (ടൈപ്പ് ചെയ്യുക)',

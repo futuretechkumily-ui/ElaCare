@@ -33,6 +33,9 @@ import '../dryer/repository.dart';
 import '../diagnostics/crash_report.dart';
 import '../voice/voice_input.dart';
 import '../family/family.dart';
+import '../account/extras.dart';
+import 'user_role.dart';
+import '../support/support.dart';
 
 /// App-wide state: chosen language and the signed-in profile.
 class AppState extends ChangeNotifier {
@@ -66,6 +69,8 @@ class AppState extends ChangeNotifier {
     AppLock? lock,
     VoiceInput? voice,
     FamilyRepository? family,
+    ExtrasRepository? extras,
+    SupportRepository? support,
     this.prefs,
     bool simpleHome = false,
     this.play,
@@ -86,6 +91,8 @@ class AppState extends ChangeNotifier {
        lock = lock ?? AppLock(),
        voice = voice ?? FakeVoiceInput(),
        family = family ?? DemoFamilyRepository(),
+       extras = extras ?? DemoExtrasRepository(),
+       support = support ?? DemoSupportRepository(),
        // ignore: prefer_initializing_formals
        _simpleHome = simpleHome,
        help = help ?? DemoHelpRepository(),
@@ -129,6 +136,41 @@ class AppState extends ChangeNotifier {
 
   /// Family helpers (a son or supervisor manages the account).
   final FamilyRepository family;
+
+  /// Notification settings, GST, refer-a-friend, dealers near me.
+  final ExtrasRepository extras;
+
+  /// Chat with the ElaCare support team (admins).
+  final SupportRepository support;
+
+  bool _planterView = false;
+
+  /// Dealers, dryers and store owners may also use the planter screens
+  /// for free (Jinu, 2026-12-20). Planters cannot switch the other way.
+  bool get canUsePlanterView => switch (_profile?.role) {
+    UserRole.buyer || UserRole.dryer || UserRole.storeOwner => true,
+    _ => false,
+  };
+
+  /// True while a dealer / dryer / store owner looks at the planter screens.
+  bool get planterView => _planterView && canUsePlanterView;
+
+  void setPlanterView(bool on) {
+    _planterView = on;
+    notifyListeners();
+    unawaited(prefs?.write('planter_view', on ? '1' : '0') ?? Future.value());
+  }
+
+  int? _radiusKm;
+
+  /// Planter's distance limit for dryers, stores and dealers (null = any).
+  int? get radiusKm => _radiusKm;
+
+  void setRadiusKm(int? km) {
+    _radiusKm = km;
+    notifyListeners();
+    unawaited(prefs?.write('radius_km', '${km ?? 0}') ?? Future.value());
+  }
 
   /// The helper's own profile while they manage someone else's account.
   Profile? _ownProfile;
@@ -175,6 +217,9 @@ class AppState extends ChangeNotifier {
     try {
       final v = await prefs?.read('simple_home');
       _simpleHome = v != '0';
+      _planterView = await prefs?.read('planter_view') == '1';
+      final km = int.tryParse(await prefs?.read('radius_km') ?? '');
+      _radiusKm = km == null || km <= 0 ? null : km;
     } catch (_) {}
   }
 
@@ -266,6 +311,7 @@ class AppState extends ChangeNotifier {
 
   void setProfile(Profile? p) {
     final changed = p?.id != _profile?.id;
+    if (changed && _profile != null) _planterView = false;
     _profile = p;
     if (changed) _subscription = null;
     if (changed) CrashReport.setUser(p?.id, p?.role.name);
@@ -286,6 +332,7 @@ class AppState extends ChangeNotifier {
     }
     await push.stop();
     await auth.signOut();
+    if (_planterView) setPlanterView(false);
     _profile = null;
     _subscription = null;
     notifyListeners();

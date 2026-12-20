@@ -13,6 +13,9 @@ IconData _icon(String kind) => switch (kind) {
   'task_new' || 'worker_reply' => Icons.translate,
   'advisor_reply' => Icons.support_agent,
   'spray_alert' => Icons.umbrella_outlined,
+  'support_new' || 'support_reply' => Icons.chat_outlined,
+  'gst_new' || 'gst_verified' || 'gst_rejected' => Icons.verified_outlined,
+  'referral_joined' => Icons.card_giftcard_outlined,
   _ => Icons.notifications_outlined,
 };
 

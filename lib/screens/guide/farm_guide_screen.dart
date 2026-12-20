@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../common/voice_widgets.dart';
+
 import '../../guide/farm_guide.dart';
 import '../../l10n/strings.dart';
 import '../../state/app_state.dart';
@@ -214,8 +216,39 @@ class _GuideProblemScreenState extends State<GuideProblemScreen> {
         ),
       ),
     );
+    String speech() {
+      final lines = <String>[_l(p.name, app)];
+      if (p.notes.isNotEmpty) lines.add(_l(p.notes, app));
+      if (p.items.isNotEmpty) lines.add(p.items.join(', '));
+      for (final (i, r) in options.indexed) {
+        String named(String n) {
+          final d = r.doses[n];
+          return d == null ? n : '$n, ${d.label}';
+        }
+
+        lines.add(
+          [
+            '${app.t('guide.option')} ${i + 1}: ${named(r.main)}',
+            if (r.partners.isNotEmpty)
+              '${r.together
+                      ? app.t('guide.withAll')
+                      : r.partners.length > 1
+                      ? app.t('guide.oneOf')
+                      : app.t('guide.with')} '
+                  '${r.partners.map(named).join(', ')}',
+            if (r.note.isNotEmpty) _l(r.note, app),
+            if (r.dose != null) '${app.t('guide.dose')}: ${r.dose!.label}',
+          ].join('. '),
+        );
+      }
+      return lines.join('.\n');
+    }
+
     return Scaffold(
-      appBar: AppBar(title: Text(_l(p.name, app))),
+      appBar: AppBar(
+        title: Text(_l(p.name, app)),
+        actions: [SpeakButton(key: const Key('speak-guide'), text: speech)],
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [

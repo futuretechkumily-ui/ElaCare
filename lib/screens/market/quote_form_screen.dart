@@ -1,5 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../account/extras.dart';
+import '../account/extras_screens.dart';
+
 import '../../market/models.dart';
 import '../../state/app_state.dart';
 import '../../util/format.dart';
@@ -65,8 +68,28 @@ class _QuoteFormScreenState extends State<QuoteFormScreen> {
       );
       messenger.showSnackBar(SnackBar(content: Text(app.t('buyer.sent'))));
       nav.pop(true);
-    } catch (_) {
-      messenger.showSnackBar(SnackBar(content: Text(app.t('error.generic'))));
+    } catch (e) {
+      final err = mapDbError(e);
+      final code = err is ExtrasException ? err.code : null;
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(
+            code == 'gst_required'
+                ? app.t('gst.needed')
+                : code == 'own_lot'
+                ? app.t('pv.ownLot')
+                : app.t('error.generic'),
+          ),
+          action: code == 'gst_required'
+              ? SnackBarAction(
+                  label: app.t('gst.title'),
+                  onPressed: () => nav.push(
+                    MaterialPageRoute(builder: (_) => const GstScreen()),
+                  ),
+                )
+              : null,
+        ),
+      );
       if (mounted) setState(() => _busy = false);
     }
   }

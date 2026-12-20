@@ -258,6 +258,12 @@ void main() {
     await _pump(tester, _planter, lock: lock);
     await tester.tap(find.byKey(const Key('account')));
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('app-lock')),
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('app-lock')));
     await tester.pumpAndSettle();
     await tester.enterText(find.byKey(const Key('lock-new-pin')), '4321');

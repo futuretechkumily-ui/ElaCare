@@ -1056,10 +1056,10 @@ const Map<String, Map<AppLang, String>> labourStrings = {
     AppLang.en: 'Minimum wage',
   },
   'lab.minWagesHint': {
-    AppLang.ml: 'ഇതിൽ താഴെയുള്ള ജോലി പോസ്റ്റ് ആപ്പ് സ്വീകരിക്കില്ല. ഇപ്പോഴുള്ളത് കേരള കാർഷിക മിനിമം (₹490 / ₹410); പ്ലാന്റേഷൻ നിരക്ക് ജില്ലാ ലേബർ ഓഫീസിൽ നിന്ന് ഉറപ്പിച്ച് മാറ്റുക.',
+    AppLang.ml: 'ഇതിൽ താഴെയുള്ള ജോലി പോസ്റ്റ് ആപ്പ് സ്വീകരിക്കില്ല. ഇപ്പോൾ എല്ലാ ദിവസക്കൂലി ജോലിക്കും ₹570. മാറ്റം വന്നാൽ ഇവിടെ തിരുത്തുക.',
     AppLang.ta: 'இதற்குக் குறைவான வேலைப் பதிவுகள் ஏற்கப்படாது.',
-    AppLang.hi: 'इससे कम मज़दूरी वाली पोस्ट नहीं होगी। अभी केरल कृषि न्यूनतम (₹490 / ₹410) है; बागान दर ज़िला श्रम कार्यालय से पक्की करें।',
-    AppLang.en: 'Jobs below this are refused. Now set to the Kerala agriculture minimum (₹490 / ₹410); confirm the plantation rate with the district labour office.',
+    AppLang.hi: 'इससे कम मज़दूरी वाली पोस्ट नहीं होगी। अभी सभी दिहाड़ी काम के लिए ₹570 है। बदलाव हो तो यहाँ बदलें।',
+    AppLang.en: 'Jobs below this are refused. Now ₹570 for all day work. Change it here when the rate changes.',
   },
   'n.labour_offer': {
     AppLang.ml: 'പുതിയ ജോലി ഓഫർ: {work}, {place}, {workers} പേർ, {price}/ദിവസം',

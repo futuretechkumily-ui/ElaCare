@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../common/voice_widgets.dart';
+
 import '../../doctor/diseases.dart';
 import '../../doctor/plant_protection_code.dart';
 import '../../l10n/strings.dart';
@@ -228,7 +230,21 @@ class PpcScreen extends StatelessWidget {
     final head = Theme.of(context).textTheme.titleMedium
         ?.copyWith(fontWeight: FontWeight.w700);
     return Scaffold(
-      appBar: AppBar(title: Text(app.t('ppc.title'))),
+      appBar: AppBar(
+        title: Text(app.t('ppc.title')),
+        actions: [
+          SpeakButton(
+            key: const Key('speak-ppc'),
+            text: () => [
+              app.t('ppc.intro'),
+              app.t('ppc.rules'),
+              for (final r in ppcRules) _l(r, app.lang),
+              app.t('ppc.expert'),
+              for (final r in expertRules) _l(r, app.lang),
+            ].join('.\n'),
+          ),
+        ],
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [

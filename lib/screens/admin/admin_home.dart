@@ -21,6 +21,7 @@ import '../notify/notifications_screen.dart';
 import '../account/account_screen.dart';
 import '../guide/guide_editor_screen.dart';
 import '../plan/plan_screen.dart';
+import '../support/support_screens.dart';
 
 final _admin = UserRole.admin.color;
 
@@ -196,6 +197,21 @@ class _AdminHomeState extends State<AdminHome> {
                 app.t('admin.users'),
                 app.t('admin.usersSub'),
                 const UsersScreen(),
+              ),
+              const SupportWatcher(),
+              tile(
+                'support',
+                Icons.chat_outlined,
+                app.t('sup.inbox'),
+                app.t('sup.inboxSub'),
+                const AdminSupportScreen(),
+              ),
+              tile(
+                'gst',
+                Icons.verified_outlined,
+                app.t('gst.adminTitle'),
+                app.t('gst.adminSub'),
+                const AdminGstScreen(),
               ),
               tile(
                 'staff',

@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../account/extras_screens.dart';
+
 import '../labour/planter_labour_screen.dart';
 import '../dryer/dryer_planter.dart';
 import '../../advisory/crop_calendar.dart';
@@ -596,6 +598,15 @@ class _PlanterHomeState extends State<PlanterHome> {
           Icons.science_outlined,
           app.t('soil.title'),
           SoilScreen(
+            lat: (_farm?.place ?? idukkiPlaces.first).lat,
+            lon: (_farm?.place ?? idukkiPlaces.first).lon,
+          ),
+        ),
+        tile(
+          'feature-dealers',
+          Icons.sell_outlined,
+          app.t('dealers.title'),
+          NearbyDealersScreen(
             lat: (_farm?.place ?? idukkiPlaces.first).lat,
             lon: (_farm?.place ?? idukkiPlaces.first).lon,
           ),

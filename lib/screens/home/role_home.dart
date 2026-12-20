@@ -20,6 +20,7 @@ import '../account/account_screen.dart';
 import '../plan/plan_screen.dart';
 import '../../billing/billing.dart';
 import '../family/family_screen.dart';
+import '../account/extras_screens.dart';
 
 /// One feature tile on a role's home screen.
 class HomeFeature {
@@ -87,6 +88,9 @@ class RoleHome extends StatelessWidget {
   Widget _home(BuildContext context, AppState app) {
     final p = app.profile!;
     if (p.role == UserRole.planter) return const PlanterHome();
+    if (app.planterView) {
+      return const PlanterViewFrame(child: PlanterHome());
+    }
     if (p.role == UserRole.storeOwner) return const StorePortalScreen();
     if (p.role == UserRole.worker) return const WorkerHome();
     if (p.role == UserRole.dryer) return const DryerHome();
@@ -100,6 +104,7 @@ class RoleHome extends StatelessWidget {
         foregroundColor: Colors.white,
         title: Text(p.name),
         actions: [
+          const PlanterViewButton(),
           const NotificationBell(),
           const AccountButton(),
           IconButton(
@@ -120,6 +125,7 @@ class RoleHome extends StatelessWidget {
                 ?.copyWith(color: color, fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 12),
+          const GstBanner(),
           for (final f in items)
             Card(
               child: ListTile(
