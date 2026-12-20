@@ -40,16 +40,21 @@ class CropDoctorScreen extends StatelessWidget {
     required this.lat,
     required this.lon,
     this.defaultCrop = Crop.cardamom,
+    this.initialTab = 0,
   });
   final double lat;
   final double lon;
   final Crop defaultCrop;
+
+  /// 0 photo/symptom check, 1 guide, 2 ask an advisor.
+  final int initialTab;
 
   @override
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
     return DefaultTabController(
       length: 3,
+      initialIndex: initialTab,
       child: Scaffold(
         appBar: AppBar(
           title: Text(app.t('doctor.title')),

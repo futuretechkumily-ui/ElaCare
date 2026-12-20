@@ -20,6 +20,8 @@ class HighRangeApp extends StatelessWidget {
         listenable: state,
         builder: (context, _) => MaterialApp(
           title: 'Ela-Care',
+          navigatorKey: state.navigatorKey,
+          scaffoldMessengerKey: state.messengerKey,
           debugShowCheckedModeBanner: false,
           locale: Locale(state.lang.code),
           supportedLocales: const [

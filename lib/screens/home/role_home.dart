@@ -25,6 +25,7 @@ import '../../market/models.dart' show lotKindB2b;
 import '../officer/officer_home.dart';
 import '../posts/posts_screens.dart';
 import 'walkthrough_screen.dart';
+import '../notify/notification_routes.dart';
 
 /// One feature tile on a role's home screen.
 class HomeFeature {
@@ -132,7 +133,9 @@ class RoleHome extends StatelessWidget {
     if (!app.acting && app.needsWalkthrough(role)) {
       return WalkthroughScreen(role: role);
     }
-    return ActingFrame(child: TrialFrame(child: _home(context, app)));
+    return PushOpener(
+      child: ActingFrame(child: TrialFrame(child: _home(context, app))),
+    );
   }
 
   Widget _home(BuildContext context, AppState app) {

@@ -14,10 +14,31 @@ import '../services/auth_service.dart';
 /// Phone push notifications. The text of each push is written by the
 /// `send-push` Edge Function from the same in-app notification row, so
 /// the app only has to register the phone's token.
+/// A push the user tapped, or one that arrived while the app was open.
+class PushTap {
+  const PushTap(this.kind, {this.id, this.text});
+
+  /// Notification kind, e.g. `quote_new`.
+  final String kind;
+
+  /// Id of the in-app notification row (its data says which lot etc.).
+  final String? id;
+
+  /// Text shown in the phone's notification (foreground pushes only).
+  final String? text;
+}
+
 abstract class PushService {
   /// Called after login. [onMessage] runs when a push arrives while the
-  /// app is open (the in-app bell should refresh).
-  Future<void> start(Profile me, {void Function()? onMessage});
+  /// app is open (the in-app bell should refresh); [onForeground] gets that
+  /// push too, so the app can offer to open it. [onOpen] runs when the user
+  /// taps a push in the phone's notification shade.
+  Future<void> start(
+    Profile me, {
+    void Function()? onMessage,
+    void Function(PushTap tap)? onForeground,
+    void Function(PushTap tap)? onOpen,
+  });
 
   /// Called before logout: this phone stops getting the user's pushes.
   Future<void> stop();
@@ -28,8 +49,12 @@ class NoPushService implements PushService {
   int starts = 0;
   int stops = 0;
   @override
-  Future<void> start(Profile me, {void Function()? onMessage}) async =>
-      starts++;
+  Future<void> start(
+    Profile me, {
+    void Function()? onMessage,
+    void Function(PushTap tap)? onForeground,
+    void Function(PushTap tap)? onOpen,
+  }) async => starts++;
   @override
   Future<void> stop() async => stops++;
 }
@@ -85,8 +110,25 @@ class FirebasePushService implements PushService {
   String? _token;
   final _subs = <StreamSubscription<Object?>>[];
 
+  static PushTap? _tap(RemoteMessage m) {
+    final kind = m.data['kind'];
+    if (kind is! String || kind.isEmpty) return null;
+    final n = m.notification;
+    final text = [n?.title, n?.body].whereType<String>().join('\n');
+    return PushTap(
+      kind,
+      id: m.data['id'] as String?,
+      text: text.isEmpty ? null : text,
+    );
+  }
+
   @override
-  Future<void> start(Profile me, {void Function()? onMessage}) async {
+  Future<void> start(
+    Profile me, {
+    void Function()? onMessage,
+    void Function(PushTap tap)? onForeground,
+    void Function(PushTap tap)? onOpen,
+  }) async {
     try {
       if (Firebase.apps.isEmpty) {
         await Firebase.initializeApp(options: FirebaseSettings.options);
@@ -105,7 +147,23 @@ class FirebasePushService implements PushService {
             await tokens.save(me.id, t, 'android');
           }),
         )
-        ..add(FirebaseMessaging.onMessage.listen((_) => onMessage?.call()));
+        ..add(
+          FirebaseMessaging.onMessage.listen((m) {
+            onMessage?.call();
+            final tap = _tap(m);
+            if (tap != null) onForeground?.call(tap);
+          }),
+        )
+        ..add(
+          FirebaseMessaging.onMessageOpenedApp.listen((m) {
+            final tap = _tap(m);
+            if (tap != null) onOpen?.call(tap);
+          }),
+        );
+      // The app was closed and opened by tapping a push.
+      final first = await fcm.getInitialMessage();
+      final tap = first == null ? null : _tap(first);
+      if (tap != null) onOpen?.call(tap);
     } catch (_) {
       // Push is optional: the in-app bell still works.
     }

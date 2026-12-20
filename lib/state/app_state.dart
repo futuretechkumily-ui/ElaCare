@@ -143,6 +143,18 @@ class AppState extends ChangeNotifier {
   final GuideRepository guide;
   final PushService push;
 
+  /// The app's navigator and snack bar host, so a tapped push can open
+  /// its screen from outside the widget tree.
+  final navigatorKey = GlobalKey<NavigatorState>();
+  final messengerKey = GlobalKey<ScaffoldMessengerState>();
+
+  /// Last push the user tapped in the phone's notification shade; the
+  /// home screen opens it and sets this back to null.
+  final pushOpened = ValueNotifier<PushTap?>(null);
+
+  /// Last push that arrived while the app was open (shown as a snack bar).
+  final pushArrived = ValueNotifier<PushTap?>(null);
+
   /// Optional PIN / fingerprint lock.
   final AppLock lock;
 
@@ -375,7 +387,14 @@ class AppState extends ChangeNotifier {
     if (p != null && changed) unawaited(refreshSubscription());
     // Register this phone for push once per login.
     if (p != null && changed) {
-      unawaited(push.start(p, onMessage: notifyListeners));
+      unawaited(
+        push.start(
+          p,
+          onMessage: notifyListeners,
+          onForeground: (t) => pushArrived.value = t,
+          onOpen: (t) => pushOpened.value = t,
+        ),
+      );
       // Delivers any Play purchase that was paid but not yet confirmed.
       if (play != null) unawaited(play!.restore().catchError((_) {}));
     }

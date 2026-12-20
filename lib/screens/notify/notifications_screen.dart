@@ -5,6 +5,7 @@ import '../common/load_guard.dart';
 import '../../notify/notifications.dart';
 import '../../state/app_state.dart';
 import '../market/lot_widgets.dart';
+import 'notification_routes.dart';
 
 IconData _icon(String kind) => switch (kind) {
   'quote_new' || 'quote_accepted' => Icons.request_quote_outlined,
@@ -104,6 +105,15 @@ class _NotificationsScreenState extends State<NotificationsScreen>
     if (items.any((n) => n.unread)) await app.notifications.markAllRead(me);
   });
 
+  /// Opens the screen the notification is about (lot, chat, leave...).
+  Future<void> _open(AppNotification n) async {
+    final app = AppScope.of(context);
+    final nav = Navigator.of(context);
+    final target = await notificationTarget(app, n.kind, n.data);
+    if (target == null || !mounted) return;
+    openNotificationTarget(nav, target);
+  }
+
   @override
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
@@ -141,6 +151,7 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                       ),
                     ),
                     subtitle: Text(formatDateTime(n.createdAt)),
+                    onTap: () => _open(n),
                     trailing: n.unread
                         ? const Icon(
                             Icons.circle,

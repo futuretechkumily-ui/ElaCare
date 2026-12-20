@@ -1200,4 +1200,16 @@ const Map<String, Map<AppLang, String>> batch9Strings = {
     AppLang.hi: 'फोटो के साथ आए किसानों के सवालों का जवाब यहीं से दें।',
     AppLang.en: 'Answer farmers\' questions sent with photos from here.',
   },
+  'n.open': {
+    AppLang.ml: 'തുറക്കുക',
+    AppLang.ta: 'திற',
+    AppLang.hi: 'खोलें',
+    AppLang.en: 'Open',
+  },
+  'n.new': {
+    AppLang.ml: 'പുതിയ അറിയിപ്പ്',
+    AppLang.ta: 'புதிய அறிவிப்பு',
+    AppLang.hi: 'नई सूचना',
+    AppLang.en: 'New notification',
+  },
 };
