@@ -121,6 +121,9 @@ Deno.serve(async (req) => {
               priority: "high",
               // Sound and vibration; deals and new lots also pop up on top.
               notification: {
+                // Channels are made by the app (MainActivity.kt); "alerts"
+                // pops up on top of the screen.
+                channel_id: LOUD.has(String(row.kind)) ? "elacare_alerts" : "elacare_general",
                 sound: "default",
                 default_vibrate_timings: true,
                 notification_priority: LOUD.has(String(row.kind))
