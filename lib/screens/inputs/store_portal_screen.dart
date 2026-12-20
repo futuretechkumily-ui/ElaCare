@@ -1,3 +1,5 @@
+import '../staff/staff_owner_screens.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../account/extras_screens.dart';
@@ -109,6 +111,14 @@ class _StorePortalScreenState extends State<StorePortalScreen> {
         title: Text(_store?.name ?? app.t('store.portal')),
         actions: [
           const PlanterViewButton(),
+          IconButton(
+            key: const Key('staff-attendance'),
+            tooltip: app.t('stf.title'),
+            icon: const Icon(Icons.fingerprint),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const StaffAttendanceScreen()),
+            ),
+          ),
           const NotificationBell(),
           if (_store != null)
             IconButton(
@@ -286,6 +296,25 @@ class _StorePortalScreenState extends State<StorePortalScreen> {
                         onTap: () => _editProduct(app, p),
                       ),
                     ),
+                  const SizedBox(height: 12),
+                  Card(
+                    color: const Color(0xFFE8F0FB),
+                    child: ListTile(
+                      key: const Key('staff-attendance-card'),
+                      leading: const Icon(Icons.fingerprint, color: _blue),
+                      title: Text(
+                        app.t('stf.title'),
+                        style: const TextStyle(fontWeight: FontWeight.w700),
+                      ),
+                      subtitle: Text(app.t('stf.cardSub')),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => const StaffAttendanceScreen(),
+                        ),
+                      ),
+                    ),
+                  ),
                 ],
               ),
             ),

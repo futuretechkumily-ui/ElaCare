@@ -34,6 +34,7 @@ class _SellLotScreenState extends State<SellLotScreen> {
   final _asking = TextEditingController();
   final _place = TextEditingController();
   final List<Uint8List> _photos = [];
+  String _crop = lotCropCardamom;
   String _size = sizeGrades.first;
   String _colour = lotColours.first;
   bool _busy = false;
@@ -53,9 +54,13 @@ class _SellLotScreenState extends State<SellLotScreen> {
   /// Fills the expected price with the latest auction average (normally
   /// yesterday's) and the place with the planter's farm place.
   Future<void> _loadDefaults(AppState app) async {
+    final crop = _crop;
     try {
-      final prices = await app.auction.recent(Crop.cardamom, days: 7);
-      if (!mounted || prices.isEmpty) return;
+      final prices = await app.auction.recent(
+        crop == lotCropPepper ? Crop.pepper : Crop.cardamom,
+        days: 7,
+      );
+      if (!mounted || prices.isEmpty || crop != _crop) return;
       setState(() {
         _auction = prices.first;
         if (!_askingEdited && _asking.text.isEmpty) {
@@ -70,8 +75,23 @@ class _SellLotScreenState extends State<SellLotScreen> {
   void _setSize(String v) {
     setState(() {
       _size = v;
-      if (!_lwEdited) _lw.text = '${typicalLiterWeight[v] ?? ''}';
+      if (!_lwEdited) _lw.text = '${literWeightFor(_crop, v) ?? ''}';
     });
+  }
+
+  /// Cardamom or pepper: grades, typical weights and the price change.
+  void _setCrop(String crop) {
+    if (crop == _crop) return;
+    setState(() {
+      _crop = crop;
+      _size = gradesFor(crop).first;
+      _lwEdited = false;
+      _lw.text = '${literWeightFor(crop, _size) ?? ''}';
+      _moisture.text = moistureFor(crop).toStringAsFixed(0);
+      _auction = null;
+      if (!_askingEdited) _asking.clear();
+    });
+    _loadDefaults(AppScope.of(context));
   }
 
   @override
@@ -122,13 +142,14 @@ class _SellLotScreenState extends State<SellLotScreen> {
         LotDraft(
           quantityKg: parseNumber(_qty.text)!,
           sizeGrade: _size,
-          colour: _colour,
+          colour: _crop == lotCropPepper ? 'mixed' : _colour,
           place: _place.text.trim(),
           literWeight: parseNumber(_lw.text)?.round(),
           moisturePct: parseNumber(_moisture.text),
           askingPrice: parseNumber(_asking.text),
           photos: List.of(_photos),
           kind: widget.kind,
+          crop: _crop,
         ),
         app.profile!,
       );
@@ -169,6 +190,19 @@ class _SellLotScreenState extends State<SellLotScreen> {
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
+            SegmentedButton<String>(
+              key: const Key('sell-crop'),
+              segments: [
+                for (final c in lotCrops)
+                  ButtonSegment(
+                    value: c,
+                    label: Text(app.t('crop.$c'), key: Key('sell-crop-$c')),
+                  ),
+              ],
+              selected: {_crop},
+              onSelectionChanged: (v) => _setCrop(v.first),
+            ),
+            const SizedBox(height: 12),
             Text(
               app.t('sell.photos'),
               style: Theme.of(context).textTheme.titleSmall,
@@ -238,11 +272,12 @@ class _SellLotScreenState extends State<SellLotScreen> {
                 const SizedBox(width: 12),
                 Expanded(
                   child: DropdownButtonFormField<String>(
+                    key: ValueKey('size-$_crop'),
                     isExpanded: true,
                     initialValue: _size,
                     decoration: InputDecoration(labelText: app.t('lot.size')),
                     items: [
-                      for (final s in sizeGrades)
+                      for (final s in gradesFor(_crop))
                         DropdownMenuItem(value: s, child: Text(s)),
                     ],
                     onChanged: (v) => _setSize(v!),
@@ -283,23 +318,25 @@ class _SellLotScreenState extends State<SellLotScreen> {
                 ),
               ],
             ),
-            gap,
-            Text(
-              app.t('lot.colour'),
-              style: Theme.of(context).textTheme.titleSmall,
-            ),
-            const SizedBox(height: 8),
-            Wrap(
-              spacing: 8,
-              children: [
-                for (final c in lotColours)
-                  ChoiceChip(
-                    label: Text(app.t('colour.$c')),
-                    selected: _colour == c,
-                    onSelected: (_) => setState(() => _colour = c),
-                  ),
-              ],
-            ),
+            if (_crop == lotCropCardamom) ...[
+              gap,
+              Text(
+                app.t('lot.colour'),
+                style: Theme.of(context).textTheme.titleSmall,
+              ),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8,
+                children: [
+                  for (final c in lotColours)
+                    ChoiceChip(
+                      label: Text(app.t('colour.$c')),
+                      selected: _colour == c,
+                      onSelected: (_) => setState(() => _colour = c),
+                    ),
+                ],
+              ),
+            ],
             gap,
             Row(
               children: [

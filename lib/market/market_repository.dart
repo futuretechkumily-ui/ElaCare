@@ -184,6 +184,7 @@ class DemoMarketRepository implements MarketRepository {
       status: LotStatus.open,
       createdAt: _now(),
       kind: d.kind,
+      crop: d.crop,
     );
     _lots.add(lot);
     _addSampleQuotes(lot);
@@ -292,6 +293,7 @@ class SupabaseMarketRepository implements MarketRepository {
         : DateTime.parse(r['last_activity_at'] as String),
     autoClosed: r['auto_closed'] as bool? ?? false,
     kind: (r['kind'] as String?) ?? lotKindPlanter,
+    crop: (r['crop'] as String?) ?? lotCropCardamom,
   );
 
   @override
@@ -369,6 +371,7 @@ class SupabaseMarketRepository implements MarketRepository {
           'asking_price': d.askingPrice,
           'photos': urls,
           'kind': d.kind,
+          'crop': d.crop,
         })
         .select()
         .single();

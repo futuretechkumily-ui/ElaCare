@@ -8,7 +8,7 @@ import '../market/lot_widgets.dart';
 
 IconData _icon(String kind) => switch (kind) {
   'quote_new' || 'quote_accepted' => Icons.request_quote_outlined,
-  'lot_new' => Icons.inventory_2_outlined,
+  'lot_new' || 'lot_new_pepper' => Icons.inventory_2_outlined,
   'booking_new' || 'booking_closed' => Icons.storefront_outlined,
   'task_new' || 'worker_reply' => Icons.translate,
   'advisor_reply' => Icons.support_agent,
@@ -21,6 +21,11 @@ IconData _icon(String kind) => switch (kind) {
   'price_alert' => Icons.notifications_active_outlined,
   'weather_alert' => Icons.thunderstorm_outlined,
   'report_new' || 'report_closed' => Icons.report_outlined,
+  'staff_in' || 'staff_late' || 'staff_out' => Icons.fingerprint,
+  'staff_leave_new' ||
+  'staff_leave_ok' ||
+  'staff_leave_no' => Icons.event_busy_outlined,
+  'staff_notice' => Icons.campaign_outlined,
   _ => Icons.notifications_outlined,
 };
 

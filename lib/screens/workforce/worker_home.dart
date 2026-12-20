@@ -10,6 +10,7 @@ import '../market/lot_widgets.dart';
 import '../notify/notifications_screen.dart';
 import '../../offline/offline.dart';
 import '../account/account_screen.dart';
+import '../staff/staff_self_screens.dart';
 
 const _purple = Color(0xFF5A2F6E);
 const _green = Color(0xFF1E5B3A);
@@ -113,6 +114,7 @@ class _WorkerHomeState extends State<WorkerHome> with LoadGuard<WorkerHome> {
           ? ListView(
               padding: const EdgeInsets.all(24),
               children: [
+                const StaffJobsCard(),
                 const LabourGroupCard(),
                 const SizedBox(height: 20),
                 Text(
@@ -153,6 +155,7 @@ class _WorkerHomeState extends State<WorkerHome> with LoadGuard<WorkerHome> {
               child: ListView(
                 padding: const EdgeInsets.all(16),
                 children: [
+                  const StaffJobsCard(),
                   FilledButton.icon(
                     key: const Key('check-in'),
                     style: FilledButton.styleFrom(

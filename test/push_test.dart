@@ -15,6 +15,7 @@ const _kinds = [
   'quote_accepted',
   'lot_sold_price',
   'lot_new',
+  'lot_new_pepper',
   'booking_new',
   'booking_closed',
   'task_new',
@@ -50,6 +51,13 @@ const _kinds = [
   'weather_alert',
   'report_new',
   'report_closed',
+  'staff_in',
+  'staff_late',
+  'staff_out',
+  'staff_leave_new',
+  'staff_leave_ok',
+  'staff_leave_no',
+  'staff_notice',
 ];
 
 /// The texts the send-push Edge Function uses, taken from the app.

@@ -1,3 +1,5 @@
+import '../staff/staff_self_screens.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../common/lock_screen.dart';
@@ -87,6 +89,7 @@ class AccountScreen extends StatelessWidget {
             title: Text(p.phone),
             subtitle: Text(app.t('account.phone')),
           ),
+          if (!p.role.isStaff) const StaffJobsCard(),
           ListTile(
             key: const Key('account-language'),
             leading: const Icon(Icons.translate),
@@ -104,6 +107,18 @@ class AccountScreen extends StatelessWidget {
             onTap: () => Navigator.of(context)
                 .push(MaterialPageRoute(builder: (_) => const HelpScreen())),
           ),
+          if (!app.acting)
+            ListTile(
+              key: const Key('account-tour'),
+              leading: const Icon(Icons.tour_outlined),
+              title: Text(app.t('walk.replay')),
+              subtitle: Text(app.t('walk.replaySub')),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () {
+                Navigator.of(context).popUntil((r) => r.isFirst);
+                app.replayWalkthrough(p.role);
+              },
+            ),
           if (app.subscription case final s?)
             ListTile(
               key: const Key('account-plan'),

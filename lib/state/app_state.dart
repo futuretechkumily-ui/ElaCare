@@ -40,6 +40,7 @@ import '../posts/posts.dart';
 import '../todo/todo.dart';
 import '../auction/price_tools.dart';
 import '../trust/trust.dart';
+import '../staff/staff.dart';
 
 /// App-wide state: chosen language and the signed-in profile.
 class AppState extends ChangeNotifier {
@@ -79,6 +80,7 @@ class AppState extends ChangeNotifier {
     TodoRepository? todo,
     PriceToolsRepository? priceTools,
     TrustRepository? trust,
+    StaffRepository? staff,
     this.prefs,
     bool simpleHome = false,
     this.play,
@@ -105,6 +107,7 @@ class AppState extends ChangeNotifier {
        todo = todo ?? DemoTodoRepository(),
        priceTools = priceTools ?? DemoPriceToolsRepository(),
        trust = trust ?? DemoTrustRepository(),
+       staff = staff ?? DemoStaffRepository(clock: clock),
        // ignore: prefer_initializing_formals
        _simpleHome = simpleHome,
        help = help ?? DemoHelpRepository(),
@@ -166,6 +169,7 @@ class AppState extends ChangeNotifier {
 
   /// Ratings, complaints and B2B tax invoices.
   final TrustRepository trust;
+  final StaffRepository staff;
 
   bool _planterView = false;
 
@@ -244,7 +248,35 @@ class AppState extends ChangeNotifier {
       _planterView = await prefs?.read('planter_view') == '1';
       final km = int.tryParse(await prefs?.read('radius_km') ?? '');
       _radiusKm = km == null || km <= 0 ? null : km;
+      final seen = await prefs?.read('walk_seen') ?? '';
+      _walkSeen = seen.split(',').where((r) => r.isNotEmpty).toSet();
+      _walkReady = prefs != null;
     } catch (_) {}
+  }
+
+  /// Roles whose first-run tour this phone has already shown.
+  Set<String> _walkSeen = {};
+
+  /// False in tests (no saved settings), so the tour never shows there.
+  bool _walkReady = false;
+
+  /// True when [role]'s first-run tour should open before the home screen.
+  bool needsWalkthrough(UserRole role) =>
+      _walkReady && !_walkSeen.contains(role.dbValue);
+
+  /// Marks [role]'s tour as seen on this phone.
+  void finishWalkthrough(UserRole role) {
+    _walkSeen = {..._walkSeen, role.dbValue};
+    notifyListeners();
+    unawaited(prefs?.write('walk_seen', _walkSeen.join(',')) ?? Future.value());
+  }
+
+  /// Shows [role]'s tour again the next time the home screen builds.
+  void replayWalkthrough(UserRole role) {
+    _walkSeen = {..._walkSeen}..remove(role.dbValue);
+    _walkReady = true;
+    notifyListeners();
+    unawaited(prefs?.write('walk_seen', _walkSeen.join(',')) ?? Future.value());
   }
 
   /// Tutorial video links for Help & Tutorials.

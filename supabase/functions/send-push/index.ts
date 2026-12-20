@@ -17,6 +17,7 @@ const LOUD = new Set([
   "quote_new",
   "quote_accepted",
   "lot_new",
+  "lot_new_pepper",
   "support_new",
   "support_reply",
   "price_alert",

@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ela-Care Admin</title>
+<style>
+:root{--g:#1E5B3A;--g2:#e8f1ec;--line:#d5ded8;--red:#b3261e;--amber:#9a6700}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Noto Sans Malayalam",sans-serif;color:#1d2a22;background:#f6f8f7}
+header{background:var(--g);color:#fff;padding:.6rem 1rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+header h1{font-size:1.1rem;margin:0;flex:1}
+header button{background:#fff2;color:#fff;border:1px solid #fff6}
+button{font:inherit;padding:.45rem .9rem;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+button.primary{background:var(--g);color:#fff;border-color:var(--g)}
+button.danger{color:var(--red);border-color:#e3b8b5}
+button:disabled{opacity:.5;cursor:default}
+input,textarea,select{font:inherit;padding:.45rem .6rem;border:1px solid var(--line);border-radius:8px;background:#fff}
+main{max-width:1200px;margin:0 auto;padding:1rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1rem;margin-bottom:1rem}
+.tabs{display:flex;gap:.4rem;margin-bottom:1rem;flex-wrap:wrap}
+.tabs button.on{background:var(--g);color:#fff;border-color:var(--g)}
+.badge{display:inline-block;min-width:1.4em;padding:0 .4em;border-radius:1em;background:var(--red);color:#fff;font-size:.8em;text-align:center;margin-left:.3em}
+.badge:empty{display:none}
+.muted{color:#5b6b61;font-size:.9em}
+.err{color:var(--red)}
+.row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.support{display:grid;grid-template-columns:320px 1fr;gap:1rem;min-height:70vh}
+@media (max-width:800px){.support{grid-template-columns:1fr}}
+.threads{overflow:auto;max-height:75vh;padding:0}
+.thread{padding:.7rem 1rem;border-bottom:1px solid var(--line);cursor:pointer}
+.thread:hover{background:var(--g2)}
+.thread.sel{background:var(--g2);border-left:4px solid var(--g)}
+.thread.closed{opacity:.6}
+.chat{display:flex;flex-direction:column;max-height:75vh}
+.msgs{flex:1;overflow:auto;padding:.5rem;display:flex;flex-direction:column;gap:.4rem}
+.msg{max-width:75%;padding:.5rem .8rem;border-radius:12px;background:#f0f2f1;white-space:pre-wrap;word-wrap:break-word}
+.msg.staff{align-self:flex-end;background:#d9ecdf}
+.msg .meta{font-size:.75em;color:#5b6b61;margin-top:.2rem}
+.reply{display:flex;gap:.5rem;align-items:flex-end;border-top:1px solid var(--line);padding-top:.6rem;flex-wrap:wrap}
+.reply textarea{flex:1;min-width:200px;min-height:3.2em}
+table{border-collapse:collapse;width:100%}
+td,th{border-bottom:1px solid var(--line);padding:.5rem;text-align:left;vertical-align:top}
+th{font-size:.85em;color:#5b6b61}
+code{font-size:1em;background:#f0f2f1;padding:.1em .3em;border-radius:4px}
+.ok{color:var(--g);font-weight:600}.bad{color:var(--red);font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:.8rem}
+.tile{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.8rem}
+.tile b{display:block;font-size:1.5rem;color:var(--g)}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <h1>Ela-Care Admin</h1>
+  <span id="who" class="muted" style="color:#fff"></span>
+  <button id="alertsBtn" class="hidden" title="Popup and sound when a message arrives">Turn on alerts</button>
+  <button id="outBtn" class="hidden">Sign out</button>
+</header>
+<main>
+  <section id="login" class="card hidden" style="max-width:420px;margin:2rem auto">
+    <h2 style="margin-top:0">Admin sign in</h2>
+    <p class="muted">Use the phone number of an Ela-Care admin account. The code comes by SMS or WhatsApp, the same as in the app.</p>
+    <div class="row"><span>+91</span><input id="phone" inputmode="numeric" maxlength="10" placeholder="10-digit number" autocomplete="tel-national"></div>
+    <p><button id="sendBtn" class="primary">Send code</button></p>
+    <div id="codeBox" class="hidden">
+      <input id="code" inputmode="numeric" maxlength="6" placeholder="6-digit code" autocomplete="one-time-code">
+      <button id="verifyBtn" class="primary">Sign in</button>
+    </div>
+    <p id="loginMsg" class="err"></p>
+  </section>
+
+  <section id="app" class="hidden">
+    <nav class="tabs">
+      <button data-tab="support" class="on">Support chat<span class="badge" id="bSupport"></span></button>
+      <button data-tab="gst">GST checks<span class="badge" id="bGst"></span></button>
+      <button data-tab="reports">Complaints<span class="badge" id="bReports"></span></button>
+      <button data-tab="stats">Dashboard</button>
+    </nav>
+    <p id="appMsg" class="err"></p>
+
+    <div id="tab-support" class="support">
+      <div class="card threads" id="threads"></div>
+      <div class="card chat">
+        <div class="row" style="justify-content:space-between">
+          <div><b id="chatName">Pick a conversation</b> <span id="chatRole" class="muted"></span></div>
+          <button id="closeBtn" class="hidden"></button>
+        </div>
+        <div class="msgs" id="msgs"></div>
+        <div class="reply hidden" id="replyBox">
+          <textarea id="replyText" placeholder="Reply (Ctrl+Enter to send)"></textarea>
+          <input type="file" id="replyFile" accept="image/*,application/pdf">
+          <button id="replyBtn" class="primary">Send</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-gst" class="card hidden">
+      <div class="row">
+        <select id="gstFilter">
+          <option value="pending">Pending</option>
+          <option value="verified">Verified</option>
+          <option value="rejected">Rejected</option>
+          <option value="">All</option>
+        </select>
+        <a href="https://services.gst.gov.in/services/searchtp" target="_blank" rel="noopener">Open GST portal: Search Taxpayer</a>
+      </div>
+      <p class="muted">Copy the GSTIN, search it on the GST portal, check that the legal name and the status ("Active") match, then approve. Reject with a short reason; the user sees it.</p>
+      <table><thead><tr><th>User</th><th>GSTIN</th><th>Legal name</th><th>Sent</th><th>Status</th><th></th></tr></thead>
+      <tbody id="gstRows"></tbody></table>
+    </div>
+
+    <div id="tab-reports" class="card hidden">
+      <div class="row">
+        <select id="repFilter"><option value="open">Open</option><option value="closed">Closed</option><option value="">All</option></select>
+      </div>
+      <table><thead><tr><th>When</th><th>From</th><th>About</th><th>Reason</th><th>Note</th><th></th></tr></thead>
+      <tbody id="repRows"></tbody></table>
+    </div>
+
+    <div id="tab-stats" class="hidden">
+      <div class="tiles" id="tiles"></div>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js"></script>
+<script>
+'use strict';
+// Public project URL and publishable key (the same ones the app ships with).
+// Every admin call is checked on the server with is_admin().
+const SUPABASE_URL = 'https://yzjilzcvaztyzrhnsque.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_z1fSq8kFXWb2S5rcUebApg_xqncugBy';
+const MAX_FILE = 5 * 1024 * 1024;
+const POLL_MS = 15000;
+
+if (typeof supabase === 'undefined') {
+  document.querySelector('main').innerHTML =
+    '<p class="card err">Could not load the page. Check the internet connection and reload.</p>';
+  throw new Error('supabase-js did not load');
+}
+const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g,
+  (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const when = (t) => t ? new Date(t).toLocaleString('en-IN',
+  {day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit'}) : '';
+const roleName = (r) => ({planter: 'Planter', store_owner: 'Agri store', buyer: 'Dealer',
+  worker: 'Worker', dryer: 'Dryer', b2b: 'B2B buyer', advisor: 'Advisor', admin: 'Admin',
+  officer: 'Officer'}[r] || r || '');
+
+function show(id, on) { $(id).classList.toggle('hidden', !on); }
+function fail(e) { $('appMsg').textContent = (e && e.message) || String(e); }
+function clearFail() { $('appMsg').textContent = ''; }
+
+// ---------- GSTIN check (same rules as the app) ----------
+const GST_CHARS = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+function gstinValid(input) {
+  const g = String(input || '').replace(/\s/g, '').toUpperCase();
+  if (!/^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(g)) return false;
+  const st = parseInt(g.slice(0, 2), 10);
+  if (!((st >= 1 && st <= 38) || st === 97 || st === 99)) return false;
+  let total = 0;
+  for (let i = 0; i < 14; i++) {
+    const prod = GST_CHARS.indexOf(g[i]) * (i % 2 ? 2 : 1);
+    total += Math.floor(prod / 36) + (prod % 36);
+  }
+  return GST_CHARS[(36 - (total % 36)) % 36] === g[14];
+}
+
+// ---------- Sign in ----------
+let me = null;
+$('sendBtn').onclick = async () => {
+  const p = $('phone').value.replace(/\D/g, '');
+  $('loginMsg').textContent = '';
+  if (p.length !== 10) { $('loginMsg').textContent = 'Enter the 10-digit number.'; return; }
+  $('sendBtn').disabled = true;
+  const { error } = await db.auth.signInWithOtp({ phone: '+91' + p });
+  $('sendBtn').disabled = false;
+  if (error) { $('loginMsg').textContent = error.message; return; }
+  show('codeBox', true);
+  $('code').focus();
+};
+$('verifyBtn').onclick = async () => {
+  const p = $('phone').value.replace(/\D/g, '');
+  $('verifyBtn').disabled = true;
+  const { error } = await db.auth.verifyOtp({ phone: '+91' + p, token: $('code').value.trim(), type: 'sms' });
+  $('verifyBtn').disabled = false;
+  if (error) { $('loginMsg').textContent = error.message; return; }
+  start();
+};
+$('code').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('verifyBtn').click(); });
+$('outBtn').onclick = async () => { await db.auth.signOut(); location.reload(); };
+
+async function start() {
+  const { data: { session } } = await db.auth.getSession();
+  if (!session) { show('login', true); show('app', false); return; }
+  const { data: prof, error } = await db.from('profiles')
+    .select('full_name, role, blocked').eq('id', session.user.id).maybeSingle();
+  if (error || !prof || prof.role !== 'admin' || prof.blocked) {
+    show('login', true);
+    $('loginMsg').textContent = 'This number is not an admin account.';
+    await db.auth.signOut();
+    return;
+  }
+  me = { id: session.user.id, name: prof.full_name };
+  $('who').textContent = me.name;
+  show('login', false); show('app', true); show('outBtn', true); show('alertsBtn', true);
+  updateAlertsBtn();
+  await refreshAll(true);
+  setInterval(() => refreshAll(false), POLL_MS);
+}
+
+// ---------- Alerts: browser popup + sound ----------
+let audio = null;
+function beep() {
+  try {
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    [0, 0.25].forEach((t) => {
+      const o = audio.createOscillator(), g = audio.createGain();
+      o.frequency.value = 880; o.connect(g); g.connect(audio.destination);
+      g.gain.setValueAtTime(0.25, audio.currentTime + t);
+      g.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + t + 0.2);
+      o.start(audio.currentTime + t); o.stop(audio.currentTime + t + 0.2);
+    });
+  } catch (_) {}
+}
+function updateAlertsBtn() {
+  const on = 'Notification' in window && Notification.permission === 'granted';
+  $('alertsBtn').textContent = on ? 'Alerts on (test)' : 'Turn on alerts';
+}
+$('alertsBtn').onclick = async () => {
+  audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+  await audio.resume();
+  if ('Notification' in window && Notification.permission !== 'granted') {
+    await Notification.requestPermission();
+  }
+  updateAlertsBtn();
+  alertUser('Ela-Care admin', 'Alerts are on. Keep this tab open.');
+};
+function alertUser(title, body) {
+  beep();
+  document.title = '(new) Ela-Care Admin';
+  if ('Notification' in window && Notification.permission === 'granted') {
+    const n = new Notification(title, { body, tag: 'elacare-admin' });
+    n.onclick = () => { window.focus(); n.close(); };
+  }
+}
+window.addEventListener('focus', () => { document.title = 'Ela-Care Admin'; });
+
+// ---------- Refresh loop ----------
+let seen = null;   // counts at the last refresh, to spot new items
+let tab = 'support';
+async function refreshAll(first) {
+  try {
+    const { data: s, error } = await db.rpc('admin_stats');
+    if (error) throw error;
+    const counts = { support: s.support_open || 0, gst: s.gst_pending || 0, reports: s.reports_open || 0 };
+    $('bSupport').textContent = counts.support || '';
+    $('bGst').textContent = counts.gst || '';
+    $('bReports').textContent = counts.reports || '';
+    renderStats(s);
+    const threads = await loadThreads();
+    const unread = threads.reduce((a, t) => a + (t.unread || 0), 0);
+    if (!first && seen) {
+      if (unread > seen.unread) {
+        const t = threads.find((x) => x.unread > 0);
+        alertUser('New support message', t ? `${t.name}: ${t.last_text}` : '');
+      } else if (counts.gst > seen.gst) {
+        alertUser('New GST number to check', `${counts.gst} waiting`);
+      } else if (counts.reports > seen.reports) {
+        alertUser('New complaint', `${counts.reports} open`);
+      }
+    }
+    seen = { ...counts, unread };
+    if (current) await loadMessages(false);
+    if (tab === 'gst') await loadGst();
+    if (tab === 'reports') await loadReports();
+    clearFail();
+  } catch (e) { fail(e); }
+}
+
+document.querySelectorAll('.tabs button').forEach((b) => {
+  b.onclick = async () => {
+    tab = b.dataset.tab;
+    document.querySelectorAll('.tabs button').forEach((x) => x.classList.toggle('on', x === b));
+    ['support', 'gst', 'reports', 'stats'].forEach((t) => show('tab-' + t, t === tab));
+    try {
+      if (tab === 'gst') await loadGst();
+      if (tab === 'reports') await loadReports();
+    } catch (e) { fail(e); }
+  };
+});
+
+// ---------- Support chat ----------
+let current = null;  // selected thread
+let threadsCache = [];
+async function loadThreads() {
+  const { data, error } = await db.rpc('admin_support_threads');
+  if (error) throw error;
+  threadsCache = data || [];
+  const box = $('threads');
+  box.innerHTML = threadsCache.length ? '' : '<p class="muted" style="padding:1rem">No messages yet.</p>';
+  for (const t of threadsCache) {
+    const d = document.createElement('div');
+    d.className = 'thread' + (current && current.user_id === t.user_id ? ' sel' : '') +
+      (t.status === 'closed' ? ' closed' : '');
+    d.innerHTML = `<div class="row" style="justify-content:space-between"><b>${esc(t.name)}</b>` +
+      `<span class="muted">${esc(when(t.last_at))}</span></div>` +
+      `<div class="muted">${esc(roleName(t.role))}${t.status === 'closed' ? ' · closed' : ''}` +
+      `<span class="badge">${t.unread || ''}</span></div>` +
+      `<div class="muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(t.last_text)}</div>`;
+    d.onclick = () => openThread(t);
+    box.appendChild(d);
+  }
+  if (current) current = threadsCache.find((t) => t.user_id === current.user_id) || current;
+  return threadsCache;
+}
+
+let lastCount = -1;
+async function openThread(t) {
+  current = t; lastCount = -1;
+  $('chatName').textContent = t.name;
+  $('chatRole').textContent = roleName(t.role);
+  show('replyBox', true); show('closeBtn', true);
+  $('msgs').innerHTML = '';
+  try { await loadMessages(true); await loadThreads(); } catch (e) { fail(e); }
+}
+
+async function loadMessages(scroll) {
+  const t = current;
+  $('closeBtn').textContent = t.status === 'closed' ? 'Reopen' : 'Mark closed';
+  const { data, error } = await db.from('support_messages').select('*')
+    .eq('user_id', t.user_id).order('created_at').limit(300);
+  if (error) throw error;
+  if (!current || current.user_id !== t.user_id) return;
+  if (data.length === lastCount) return;
+  lastCount = data.length;
+  const box = $('msgs');
+  box.innerHTML = '';
+  for (const m of data) {
+    const d = document.createElement('div');
+    d.className = 'msg' + (m.from_staff ? ' staff' : '');
+    d.textContent = m.body || '';
+    if (m.file_path) {
+      const a = document.createElement('a');
+      a.href = '#'; a.textContent = '📎 ' + (m.file_name || 'file');
+      a.style.display = 'block';
+      a.onclick = async (e) => {
+        e.preventDefault();
+        const { data: u, error: ue } = await db.storage.from('support-files').createSignedUrl(m.file_path, 600);
+        if (ue) return fail(ue);
+        window.open(u.signedUrl, '_blank', 'noopener');
+      };
+      d.appendChild(a);
+    }
+    const meta = document.createElement('div');
+    meta.className = 'meta';
+    meta.textContent = (m.from_staff ? (m.sender_name || 'Support') + ' · ' : '') + when(m.created_at);
+    d.appendChild(meta);
+    box.appendChild(d);
+  }
+  box.scrollTop = box.scrollHeight;
+  if (t.unread > 0) {
+    await db.rpc('support_mark_read', { p_user: t.user_id });
+    t.unread = 0;
+  }
+}
+
+$('replyText').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) $('replyBtn').click();
+});
+$('replyBtn').onclick = async () => {
+  if (!current) return;
+  const body = $('replyText').value.trim();
+  const file = $('replyFile').files[0];
+  if (!body && !file) return;
+  if (file && file.size > MAX_FILE) { fail('File is bigger than 5 MB.'); return; }
+  $('replyBtn').disabled = true;
+  try {
+    let path = null;
+    if (file) {
+      const safe = file.name.replace(/[^A-Za-z0-9._-]/g, '_').toLowerCase();
+      path = `${current.user_id}/${Date.now()}_${safe}`;
+      const { error: ue } = await db.storage.from('support-files').upload(path, file, { contentType: file.type });
+      if (ue) throw ue;
+    }
+    const { error } = await db.rpc('support_send', {
+      p_body: body, p_file_path: path, p_file_name: file ? file.name : null, p_user: current.user_id });
+    if (error) throw error;
+    $('replyText').value = ''; $('replyFile').value = '';
+    lastCount = -1;
+    await loadMessages(true); await loadThreads();
+    clearFail();
+  } catch (e) { fail(e); }
+  $('replyBtn').disabled = false;
+};
+$('closeBtn').onclick = async () => {
+  if (!current) return;
+  const close = current.status !== 'closed';
+  const { error } = await db.rpc('admin_support_close', { p_user: current.user_id, p_closed: close });
+  if (error) return fail(error);
+  current.status = close ? 'closed' : 'open';
+  lastCount = -1;
+  await loadThreads(); await loadMessages(false);
+};
+
+// ---------- GST checks ----------
+$('gstFilter').onchange = () => loadGst().catch(fail);
+async function loadGst() {
+  const st = $('gstFilter').value;
+  const { data, error } = await db.rpc('admin_gst_list', { p_status: st || null });
+  if (error) throw error;
+  const body = $('gstRows');
+  body.innerHTML = data.length ? '' : '<tr><td colspan="6" class="muted">Nothing here.</td></tr>';
+  for (const g of data) {
+    const tr = document.createElement('tr');
+    const valid = gstinValid(g.gstin);
+    tr.innerHTML = `<td><b>${esc(g.name)}</b><br><span class="muted">${esc(roleName(g.role))} · ${esc(g.phone)}</span></td>` +
+      `<td><code>${esc(g.gstin)}</code><br><span class="${valid ? 'ok' : 'bad'}">${valid ? 'Format OK' : 'Format wrong'}</span></td>` +
+      `<td>${esc(g.legal_name)}${g.licence_no ? '<br><span class="muted">Spices Board licence: ' + esc(g.licence_no) + '</span>' : ''}</td><td class="muted">${esc(when(g.submitted_at))}</td>` +
+      `<td>${esc(g.status)}${g.note ? '<br><span class="muted">' + esc(g.note) + '</span>' : ''}</td><td></td>`;
+    const cell = tr.lastElementChild;
+    const copy = document.createElement('button');
+    copy.textContent = 'Copy GSTIN';
+    copy.onclick = () => navigator.clipboard.writeText(g.gstin).then(() => { copy.textContent = 'Copied'; });
+    cell.appendChild(copy);
+    if (g.status !== 'verified') {
+      const ok = document.createElement('button');
+      ok.className = 'primary'; ok.textContent = 'Approve'; ok.style.marginLeft = '.3rem';
+      ok.onclick = () => decideGst(g, true, '');
+      cell.appendChild(ok);
+    }
+    if (g.status !== 'rejected') {
+      const note = document.createElement('input');
+      note.placeholder = 'Reason to reject'; note.style.marginTop = '.3rem'; note.style.width = '100%';
+      const no = document.createElement('button');
+      no.className = 'danger'; no.textContent = 'Reject'; no.style.marginTop = '.3rem';
+      no.onclick = () => {
+        if (!note.value.trim()) { note.focus(); note.style.borderColor = 'var(--red)'; return; }
+        decideGst(g, false, note.value.trim());
+      };
+      cell.appendChild(note); cell.appendChild(no);
+    }
+    body.appendChild(tr);
+  }
+}
+async function decideGst(g, ok, note) {
+  const { error } = await db.rpc('admin_decide_gst', { p_user: g.user_id, p_ok: ok, p_note: note });
+  if (error) return fail(error);
+  await loadGst(); await refreshAll(false);
+}
+
+// ---------- Complaints ----------
+const reasonName = { fraud: 'Fraud', no_show: 'Did not come', quality: 'Quality', payment: 'Payment', abuse: 'Abuse', other: 'Other' };
+$('repFilter').onchange = () => loadReports().catch(fail);
+async function loadReports() {
+  const st = $('repFilter').value;
+  const { data, error } = await db.rpc('admin_reports', { p_status: st || null });
+  if (error) throw error;
+  const body = $('repRows');
+  body.innerHTML = data.length ? '' : '<tr><td colspan="6" class="muted">Nothing here.</td></tr>';
+  for (const r of data) {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td class="muted">${esc(when(r.created_at))}</td>` +
+      `<td>${esc(r.reporter_name)}<br><span class="muted">${esc(r.reporter_phone)}</span></td>` +
+      `<td><b>${esc(r.target_name)}</b><br><span class="muted">${esc(r.target_phone)} · ${esc(r.context)}${r.ref ? ' ' + esc(r.ref) : ''}</span></td>` +
+      `<td>${esc(reasonName[r.reason] || r.reason)}</td>` +
+      `<td style="white-space:pre-wrap">${esc(r.note)}${r.admin_note ? '<br><span class="muted">Admin: ' + esc(r.admin_note) + '</span>' : ''}</td><td></td>`;
+    if (r.status === 'open') {
+      const cell = tr.lastElementChild;
+      const note = document.createElement('input');
+      note.placeholder = 'Note to the reporter'; note.style.width = '100%';
+      const b = document.createElement('button');
+      b.className = 'primary'; b.textContent = 'Close'; b.style.marginTop = '.3rem';
+      b.onclick = async () => {
+        const { error: e } = await db.rpc('admin_close_report', { p_id: r.id, p_note: note.value.trim() });
+        if (e) return fail(e);
+        await loadReports(); await refreshAll(false);
+      };
+      cell.appendChild(note); cell.appendChild(b);
+    }
+    body.appendChild(tr);
+  }
+}
+
+// ---------- Dashboard ----------
+function renderStats(s) {
+  const roles = s.roles || {};
+  const money = (n) => '₹' + Math.round(n || 0).toLocaleString('en-IN');
+  const items = [
+    ['New users today', s.new_today], ['New users, 7 days', s.new_7d], ['New users, 30 days', s.new_30d],
+    ['Paid plans', s.paid], ['On free trial', s.trial],
+    ['Planters', roles.planter || 0], ['Dealers', roles.buyer || 0], ['B2B buyers', roles.b2b || 0],
+    ['Agri stores', roles.store_owner || 0], ['Dryers', roles.dryer || 0], ['Workers', roles.worker || 0],
+    ['Open lots', s.open_lots], ['Lots, 7 days', s.lots_7d], ['Deals, 30 days', s.deals_30d],
+    ['Deal kg, 30 days', Math.round(s.deal_kg_30d || 0).toLocaleString('en-IN')],
+    ['Deal value, 30 days', money(s.deal_value_30d)],
+    ['Open advisor cases', s.open_cases], ['AI scans today', s.scans_today], ['Posts, 7 days', s.posts_7d],
+    ['GST to check', s.gst_pending], ['Unread support', s.support_open], ['Open complaints', s.reports_open],
+    ['Stores to approve', s.pending_stores], ['Dryers to approve', s.dryers_pending], ['Blocked users', s.blocked],
+  ];
+  $('tiles').innerHTML = items.map(([k, v]) => `<div class="tile"><b>${esc(v ?? 0)}</b>${esc(k)}</div>`).join('');
+}
+
+start();
+</script>
+</body>
+</html>

@@ -138,11 +138,12 @@ String formatDateTime(DateTime d) {
 
 /// One-line quality summary, e.g. "8 mm bold · 415 g/L · 10% · Dark green".
 String lotQuality(Lot lot, AppState app) => [
+  if (lot.isPepper) app.t('crop.pepper'),
   lot.sizeGrade,
   if (lot.literWeight != null) '${lot.literWeight} g/L',
   if (lot.moisturePct != null)
     '${lot.moisturePct!.toStringAsFixed(lot.moisturePct! % 1 == 0 ? 0 : 1)}%',
-  app.t('colour.${lot.colour}'),
+  if (!lot.isPepper) app.t('colour.${lot.colour}'),
 ].join(' · ');
 
 /// Card showing a lot's photo, size and quality.

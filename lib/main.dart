@@ -29,6 +29,7 @@ import 'posts/posts.dart';
 import 'todo/todo.dart';
 import 'auction/price_tools.dart';
 import 'trust/trust.dart';
+import 'staff/staff.dart';
 import 'offline/offline.dart';
 import 'advisory/weather.dart';
 import 'services/auth_service.dart';
@@ -75,6 +76,7 @@ Future<void> main() async {
   TodoRepository? todo;
   PriceToolsRepository? priceTools;
   TrustRepository? trust;
+  StaffRepository? staff;
   PushService? push;
   BillingRepository? billing;
   LabourRepository? labour;
@@ -132,6 +134,7 @@ Future<void> main() async {
     todo = SupabaseTodoRepository(Supabase.instance.client);
     priceTools = SupabasePriceToolsRepository(Supabase.instance.client);
     trust = SupabaseTrustRepository(Supabase.instance.client);
+    staff = SupabaseStaffRepository(Supabase.instance.client);
     guide = CachedGuideRepository(
       SupabaseGuideRepository(Supabase.instance.client),
       store,
@@ -182,6 +185,7 @@ Future<void> main() async {
     todo: todo,
     priceTools: priceTools,
     trust: trust,
+    staff: staff,
     prefs: store,
     weather: CachedWeatherSource(OpenMeteoSource(), store, offline),
     isDemo: isDemo,

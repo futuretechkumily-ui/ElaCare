@@ -39,6 +39,14 @@
     "or": "{place} में नया इलायची लॉट {lot}",
     "bn": "{place} में नया इलायची लॉट {lot}"
   },
+  "lot_new_pepper": {
+    "ml": "{place}-ൽ പുതിയ കുരുമുളക് ലോട്ട് {lot}",
+    "ta": "{place}-ல் புதிய மிளகு லாட் {lot}",
+    "hi": "{place} में नया काली मिर्च लॉट {lot}",
+    "en": "New pepper lot {lot} at {place}",
+    "or": "{place} में नया काली मिर्च लॉट {lot}",
+    "bn": "{place} में नया काली मिर्च लॉट {lot}"
+  },
   "booking_new": {
     "ml": "പുതിയ ബുക്കിംഗ്: {planter}, {product} × {qty}",
     "ta": "புதிய முன்பதிவு: {planter}, {product} × {qty}",
@@ -318,6 +326,62 @@
     "en": "The admin has looked into your complaint about {name}. {note}",
     "or": "{name} के बारे में शिकायत admin ने देखी। {note}",
     "bn": "{name} के बारे में शिकायत admin ने देखी। {note}"
+  },
+  "staff_in": {
+    "ml": "{name} പഞ്ച് ഇൻ ചെയ്തു ({time}, {branch})",
+    "ta": "{name} பஞ்ச் இன் செய்தார் ({time}, {branch})",
+    "hi": "{name} ने पंच इन किया ({time}, {branch})",
+    "en": "{name} punched in ({time}, {branch})",
+    "or": "{name} ने पंच इन किया ({time}, {branch})",
+    "bn": "{name} ने पंच इन किया ({time}, {branch})"
+  },
+  "staff_late": {
+    "ml": "{name} വൈകി എത്തി ({time}, {branch})",
+    "ta": "{name} தாமதமாக வந்தார் ({time}, {branch})",
+    "hi": "{name} देर से आए ({time}, {branch})",
+    "en": "{name} came late ({time}, {branch})",
+    "or": "{name} देर से आए ({time}, {branch})",
+    "bn": "{name} देर से आए ({time}, {branch})"
+  },
+  "staff_out": {
+    "ml": "{name} പഞ്ച് ഔട്ട് ചെയ്തു ({time}, {branch})",
+    "ta": "{name} பஞ்ச் அவுட் செய்தார் ({time}, {branch})",
+    "hi": "{name} ने पंच आउट किया ({time}, {branch})",
+    "en": "{name} punched out ({time}, {branch})",
+    "or": "{name} ने पंच आउट किया ({time}, {branch})",
+    "bn": "{name} ने पंच आउट किया ({time}, {branch})"
+  },
+  "staff_leave_new": {
+    "ml": "{name} ലീവ് ചോദിച്ചു: {from} – {to}",
+    "ta": "{name} விடுப்பு கேட்டார்: {from} – {to}",
+    "hi": "{name} ने छुट्टी मांगी: {from} – {to}",
+    "en": "{name} asked for leave: {from} – {to}",
+    "or": "{name} ने छुट्टी मांगी: {from} – {to}",
+    "bn": "{name} ने छुट्टी मांगी: {from} – {to}"
+  },
+  "staff_leave_ok": {
+    "ml": "നിങ്ങളുടെ ലീവ് ({from} – {to}) അനുവദിച്ചു",
+    "ta": "உங்கள் விடுப்பு ({from} – {to}) ஏற்கப்பட்டது",
+    "hi": "आपकी छुट्टी ({from} – {to}) मंज़ूर हुई",
+    "en": "Your leave ({from} – {to}) is approved",
+    "or": "आपकी छुट्टी ({from} – {to}) मंज़ूर हुई",
+    "bn": "आपकी छुट्टी ({from} – {to}) मंज़ूर हुई"
+  },
+  "staff_leave_no": {
+    "ml": "നിങ്ങളുടെ ലീവ് ({from} – {to}) നിരസിച്ചു",
+    "ta": "உங்கள் விடுப்பு ({from} – {to}) மறுக்கப்பட்டது",
+    "hi": "आपकी छुट्टी ({from} – {to}) नामंज़ूर हुई",
+    "en": "Your leave ({from} – {to}) was rejected",
+    "or": "आपकी छुट्टी ({from} – {to}) नामंज़ूर हुई",
+    "bn": "आपकी छुट्टी ({from} – {to}) नामंज़ूर हुई"
+  },
+  "staff_notice": {
+    "ml": "{store}: {text}",
+    "ta": "{store}: {text}",
+    "hi": "{store}: {text}",
+    "en": "{store}: {text}",
+    "or": "{store}: {text}",
+    "bn": "{store}: {text}"
   },
   "work": {
     "harvest": {

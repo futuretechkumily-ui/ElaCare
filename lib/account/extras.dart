@@ -18,6 +18,7 @@ const notifyCategories = [
   'prices',
   'todo',
   'weather',
+  'staff',
 ];
 
 /// Which groups make sense for a role (the settings screen shows only these).
@@ -38,9 +39,16 @@ List<String> notifyCategoriesFor(UserRole role) => switch (role) {
   // they can also get work-plan and weather messages.
   UserRole.buyer => ['lots', 'deals', 'news', 'prices', 'todo', 'weather'],
   UserRole.b2b => ['lots', 'deals', 'news', 'prices'],
-  UserRole.storeOwner => ['store', 'news', 'prices', 'todo', 'weather'],
+  UserRole.storeOwner => [
+    'store',
+    'staff',
+    'news',
+    'prices',
+    'todo',
+    'weather',
+  ],
   UserRole.dryer => ['dryer', 'news', 'prices', 'todo', 'weather'],
-  UserRole.worker => ['workers', 'labour', 'news'],
+  UserRole.worker => ['workers', 'labour', 'staff', 'news'],
   _ => ['advisor', 'news'],
 };
 

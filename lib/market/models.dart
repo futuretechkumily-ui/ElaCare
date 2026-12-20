@@ -45,6 +45,45 @@ const typicalLiterWeight = {
 /// Default moisture (%) of properly dried cardamom (AGMARK limit is 10%).
 const typicalMoisturePct = 10.0;
 
+/// What a lot is: cardamom (default) or black pepper (migration 0045).
+const lotCropCardamom = 'cardamom';
+const lotCropPepper = 'pepper';
+const lotCrops = [lotCropCardamom, lotCropPepper];
+
+/// Black pepper trade grades (ungarbled straight from drying is the most
+/// common sale by planters).
+const pepperGrades = [
+  'Pepper ungarbled',
+  'Garbled MG 1',
+  'TGEB (bold)',
+  'TGSEB (extra bold)',
+  'Light pepper',
+  'Pinheads',
+];
+
+/// Typical bulk density (g/L) for pepper grades; the planter can edit it.
+const pepperLiterWeight = {
+  'Pepper ungarbled': 550,
+  'Garbled MG 1': 560,
+  'TGEB (bold)': 570,
+  'TGSEB (extra bold)': 580,
+  'Light pepper': 400,
+  'Pinheads': 300,
+};
+
+/// Default moisture (%) of dried black pepper (trade limit about 11%).
+const pepperMoisturePct = 11.0;
+
+List<String> gradesFor(String crop) =>
+    crop == lotCropPepper ? pepperGrades : sizeGrades;
+
+int? literWeightFor(String crop, String grade) => crop == lotCropPepper
+    ? pepperLiterWeight[grade]
+    : typicalLiterWeight[grade];
+
+double moistureFor(String crop) =>
+    crop == lotCropPepper ? pepperMoisturePct : typicalMoisturePct;
+
 /// Colour values stored in the database; labels come from the string table.
 const lotColours = ['dark_green', 'light_green', 'mixed'];
 
@@ -60,6 +99,7 @@ class LotDraft {
     this.askingPrice,
     this.photos = const [],
     this.kind = lotKindPlanter,
+    this.crop = lotCropCardamom,
   });
   final double quantityKg;
   final String sizeGrade;
@@ -72,6 +112,9 @@ class LotDraft {
 
   /// [lotKindPlanter] or [lotKindB2b].
   final String kind;
+
+  /// [lotCropCardamom] or [lotCropPepper].
+  final String crop;
 }
 
 /// A planter's lot, for local dealers.
@@ -99,6 +142,7 @@ class Lot {
     this.lastActivityAt,
     this.autoClosed = false,
     this.kind = lotKindPlanter,
+    this.crop = lotCropCardamom,
   });
   final String id;
   final String code;
@@ -127,6 +171,10 @@ class Lot {
 
   bool get isB2b => kind == lotKindB2b;
 
+  /// [lotCropCardamom] or [lotCropPepper].
+  final String crop;
+  bool get isPepper => crop == lotCropPepper;
+
   DateTime get activeAt => lastActivityAt ?? createdAt;
 
   /// When an open lot will close by itself.
@@ -154,6 +202,7 @@ class Lot {
     lastActivityAt: lastActivityAt ?? this.lastActivityAt,
     autoClosed: autoClosed ?? this.autoClosed,
     kind: kind,
+    crop: crop,
   );
 }
 
