@@ -12,3 +12,6 @@ verify_jwt = false
 
 [functions.sms-hook]
 verify_jwt = false
+
+[functions.weather-alerts]
+verify_jwt = false
