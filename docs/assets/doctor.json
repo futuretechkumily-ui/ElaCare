@@ -1,0 +1,417 @@
+[
+ {
+  "id": "cd_capsule_rot",
+  "crop": "cardamom",
+  "urgent": true,
+  "months": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "ml": "അഴുകൽ (കായ് അഴുകൽ)",
+  "en": "Capsule rot (Azhukal)",
+  "signs_ml": "കായകളിലും ഇളം ഇലകളിലും വെള്ളം കെട്ടിയപോലുള്ള നിറംമാറിയ പാടുകൾ, പിന്നീട് തവിട്ടായി അഴുകി കൊഴിയുന്നു. മണ്ണിൽ ഈർപ്പം കൂടുമ്പോൾ 1–2 ദിവസം കൊണ്ട് പടരും. നനഞ്ഞ മണ്ണിൽ കിടക്കുന്ന ശരങ്ങളിലെ കായ് ആദ്യം അഴുകും.",
+  "signs_en": "Water-soaked, discoloured patches on capsules and young leaves that turn brown, rot and drop. Spreads in 1–2 days when the soil is wet. Capsules on panicles lying on wet soil rot first."
+ },
+ {
+  "id": "cd_rhizome_rot",
+  "crop": "cardamom",
+  "urgent": true,
+  "months": [
+   6,
+   7,
+   8
+  ],
+  "ml": "കട ചീയൽ / തട്ടമറിച്ചിൽ",
+  "en": "Clump / rhizome rot (Thattamarichil)",
+  "signs_ml": "ചിമ്പിൻ്റെ ചുവട് മൃദുവായി തവിട്ടുനിറത്തിൽ ചീഞ്ഞ് ദുർഗന്ധത്തോടെ ഒടിഞ്ഞുവീഴുന്നു. ശരവും പച്ചക്കായും നിലത്ത്. ജൂലൈ–ഓഗസ്റ്റിൽ കൂടുതൽ.",
+  "signs_en": "Tiller bases turn soft and brown, rot with a foul smell and fall over; panicles with green capsules lie on the ground. Worst in July–August."
+ },
+ {
+  "id": "cd_fusarium",
+  "crop": "cardamom",
+  "urgent": true,
+  "months": [
+   5,
+   6,
+   10,
+   11,
+   12,
+   1,
+   2,
+   3
+  ],
+  "ml": "ഫ്യൂസേറിയം (ചിമ്പ് ചീയൽ, മഞ്ഞളിപ്പ്)",
+  "en": "Fusarium (stem rot, yellowing)",
+  "signs_ml": "ചിമ്പിൻ്റെ ചുവട്ടിൽ നിന്ന് മുകളിലേക്ക് തവിട്ട്/ചുവപ്പ് വരകൾ, പോള ഉണങ്ങി അടരുന്നു, ഇല മഞ്ഞളിക്കുന്നു, ചിമ്പ് ഒടിഞ്ഞുവീഴുന്നു, ശരം കരിയുന്നു. 4–6 വർഷമായ തോട്ടങ്ങളിൽ കൂടുതൽ.",
+  "signs_en": "Brown/red streaks running up from the tiller base, sheaths dry and peel, leaves yellow, tillers lodge and panicles blight. Worst in 4–6 year old plantations."
+ },
+ {
+  "id": "cd_leaf_blight",
+  "crop": "cardamom",
+  "urgent": false,
+  "months": [
+   2,
+   3,
+   4,
+   5
+  ],
+  "ml": "ചെന്തൽ (ഇല കരിച്ചിൽ)",
+  "en": "Chenthal (Colletotrichum leaf blight)",
+  "signs_ml": "ഇലയിൽ ഞരമ്പുകൾക്ക് സമാന്തരമായി നീളമുള്ള മഞ്ഞ മുതൽ ഓറഞ്ച്-ചുവപ്പ് വരകൾ, നടുവ് ഉണങ്ങുന്നു. തണൽ കുറഞ്ഞ തോട്ടങ്ങളിൽ വെയിൽകാലത്ത് വേഗം പടരും.",
+  "signs_en": "Long yellow to orange-red streaks along the veins that dry in the middle. Spreads fast in the sunny season in plantations with little shade."
+ },
+ {
+  "id": "cd_tender_leaf_blight",
+  "crop": "cardamom",
+  "urgent": false,
+  "months": [
+   6,
+   7,
+   8,
+   10,
+   11,
+   12,
+   1
+  ],
+  "ml": "ഇളം ഇല കരിച്ചിൽ (ഫൈറ്റോഫ്തോറ)",
+  "en": "Tender leaf blight (Phytophthora)",
+  "signs_ml": "ഇളം/ഇടത്തരം ഇലകളിൽ മഞ്ഞ/തവിട്ട് പാടുകൾ, ഇല ഉണങ്ങി ഞരമ്പ് മാത്രം ബാക്കി, ഇളം ഇല ചുരുണ്ട് ചീയുന്നു. മഴക്കാലത്തും ഒക്ടോ–ജനു മഞ്ഞിലും.",
+  "signs_en": "Yellow/brown patches on young and middle leaves; tissue dies leaving only the veins; young leaves curl and rot. In the monsoon and in Oct–Jan fog."
+ },
+ {
+  "id": "cd_leaf_blotch",
+  "crop": "cardamom",
+  "urgent": false,
+  "months": [
+   6,
+   7,
+   8
+  ],
+  "ml": "ഇലപ്പുള്ളി (ലീഫ് ബ്ലോച്ച്)",
+  "en": "Leaf blotch",
+  "signs_ml": "ഇലയുടെ അറ്റത്തോ നടുഞരമ്പിനടുത്തോ വെള്ളം കെട്ടിയപോലുള്ള പാടുകൾ, പിന്നീട് കടും തവിട്ട്. നനവിൽ അടിവശത്ത് ചാര നിറത്തിൽ പൂപ്പൽ. ജൂൺ–ഓഗസ്റ്റ്, കട്ടി തണലിൽ.",
+  "signs_en": "Water-soaked patches near leaf tips or the midrib that turn dark brown, with grey mould underneath in wet weather. June–August, under thick shade."
+ },
+ {
+  "id": "cd_leaf_rust",
+  "crop": "cardamom",
+  "urgent": false,
+  "months": [
+   10,
+   11,
+   12,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "ml": "ഇല തുരുമ്പ്",
+  "en": "Leaf rust",
+  "signs_ml": "ഇലയുടെ അടിവശത്ത് കൂട്ടമായി മഞ്ഞ-തുരുമ്പ് നിറത്തിലുള്ള ചെറുകുരുക്കൾ, പിന്നീട് ഉണങ്ങുന്നു. മൺസൂണിന് ശേഷം ഒക്ടോ–മെയ്.",
+  "signs_en": "Clusters of small yellow-rust pustules, mostly under the leaf, that later dry. After the monsoon, Oct–May."
+ },
+ {
+  "id": "cd_leaf_spot",
+  "crop": "cardamom",
+  "urgent": false,
+  "months": [
+   10,
+   11,
+   12
+  ],
+  "ml": "ഇലപ്പൊട്ടുകൾ",
+  "en": "Leaf spots",
+  "signs_ml": "ഇലയിൽ ചിതറിയ ചെറിയ വട്ടപ്പാടുകൾ അല്ലെങ്കിൽ ഞരമ്പിനൊപ്പം നീണ്ട പാടുകൾ, പിന്നീട് ചേർന്ന് ഉണങ്ങുന്നു. ചെറിയ രോഗം.",
+  "signs_en": "Scattered small round spots or streaks along the veins that join and dry. A minor disease."
+ },
+ {
+  "id": "cd_capsule_tip_rot",
+  "crop": "cardamom",
+  "urgent": false,
+  "months": [
+   7,
+   8,
+   9
+  ],
+  "ml": "കായ് അറ്റം ചീയൽ / വളയപ്പുള്ളി",
+  "en": "Capsule tip rot / ring spot",
+  "signs_ml": "കായയുടെ അറ്റത്ത് വെള്ളം കെട്ടിയ പാട് താഴേക്ക് പടർന്ന് മുഴുവൻ ചീയുന്നു; അല്ലെങ്കിൽ തൊലിയിൽ ചുവപ്പ്-തവിട്ട് വളയങ്ങൾ.",
+  "signs_en": "A water-soaked spot at the capsule tip that spreads down until the whole capsule rots, or reddish-brown rings on the rind."
+ },
+ {
+  "id": "cd_damping_off",
+  "crop": "cardamom",
+  "urgent": true,
+  "months": [],
+  "ml": "നഴ്സറി തൈ ചീയൽ",
+  "en": "Nursery damping off / seedling rot",
+  "signs_ml": "നഴ്സറിയിലെ തൈകൾ ചുവട്ടിൽ ചീഞ്ഞ് വാടി വീഴുന്നു; ഇലയിൽ പുള്ളിയും കരിച്ചിലും.",
+  "signs_en": "Seedlings rot at the base, wilt and fall; leaf spots and blight on seedlings."
+ },
+ {
+  "id": "cd_katte",
+  "crop": "cardamom",
+  "urgent": false,
+  "months": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "ml": "കട്ടെ / വൈറസ് രോഗങ്ങൾ (മൊസൈക്)",
+  "en": "Katte and other virus diseases (mosaic)",
+  "signs_ml": "ഇളം ഇലയിൽ പച്ചയും ഇളംപച്ചയും ഇടകലർന്ന വരകൾ (മൊസൈക്), ചെടി മുരടിക്കുന്നു. കൊക്കേ കണ്ടു, ക്ലോറോട്ടിക് സ്ട്രീക്ക് (വാഴ അടുത്തുണ്ടെങ്കിൽ) എന്നിവയും വൈറസാണ്. ഏഫിഡ് വഴി പടരുന്നു.",
+  "signs_en": "Green and pale-green stripes (mosaic) on young leaves and stunted plants. Kokke kandu and chlorotic streak (near banana) are also viruses. Spread by aphids."
+ },
+ {
+  "id": "cd_bacterial_wilt",
+  "crop": "cardamom",
+  "urgent": true,
+  "months": [],
+  "ml": "ശരം കരിച്ചിൽ / ബാക്ടീരിയൽ വാട്ടം",
+  "en": "Panicle blight / bacterial wilt complex",
+  "signs_ml": "ശരവും കായും കരിഞ്ഞുണങ്ങുന്നു, ചിമ്പിൻ്റെ പോള തവിട്ടായി വാടുന്നു. 2 വർഷമായി ഇടുക്കിയിൽ വ്യാപകം; കാരണം പൂർണമായി കണ്ടെത്തിയിട്ടില്ല.",
+  "signs_en": "Panicles and capsules blight and dry; tiller sheaths turn brown and wilt. Widespread in Idukki for 2 years; the cause is not fully identified."
+ },
+ {
+  "id": "cd_thrips",
+  "crop": "cardamom",
+  "urgent": false,
+  "months": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "ml": "ചൊറിപ്പൻ (ത്രിപ്സ്)",
+  "en": "Thrips (Chorippan)",
+  "signs_ml": "കായയുടെ തൊലി ചൊറിപോലെ പരുക്കനായി രൂപം മാറുന്നു, മണം കുറയുന്നു, വില കുറയുന്നു. പൂവും ഇളംകായും കൊഴിയുന്നു. കനത്ത മഴയുള്ള മാസങ്ങൾ (ജൂലൈ, മഴ കൂടിയാൽ ജൂൺ–ഓഗസ്റ്റ്) ഒഴികെ എല്ലാ മാസവും വരാം; ശ്രദ്ധിച്ചില്ലെങ്കിൽ ആക്രമണം ഉറപ്പ്. ഓഗ–സെപ് നല്ല സാധ്യത, നവം–ഡിസം കൂടുതൽ. ഏപ്രിൽ–ജൂൺ വെയിൽ ചൂട് കൂടുതലും പുതിയ ശരങ്ങൾ ധാരാളം വരുന്നതുമായ സമയത്ത് ഏറ്റവും കൂടുതൽ. ശരത്തിലെ പൂവിൻ്റെ പോളകൾ (bracts) ഉണങ്ങി തവിട്ടാകുന്നു. ത്രിപ്സ് കൂട്ടമായി നീര് കുടിച്ച ഭാഗം ഉണങ്ങുമ്പോഴാണ് ചൊറി വരുന്നത്. ചൊറി വന്ന കായിൽ പിന്നാലെ ഫംഗസും ബാക്ടീരിയയും കയറി കാങ്കർ പോലുള്ള രോഗങ്ങൾ ഒന്നിച്ച് വരാം; അഴുകലും ശ്രദ്ധിക്കുക.",
+  "signs_en": "Scabby, corky, misshapen capsules with less aroma and a lower price; flowers and young capsules drop. Can come in every month except the heavy-rain months (July, and June–August when rain is heavy); without care an attack is certain. Good chance in Aug–Sep, higher in Nov–Dec, and highest in Apr–Jun when the sun is hot and many new panicles come. Bracts on the panicle dry and turn brown. The scab forms where thrips fed in groups and the sucked patch dried. Fungus and bacteria can follow on scabbed capsules, so canker-like diseases may come together; watch for rot too."
+ },
+ {
+  "id": "cd_shoot_borer",
+  "crop": "cardamom",
+  "urgent": false,
+  "months": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   8,
+   9,
+   11,
+   12
+  ],
+  "ml": "ശരം/ചിമ്പ് തുരപ്പൻ",
+  "en": "Shoot, panicle and capsule borer",
+  "signs_ml": "ഇളം ശരത്തിലും കായിലും ചിമ്പിലും തുളകളും കാഷ്ഠവും; മുകളിലെ ഇല ഉണങ്ങുന്നു (ഡെഡ് ഹാർട്ട്). ഉണക്കം 15–20 ദിവസം കഴിഞ്ഞേ കാണൂ. ചിമ്പിൻ്റെ ചുവട്ടിൽ മഞ്ഞ അറക്കപ്പൊടി പോലുള്ള കാഷ്ഠവും തുളയും; ഉള്ളിൽ തവിട്ട് തലയുള്ള വെളുത്ത പുഴു. ചൂടുകാലത്ത് കൂടുതൽ: നവം–മെയ് വരെ ശക്തം, കനത്ത മഴ കഴിഞ്ഞ് ഓഗ–സെപ്റ്റംബറിലും; ഈ സമയത്താണ് പ്രജനനം, അപ്പോൾ കൂടുതൽ ശ്രദ്ധ വേണം.",
+  "signs_en": "Bore holes with frass in young panicles, capsules and tillers; the top leaf dries (dead heart). Drying shows only 15–20 days later. Yellow sawdust-like frass and a bore hole at the tiller base; inside, a white larva with a brown head. Worse in hot weather: severe Nov–May, and again in Aug–Sep after the heavy rain. These are its breeding times, so give extra care then."
+ },
+ {
+  "id": "cd_root_grub",
+  "crop": "cardamom",
+  "urgent": false,
+  "months": [
+   3,
+   4,
+   5,
+   6
+  ],
+  "ml": "വേരുപുഴു",
+  "en": "Root grub",
+  "signs_ml": "മണ്ണിൽ C ആകൃതിയിലുള്ള വെളുത്ത പുഴുക്കൾ വേര് കരണ്ടുതിന്നുന്നു; ഇല മഞ്ഞളിച്ച് ഉണങ്ങുന്നു. തിളങ്ങുന്ന നീല-പച്ച വണ്ട് ആണ് മാതാവ്.",
+  "signs_en": "C-shaped white grubs in the soil scrape and eat the roots; leaves yellow and dry. The adult is a shiny metallic blue-green beetle."
+ },
+ {
+  "id": "cd_nematode",
+  "crop": "cardamom",
+  "urgent": false,
+  "months": [],
+  "ml": "നിമവിര (വേരുമുഴ)",
+  "en": "Root-knot nematode",
+  "signs_ml": "ഇലകൾ ഇടുങ്ങി ഞരമ്പ് തടിക്കുന്നു, ഇടമുട്ട് കുറഞ്ഞ് റോസെറ്റ് പോലെ, ചെടി മുരടിക്കുന്നു. വേരിൽ മുഴകൾ; ചെറുവേരുകൾ തവിട്ടായി അഴുകി നശിക്കുന്നു.",
+  "signs_en": "Narrow leaves with thick veins, short internodes in a rosette and stunted plants; knots (galls) on the roots; feeder roots turn brown, rot and die."
+ },
+ {
+  "id": "cd_potash",
+  "crop": "cardamom",
+  "urgent": false,
+  "months": [],
+  "ml": "പൊട്ടാഷ് കുറവ്",
+  "en": "Potash (potassium) deficiency",
+  "signs_ml": "ഇലയുടെ രണ്ട് അരികും മഞ്ഞയായി പിന്നെ തവിട്ടായി കരിഞ്ഞുവരുന്നു; നടുഭാഗം പച്ചയായി നിൽക്കും. മറ്റ് വളക്കുറവുകളെക്കാൾ എളുപ്പം തിരിച്ചറിയാം.",
+  "signs_en": "Both leaf edges turn yellow, then brown and scorched, while the middle stays green. Easier to recognise than other nutrient shortages."
+ },
+ {
+  "id": "cd_spider_mite",
+  "crop": "cardamom",
+  "urgent": false,
+  "months": [
+   11,
+   12,
+   1,
+   2,
+   3
+  ],
+  "ml": "ചുവന്ന ചിലന്തി (മൈറ്റ്)",
+  "en": "Red spider mite",
+  "signs_ml": "ഇലയുടെ അടിവശത്ത് നേർത്ത വലയും വെളുത്ത കുത്തുകളും; ഇല ചുവപ്പ്-തവിട്ട്/വെങ്കല നിറമായി ഉണങ്ങുന്നു. നവം–ജനു വരൾച്ചയിൽ.",
+  "signs_en": "Fine webbing and pale specks under the leaf; leaves turn reddish-brown or bronze and dry. In the Nov–Jan dry spell."
+ },
+ {
+  "id": "cd_scale",
+  "crop": "cardamom",
+  "urgent": false,
+  "months": [
+   3,
+   4,
+   5
+  ],
+  "ml": "ശൽക്കകീടം (ഊറൻ)",
+  "en": "Scale insect (Ooran)",
+  "signs_ml": "ചിമ്പിൻ്റെ ചുവട്ടിലും ശരത്തിലും കായിലും വെളുത്ത പൊടി പോലുള്ള പാളി; കായ ചുരുങ്ങുന്നു. ഇത് കുമിളല്ല, കീടമാണ്. വേനലിൽ.",
+  "signs_en": "A white crust on tiller bases, panicles and capsules; capsules shrivel. It is an insect, not a fungus. In summer."
+ },
+ {
+  "id": "cd_whitefly",
+  "crop": "cardamom",
+  "urgent": false,
+  "months": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "ml": "വെള്ളീച്ചയും കരിമ്പൂപ്പും",
+  "en": "Whitefly and sooty mould",
+  "signs_ml": "ഇലയുടെ അടിവശത്ത് ചെറിയ വെള്ള ഈച്ചകൾ നീര് ഊറ്റുന്നു; ഇല മഞ്ഞളിക്കുന്നു. പശ പോലുള്ള തേൻമഞ്ഞിൽ കറുത്ത പൂപ്പൽ (ജനു–ഫെബ്).",
+  "signs_en": "Tiny white flies under the leaf suck sap and leaves yellow; black sooty mould grows on the sticky honeydew (Jan–Feb)."
+ },
+ {
+  "id": "cd_aphid",
+  "crop": "cardamom",
+  "urgent": false,
+  "months": [],
+  "ml": "ഏഫിഡ് (കട്ടെ പരത്തുന്നത്)",
+  "en": "Aphid (spreads katte)",
+  "signs_ml": "പഴയ ചിമ്പിൻ്റെ പോളയ്ക്കുള്ളിൽ ഇരുണ്ട ചെറുപ്രാണികളുടെ കൂട്ടം നീര് ഊറ്റുന്നു; വൈറസ് പരത്തുന്നു.",
+  "signs_en": "Colonies of small dark insects inside the sheaths of older tillers suck sap and spread viruses."
+ },
+ {
+  "id": "cd_shoot_fly",
+  "crop": "cardamom",
+  "urgent": false,
+  "months": [
+   10,
+   11,
+   12,
+   1,
+   2,
+   3,
+   4
+  ],
+  "ml": "ഷൂട്ട് ഫ്ലൈ (കൂമ്പ് ഈച്ച)",
+  "en": "Shoot fly",
+  "signs_ml": "ഇളം ചിമ്പിൻ്റെ കൂമ്പ് ഉണങ്ങുന്നു (ഡെഡ് ഹാർട്ട്). തുറന്ന സ്ഥലത്തെ 1–2 വർഷമായ ചെടികളിൽ, ഒക്ടോ–ഏപ്രിൽ.",
+  "signs_en": "The central shoot of young tillers dries (dead heart). On 1–2 year plants in open areas, Oct–April."
+ },
+ {
+  "id": "cd_hairy_caterpillar",
+  "crop": "cardamom",
+  "urgent": false,
+  "months": [
+   10,
+   11,
+   12
+  ],
+  "ml": "രോമപ്പുഴു",
+  "en": "Hairy caterpillar",
+  "signs_ml": "പകൽ തണൽമരത്തടിയിൽ കൂട്ടമായിരിക്കുന്ന പുഴുക്കൾ രാത്രി ഇറങ്ങി ഇല മുഴുവൻ തിന്നുന്നു. ഒക്ടോ–ഡിസം.",
+  "signs_en": "Caterpillars bunch on shade-tree trunks by day and come down at night to strip the leaves. Oct–Dec."
+ },
+ {
+  "id": "cd_early_capsule_borer",
+  "crop": "cardamom",
+  "urgent": false,
+  "months": [],
+  "ml": "ഇളംകായ് തുരപ്പൻ",
+  "en": "Early capsule borer",
+  "signs_ml": "പൂമൊട്ടും പൂവും ഇളംകായും തുരന്നു തിന്നുന്നു; കായിൽ വലിയ വട്ടത്തുള, കായ് മഞ്ഞ-തവിട്ടായി കൊഴിയുന്നു.",
+  "signs_en": "Bores into buds, flowers and young capsules, leaving a big round hole; capsules turn yellow-brown and drop."
+ },
+ {
+  "id": "cd_lace_bug",
+  "crop": "cardamom",
+  "urgent": false,
+  "months": [
+   3,
+   4,
+   5
+  ],
+  "ml": "ലേസ് വിങ് ബഗ്",
+  "en": "Lace wing bug",
+  "signs_ml": "ഇലയുടെ അടിവശത്ത് ചെറുപ്രാണികൾ നീര് ഊറ്റി ചാരനിറ പുള്ളികൾ. വേനലിൽ, തുറന്ന സ്ഥലങ്ങളിൽ.",
+  "signs_en": "Small bugs under the leaf suck sap, leaving grey spots. In summer, in open patches."
+ },
+ {
+  "id": "pp_quick_wilt",
+  "crop": "pepper",
+  "urgent": true,
+  "months": [],
+  "ml": "ദ്രുതവാട്ടം",
+  "en": "Quick wilt (foot rot)",
+  "signs_ml": "കൊടി പെട്ടെന്ന് വാടുന്നു. ചുവട്ടിൽ കറുത്ത് ചീയുന്നു. ഇലയിൽ കറുത്ത പാടുകൾ.",
+  "signs_en": "Vine wilts suddenly; dark rot at the collar; black spots on leaves."
+ },
+ {
+  "id": "pp_slow_decline",
+  "crop": "pepper",
+  "urgent": false,
+  "months": [],
+  "ml": "സാവധാന വാട്ടം",
+  "en": "Slow decline",
+  "signs_ml": "ഇലകൾ പതുക്കെ മഞ്ഞളിച്ച് കൊഴിയുന്നു. വേരുകളിൽ മുഴകൾ.",
+  "signs_en": "Leaves slowly yellow and drop; knots (galls) on roots."
+ },
+ {
+  "id": "pp_anthracnose",
+  "crop": "pepper",
+  "urgent": false,
+  "months": [],
+  "ml": "പൊള്ളു രോഗം (ആന്ത്രാക്നോസ്)",
+  "en": "Anthracnose (pollu disease)",
+  "signs_ml": "മണികളിൽ തവിട്ടു പാടുകൾ, പിന്നെ കറുത്ത് പൊള്ളയായി പൊട്ടുന്നു.",
+  "signs_en": "Brown spots on berries that turn black and crack."
+ },
+ {
+  "id": "pp_pollu_beetle",
+  "crop": "pepper",
+  "urgent": false,
+  "months": [],
+  "ml": "പൊള്ളു വണ്ട്",
+  "en": "Pollu beetle",
+  "signs_ml": "മണികൾ ഉള്ളു പൊള്ളയായി കറുക്കുന്നു. ഞെക്കിയാൽ പൊടിയുന്നു.",
+  "signs_en": "Berries become hollow and black, and crumble when pressed."
+ },
+ {
+  "id": "pp_stunted",
+  "crop": "pepper",
+  "urgent": false,
+  "months": [],
+  "ml": "കുറ്റിരോഗം (വൈറസ്)",
+  "en": "Stunted disease (virus)",
+  "signs_ml": "ഇലകൾ ചെറുതായി ചുരുണ്ട് മഞ്ഞ പാടുകൾ. കൊടി മുരടിക്കുന്നു.",
+  "signs_en": "Small, crinkled leaves with yellow mottling; the vine is stunted."
+ }
+]

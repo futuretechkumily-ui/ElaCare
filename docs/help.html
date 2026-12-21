@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help and video guides | Ela-Care</title>
+<meta name="description" content="Step-by-step help and short videos for every Ela-Care screen: selling cardamom, Crop Doctor, daily sheet, inputs, dryers, stores, dealers and workers.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;800&family=Noto+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="help">
+<header id="top"></header>
+
+<div class="page-head">
+  <div class="wrap">
+    <h1><span class="ml">ഹെൽപ്പും വീഡിയോകളും</span><span class="en">Help and videos</span></h1>
+    <p><span class="ml">ഓരോ സ്ക്രീനും എങ്ങനെ ഉപയോഗിക്കാം എന്ന് ഘട്ടം ഘട്ടമായി, ചെറിയ വീഡിയോകളോടെ. ഇതേ ഹെൽപ്പ് ആപ്പിലും ഉണ്ട്: മുകളിലെ ആൾ ഐക്കൺ (എന്റെ അക്കൗണ്ട്) → സഹായം &amp; ട്യൂട്ടോറിയൽ.</span><span class="en">How to use each screen, step by step, with short videos. The same help is in the app: person icon at the top (My account) → Help &amp; tutorials.</span></p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="grid g3" style="margin-bottom:32px">
+      <div class="card"><div class="ico">🧭</div><h3><span class="ml">ആപ്പ് ടൂർ</span><span class="en">App tour</span></h3><p class="muted small"><span class="ml">ആദ്യമായി തുറക്കുമ്പോൾ നിങ്ങളുടെ റോളിന് പറ്റിയ ചെറിയ ടൂർ. വീണ്ടും കാണാൻ: എന്റെ അക്കൗണ്ട് → ആപ്പ് പരിചയം വീണ്ടും കാണുക.</span><span class="en">A short tour for your role on first open. To see it again: My account → Show the app tour again.</span></p></div>
+      <div class="card"><div class="ico">💬</div><h3><span class="ml">സപ്പോർട്ട് ചാറ്റ്</span><span class="en">Support chat</span></h3><p class="muted small"><span class="ml">സംശയമോ പ്രശ്നമോ? എന്റെ അക്കൗണ്ട് → Support-മായി ചാറ്റ്. സ്ക്രീൻഷോട്ട് അയക്കാം. ഞങ്ങൾ ഒരിക്കലും OTP ചോദിക്കില്ല.</span><span class="en">A question or a problem? My account → Chat with support. Attach a screenshot. We never ask for your OTP.</span></p></div>
+      <div class="card"><div class="ico">🔊</div><h3><span class="ml">കേട്ട് മനസ്സിലാക്കാം</span><span class="en">Listen instead</span></h3><p class="muted small"><span class="ml">ആപ്പിൽ 🔊 കാണുന്നിടത്തെല്ലാം തൊട്ടാൽ ഉറക്കെ വായിച്ചു കേൾക്കാം; 🎤 തൊട്ട് സംസാരിച്ച് ടൈപ്പ് ചെയ്യാം.</span><span class="en">Tap 🔊 anywhere in the app to hear the page; tap 🎤 to type by speaking.</span></p></div>
+    </div>
+
+    <div class="filter" id="role-filter">
+      <button class="pill on" data-r="all"><span class="ml">എല്ലാം</span><span class="en">All</span></button>
+      <button class="pill" data-r="planter"><span class="ml">പ്ലാന്റർ</span><span class="en">Planter</span></button>
+      <button class="pill" data-r="buyer"><span class="ml">ഡീലർ / B2B</span><span class="en">Dealer / B2B</span></button>
+      <button class="pill" data-r="storeOwner"><span class="ml">അഗ്രി സ്റ്റോർ</span><span class="en">Agri store</span></button>
+      <button class="pill" data-r="dryer"><span class="ml">ഡ്രയർ</span><span class="en">Dryer</span></button>
+      <button class="pill" data-r="worker"><span class="ml">തൊഴിലാളി</span><span class="en">Worker</span></button>
+      <button class="pill" data-r="advisor"><span class="ml">അഡ്വൈസർ</span><span class="en">Advisor</span></button>
+    </div>
+    <div id="guides"><p class="muted"><span class="ml">ലോഡ് ചെയ്യുന്നു…</span><span class="en">Loading…</span></p></div>
+  </div>
+</section>
+
+<footer id="foot"></footer>
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  // Public read-only key, same one the app ships with. Only help_videos is read here.
+  var SUPA = 'https://yzjilzcvaztyzrhnsque.supabase.co';
+  var KEY = 'sb_publishable_z1fSq8kFXWb2S5rcUebApg_xqncugBy';
+  var ROLE_NAMES = {
+    '': ['എല്ലാവർക്കും', 'Everyone'],
+    planter: ['പ്ലാന്റർ', 'Planter'],
+    buyer: ['ഡീലർ / B2B', 'Dealer / B2B'],
+    storeOwner: ['അഗ്രി സ്റ്റോർ', 'Agri store'],
+    dryer: ['ഡ്രയർ', 'Dryer'],
+    worker: ['തൊഴിലാളി', 'Worker'],
+    advisor: ['അഡ്വൈസർ', 'Advisor']
+  };
+  var ORDER = ['', 'planter', 'buyer', 'storeOwner', 'dryer', 'worker', 'advisor'];
+  var box = document.getElementById('guides');
+  var guides = [], videos = {}, role = 'all';
+  var t = window.ElaCare.t;
+
+  function esc(s) { var d = document.createElement('div'); d.textContent = s || ''; return d.innerHTML; }
+
+  // YouTube watch / youtu.be / shorts links become a privacy-friendly embed.
+  function youtubeId(url) {
+    var m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/))([\w-]{11})/);
+    return m ? m[1] : null;
+  }
+  function videoHtml(id) {
+    var lang = window.ElaCare.lang();
+    var v = videos[id] || {};
+    var url = v[lang] || v.ml || v.en;
+    if (!url) {
+      return '<div class="video-soon">🎬 ' + t('ഈ ഭാഗത്തിന്റെ വീഡിയോ ഉടൻ വരും.', 'A video for this part is coming soon.') + '</div>';
+    }
+    var yt = youtubeId(url);
+    if (yt) {
+      return '<div class="video"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/' + yt +
+        '" title="video" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>';
+    }
+    if (/\.(mp4|webm)(\?|$)/i.test(url)) {
+      return '<div class="video"><video controls preload="none" src="' + esc(url) + '" style="width:100%;height:100%"></video></div>';
+    }
+    return '<a class="btn green" href="' + esc(url) + '" target="_blank" rel="noopener">▶ ' + t('വീഡിയോ കാണുക', 'Watch the video') + '</a>';
+  }
+
+  function guideHtml(g) {
+    var lang = window.ElaCare.lang();
+    var c = g[lang] || g.en;
+    var steps = c.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('');
+    return '<details class="guide" id="' + esc(g.id) + '"><summary><span><span>' + esc(c.title) + '</span>' +
+      '<span class="sub">' + esc(c.sub) + '</span></span><span class="chev">›</span></summary>' +
+      '<div class="body"><ol>' + steps + '</ol>' + videoHtml(g.id) + '</div></details>';
+  }
+
+  function render() {
+    var open = {};
+    box.querySelectorAll('details[open]').forEach(function (d) { open[d.id] = true; });
+    var html = '';
+    ORDER.forEach(function (r) {
+      if (role !== 'all' && r !== '' && r !== role) return;
+      var list = guides.filter(function (g) {
+        if (r === '') return g.roles.length === 0 || (role !== 'all' && g.roles.length > 1 && g.roles.indexOf(role) >= 0);
+        if (g.roles.length > 1) return role === 'all' && r === g.roles[0];
+        return g.roles.indexOf(r) >= 0;
+      });
+      if (!list.length) return;
+      html += '<h2 style="margin-top:28px">' + t(ROLE_NAMES[r][0], ROLE_NAMES[r][1]) + '</h2><div class="grid" style="gap:10px">' +
+        list.map(guideHtml).join('') + '</div>';
+    });
+    box.innerHTML = html;
+    Object.keys(open).forEach(function (id) { var d = document.getElementById(id); if (d) d.open = true; });
+  }
+
+  function openHash() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    if (!id) return;
+    var d = document.getElementById(id);
+    if (d && d.tagName === 'DETAILS') { d.open = true; d.scrollIntoView({ block: 'start' }); }
+  }
+
+  document.querySelectorAll('#role-filter .pill').forEach(function (b) {
+    b.onclick = function () {
+      role = b.getAttribute('data-r');
+      document.querySelectorAll('#role-filter .pill').forEach(function (x) { x.classList.toggle('on', x === b); });
+      render();
+    };
+  });
+  document.addEventListener('langchange', render);
+  window.addEventListener('hashchange', openHash);
+
+  fetch('assets/help.json').then(function (r) { return r.json(); }).then(function (d) {
+    guides = d.filter(function (g) { return g.roles.indexOf('admin') < 0; });
+    render();
+    openHash();
+    // Videos added by the admin in the app. If this fails the steps still show.
+    return fetch(SUPA + '/rest/v1/help_videos?select=guide,lang,url', { headers: { apikey: KEY } })
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (rows) {
+        (rows || []).forEach(function (v) {
+          if (!/^https:\/\//.test(v.url)) return;
+          (videos[v.guide] = videos[v.guide] || {})[v.lang] = v.url;
+        });
+        if (rows && rows.length) render();
+      });
+  }).catch(function () {
+    if (!guides.length) box.innerHTML = '<p class="muted">' + t('ഹെൽപ്പ് ലോഡ് ആയില്ല.', 'Could not load help.') + '</p>';
+  });
+})();
+</script>
+</body>
+</html>

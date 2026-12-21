@@ -1,0 +1,556 @@
+[
+ {
+  "id": "start",
+  "roles": [],
+  "ml": {
+   "title": "തുടക്കം",
+   "sub": "ഫോൺ നമ്പർ ഉപയോഗിച്ച് login",
+   "steps": [
+    "ഭാഷയും നിങ്ങളുടെ റോളും തിരഞ്ഞെടുക്കുക.",
+    "10 അക്ക മൊബൈൽ നമ്പർ ടൈപ്പ് ചെയ്ത് Send OTP അമർത്തുക.",
+    "SMS-ൽ വരുന്ന 6 അക്ക കോഡ് ടൈപ്പ് ചെയ്യുക. Logout ചെയ്യുന്നതുവരെ വീണ്ടും ചോദിക്കില്ല."
+   ]
+  },
+  "en": {
+   "title": "Getting started",
+   "sub": "Sign in with your phone number",
+   "steps": [
+    "Pick your language and your role.",
+    "Type your 10-digit mobile number and tap Send OTP.",
+    "Type the 6-digit code from the SMS. You stay signed in until you log out."
+   ]
+  }
+ },
+ {
+  "id": "lock",
+  "roles": [],
+  "ml": {
+   "title": "App lock",
+   "sub": "PIN അല്ലെങ്കിൽ fingerprint",
+   "steps": [
+    "മുകളിലെ ആൾ ഐക്കൺ അമർത്തി Account തുറക്കുക.",
+    "App lock ഓൺ ആക്കി 4 അക്ക PIN സെറ്റ് ചെയ്യുക.",
+    "ഫോണിൽ fingerprint ഉണ്ടെങ്കിൽ അതും ടിക്ക് ചെയ്യുക."
+   ]
+  },
+  "en": {
+   "title": "App lock",
+   "sub": "PIN or fingerprint",
+   "steps": [
+    "Open Account (person icon at the top).",
+    "Turn on App lock and set a 4-digit PIN.",
+    "Tick fingerprint / screen lock if your phone has it."
+   ]
+  }
+ },
+ {
+  "id": "plan",
+  "roles": [
+   "planter",
+   "storeOwner",
+   "buyer",
+   "dryer"
+  ],
+  "ml": {
+   "title": "Plan & payment",
+   "sub": "Free trial, വാർഷിക plan",
+   "steps": [
+    "മുകളിലെ Plan അമർത്തിയാൽ ബാക്കി ദിവസം കാണാം.",
+    "UPI വഴി പണം അടയ്ക്കുക, QR scan ചെയ്യുക അല്ലെങ്കിൽ UPI ID copy ചെയ്യുക.",
+    "UPI transaction ID ടൈപ്പ് ചെയ്യുക. Admin പരിശോധിച്ച് ഒരു വർഷം ചേർക്കും."
+   ]
+  },
+  "en": {
+   "title": "Plan & payment",
+   "sub": "Free trial and yearly plan",
+   "steps": [
+    "Tap Plan at the top to see days left.",
+    "Pay by UPI, scan the QR or copy the UPI ID.",
+    "Type the UPI transaction ID. Admin checks it and adds one year."
+   ]
+  }
+ },
+ {
+  "id": "location",
+  "roles": [
+   "storeOwner",
+   "buyer",
+   "worker",
+   "dryer"
+  ],
+  "ml": {
+   "title": "എന്റെ സ്ഥലം",
+   "sub": "Map-ൽ സ്ഥലം അടയാളപ്പെടുത്തുക",
+   "steps": [
+    "Account തുറന്ന് 'എന്റെ സ്ഥലം (map)' അമർത്തുക.",
+    "GPS button അമർത്തുക, അല്ലെങ്കിൽ map-ൽ തൊട്ട് ഈ സ്ഥലം ഉപയോഗിക്കുക.",
+    "ഡീൽ / ബുക്കിംഗ് ഉള്ളവർക്ക് 'വഴി', 'സ്ഥലം അയയ്ക്കുക' buttons കിട്ടും."
+   ]
+  },
+  "en": {
+   "title": "My location",
+   "sub": "Mark your place on the map",
+   "steps": [
+    "Open Account and tap My location (map).",
+    "Tap My current location (GPS) or tap the map, then Use this point.",
+    "People with a deal or booking get Directions and Share buttons."
+   ]
+  }
+ },
+ {
+  "id": "sell",
+  "roles": [
+   "planter"
+  ],
+  "ml": {
+   "title": "ഏലക്ക വിൽക്കാം",
+   "sub": "Lot ഇടുക, buyer quote നേടുക",
+   "steps": [
+    "'ഏലക്ക വിൽക്കുക' അമർത്തി പുതിയ lot തുടങ്ങുക.",
+    "Size, kg, litre weight, ഈർപ്പം നൽകി നല്ല ഫോട്ടോകൾ ചേർക്കുക.",
+    "Buyers quote അയയ്ക്കും. ഒന്ന് accept ചെയ്താൽ buyer-ന്റെ ഫോൺ കാണാം."
+   ]
+  },
+  "en": {
+   "title": "Sell cardamom",
+   "sub": "Post a lot, get buyer quotes",
+   "steps": [
+    "Tap Sell cardamom, then New lot.",
+    "Choose size, kg, litre weight and moisture; add clear photos.",
+    "Buyers send quotes. Accept one to see the buyer's phone."
+   ]
+  }
+ },
+ {
+  "id": "doctor",
+  "roles": [
+   "planter"
+  ],
+  "ml": {
+   "title": "Crop doctor",
+   "sub": "ലക്ഷണം, AI photo, advisor",
+   "steps": [
+    "Crop doctor തുറന്ന് കാണുന്ന ലക്ഷണം തിരഞ്ഞെടുക്കുക, അല്ലെങ്കിൽ ഫോട്ടോ എടുക്കുക.",
+    "AI photo check സാധ്യതയുള്ള രോഗങ്ങൾ പറയും; ചോദിച്ചാൽ കൂടുതൽ ഫോട്ടോ ചേർക്കുക.",
+    "ഉറപ്പില്ലെങ്കിൽ advisor-നോട് ചോദിക്കുക."
+   ]
+  },
+  "en": {
+   "title": "Crop doctor",
+   "sub": "Symptoms, AI photo check, advisor",
+   "steps": [
+    "Open Crop doctor and pick what you see, or take a photo.",
+    "AI photo check gives likely problems; add more photos if asked.",
+    "Ask an advisor if you are not sure."
+   ]
+  }
+ },
+ {
+  "id": "farm",
+  "roles": [
+   "planter"
+  ],
+  "ml": {
+   "title": "എന്റെ തോട്ടം",
+   "sub": "Map-ൽ തോട്ടം, daily sheet",
+   "steps": [
+    "'എന്റെ തോട്ടം' തുറന്ന് ഓരോ തോട്ടവും map-ൽ അടയാളപ്പെടുത്തുക.",
+    "Daily sheet-ൽ ഹാജർ, ഏലക്ക എടുത്ത kg, സ്പ്രേ എഴുതുക.",
+    "സ്പ്രേ തീയതി അനുസരിച്ച് പറിക്കാവുന്ന ദിവസം ഓർമ്മിപ്പിക്കും."
+   ]
+  },
+  "en": {
+   "title": "My farm",
+   "sub": "Farms on the map, daily sheet",
+   "steps": [
+    "Open My farm and tap Pick on map for each farm.",
+    "Use the daily sheet for attendance, picking kg and sprays.",
+    "The spray date sets the safe-to-pick reminder."
+   ]
+  }
+ },
+ {
+  "id": "inputs",
+  "roles": [
+   "planter"
+  ],
+  "ml": {
+   "title": "വളം / മരുന്ന് വാങ്ങാം",
+   "sub": "കട വില താരതമ്യം, ബുക്കിംഗ്",
+   "steps": [
+    "Inputs തുറന്ന് മരുന്നിന്റെയോ ഉൽപ്പന്നത്തിന്റെയോ പേര് തിരയുക.",
+    "കുറഞ്ഞ വില / അടുത്ത കട ക്രമത്തിൽ നോക്കി pickup അല്ലെങ്കിൽ delivery ബുക്ക് ചെയ്യുക.",
+    "My bookings-ൽ കടയിലേക്ക് Call, WhatsApp, വഴി buttons ഉണ്ട്."
+   ]
+  },
+  "en": {
+   "title": "Buy inputs",
+   "sub": "Compare store prices and book",
+   "steps": [
+    "Open Inputs and search the chemical or product.",
+    "Sort by cheapest or nearest and book pickup or delivery.",
+    "My bookings shows Call, WhatsApp and Directions to the store."
+   ]
+  }
+ },
+ {
+  "id": "labour",
+  "roles": [
+   "planter"
+  ],
+  "ml": {
+   "title": "ജോലിക്കാരെ കണ്ടെത്താം",
+   "sub": "ജോലി ഇടുക, group ബുക്ക് ചെയ്യുക",
+   "steps": [
+    "Labour തുറന്ന് ജോലി, ദിവസം, കൂലി എന്നിവ നൽകി ജോലി ഇടുക.",
+    "ജോലിക്കാരുടെ group-കൾ offer അയയ്ക്കും; ഇഷ്ടമുള്ളത് ബുക്ക് ചെയ്യുക.",
+    "ബുക്ക് ചെയ്താൽ leader-ന്റെ ഫോണും സ്ഥലവും കിട്ടും."
+   ]
+  },
+  "en": {
+   "title": "Find workers",
+   "sub": "Post a job, book a group",
+   "steps": [
+    "Open Labour and post a job with work type, days and wage.",
+    "Worker groups send offers; book the one you like.",
+    "After booking you get the leader's phone and their place."
+   ]
+  }
+ },
+ {
+  "id": "findDryer",
+  "roles": [
+   "planter"
+  ],
+  "ml": {
+   "title": "ഡ്രയർ കണ്ടെത്താം",
+   "sub": "ഒഴിവ്, നിരക്ക്, വഴി",
+   "steps": [
+    "'ഏലക്ക ഡ്രയർ' തുറന്നാൽ അടുത്തുള്ള ഡ്രയറുകളും ഇന്നത്തെ ഒഴിവും കാണാം.",
+    "കിലോ നിരക്കും സേവനങ്ങളും നോക്കി വിളിക്കുക അല്ലെങ്കിൽ slot ബുക്ക് ചെയ്യുക.",
+    "നിങ്ങളുടെ പച്ച / ഉണക്ക kg, receipt, ബാക്കി തുക 'എന്റെ ഉണക്കൽ'-ൽ കാണാം."
+   ]
+  },
+  "en": {
+   "title": "Find a dryer",
+   "sub": "Free space, rate and directions",
+   "steps": [
+    "Open Cardamom dryers to see nearby drying units and free space today.",
+    "Check the rate per kg and services, then call or book a slot.",
+    "Your green and dry kg, receipts and balance appear under My drying."
+   ]
+  }
+ },
+ {
+  "id": "quote",
+  "roles": [
+   "buyer"
+  ],
+  "ml": {
+   "title": "Lot-ന് quote",
+   "sub": "Lot കാണുക, ഫോട്ടോ zoom, വില അയയ്ക്കുക",
+   "steps": [
+    "വിൽപ്പനയ്ക്കുള്ള lot-കൾ തുറക്കുക; ഫോട്ടോ തൊട്ടാൽ zoom ചെയ്യാം.",
+    "കിലോയ്ക്കുള്ള വിലയും എത്ര സമയം സാധുവാണെന്നും അയയ്ക്കുക.",
+    "Planter accept ചെയ്താൽ ഫോണും തോട്ടത്തിന്റെ സ്ഥലവും കിട്ടും."
+   ]
+  },
+  "en": {
+   "title": "Quote on lots",
+   "sub": "See lots, zoom photos, send a price",
+   "steps": [
+    "Open Lots for sale; tap a photo to zoom.",
+    "Send your price per kg and how long it is valid.",
+    "When the planter accepts, you get their phone and farm location."
+   ]
+  }
+ },
+ {
+  "id": "history",
+  "roles": [
+   "buyer"
+  ],
+  "ml": {
+   "title": "എന്റെ quotes & history",
+   "sub": "പഴയ quote, വാങ്ങിയത്, വിറ്റ വില",
+   "steps": [
+    "'My quotes & history' തുറക്കുക.",
+    "മാസം തിരഞ്ഞെടുത്താൽ വാങ്ങിയതിന്റെ ആകെ കാണാം.",
+    "മറ്റൊരാൾക്ക് വിറ്റ lot-ന്റെ വില പേരില്ലാതെ കാണിക്കും."
+   ]
+  },
+  "en": {
+   "title": "My quotes & history",
+   "sub": "Past quotes, purchases, sold prices",
+   "steps": [
+    "Open My quotes & history.",
+    "Pick a month to see totals of what you bought.",
+    "Lots sold to someone else show the sold price, without names."
+   ]
+  }
+ },
+ {
+  "id": "store",
+  "roles": [
+   "storeOwner"
+  ],
+  "ml": {
+   "title": "കട സജ്ജമാക്കുക",
+   "sub": "പേര്, map-ൽ സ്ഥലം, ഫോൺ",
+   "steps": [
+    "'Set up store' അമർത്തി പേരും കടയുടെ ഫോണും നൽകുക.",
+    "'map-ൽ അടയാളപ്പെടുത്തുക' അമർത്തി കടയുടെ കൃത്യ സ്ഥലം ഇടുക.",
+    "Admin approve ചെയ്താൽ planter-മാർക്ക് കട കാണാം."
+   ]
+  },
+  "en": {
+   "title": "Set up your store",
+   "sub": "Name, place on map, phone",
+   "steps": [
+    "Tap Set up store and fill the name and business phone.",
+    "Tap Mark on map to put the exact shop point.",
+    "Admin approves the store; then planters can find it."
+   ]
+  }
+ },
+ {
+  "id": "bookings",
+  "roles": [
+   "storeOwner"
+  ],
+  "ml": {
+   "title": "ഉൽപ്പന്നം & ബുക്കിംഗ്",
+   "sub": "Stock ചേർക്കുക, വിൽപ്പന close",
+   "steps": [
+    "'Add product' അമർത്തി മരുന്ന്, brand, pack, വില, stock നൽകുക.",
+    "പുതിയ ബുക്കിംഗിൽ planter-നെ Call, WhatsApp, വഴി buttons ഉണ്ട്.",
+    "വിറ്റ ശേഷം 'Mark sale closed' അമർത്തി bill തുക ടൈപ്പ് ചെയ്യുക."
+   ]
+  },
+  "en": {
+   "title": "Products & bookings",
+   "sub": "Add stock, close sales",
+   "steps": [
+    "Tap Add product, pick the chemical, brand, pack, price and stock.",
+    "New bookings show the planter with Call, WhatsApp and Directions.",
+    "After the sale, tap Mark sale closed and type the bill amount."
+   ]
+  }
+ },
+ {
+  "id": "dryerSetup",
+  "roles": [
+   "dryer"
+  ],
+  "ml": {
+   "title": "ഡ്രയർ രജിസ്റ്റർ ചെയ്യുക",
+   "sub": "Capacity, നിരക്ക്, map",
+   "steps": [
+    "ഡ്രയറിന്റെ പേര്, ഒരു batch capacity, പച്ച കിലോ നിരക്ക് നൽകുക.",
+    "Map-ൽ ഡ്രയർ അടയാളപ്പെടുത്തി സേവനങ്ങൾ ചേർക്കുക.",
+    "ഓരോ ദിവസവും രാവിലെ ഇന്നത്തെ ഒഴിവ് update ചെയ്യുക; planter-മാർക്ക് കാണാം."
+   ]
+  },
+  "en": {
+   "title": "Register your dryer",
+   "sub": "Capacity, rate, map point",
+   "steps": [
+    "Fill the dryer name, capacity per batch and rate per green kg.",
+    "Mark the dryer on the map and list your services.",
+    "Update today's free space each morning so planters can find you."
+   ]
+  }
+ },
+ {
+  "id": "receive",
+  "roles": [
+   "dryer"
+  ],
+  "ml": {
+   "title": "പച്ച ഏലക്ക സ്വീകരിക്കുക",
+   "sub": "കൂലി സഹിതം receipt",
+   "steps": [
+    "'Receive' അമർത്തി planter-നെ തിരഞ്ഞെടുക്കുക അല്ലെങ്കിൽ ചേർക്കുക.",
+    "പച്ച kg, ചാക്ക്, quality, ഈർപ്പം ടൈപ്പ് ചെയ്യുക.",
+    "Save ചെയ്താൽ കൂലി = പച്ച kg × നിരക്ക് receipt-ൽ വരും; WhatsApp-ൽ അയയ്ക്കാം."
+   ]
+  },
+  "en": {
+   "title": "Receive green cardamom",
+   "sub": "Receipt with labour charge",
+   "steps": [
+    "Tap Receive, pick or add the planter.",
+    "Type green kg, bags, quality and moisture.",
+    "Save: the receipt shows labour = green kg × rate; share it on WhatsApp."
+   ]
+  }
+ },
+ {
+  "id": "batch",
+  "roles": [
+   "dryer"
+  ],
+  "ml": {
+   "title": "Batch ഉണക്കുക",
+   "sub": "Ratio, പ്രതീക്ഷിച്ചതും കിട്ടിയതും",
+   "steps": [
+    "Receipt തുറന്ന് 'Start batch' അമർത്തി 5:1, 6:1 അല്ലെങ്കിൽ custom ratio തിരഞ്ഞെടുക്കുക.",
+    "പ്രതീക്ഷിക്കുന്ന ഉണക്ക kg app കാണിക്കും; ഉണക്കൽ നടക്കുന്നതിനനുസരിച്ച് status മാറ്റുക.",
+    "കിട്ടിയ ഉണക്ക kg ടൈപ്പ് ചെയ്താൽ yield %, ഭാരക്കുറവ് കാണാം."
+   ]
+  },
+  "en": {
+   "title": "Dry a batch",
+   "sub": "Ratio, expected and actual dry kg",
+   "steps": [
+    "Open the receipt and tap Start batch; pick 5:1, 6:1 or a custom ratio.",
+    "The app shows expected dry kg; move the status as drying goes on.",
+    "Type the actual dry kg to see yield % and weight loss."
+   ]
+  }
+ },
+ {
+  "id": "deliver",
+  "roles": [
+   "dryer"
+  ],
+  "ml": {
+   "title": "തിരികെ നൽകലും പണവും",
+   "sub": "ഉണക്ക ഏലക്ക, ledger",
+   "steps": [
+    "കഴിഞ്ഞ batch-ൽ 'Deliver' അമർത്തി തിരികെ നൽകിയ ഉണക്ക kg ടൈപ്പ് ചെയ്യുക (ഭാഗികമായും ആകാം).",
+    "Delivery receipt-ഉം stock-ഉം തനിയെ മാറും.",
+    "കിട്ടിയ പണം ചേർക്കുക; ഓരോ planter-ന്റെയും ledger-ൽ ബാക്കി കാണാം."
+   ]
+  },
+  "en": {
+   "title": "Deliver & take payment",
+   "sub": "Return dry cardamom, ledger",
+   "steps": [
+    "Tap Deliver on a finished batch and type the dry kg returned (part is fine).",
+    "The delivery receipt and stock update by themselves.",
+    "Record payments; each planter's ledger shows the balance."
+   ]
+  }
+ },
+ {
+  "id": "expense",
+  "roles": [
+   "dryer"
+  ],
+  "ml": {
+   "title": "ദിവസ ചെലവും report-ഉം",
+   "sub": "ചെലവ്, ലാഭം, report",
+   "steps": [
+    "'Expenses' അമർത്തി വൈദ്യുതി, വിറക്, ഇന്ധനം, കൂലി തുടങ്ങിയവ ചേർക്കുക.",
+    "ദിവസം close ചെയ്യുമ്പോൾ ചെലവ് പച്ച kg അനുസരിച്ച് വിഭജിക്കും (നിങ്ങളുടെ കണക്കിന് മാത്രം).",
+    "Report-ൽ ഉൽപ്പാദനം, കൂലി വരുമാനം, ചെലവ്, ലാഭം ദിവസം / മാസം തിരിച്ച് കാണാം."
+   ]
+  },
+  "en": {
+   "title": "Daily expenses & reports",
+   "sub": "Costs, profit, reports",
+   "steps": [
+    "Tap Expenses and add electricity, firewood, fuel, wages and others.",
+    "Close the day: costs are split by green kg for your own records only.",
+    "Reports show production, labour income, costs and profit by day or month."
+   ]
+  }
+ },
+ {
+  "id": "join",
+  "roles": [
+   "worker"
+  ],
+  "ml": {
+   "title": "തോട്ടത്തിൽ ചേരുക",
+   "sub": "Join code, check-in, പരിഭാഷ",
+   "steps": [
+    "Planter-നോട് 6 അക്ക join code ചോദിച്ച് ടൈപ്പ് ചെയ്യുക.",
+    "ജോലി ദിവസം 'Check in' അമർത്തുക.",
+    "Phrase book ഉപയോഗിച്ച് നിങ്ങളുടെ ഭാഷയിൽ planter-നോട് സംസാരിക്കാം."
+   ]
+  },
+  "en": {
+   "title": "Join a farm",
+   "sub": "Join code, check-in, translator",
+   "steps": [
+    "Ask the planter for the 6-digit farm join code and type it.",
+    "Tap Check in each work day.",
+    "Use the phrase book to talk with the planter in your language."
+   ]
+  }
+ },
+ {
+  "id": "group",
+  "roles": [
+   "worker"
+  ],
+  "ml": {
+   "title": "ജോലിക്കാരുടെ group (leader)",
+   "sub": "Group ഇടുക, ബുക്കിംഗ് നേടുക",
+   "steps": [
+    "Labour board തുറന്ന് group ഉണ്ടാക്കുക: എണ്ണം, കഴിവുകൾ, കൂലി, സ്ഥലം.",
+    "Planter-മാരുടെ ജോലികൾക്ക് offer അയയ്ക്കുക.",
+    "ബുക്ക് ചെയ്താൽ planter-ന്റെ ഫോണും തോട്ടത്തിലേക്കുള്ള വഴിയും കിട്ടും."
+   ]
+  },
+  "en": {
+   "title": "Worker group (leader)",
+   "sub": "Post your group, get bookings",
+   "steps": [
+    "Open Labour board and create your group: size, skills, wage, place.",
+    "Send offers on planters' jobs.",
+    "After booking you get the planter's phone and directions to the farm."
+   ]
+  }
+ },
+ {
+  "id": "advisor",
+  "roles": [
+   "advisor"
+  ],
+  "ml": {
+   "title": "Planter-മാർക്ക് മറുപടി",
+   "sub": "Inbox, guide തിരുത്തൽ",
+   "steps": [
+    "Inbox തുറന്ന് തുറന്നിരിക്കുന്ന case തിരഞ്ഞെടുക്കുക.",
+    "ഫോട്ടോയും ഉത്തരങ്ങളും നോക്കി ഉപദേശം അയയ്ക്കുക.",
+    "രോഗ പേജിലെ edit ഐക്കൺ ഉപയോഗിച്ച് guide തിരുത്താം."
+   ]
+  },
+  "en": {
+   "title": "Answer planters",
+   "sub": "Inbox and guide editing",
+   "steps": [
+    "Open the inbox and pick an open case.",
+    "Read the photos and answers, then reply with advice.",
+    "Use the edit icon on a disease page to correct the guide."
+   ]
+  }
+ },
+ {
+  "id": "adminVideos",
+  "roles": [
+   "admin"
+  ],
+  "ml": {
+   "title": "Tutorial video ചേർക്കുക",
+   "sub": "ഓരോ guide-നും YouTube link",
+   "steps": [
+    "Video YouTube-ൽ upload ചെയ്യുക (Unlisted മതി).",
+    "Admin-ൽ 'Help videos' തുറന്ന് guide-ഉം ഭാഷയും തിരഞ്ഞെടുക്കുക.",
+    "Link paste ചെയ്ത് save; പുതിയ APK ഇല്ലാതെ എല്ലാവർക്കും കാണാം."
+   ]
+  },
+  "en": {
+   "title": "Add tutorial videos",
+   "sub": "Paste a YouTube link per guide",
+   "steps": [
+    "Upload the video to YouTube (Unlisted is fine).",
+    "Open Admin, Help videos, pick the guide and language.",
+    "Paste the link and save; users see it at once, no new APK."
+   ]
+  }
+ }
+]

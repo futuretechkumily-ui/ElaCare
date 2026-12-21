@@ -1,51 +1,204 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ml">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ela-Care – Farm Manager</title>
-<meta name="description" content="Ela-Care (ഏലകെയർ) is a farm manager app for cardamom growers, dealers, dryers and agri-input stores in Idukki, Kerala.">
-<style>
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0;color:#1d2a20;background:#f5f7f4;line-height:1.55}
-header{background:#1e5b3a;color:#fff;padding:40px 20px;text-align:center}
-header h1{margin:0;font-size:2rem}header p{margin:8px 0 0;opacity:.9}
-main{max-width:760px;margin:0 auto;padding:24px 20px}
-h2{color:#1e5b3a;font-size:1.2rem;margin-top:28px}
-ul{padding-left:20px}footer{text-align:center;font-size:.85rem;color:#5b6a5f;padding:24px 20px}
-a{color:#1e5b3a}
-</style>
+<title>Ela-Care (ഏല-കെയർ) – Cardamom farm manager app for Idukki</title>
+<meta name="description" content="Ela-Care: one app for cardamom and pepper planters, dealers, B2B buyers, agri stores, dryers and workers. Spices Board auction prices, Crop Doctor, lot sales, daily work sheet. Malayalam, Tamil, Hindi, English.">
+<meta property="og:title" content="Ela-Care – Cardamom farm manager">
+<meta property="og:description" content="Auction prices, Crop Doctor, lot sales, workers and accounts for cardamom planters of the High Range.">
+<meta property="og:image" content="assets/feature.jpg">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;800&family=Noto+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
 </head>
-<body>
-<header>
-<h1>Ela-Care – Farm Manager</h1>
-<p>ഏലകെയർ · Cardamom farm manager and marketplace app</p>
-</header>
-<main>
-<p>Ela-Care is a mobile app for cardamom (ഏലം) growers in the High Ranges of Kerala and nearby districts. It is made by FPGCI Pvt Ltd, Idukki.</p>
-<h2>What the app does</h2>
-<ul>
-<li>Crop calendar and weather-based spray advice</li>
-<li>Crop Doctor: pest and disease guide with photos, AI photo check and expert advisors</li>
-<li>Daily work sheet: attendance, wages, picking weight, spray reminders</li>
-<li>Expense diary with monthly and yearly reports</li>
-<li>Spices Board auction prices</li>
-<li>Sell cardamom lots to licensed buyers, book farm inputs from local stores, find cardamom dryers and workers</li>
-<li>Available in Malayalam, Tamil, Hindi and English</li>
-</ul>
-<h2>Login</h2>
-<p>Users sign in with their mobile number and a one-time code (OTP) sent by SMS or WhatsApp. We never ask for the code by phone or chat.</p>
-<h2>Policies</h2>
-<ul>
-<li><a href="privacy.html">Privacy policy</a></li>
-<li><a href="terms.html">Terms of use</a></li>
-<li><a href="delete-account.html">Delete your account</a></li>
-</ul>
-<h2>Contact</h2>
-<p>Future Pharma Group of Concerns India Private Limited (FPGCI Pvt Ltd)<br>
-CIN U46497KL2026PTC100992<br>
-Kakkattu, Wallardie, Puthuval, Vandiperiyar, Peermade, Idukki, Kerala 685533<br>
-Email: <a href="mailto:fpgcipvtltd@gmail.com">fpgcipvtltd@gmail.com</a></p>
-</main>
-<footer>© 2026 FPGCI Pvt Ltd</footer>
+<body data-page="home">
+<header id="top"></header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1><span class="ml">ഏലത്തോട്ടം മുഴുവൻ<br>ഒരു ഫോണിൽ</span><span class="en">Your whole cardamom estate<br>in one phone</span></h1>
+      <p class="lead">
+        <span class="ml">ഇന്നത്തെ ലേല വില, രോഗം തിരിച്ചറിയാൻ ക്രോപ്പ് ഡോക്ടർ, ഏലക്ക വിൽപ്പന, പണിക്കാരുടെ ഹാജരും കൂലിയും, വളം/മരുന്ന് വാങ്ങൽ, ഡ്രയർ — എല്ലാം മലയാളത്തിൽ, ഒരു ആപ്പിൽ.</span>
+        <span class="en">Today's auction price, a Crop Doctor for pests and diseases, selling your cardamom, workers' attendance and wages, buying inputs and finding a dryer — all in your language, in one app.</span>
+      </p>
+      <div class="chips">
+        <span class="chip"><span class="ml">മലയാളം · தமிழ் · हिंदी · English</span><span class="en">Malayalam · Tamil · Hindi · English</span></span>
+        <span class="chip"><span class="ml">60 ദിവസം സൗജന്യം (പ്ലാന്റർ)</span><span class="en">60 days free for planters</span></span>
+        <span class="chip"><span class="ml">ഇടുക്കിക്ക് വേണ്ടി നിർമ്മിച്ചത്</span><span class="en">Made in Idukki</span></span>
+      </div>
+      <a class="btn light" href="roles.html"><span class="ml">ആർക്കൊക്കെ ഉപയോഗിക്കാം</span><span class="en">Who it is for</span> →</a>
+      <a class="btn ghost" href="crop-doctor.html"><span class="ml">ക്രോപ്പ് ഡോക്ടർ</span><span class="en">Crop Doctor</span></a>
+    </div>
+    <div class="phones">
+      <div class="phone"><img src="assets/shots/home.jpg" alt="Ela-Care planter home screen"></div>
+      <div class="phone"><img src="assets/shots/doctor.jpg" alt="Crop Doctor: thrips page"></div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="intro">
+      <h2><span class="ml">ഓരോരുത്തർക്കും അവരുടെ സ്വന്തം ലോഗിൻ</span><span class="en">A login for everyone in the cardamom trade</span></h2>
+      <p class="muted"><span class="ml">ഫോൺ നമ്പറും OTP-യും മതി. നിങ്ങളുടെ റോൾ തിരഞ്ഞെടുത്താൽ നിങ്ങൾക്ക് വേണ്ട സ്ക്രീനുകൾ മാത്രം കാണിക്കും.</span><span class="en">Sign in with your phone number and a one-time code. Pick your role and the app shows only the screens you need.</span></p>
+    </div>
+    <div class="grid g3">
+      <a class="card" href="roles.html#planter"><div class="ico">🌱</div><h3><span class="ml">പ്ലാന്റർ (കർഷകൻ)</span><span class="en">Planter</span></h3><p class="muted"><span class="ml">ലേല വില, ക്രോപ്പ് ഡോക്ടർ, ലോട്ട് വിൽപ്പന, ദിവസ ഷീറ്റ്, ചെലവ് ഡയറി, പണിക്കാർ, ഡ്രയർ.</span><span class="en">Auction prices, Crop Doctor, lot sales, daily work sheet, expense diary, workers, dryers.</span></p><span class="more"><span class="ml">വിശദമായി</span><span class="en">Details</span> →</span></a>
+      <a class="card" href="roles.html#dealer"><div class="ico">🤝</div><h3><span class="ml">ഏലക്ക ഡീലർ</span><span class="en">Cardamom dealer</span></h3><p class="muted"><span class="ml">അടുത്തുള്ള ലോട്ടുകൾ, പുതിയ ലോട്ട് വന്നാൽ ശബ്ദത്തോടെ അറിയിപ്പ്, വില ക്വോട്ട്, B2B ലോട്ടുകൾ, GST ഇൻവോയ്സ്.</span><span class="en">Lots near you, loud alerts for new lots, price quotes, B2B lots and GST invoices.</span></p><span class="more"><span class="ml">വിശദമായി</span><span class="en">Details</span> →</span></a>
+      <a class="card" href="roles.html#b2b"><div class="ico">🚚</div><h3><span class="ml">B2B വാങ്ങുന്നവർ</span><span class="en">B2B buyer</span></h3><p class="muted"><span class="ml">മറ്റ് സംസ്ഥാനങ്ങളിലെ വ്യാപാരികൾക്ക് കേരളത്തിലെ GST ഡീലർമാരിൽ നിന്ന് നേരിട്ട്.</span><span class="en">Traders in other states buy straight from GST-registered Kerala dealers.</span></p><span class="more"><span class="ml">വിശദമായി</span><span class="en">Details</span> →</span></a>
+      <a class="card" href="roles.html#store"><div class="ico">🏪</div><h3><span class="ml">അഗ്രി സ്റ്റോർ</span><span class="en">Agri-input store</span></h3><p class="muted"><span class="ml">വളം, മരുന്ന് വിലയോടെ ലിസ്റ്റ് ചെയ്യാം, ബുക്കിങ്, ഗ്രൂപ്പ് ഓർഡർ, സ്റ്റാഫ് സെൽഫി ഹാജർ.</span><span class="en">List products with prices, take bookings and group orders, selfie attendance for staff.</span></p><span class="more"><span class="ml">വിശദമായി</span><span class="en">Details</span> →</span></a>
+      <a class="card" href="roles.html#dryer"><div class="ico">🔥</div><h3><span class="ml">ഏലക്ക ഡ്രയർ</span><span class="en">Cardamom dryer</span></h3><p class="muted"><span class="ml">പച്ച ഏലക്ക രസീത്, ത്രാസ് ഫോട്ടോ, ബാച്ച്, കൂലി, ചെലവ്, ലെഡ്ജർ, 15 റിപ്പോർട്ടുകൾ.</span><span class="en">Green cardamom receipts, scale photos, batches, labour, expenses, ledger and 15 reports.</span></p><span class="more"><span class="ml">വിശദമായി</span><span class="en">Details</span> →</span></a>
+      <a class="card" href="roles.html#worker"><div class="ico">👷</div><h3><span class="ml">തൊഴിലാളി</span><span class="en">Worker</span></h3><p class="muted"><span class="ml">സൗജന്യം. പണി നിർദ്ദേശം സ്വന്തം ഭാഷയിൽ, ഹാജർ, കൂലി, അടുത്തുള്ള പണികൾ.</span><span class="en">Free. Work instructions in your own language, attendance, wages and nearby jobs.</span></p><span class="more"><span class="ml">വിശദമായി</span><span class="en">Details</span> →</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="feature">
+      <div>
+        <h2><span class="ml">ഇന്നത്തെ ലേല വില, ഒറ്റ നോട്ടത്തിൽ</span><span class="en">Today's auction price at a glance</span></h2>
+        <ul class="ticks">
+          <li><span class="ml">സ്പൈസസ് ബോർഡ് ഏലം ഇ-ലേലത്തിലെ ദിവസത്തെ രണ്ട് ലേലങ്ങളും ശരാശരിയും, കൂടിയ വിലയും വിറ്റ അളവും.</span><span class="en">Both daily Spices Board cardamom e-auctions with the average, highest price and quantity sold.</span></li>
+          <li><span class="ml">കുരുമുളക് വിലയും. 7 ദിവസം മുതൽ മുഴുവൻ കാലയളവ് വരെയുള്ള വില ചാർട്ട്.</span><span class="en">Pepper prices too, with a price chart from 7 days to all time.</span></li>
+          <li><span class="ml">"വില ഇത്ര കടന്നാൽ അറിയിക്കുക" എന്ന വില അലർട്ട്; ലേല ഷെഡ്യൂൾ.</span><span class="en">Price alerts ("tell me when it goes above…") and the auction schedule.</span></li>
+          <li><span class="ml">ഇന്റർനെറ്റ് ഇല്ലാത്തപ്പോഴും അവസാനം കണ്ട വില ഫോണിൽ ഉണ്ടാകും.</span><span class="en">The last prices stay on the phone when there is no signal.</span></li>
+        </ul>
+      </div>
+      <div class="phone"><img src="assets/shots/auction.jpg" alt="Auction price screen" loading="lazy"></div>
+    </div>
+
+    <div class="feature flip">
+      <div>
+        <h2><span class="ml">ക്രോപ്പ് ഡോക്ടർ: രോഗം, കീടം, മരുന്ന്, അളവ്</span><span class="en">Crop Doctor: pest, disease, remedy and dose</span></h2>
+        <ul class="ticks">
+          <li><span class="ml">ഏലത്തിന്റെ 25 പ്രശ്നങ്ങളും കുരുമുളകിന്റെ 5 പ്രശ്നങ്ങളും, തോട്ടത്തിലെ ഫോട്ടോകളോടെ.</span><span class="en">25 cardamom and 5 pepper problems, with field photos.</span></li>
+          <li><span class="ml">ലക്ഷണം തിരഞ്ഞെടുത്ത് കണ്ടെത്താം, അല്ലെങ്കിൽ ഫോട്ടോ എടുത്ത് AI പരിശോധന.</span><span class="en">Find it by the signs you see, or take a photo for an AI check.</span></li>
+          <li><span class="ml">ഒരു ലിറ്ററിനും 200 ലിറ്റർ ഡ്രമ്മിനും വേണ്ട അളവ്, പറിക്കും മുമ്പ് കാത്തിരിക്കേണ്ട ദിവസം, കേരളത്തിൽ നിരോധിച്ചവ.</span><span class="en">Dose per litre and per 200 L drum, waiting days before picking, and what is banned in Kerala.</span></li>
+          <li><span class="ml">സംശയം ഫോട്ടോ സഹിതം കൃഷി വിദഗ്ധനോട് ചോദിക്കാം. എല്ലാം ഉറക്കെ വായിച്ചു കേൾക്കാം.</span><span class="en">Ask an agri expert with photos. Every page can be read aloud.</span></li>
+        </ul>
+        <a class="more" href="crop-doctor.html"><span class="ml">ക്രോപ്പ് ഡോക്ടറിനെ കുറിച്ച് കൂടുതൽ</span><span class="en">More about Crop Doctor</span> →</a>
+      </div>
+      <div class="phone"><img src="assets/shots/doctor.jpg" alt="Crop Doctor page" loading="lazy"></div>
+    </div>
+
+    <div class="feature">
+      <div>
+        <h2><span class="ml">ഏലക്കയും കുരുമുളകും നല്ല വിലയ്ക്ക് വിൽക്കാം</span><span class="en">Sell cardamom and pepper at a fair price</span></h2>
+        <ul class="ticks">
+          <li><span class="ml">ഫോട്ടോ, അളവ്, ഗ്രേഡ്, ലിറ്റർ വെയിറ്റ്, ഈർപ്പം എന്നിവ ചേർത്ത് ലോട്ട് ഇടാം.</span><span class="en">Post a lot with photos, quantity, grade, litre weight and moisture.</span></li>
+          <li><span class="ml">അടുത്തുള്ള ഡീലർമാർക്ക് ഉടൻ അറിയിപ്പ് പോകും; അവർ വില ക്വോട്ട് ചെയ്യും.</span><span class="en">Nearby dealers get an alert at once and send their price quotes.</span></li>
+          <li><span class="ml">നിങ്ങൾ ഒരു ക്വോട്ട് സ്വീകരിച്ച ശേഷം മാത്രമേ ഫോൺ നമ്പർ പരസ്പരം കാണിക്കൂ.</span><span class="en">Phone numbers are shown to each other only after you accept a quote.</span></li>
+        </ul>
+      </div>
+      <div class="phone"><img src="assets/shots/lots.jpg" alt="Lots near you (dealer view)" loading="lazy"></div>
+    </div>
+
+    <div class="feature flip">
+      <div>
+        <h2><span class="ml">വളവും മരുന്നും: അടുത്ത കടകളിലെ വില താരതമ്യം</span><span class="en">Fertilisers and sprays: compare nearby store prices</span></h2>
+        <ul class="ticks">
+          <li><span class="ml">രാസവസ്തുവിന്റെ പേര് ടൈപ്പ് ചെയ്താൽ അടുത്തുള്ള കടകളിലെ വിലയും ദൂരവും.</span><span class="en">Type the active ingredient and see prices and distance at nearby stores.</span></li>
+          <li><span class="ml">ബുക്ക് ചെയ്യാം, വിളിക്കാം, WhatsApp ചെയ്യാം.</span><span class="en">Book, call or WhatsApp the store.</span></li>
+          <li><span class="ml">ഗ്രൂപ്പ് ഓർഡർ: കൂടുതൽ പേർ ചേർന്നാൽ കൂടുതൽ കിഴിവ്.</span><span class="en">Group orders: the more people join, the bigger the discount.</span></li>
+        </ul>
+      </div>
+      <div class="phone"><img src="assets/shots/inputs.jpg" alt="Input price comparison" loading="lazy"></div>
+    </div>
+
+    <div class="feature">
+      <div>
+        <h2><span class="ml">പണിക്കാർക്ക് അവരുടെ ഭാഷയിൽ നിർദ്ദേശം</span><span class="en">Instructions to workers in their own language</span></h2>
+        <ul class="ticks">
+          <li><span class="ml">"അഴുകിയ തണ്ട് മുറിക്കൽ" പോലെയുള്ള പണി ഒരു ടാപ്പിൽ; തൊഴിലാളിയുടെ ഫോണിൽ ഹിന്ദി, ഒഡിയ, ബംഗാളി, തമിഴ് ഭാഷകളിൽ എത്തും, ഉറക്കെ വായിച്ചും കേൾപ്പിക്കും.</span><span class="en">Send a task in one tap; it reaches the worker in Hindi, Odia, Bengali or Tamil, and can be read aloud.</span></li>
+          <li><span class="ml">ദിവസ ഷീറ്റ്: ഹാജർ, കൂലി, അഡ്വാൻസ്, പറിച്ച കിലോ, മരുന്ന് തളി ഓർമ്മപ്പെടുത്തൽ.</span><span class="en">Daily sheet: attendance, wages, advances, kg picked and spray reminders.</span></li>
+          <li><span class="ml">പണിക്കാരെ കിട്ടാനില്ലേ? പണി പോസ്റ്റ് ചെയ്യൂ; അടുത്തുള്ള ഗ്രൂപ്പുകൾ കൂലി പറഞ്ഞ് ഓഫർ അയക്കും.</span><span class="en">Short of hands? Post a job and nearby worker groups send offers.</span></li>
+        </ul>
+      </div>
+      <div class="phone"><img src="assets/shots/workers.jpg" alt="Worker instructions" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="intro"><h2><span class="ml">പിന്നെയും ഒരുപാട്</span><span class="en">And much more</span></h2></div>
+    <div class="grid g4">
+      <div class="card"><div class="ico">📒</div><h3><span class="ml">ചെലവ് ഡയറി</span><span class="en">Expense diary</span></h3><p class="muted small"><span class="ml">വരവും ചെലവും; മാസ, വർഷ റിപ്പോർട്ട്, എവിടെ എത്ര ശതമാനം പോയി.</span><span class="en">Income and costs with month and year reports and where the money went.</span></p></div>
+      <div class="card"><div class="ico">🗓️</div><h3><span class="ml">പണി കലണ്ടർ</span><span class="en">Work calendar</span></h3><p class="muted small"><span class="ml">ചെയ്യാനുള്ള പണികൾ, രാവിലെ ഓർമ്മപ്പെടുത്തൽ, കാലാവസ്ഥ അനുസരിച്ച് തളി ഉപദേശം.</span><span class="en">Farm to-do list, morning reminders and weather-based spray advice.</span></p></div>
+      <div class="card"><div class="ico">🌧️</div><h3><span class="ml">കാലാവസ്ഥ മുന്നറിയിപ്പ്</span><span class="en">Weather warnings</span></h3><p class="muted small"><span class="ml">നാളെ കനത്ത മഴയോ കാറ്റോ ഉണ്ടെങ്കിൽ തലേന്ന് വൈകിട്ട് ഫോണിൽ അറിയിപ്പ്.</span><span class="en">A phone alert the evening before heavy rain or wind at your farm.</span></p></div>
+      <div class="card"><div class="ico">🧪</div><h3><span class="ml">മണ്ണ് പരിശോധന</span><span class="en">Soil test</span></h3><p class="muted small"><span class="ml">പരിശോധനാ കാർഡിലെ അക്കങ്ങൾ ചേർത്താൽ ലളിതമായ ഉപദേശം, കുമ്മായം കാൽക്കുലേറ്റർ.</span><span class="en">Type the soil card values for plain advice and a lime calculator.</span></p></div>
+      <div class="card"><div class="ico">🗺️</div><h3><span class="ml">എന്റെ തോട്ടങ്ങൾ</span><span class="en">My farms</span></h3><p class="muted small"><span class="ml">ഒന്നിലധികം തോട്ടങ്ങൾ മാപ്പിൽ; ഓരോന്നിനും കാലാവസ്ഥയും ഉപദേശവും.</span><span class="en">Several farms on a map, each with its own weather and advice.</span></p></div>
+      <div class="card"><div class="ico">👨‍👩‍👧</div><h3><span class="ml">കുടുംബ സഹായി</span><span class="en">Family helper</span></h3><p class="muted small"><span class="ml">മകനോ മകളോ അവരുടെ ഫോണിൽ നിന്ന് നിങ്ങളുടെ അക്കൗണ്ട് നോക്കാം.</span><span class="en">A son or daughter can manage your account from their own phone.</span></p></div>
+      <div class="card"><div class="ico">🔊</div><h3><span class="ml">ശബ്ദം</span><span class="en">Voice</span></h3><p class="muted small"><span class="ml">ടൈപ്പ് ചെയ്യാതെ സംസാരിച്ച് എഴുതാം; പേജുകൾ ഉറക്കെ വായിച്ചു കേൾക്കാം.</span><span class="en">Speak instead of typing; pages can be read aloud.</span></p></div>
+      <div class="card"><div class="ico">🔔</div><h3><span class="ml">അറിയിപ്പുകൾ</span><span class="en">Notifications</span></h3><p class="muted small"><span class="ml">പുതിയ ലോട്ട്, ക്വോട്ട്, വില അലർട്ട് — ശബ്ദത്തോടെ; തൊട്ടാൽ ആ പേജ് തുറക്കും.</span><span class="en">New lots, quotes and price alerts with sound; tap to open the right page.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="plans">
+  <div class="wrap">
+    <div class="intro">
+      <h2><span class="ml">പ്ലാനുകൾ</span><span class="en">Plans</span></h2>
+      <p class="muted"><span class="ml">ആദ്യം സൗജന്യമായി ഉപയോഗിച്ചു നോക്കൂ. ഇഷ്ടപ്പെട്ടാൽ മാത്രം വർഷത്തേക്ക് പണം അടയ്ക്കാം. തൊഴിലാളികൾക്ക് എപ്പോഴും സൗജന്യം.</span><span class="en">Try it free first and pay for a year only if you like it. Always free for workers.</span></p>
+    </div>
+    <table>
+      <thead><tr><th><span class="ml">ലോഗിൻ</span><span class="en">Login</span></th><th><span class="ml">സൗജന്യ കാലം</span><span class="en">Free trial</span></th><th><span class="ml">ഒരു വർഷത്തേക്ക്</span><span class="en">Per year</span></th></tr></thead>
+      <tbody>
+        <tr><td><span class="ml">പ്ലാന്റർ</span><span class="en">Planter</span></td><td><span class="ml">60 ദിവസം</span><span class="en">60 days</span></td><td class="price">₹399</td></tr>
+        <tr><td><span class="ml">ഏലക്ക ഡ്രയർ</span><span class="en">Cardamom dryer</span></td><td><span class="ml">60 ദിവസം</span><span class="en">60 days</span></td><td class="price">₹1,000</td></tr>
+        <tr><td><span class="ml">അഗ്രി സ്റ്റോർ</span><span class="en">Agri store</span></td><td><span class="ml">30 ദിവസം</span><span class="en">30 days</span></td><td class="price">₹1,999</td></tr>
+        <tr><td><span class="ml">ഏലക്ക ഡീലർ / B2B വാങ്ങുന്നവർ</span><span class="en">Cardamom dealer / B2B buyer</span></td><td><span class="ml">30 ദിവസം</span><span class="en">30 days</span></td><td class="price">₹2,999</td></tr>
+        <tr><td><span class="ml">തൊഴിലാളി, സ്റ്റോർ സ്റ്റാഫ്</span><span class="en">Worker, store staff</span></td><td>—</td><td class="price"><span class="ml">സൗജന്യം</span><span class="en">Free</span></td></tr>
+      </tbody>
+    </table>
+    <p class="small muted" style="margin-top:12px"><span class="ml">ഡീലർ, ഡ്രയർ, അഗ്രി സ്റ്റോർ പ്ലാനിൽ പ്ലാന്ററിന്റെ എല്ലാ ഫീച്ചറുകളും സൗജന്യമായി ഉപയോഗിക്കാം. ഒരു സുഹൃത്തിനെ ചേർത്താൽ ഒരു മാസം കൂടി സൗജന്യം.</span><span class="en">Dealer, dryer and store plans include all planter features at no extra cost. Refer a friend and get one more free month.</span></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="band">
+      <div>
+        <h2><span class="ml">ആപ്പ് Google Play-ൽ ഉടൻ വരുന്നു</span><span class="en">Coming soon on Google Play</span></h2>
+        <p style="margin:0;opacity:.92"><span class="ml">ഇപ്പോൾ ഇടുക്കിയിലെ തിരഞ്ഞെടുത്ത കർഷകരും വ്യാപാരികളും പരീക്ഷിക്കുന്നു. പങ്കുചേരാൻ ഞങ്ങൾക്ക് എഴുതുക.</span><span class="en">Selected planters and traders in Idukki are testing it now. Write to us to join.</span></p>
+      </div>
+      <a class="btn light" href="mailto:fpgcipvtltd@gmail.com?subject=Ela-Care"><span class="ml">ഞങ്ങൾക്ക് എഴുതുക</span><span class="en">Write to us</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="alt faq">
+  <div class="wrap">
+    <h2><span class="ml">പതിവ് ചോദ്യങ്ങൾ</span><span class="en">Questions people ask</span></h2>
+    <details><summary><span class="ml">എന്റെ ഫോൺ നമ്പർ എല്ലാവർക്കും കാണുമോ?</span><span class="en">Will everyone see my phone number?</span></summary><p><span class="ml">ഇല്ല. നിങ്ങൾ ഒരു ഡീലറുടെ വില സ്വീകരിച്ചാലോ, ഒരു ബുക്കിങ് ഉറപ്പായാലോ മാത്രം ആ ഒരാൾക്ക് മാത്രം നമ്പർ കാണിക്കും. കടകളുടെയും ഡ്രയറുകളുടെയും ബിസിനസ് നമ്പർ മാത്രം എല്ലാവർക്കും കാണാം.</span><span class="en">No. Your number is shown only to the one dealer whose quote you accept, or after a booking is confirmed. Only business numbers of stores and dryers are public.</span></p></details>
+    <details><summary><span class="ml">ചെലവ് ഡയറിയും ദിവസ ഷീറ്റും ആർക്കെങ്കിലും കാണാമോ?</span><span class="en">Can anyone see my expense diary or daily sheet?</span></summary><p><span class="ml">ഇല്ല. അവ നിങ്ങൾക്കും നിങ്ങൾ ചേർക്കുന്ന കുടുംബ സഹായിക്കും മാത്രം. ഞങ്ങൾ ഡാറ്റ വിൽക്കില്ല, പരസ്യവുമില്ല.</span><span class="en">No. Only you and family helpers you add can see them. We do not sell data and show no ads.</span></p></details>
+    <details><summary><span class="ml">ഇന്റർനെറ്റ് ഇല്ലാത്ത തോട്ടത്തിൽ പ്രവർത്തിക്കുമോ?</span><span class="en">Does it work without signal in the estate?</span></summary><p><span class="ml">അതെ. രോഗ ഗൈഡ്, അവസാനം കണ്ട ലേല വില, കാലാവസ്ഥ എന്നിവ ഫോണിൽ ഉണ്ടാകും. തൊഴിലാളികളുടെ ഹാജരും പണി പൂർത്തിയാക്കലും സിഗ്നൽ വരുമ്പോൾ തനിയെ അയയ്ക്കും.</span><span class="en">Yes. The disease guide, last auction prices and weather stay on the phone. Workers' check-ins and finished tasks are sent when signal returns.</span></p></details>
+    <details><summary><span class="ml">ഡീലറാകാൻ GST നിർബന്ധമാണോ?</span><span class="en">Is GST required for dealers?</span></summary><p><span class="ml">അതെ. ഡീലർക്കും B2B വാങ്ങുന്നവർക്കും GST നമ്പർ നിർബന്ധമാണ്. ഞങ്ങളുടെ ടീം സർക്കാർ GST പോർട്ടലിൽ പരിശോധിച്ച് അംഗീകരിച്ച ശേഷമേ വില ക്വോട്ട് ചെയ്യാനാകൂ.</span><span class="en">Yes. Dealers and B2B buyers must give a GST number. Our team checks it on the government GST portal before they can quote.</span></p></details>
+    <details><summary><span class="ml">ആരെങ്കിലും OTP ചോദിച്ചാൽ?</span><span class="en">What if someone asks for my OTP?</span></summary><p><span class="ml">ഒരിക്കലും കൊടുക്കരുത്. ഏല-കെയർ ടീം ഫോണിലോ ചാറ്റിലോ OTP ചോദിക്കില്ല. സഹായത്തിന് ആപ്പിലെ സപ്പോർട്ട് ചാറ്റ് ഉപയോഗിക്കുക.</span><span class="en">Never share it. The Ela-Care team never asks for your code by phone or chat. Use the in-app support chat for help.</span></p></details>
+    <details><summary><span class="ml">ഏതൊക്കെ ഭാഷകൾ?</span><span class="en">Which languages?</span></summary><p><span class="ml">മലയാളം, തമിഴ്, ഹിന്ദി, ഇംഗ്ലീഷ്. തൊഴിലാളികൾക്ക് ഒഡിയയും ബംഗാളിയും.</span><span class="en">Malayalam, Tamil, Hindi and English; Odia and Bengali for workers.</span></p></details>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap grid g2">
+    <div>
+      <h2><span class="ml">ബന്ധപ്പെടുക</span><span class="en">Contact</span></h2>
+      <p><span class="ml">ആപ്പ് ഉപയോഗിക്കുന്നവർക്ക്: ആപ്പിലെ ആൾ ഐക്കൺ (എന്റെ അക്കൗണ്ട്) → Support-മായി ചാറ്റ് (സ്ക്രീൻഷോട്ട് അയക്കാം).</span><span class="en">If you use the app: person icon (My account) → Chat with support (you can attach screenshots).</span></p>
+      <p><span class="ml">മറ്റ് കാര്യങ്ങൾക്ക് ഇമെയിൽ:</span><span class="en">For anything else, email:</span> <a href="mailto:fpgcipvtltd@gmail.com">fpgcipvtltd@gmail.com</a></p>
+    </div>
+    <div class="card">
+      <h3>FPGCI Pvt Ltd</h3>
+      <p class="small muted" style="margin:0">Future Pharma Group of Concerns India Private Limited<br>CIN U46497KL2026PTC100992<br>Kakkattu, Wallardie, Puthuval, Vandiperiyar,<br>Peermade, Idukki, Kerala 685533</p>
+    </div>
+  </div>
+</section>
+
+<footer id="foot"></footer>
+<script src="assets/site.js"></script>
 </body>
 </html>
