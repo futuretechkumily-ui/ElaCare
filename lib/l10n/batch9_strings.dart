@@ -1224,4 +1224,60 @@ const Map<String, Map<AppLang, String>> batch9Strings = {
     AppLang.hi: 'हमारी वेबसाइट',
     AppLang.en: 'Our website',
   },
+  'wf.tooMany': {
+    AppLang.ml:
+        'തെറ്റായ കോഡ് പല തവണ നൽകി. ഒരു മണിക്കൂർ കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക.',
+    AppLang.ta: 'தவறான குறியீடு பல முறை கொடுக்கப்பட்டது. ஒரு மணி நேரம் கழித்து மீண்டும் முயற்சிக்கவும்.',
+    AppLang.hi: 'गलत कोड कई बार डाला गया। एक घंटे बाद फिर कोशिश करें।',
+    AppLang.en: 'Wrong code too many times. Try again after an hour.',
+  },
+  'logout.ask': {
+    AppLang.ml: 'ലോഗൗട്ട് ചെയ്യണോ? വീണ്ടും കയറാൻ ഫോണിൽ വരുന്ന OTP വേണം.',
+    AppLang.ta: 'வெளியேறவா? மீண்டும் நுழைய உங்கள் தொலைபேசிக்கு வரும் OTP தேவை.',
+    AppLang.hi:
+        'लॉग आउट करें? दोबारा लॉग इन करने के लिए फ़ोन पर आने वाला OTP चाहिए।',
+    AppLang.en: 'Log out? You will need an OTP on your phone to log in again.',
+  },
+  'report.aiButton': {
+    AppLang.ml: 'ഈ ഉത്തരം അറിയിക്കുക',
+    AppLang.ta: 'இந்த பதிலைப் புகாரளி',
+    AppLang.hi: 'इस जवाब की शिकायत करें',
+    AppLang.en: 'Report this answer',
+  },
+  'report.aiTitle': {
+    AppLang.ml: 'AI ഉത്തരം അഡ്മിനെ അറിയിക്കുക',
+    AppLang.ta: 'AI பதிலை நிர்வாகிக்குத் தெரிவி',
+    AppLang.hi: 'AI जवाब के बारे में एडमिन को बताएं',
+    AppLang.en: 'Tell the admin about this AI answer',
+  },
+  'report.aiHelp': {
+    AppLang.ml: 'ഉത്തരം തെറ്റാണെങ്കിലോ അനുചിതമാണെങ്കിലോ അറിയിക്കുക. ഇത് AI മെച്ചപ്പെടുത്താൻ സഹായിക്കും.',
+    AppLang.ta: 'பதில் தவறாகவோ பொருத்தமற்றதாகவோ இருந்தால் தெரிவிக்கவும். இது AI-ஐ மேம்படுத்த உதவும்.',
+    AppLang.hi: 'जवाब गलत या अनुचित हो तो बताएं। इससे AI बेहतर होगा।',
+    AppLang.en: 'Tell us if the answer is wrong or inappropriate. It helps us improve the AI.',
+  },
+  'report.ai.quality': {
+    AppLang.ml: 'തെറ്റായ ഉത്തരം',
+    AppLang.ta: 'தவறான பதில்',
+    AppLang.hi: 'गलत जवाब',
+    AppLang.en: 'Wrong answer',
+  },
+  'report.ai.abuse': {
+    AppLang.ml: 'അനുചിതമായ ഉള്ളടക്കം',
+    AppLang.ta: 'பொருத்தமற்ற உள்ளடக்கம்',
+    AppLang.hi: 'अनुचित सामग्री',
+    AppLang.en: 'Inappropriate content',
+  },
+  'report.ai.other': {
+    AppLang.ml: 'മറ്റെന്തെങ്കിലും',
+    AppLang.ta: 'வேறு ஏதாவது',
+    AppLang.hi: 'कुछ और',
+    AppLang.en: 'Something else',
+  },
+  'auction.disclaimer': {
+    AppLang.ml: 'വില സ്പൈസസ് ബോർഡ് വെബ്സൈറ്റിൽ (indianspices.com) നിന്ന്. ഏല-കെയർ ഒരു സർക്കാർ ആപ്പല്ല.',
+    AppLang.ta: 'விலை ஸ்பைசஸ் போர்டு இணையதளத்திலிருந்து (indianspices.com). ஏலா-கேர் அரசு ஆப் அல்ல.',
+    AppLang.hi: 'भाव स्पाइसेस बोर्ड की वेबसाइट (indianspices.com) से। Ela-Care सरकारी ऐप नहीं है।',
+    AppLang.en: 'Prices from the Spices Board website (indianspices.com). Ela-Care is not a government app.',
+  },
 };

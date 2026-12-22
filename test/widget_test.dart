@@ -63,7 +63,15 @@ void main() {
     expect(find.text('Joseph'), findsOneWidget);
     expect(find.text('ഏലക്ക ബയ്യർ'), findsOneWidget);
 
+    // Log out asks first; "no" keeps the user signed in.
     await tester.tap(find.byKey(const Key('logout')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('logout-no')));
+    await tester.pumpAndSettle();
+    expect(find.text('Joseph'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('logout')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('logout-yes')));
     await tester.pumpAndSettle();
     expect(find.text('ലോഗിൻ ചെയ്യുക'), findsOneWidget);
   });

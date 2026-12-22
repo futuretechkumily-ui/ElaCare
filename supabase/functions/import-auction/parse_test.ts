@@ -43,5 +43,17 @@ assert(p.length === 1, "one pepper row (ungarbled Cochin)");
 assert(p[0].avg_price === 746 && p[0].day === "2026-12-11", "pepper values");
 assert(p[0].max_price === null, "missing max stays null");
 
+// Same table with merged cells: Date, Spice, Market Centre and State span
+// several rows, so later rows start at Grade.
+const pepperMerged = `
+<table><tr><th>Date</th><th>Spice</th><th>Market Centre</th><th>State</th><th>Grade</th><th>Source</th><th colspan="3">Price(Rs./Kg)</th></tr>
+<tr><th>Min</th><th>Max</th><th>Avg</th></tr>
+<tr><td rowspan="3">21-Dec-2026</td><td rowspan="2">Pepper</td><td rowspan="3">Cochin</td><td rowspan="3">KERALA</td><td>Garbled</td><td>IPSTA</td><td>-</td><td>-</td><td>759.00</td></tr>
+<tr><td>Ungarbled</td><td>IPSTA</td><td>-</td><td>-</td><td>739.00</td></tr>
+<tr><td>Nutmeg</td><td>With Shell</td><td>Daily News Paper</td><td>-</td><td>-</td><td>280.00</td></tr>
+</table>`;
+const pm = parsePepper(pepperMerged);
+assert(pm.length === 1 && pm[0].avg_price === 739 && pm[0].day === "2026-12-21", "merged-cell pepper row");
+
 assert(parseCardamom("<html>maintenance</html>").length === 0, "empty page gives no rows");
 console.log("parse tests passed");

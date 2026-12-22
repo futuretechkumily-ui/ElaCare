@@ -225,6 +225,8 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(find.byKey(const Key('logout')));
     await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('logout-yes')));
+    await t.pumpAndSettle();
 
     await _otp(t, '9876543210');
     expect(find.text('The admin has added you as Advisor.'), findsOneWidget);
@@ -283,6 +285,8 @@ void main() {
     expect(find.text('Sent to 1 users'), findsOneWidget); // Joseph is blocked
 
     await t.tap(find.byKey(const Key('logout')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('logout-yes')));
     await t.pumpAndSettle();
     await _otp(t, '9847012345');
     expect(

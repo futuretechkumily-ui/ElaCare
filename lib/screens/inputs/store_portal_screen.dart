@@ -127,12 +127,6 @@ class _StorePortalScreenState extends State<StorePortalScreen> {
               onPressed: () => _editStore(app),
             ),
           const AccountButton(),
-          IconButton(
-            key: const Key('logout'),
-            tooltip: app.t('logout'),
-            icon: const Icon(Icons.logout),
-            onPressed: app.signOut,
-          ),
         ],
       ),
       floatingActionButton: _store == null

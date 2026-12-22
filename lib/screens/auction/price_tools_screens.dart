@@ -261,6 +261,9 @@ class _PriceAlertsScreenState extends State<PriceAlertsScreen> {
               const SizedBox(width: 8),
               FilledButton(
                 key: const Key('pa-add'),
+                // The theme makes filled buttons full width; in a row that
+                // would ask for infinite width and break the screen.
+                style: FilledButton.styleFrom(minimumSize: const Size(72, 52)),
                 onPressed: _busy ? null : _add,
                 child: Text(app.t('pa.add')),
               ),

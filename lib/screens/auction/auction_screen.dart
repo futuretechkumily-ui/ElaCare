@@ -24,19 +24,28 @@ class ChangeBadge extends StatelessWidget {
     if (p == null) return const SizedBox.shrink();
     final up = p >= 0;
     final c = up ? _green : _red;
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(
-          up ? Icons.arrow_upward : Icons.arrow_downward,
-          size: 14,
-          color: c,
-        ),
-        Text(
-          '${p.abs().toStringAsFixed(1)}%',
-          style: TextStyle(color: c, fontWeight: FontWeight.w700, fontSize: 13),
-        ),
-      ],
+    // Shrinks a little (never grows) when a large phone font would not fit.
+    return FittedBox(
+      fit: BoxFit.scaleDown,
+      alignment: AlignmentDirectional.centerStart,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            up ? Icons.arrow_upward : Icons.arrow_downward,
+            size: 14,
+            color: c,
+          ),
+          Text(
+            '${p.abs().toStringAsFixed(1)}%',
+            style: TextStyle(
+              color: c,
+              fontWeight: FontWeight.w700,
+              fontSize: 13,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -353,6 +362,16 @@ class _CropPricesState extends State<_CropPrices> {
                           style: Theme.of(context).textTheme.bodySmall,
                         ),
                       ),
+                    // Google Play: apps showing government information must
+                    // name the source and say they are not a government app.
+                    Padding(
+                      padding: const EdgeInsets.only(top: 6),
+                      child: Text(
+                        app.t('auction.disclaimer'),
+                        key: const Key('auction-disclaimer'),
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                    ),
                   ],
                 ),
               ),

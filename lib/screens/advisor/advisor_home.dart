@@ -73,12 +73,6 @@ class AdvisorHome extends StatelessWidget {
           ),
           const NotificationBell(),
           const AccountButton(),
-          IconButton(
-            key: const Key('logout'),
-            tooltip: app.t('logout'),
-            icon: const Icon(Icons.logout),
-            onPressed: app.signOut,
-          ),
         ],
       ),
       bottomNavigationBar: OfflineBanner(status: app.offline, lang: app.lang),

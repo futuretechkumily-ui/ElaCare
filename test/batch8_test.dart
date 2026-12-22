@@ -272,6 +272,16 @@ void main() {
       _phone(t);
       final s = _state(_planter);
       await _open(t, s, const AuctionScreen());
+      expect(find.byKey(const Key('auction-disclaimer')), findsOneWidget);
+      await t.scrollUntilVisible(
+        find.byKey(const Key('auction-schedule')),
+        200,
+        scrollable: find
+            .byWidgetPredicate(
+              (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+            )
+            .first,
+      );
       expect(find.byKey(const Key('auction-schedule')), findsOneWidget);
       await _tapIn(t, const Key('range-7D'));
       expect(find.byKey(const Key('range-1M')), findsOneWidget);

@@ -998,6 +998,8 @@ class SupabaseInputsRepository implements InputsRepository {
         .from('stores')
         .select()
         .eq('owner_id', ownerId)
+        .order('created_at')
+        .limit(1)
         .maybeSingle();
     return r == null ? null : _store(r);
   }

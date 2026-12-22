@@ -34,9 +34,16 @@ Deno.serve(async (req) => {
     ["pepper", PEPPER_URL, parsePepper],
   ] as const) {
     try {
-      const rows = parse(await page(url));
+      const html = await page(url);
+      const rows = parse(html);
       if (rows.length === 0) {
-        report[name] = "no rows found (page layout may have changed)";
+        // Say what came back, so the admin can tell a changed table from a
+        // blocked or empty page.
+        const title = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(html)?.[1]?.trim() ?? "";
+        const tables = (html.match(/<table/gi) ?? []).length;
+        report[name] =
+          `no rows found (page layout may have changed; ${html.length} bytes, ` +
+          `${tables} table(s), title "${title.slice(0, 60)}")`;
         continue;
       }
       const { error } = await db.from("auction_prices").upsert(rows, { onConflict: "day,crop" });

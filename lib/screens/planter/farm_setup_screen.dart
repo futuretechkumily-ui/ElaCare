@@ -182,11 +182,13 @@ class _FarmSetupScreenState extends State<FarmSetupScreen> {
             const SizedBox(height: 8),
             Row(
               children: [
-                OutlinedButton.icon(
-                  key: const Key('pick-map'),
-                  onPressed: _pickOnMap,
-                  icon: const Icon(Icons.map_outlined),
-                  label: Text(app.t('farm.pickMap')),
+                Flexible(
+                  child: OutlinedButton.icon(
+                    key: const Key('pick-map'),
+                    onPressed: _pickOnMap,
+                    icon: const Icon(Icons.map_outlined),
+                    label: Text(app.t('farm.pickMap')),
+                  ),
                 ),
                 const SizedBox(width: 10),
                 if (_pickedOnMap ||

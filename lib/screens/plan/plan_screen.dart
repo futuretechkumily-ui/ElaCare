@@ -120,15 +120,7 @@ class PlanLockedHome extends StatelessWidget {
         backgroundColor: p.role.color,
         foregroundColor: Colors.white,
         title: Text(p.name),
-        actions: [
-          const AccountButton(),
-          IconButton(
-            key: const Key('logout'),
-            tooltip: app.t('logout'),
-            icon: const Icon(Icons.logout),
-            onPressed: app.signOut,
-          ),
-        ],
+        actions: [const AccountButton(), const LogoutButton()],
       ),
       body: ListView(
         key: const Key('plan-locked'),

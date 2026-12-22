@@ -34,6 +34,49 @@ class AccountButton extends StatelessWidget {
   }
 }
 
+/// Asks before signing out, because logging in again needs an OTP.
+Future<void> confirmLogout(BuildContext context) async {
+  final app = AppScope.of(context);
+  final ok = await showDialog<bool>(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      content: Text(app.t('logout.ask')),
+      actions: [
+        TextButton(
+          key: const Key('logout-no'),
+          onPressed: () => Navigator.pop(ctx, false),
+          child: Text(app.t('cancel.short')),
+        ),
+        FilledButton(
+          key: const Key('logout-yes'),
+          onPressed: () => Navigator.pop(ctx, true),
+          child: Text(app.t('logout')),
+        ),
+      ],
+    ),
+  );
+  if (ok != true || !context.mounted) return;
+  final nav = Navigator.of(context);
+  await app.signOut();
+  nav.popUntil((r) => r.isFirst);
+}
+
+/// App-bar log-out button; asks first.
+class LogoutButton extends StatelessWidget {
+  const LogoutButton({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final app = AppScope.of(context);
+    return IconButton(
+      key: const Key('logout'),
+      tooltip: app.t('logout'),
+      icon: const Icon(Icons.logout),
+      onPressed: () => confirmLogout(context),
+    );
+  }
+}
+
 /// Name, phone, role, support, privacy policy, log out, delete account.
 class AccountScreen extends StatelessWidget {
   const AccountScreen({super.key});
@@ -194,11 +237,7 @@ class AccountScreen extends StatelessWidget {
             key: const Key('account-logout'),
             leading: const Icon(Icons.logout),
             title: Text(app.t('logout')),
-            onTap: () async {
-              final nav = Navigator.of(context);
-              await app.signOut();
-              nav.popUntil((r) => r.isFirst);
-            },
+            onTap: () => confirmLogout(context),
           ),
           if (!app.acting)
             ListTile(

@@ -113,7 +113,8 @@ class _AdminReportsScreenState extends State<AdminReportsScreen> {
                               Text(
                                 '${two(r.createdAt.day)}/${two(r.createdAt.month)}'
                                 ' ${two(r.createdAt.hour)}:'
-                                '${two(r.createdAt.minute)} · ${r.context}',
+                                '${two(r.createdAt.minute)} · ${r.context}'
+                                '${(r.ref ?? '').isEmpty ? '' : ' · ${r.ref}'}',
                                 style: Theme.of(context).textTheme.bodySmall,
                               ),
                               if ((r.note ?? '').isNotEmpty) ...[

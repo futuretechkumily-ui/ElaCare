@@ -128,12 +128,7 @@ class OfficerHome extends StatelessWidget {
         actions: [
           const NotificationBell(),
           const AccountButton(),
-          IconButton(
-            key: const Key('logout'),
-            tooltip: app.t('logout'),
-            icon: const Icon(Icons.logout),
-            onPressed: app.signOut,
-          ),
+          const LogoutButton(),
         ],
       ),
       bottomNavigationBar: OfflineBanner(status: app.offline, lang: app.lang),

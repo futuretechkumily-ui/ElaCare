@@ -123,11 +123,24 @@ Deno.serve(async (req) => {
     (body.candidates ?? []).slice(0, 30);
   if (images.length === 0) return json({ error: "no photo" }, 400);
 
-  // Daily limit (migration 0027): free 1, trial/paid 4. Checked here so it
-  // cannot be skipped by an old or changed app.
-  const { data: scan, error: scanErr } = await supabase.rpc("scan_status", { p_follow_up: followUp });
+  // Daily limit (migration 0027): free 1, trial/paid 4. The scan is
+  // reserved before the model is called (migration 0047), so requests sent
+  // at the same moment cannot all pass the limit; it is given back below if
+  // the model gives no answer.
+  const { data: scan, error: scanErr } = await supabase.rpc("begin_scan", { p_follow_up: followUp });
   if (scanErr) return json({ error: "limit check failed" }, 500);
-  if (!scan?.allowed) return json({ error: "limit", ...scan }, 429);
+  if (!scan?.ok) return json({ error: "limit", ...(scan?.status ?? {}) }, 429);
+  const admin = createClient(
+    Deno.env.get("SUPABASE_URL")!,
+    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+  );
+  const giveBack = async () => {
+    await admin.rpc("cancel_scan", {
+      p_user: user.id,
+      p_ticket: scan.ticket,
+      p_follow_up: scan.follow_up === true,
+    });
+  };
   const language = LANGS[body.lang] ?? "English";
   const crop = body.crop === "pepper" ? "black pepper" : "small cardamom";
 
@@ -156,37 +169,47 @@ Deno.serve(async (req) => {
     .map((c) => `- ${c.id}: ${c.name}. Signs: ${c.signs}` + (c.look_at ? ` Look at: ${c.look_at}.` : ""))
     .join("\n");
 
-  const response = await anthropic.beta.messages.create({
-    model: "claude-opus-5-5",
-    max_tokens: 8000,
-    betas: ["server-side-fallback-2026-07-01"],
-    fallbacks: "default",
-    system,
-    output_config: { effort: "medium", format: { type: "json_schema", schema: SCHEMA } },
-    messages: [
-      {
-        role: "user",
-        content: [
-          ...images.flatMap((p, i) => [
+  const response = await anthropic.beta.messages
+    .create({
+      model: "claude-opus-5-5",
+      max_tokens: 8000,
+      betas: ["server-side-fallback-2026-07-01"],
+      fallbacks: "default",
+      system,
+      output_config: { effort: "medium", format: { type: "json_schema", schema: SCHEMA } },
+      messages: [
+        {
+          role: "user",
+          content: [
+            ...images.flatMap((p, i) => [
+              {
+                type: "text" as const,
+                text: p.view ? `Extra photo ${i + 1}: ${VIEWS[p.view]}` : `Photo ${i + 1}`,
+              },
+              {
+                type: "image" as const,
+                source: { type: "base64" as const, media_type: "image/jpeg" as const, data: p.data },
+              },
+            ]),
             {
               type: "text" as const,
-              text: p.view ? `Extra photo ${i + 1}: ${VIEWS[p.view]}` : `Photo ${i + 1}`,
+              text: `Plant part: ${body.part ?? "not given"}.\nCandidate problems:\n${list}`,
             },
-            {
-              type: "image" as const,
-              source: { type: "base64" as const, media_type: "image/jpeg" as const, data: p.data },
-            },
-          ]),
-          {
-            type: "text" as const,
-            text: `Plant part: ${body.part ?? "not given"}.\nCandidate problems:\n${list}`,
-          },
-        ],
-      },
-    ],
-  });
+          ],
+        },
+      ],
+    })
+    .catch((e: unknown) => {
+      console.error("model call failed", String(e));
+      return null;
+    });
+  if (!response) {
+    await giveBack();
+    return json({ error: "model unavailable" }, 503);
+  }
 
   if (response.stop_reason === "refusal") {
+    await giveBack();
     return json({ error: "declined" }, 422);
   }
   const text = response.content
@@ -203,11 +226,11 @@ Deno.serve(async (req) => {
       : (result.photo_requests ?? [])
         .filter((r: { view: string }) => r.view in VIEWS && !asked.has(r.view))
         .slice(0, 3);
-    // Count the scan only now that it got an answer.
-    const { data: after } = await supabase.rpc("record_scan", { p_follow_up: followUp });
-    result.scans = after ?? null;
+    // The scan was counted when it was reserved; this is the count after it.
+    result.scans = scan.status ?? null;
     return json(result);
   } catch {
+    await giveBack();
     return json({ error: "bad model output" }, 502);
   }
 });

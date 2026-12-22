@@ -3,7 +3,8 @@
 // Uses the project's built-in SUPABASE_SERVICE_ROLE_KEY; no extra secret.
 //
 // 1. Checks the caller is signed in and is not the only admin.
-// 2. Removes their photos from storage (lot-photos/<uid>/, case-photos/<uid>/).
+// 2. Removes their files from storage (lot-photos, case-photos and
+//    support-files under <uid>/).
 // 3. Deletes the auth user; migration 0016 makes the database delete the
 //    profile and all personal rows (store bookings keep the amount only).
 import { createClient } from "npm:@supabase/supabase-js@2";
@@ -21,7 +22,7 @@ function json(body: unknown, status = 200) {
   });
 }
 
-const BUCKETS = ["lot-photos", "case-photos"];
+const BUCKETS = ["lot-photos", "case-photos", "support-files"];
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });

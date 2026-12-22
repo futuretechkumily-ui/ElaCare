@@ -110,7 +110,7 @@ class DemoPriceToolsRepository implements PriceToolsRepository {
 
   final Map<String, List<PriceAlert>> _alerts = {};
   final List<AuctionSlot> _slots = [];
-  int _next = 1;
+  int _next = 10; // above the seeded s1, s2
 
   @override
   Future<List<PriceAlert>> alerts(Profile me) async =>

@@ -221,6 +221,7 @@ class SupabaseWorkforceRepository implements WorkforceRepository {
               .from('farm_workers')
               .select('farm_id')
               .eq('worker_id', workerId)
+              .limit(1)
               .maybeSingle())?['farm_id']
           as String?;
 

@@ -121,13 +121,17 @@ class PlanterViewFrame extends StatelessWidget {
                         style: const TextStyle(color: Colors.white),
                       ),
                     ),
-                    Text(
-                      app.t('pv.back'),
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.w700,
-                        decoration: TextDecoration.underline,
-                        decorationColor: Colors.white,
+                    const SizedBox(width: 8),
+                    Flexible(
+                      child: Text(
+                        app.t('pv.back'),
+                        textAlign: TextAlign.end,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w700,
+                          decoration: TextDecoration.underline,
+                          decorationColor: Colors.white,
+                        ),
                       ),
                     ),
                   ],
@@ -701,6 +705,11 @@ class _ReferScreenState extends State<ReferScreen> {
                   const SizedBox(width: 8),
                   FilledButton(
                     key: const Key('ref-claim'),
+                    // The theme makes filled buttons full width; in a row
+                    // that would ask for infinite width and break the screen.
+                    style: FilledButton.styleFrom(
+                      minimumSize: const Size(72, 52),
+                    ),
                     onPressed: _busy ? null : _claim,
                     child: Text(app.t('ref.apply')),
                   ),

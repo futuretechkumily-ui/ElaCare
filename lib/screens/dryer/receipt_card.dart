@@ -49,10 +49,15 @@ class ReceiptCard extends StatelessWidget {
               style: const TextStyle(color: Color(0xFF555555)),
             ),
           ),
-          Text(
-            value,
-            style: TextStyle(
-              fontWeight: bold ? FontWeight.w700 : FontWeight.w500,
+          const SizedBox(width: 8),
+          // Large phone font sizes: the value wraps instead of overflowing.
+          Expanded(
+            child: Text(
+              value,
+              textAlign: TextAlign.end,
+              style: TextStyle(
+                fontWeight: bold ? FontWeight.w700 : FontWeight.w500,
+              ),
             ),
           ),
         ],
@@ -115,7 +120,13 @@ class ReceiptCard extends StatelessWidget {
                     style: const TextStyle(fontWeight: FontWeight.w700),
                   ),
                 ),
-                Text('${dayText(r.receivedAt)} · ${_time(r.receivedAt)}'),
+                const SizedBox(width: 8),
+                Flexible(
+                  child: Text(
+                    '${dayText(r.receivedAt)} · ${_time(r.receivedAt)}',
+                    textAlign: TextAlign.end,
+                  ),
+                ),
               ],
             ),
           ),
@@ -147,6 +158,7 @@ class ReceiptCard extends StatelessWidget {
                     ),
                   ),
                 ),
+                const SizedBox(width: 8),
                 Text(
                   formatInr(r.labour),
                   key: const Key('receipt-total'),

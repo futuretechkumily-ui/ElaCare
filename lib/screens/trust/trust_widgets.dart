@@ -262,10 +262,21 @@ class ReportSheet extends StatefulWidget {
     required this.context_,
     this.ref,
     this.targetId,
+    this.reasons = reportReasons,
+    this.labelPrefix = 'report.r.',
+    this.titleKey = 'report.title',
+    this.helpKey = 'report.help',
   });
   final TrustContext context_;
   final String? ref;
   final String? targetId;
+
+  /// Reasons offered (a subset of [reportReasons]) and the string prefix
+  /// for their labels; the AI answer flag uses its own wording.
+  final List<String> reasons;
+  final String labelPrefix;
+  final String titleKey;
+  final String helpKey;
 
   @override
   State<ReportSheet> createState() => _ReportSheetState();
@@ -316,7 +327,8 @@ class _ReportSheetState extends State<ReportSheet> {
   @override
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
-    return Padding(
+    // Scrolls when a large phone font or the keyboard leaves too little room.
+    return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(
         16,
         0,
@@ -328,20 +340,20 @@ class _ReportSheetState extends State<ReportSheet> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            app.t('report.title'),
+            app.t(widget.titleKey),
             style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 4),
-          Text(app.t('report.help')),
+          Text(app.t(widget.helpKey)),
           const SizedBox(height: 8),
           Wrap(
             spacing: 6,
             runSpacing: 4,
             children: [
-              for (final r in reportReasons)
+              for (final r in widget.reasons)
                 ChoiceChip(
                   key: Key('report-$r'),
-                  label: Text(app.t('report.r.$r')),
+                  label: Text(app.t('${widget.labelPrefix}$r')),
                   selected: _reason == r,
                   onSelected: (_) => setState(() => _reason = r),
                 ),

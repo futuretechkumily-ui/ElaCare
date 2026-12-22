@@ -7,61 +7,71 @@ Default language: English (India). Add Malayalam (ml-IN) as a translation.
 Ela-Care – Farm Manager
 
 ## Short description (max 80)
-- English: Cardamom farm manager: auction prices, crop doctor, input prices and lot sales.
-- Malayalam: ഏലം കർഷകർക്ക്: ലേല വില, ക്രോപ്പ് ഡോക്ടർ, വളം/മരുന്ന് വില, ഏലം വിൽപ്പന
+- English: Cardamom & pepper farm app: auction prices, crop doctor, lots, dryers, stores
+- Malayalam: ഏലം, കുരുമുളക് കർഷകർക്ക്: ലേല വില, ക്രോപ്പ് ഡോക്ടർ, ലോട്ട്, ഡ്രയർ, കട
 
 ## Full description – English
-Ela-Care is a farm manager for cardamom and pepper growers in the High Range, with separate logins for planters, cardamom buyers, agri-input stores and workers. It works in Malayalam, Tamil, Hindi and English.
+Ela-Care is a farm and trade app for cardamom and pepper growers in the Kerala High Range. Planters, cardamom dealers, B2B buyers, cardamom dryers, agri-input stores, workers, agri advisors and agriculture officers each get their own screens. It works in Malayalam, Tamil, Hindi and English.
 
 For planters
-• Daily cardamom e-auction and pepper prices with a 30-day trend
-• Crop doctor: pest, disease and nutrient guide with field photos, peak months, per-litre and per-200 L drum doses, and waiting days before picking
-• AI photo check and a question line to an agri advisor
-• Crop calendar with weather-based spray advice
-• Find fertilisers and pesticides by active ingredient, compare nearby store prices and book
-• Group ordering for bulk discounts
-• Post cardamom lots with photos, quantity and quality, and receive price quotes from buyers
-• Daily work sheet, expense diary and soil test reader
-• Worker instructions in Hindi, Tamil and Malayalam with a farm join code
+• Daily cardamom auction and pepper prices with a trend chart and price alerts
+• Crop Doctor: pests, diseases and nutrient problems with field photos, peak months, doses per litre and per 200 L drum, and waiting days before picking
+• AI photo check, and questions to an agri advisor with photos
+• Work calendar, weather warnings and spray advice for your farm
+• Daily work sheet, worker wages and advances, expense diary and soil test reader
+• Post cardamom or pepper lots and get price quotes from dealers
+• Find nearby dryers, agri stores and dealers on the map
+• Hire workers and group leaders through the labour section
+• Family helper: let a family member manage your account from their own phone
 
-For cardamom buyers
-• See nearby lots with size, litre weight and moisture, and send quotes
+For dealers and B2B buyers
+• See lots, send quotes, and get a GST invoice after a deal (GST number required)
+
+For cardamom dryers
+• Receipts with weighing photos, batches, labour, expenses, ledgers and monthly reports
 
 For agri-input stores
-• List products and prices and receive bookings from nearby planters
+• Products, prices and bookings from nearby planters, and staff attendance with selfie punch
 
-Free trial: 60 days for planters, 30 days for stores and buyers, then a yearly plan. Workers use it free. Auction prices stay free.
+Free trial: 60 days for planters and dryers, 30 days for stores, dealers and B2B buyers, then a yearly plan. Workers, advisors and officers use it free. Auction prices stay free.
 
-Your phone number is shared only when a deal or booking needs it. Pesticide advice in the app is guidance only; always read the product label and follow local rules.
+Price information is taken from the Spices Board website (https://indianspices.com). Ela-Care is not part of the Spices Board or any government office.
 
-Ela-Care is a product of FPGCI Pvt Ltd (Future Pharma Group of Concerns India Private Limited), Idukki, Kerala.
-Support: fpgcipvtltd@gmail.com
+Your phone number is shown to another user only after a deal, booking or hiring is confirmed. Pesticide advice in the app is guidance only; always read the product label and follow local rules.
+
+Ela-Care is a product of FPGCI Pvt Ltd (Future Pharma Group of Concerns India Private Limited).
+Website: https://elacare.in · Support: fpgcipvtltd@gmail.com
 
 ## Full description – Malayalam
-ഏലം, കുരുമുളക് കർഷകർക്കുള്ള ഫാം മാനേജർ ആപ്പാണ് ഏല-കെയർ. പ്ലാൻ്റർ, ഏലം വ്യാപാരി, വളം/മരുന്ന് കട, തൊഴിലാളി എന്നിവർക്ക് വെവ്വേറെ ലോഗിൻ. മലയാളം, തമിഴ്, ഹിന്ദി, ഇംഗ്ലീഷ് ഭാഷകളിൽ ഉപയോഗിക്കാം.
+കേരളത്തിലെ ഹൈറേഞ്ചിലെ ഏലം, കുരുമുളക് കർഷകർക്കും വ്യാപാരികൾക്കുമുള്ള ആപ്പാണ് ഏല-കെയർ. പ്ലാന്റർ, ഏലം ഡീലർ, B2B വാങ്ങുന്നവർ, ഏലക്ക ഡ്രയർ, വളം/മരുന്ന് കട, തൊഴിലാളി, അഡ്വൈസർ, കൃഷി ഓഫീസർ എന്നിവർക്ക് വെവ്വേറെ സ്ക്രീനുകൾ. മലയാളം, തമിഴ്, ഹിന്ദി, ഇംഗ്ലീഷ് ഭാഷകളിൽ ഉപയോഗിക്കാം.
 
-പ്ലാൻ്റർമാർക്ക്
-• ദിവസേനയുള്ള ഏലം ഇ-ലേല വിലയും കുരുമുളക് വിലയും, 30 ദിവസത്തെ ട്രെൻഡ്
-• ക്രോപ്പ് ഡോക്ടർ: കീടം, രോഗം, വളക്കുറവ് എന്നിവയുടെ ഫോട്ടോകൾ, വരാൻ സാധ്യതയുള്ള മാസങ്ങൾ, ലിറ്ററിനും 200 ലിറ്റർ ഡ്രമ്മിനുമുള്ള ഡോസ്, വിളവെടുപ്പിന് മുമ്പുള്ള കാത്തിരിപ്പ് ദിവസങ്ങൾ
-• AI ഫോട്ടോ പരിശോധനയും അഡ്വൈസറോട് ചോദിക്കാനുള്ള സൗകര്യവും
-• കാലാവസ്ഥ നോക്കിയുള്ള സ്പ്രേ ഉപദേശവും വിള കലണ്ടറും
-• മരുന്നിൻ്റെ പേര് (active ingredient) കൊണ്ട് തിരഞ്ഞ് അടുത്തുള്ള കടകളിലെ വില താരതമ്യം ചെയ്ത് ബുക്ക് ചെയ്യാം
-• ഗ്രൂപ്പ് ഓർഡറിലൂടെ കൂടുതൽ കിഴിവ്
-• ഏലത്തിൻ്റെ ഫോട്ടോ, അളവ്, ഗുണം എന്നിവ നൽകി വിൽപ്പനയ്ക്ക് വയ്ക്കാം; വ്യാപാരികൾ വില ക്വോട്ട് ചെയ്യും
-• ദിവസ ഷീറ്റ്, ചെലവ് ഡയറി, മണ്ണ് പരിശോധന റിപ്പോർട്ട് വായന
-• തൊഴിലാളികൾക്ക് ഹിന്ദി, തമിഴ്, മലയാളം ഭാഷകളിൽ നിർദേശം
+പ്ലാന്റർമാർക്ക്
+• ദിവസേനയുള്ള ഏലം ലേല വിലയും കുരുമുളക് വിലയും, ട്രെൻഡ് ചാർട്ട്, വില അലേർട്ട്
+• ക്രോപ്പ് ഡോക്ടർ: കീടം, രോഗം, വളക്കുറവ് എന്നിവയുടെ ഫോട്ടോകൾ, വരാൻ സാധ്യതയുള്ള മാസങ്ങൾ, ലിറ്ററിനും 200 ലിറ്റർ ഡ്രമ്മിനുമുള്ള ഡോസ്, ഏലക്ക എടുക്കുന്നതിന് മുമ്പുള്ള കാത്തിരിപ്പ് ദിവസങ്ങൾ
+• AI ഫോട്ടോ പരിശോധന, ഫോട്ടോ സഹിതം അഡ്വൈസറോട് ചോദിക്കാം
+• പണി കലണ്ടർ, കാലാവസ്ഥ മുന്നറിയിപ്പ്, സ്പ്രേ ഉപദേശം
+• ദിവസ ഷീറ്റ്, തൊഴിലാളി കൂലിയും അഡ്വാൻസും, ചെലവ് ഡയറി, മണ്ണ് പരിശോധന റിപ്പോർട്ട് വായന
+• ഏലക്ക / കുരുമുളക് ലോട്ട് ഇട്ട് ഡീലർമാരിൽ നിന്ന് വില ക്വോട്ട് സ്വീകരിക്കാം
+• അടുത്തുള്ള ഡ്രയർ, കട, ഡീലർ എന്നിവ മാപ്പിൽ കാണാം
+• പണിക്കാരെയും ഗ്രൂപ്പ് ലീഡർമാരെയും കണ്ടെത്താം
+• കുടുംബ സഹായി: കുടുംബാംഗത്തിന് സ്വന്തം ഫോണിൽ നിന്ന് അക്കൗണ്ട് നോക്കാം
 
-ഏലം വ്യാപാരികൾക്ക്
-• അടുത്തുള്ള ലോട്ടുകളുടെ വലിപ്പം, ലിറ്റർ തൂക്കം, ഈർപ്പം എന്നിവ കണ്ട് വില ക്വോട്ട് ചെയ്യാം
+ഡീലർമാർക്കും B2B വാങ്ങുന്നവർക്കും
+• ലോട്ടുകൾ കണ്ട് വില ക്വോട്ട് ചെയ്യാം, ഇടപാടിന് ശേഷം GST ഇൻവോയ്സ് (GST നമ്പർ നിർബന്ധം)
+
+ഏലക്ക ഡ്രയർമാർക്ക്
+• തൂക്ക ഫോട്ടോ സഹിതം രസീത്, ബാച്ച്, കൂലി, ചെലവ്, ലെഡ്ജർ, മാസ റിപ്പോർട്ട്
 
 വളം/മരുന്ന് കടകൾക്ക്
-• ഉൽപ്പന്നങ്ങളും വിലയും ചേർത്ത് അടുത്തുള്ള കർഷകരിൽ നിന്ന് ബുക്കിംഗ് സ്വീകരിക്കാം
+• ഉൽപ്പന്നങ്ങളും വിലയും, അടുത്തുള്ള കർഷകരിൽ നിന്ന് ബുക്കിംഗ്, സെൽഫി പഞ്ച് വഴി സ്റ്റാഫ് ഹാജർ
 
-സൗജന്യ ട്രയൽ: പ്ലാൻ്റർമാർക്ക് 60 ദിവസം, കടകൾക്കും വ്യാപാരികൾക്കും 30 ദിവസം; പിന്നീട് വാർഷിക പ്ലാൻ. തൊഴിലാളികൾക്ക് സൗജന്യം. ലേല വില എപ്പോഴും സൗജന്യം.
+സൗജന്യ ട്രയൽ: പ്ലാന്റർമാർക്കും ഡ്രയർമാർക്കും 60 ദിവസം, കടകൾക്കും ഡീലർമാർക്കും B2B വാങ്ങുന്നവർക്കും 30 ദിവസം; പിന്നീട് വാർഷിക പ്ലാൻ. തൊഴിലാളികൾക്കും അഡ്വൈസർമാർക്കും ഓഫീസർമാർക്കും സൗജന്യം. ലേല വില എപ്പോഴും സൗജന്യം.
 
-ഇടപാടോ ബുക്കിംഗോ ഉറപ്പായാൽ മാത്രമേ ഫോൺ നമ്പർ മറ്റുള്ളവർക്ക് കാണിക്കൂ. മരുന്ന് ഉപദേശങ്ങൾ മാർഗനിർദേശം മാത്രമാണ്; ഉപയോഗിക്കുന്നതിന് മുമ്പ് ലേബൽ വായിക്കുക.
+വില വിവരം സ്പൈസസ് ബോർഡിന്റെ വെബ്സൈറ്റിൽ (https://indianspices.com) നിന്ന് എടുക്കുന്നതാണ്. ഏല-കെയർ സ്പൈസസ് ബോർഡിന്റെയോ ഏതെങ്കിലും സർക്കാർ സ്ഥാപനത്തിന്റെയോ ഭാഗമല്ല.
 
-FPGCI Pvt Ltd, ഇടുക്കി, കേരളം. സഹായത്തിന്: fpgcipvtltd@gmail.com
+ഇടപാടോ ബുക്കിംഗോ പണിയോ ഉറപ്പായാൽ മാത്രമേ ഫോൺ നമ്പർ മറ്റുള്ളവർക്ക് കാണിക്കൂ. മരുന്ന് ഉപദേശങ്ങൾ മാർഗനിർദേശം മാത്രമാണ്; ഉപയോഗിക്കുന്നതിന് മുമ്പ് ലേബൽ വായിക്കുക.
+
+FPGCI Pvt Ltd. വെബ്സൈറ്റ്: https://elacare.in · സഹായത്തിന്: fpgcipvtltd@gmail.com
 
 ## Graphics (in this folder)
 - App icon 512×512: repo `store/play-icon-512.png`

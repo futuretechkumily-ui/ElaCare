@@ -115,10 +115,22 @@ export function parseCardamom(html: string): DayPrice[] {
  */
 export function parsePepper(html: string): DayPrice[] {
   const out: DayPrice[] = [];
-  for (const c of rows(html)) {
-    if (c.length < 9) continue;
+  let prev: string[] | null = null;
+  for (let c of rows(html)) {
+    if (c.length >= 9) {
+      prev = c;
+    } else if (prev && c.length >= 4 && isoDay(c[0]) === null) {
+      // Merged cells (rowspan on Date, Spice, Market Centre...) leave the
+      // leading columns out of the following rows: take them from above.
+      c = [...prev.slice(0, 9 - c.length), ...c];
+    } else {
+      continue;
+    }
     const day = isoDay(c[0]);
-    if (!day || !/pepper/i.test(c[1]) || !/cochin|kochi/i.test(c[2]) || !/ungarbled/i.test(c[4])) {
+    if (
+      !day || !/pepper/i.test(c[1]) || !/cochin|kochi/i.test(c[2]) ||
+      !/^\s*un-?garbled/i.test(c[4])
+    ) {
       continue;
     }
     const avg = num(c[8]);

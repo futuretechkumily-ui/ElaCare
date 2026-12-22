@@ -1243,11 +1243,15 @@ class _StaffScreenState extends State<StaffScreen> with LoadGuard<StaffScreen> {
                 const SizedBox(height: 12),
                 DropdownButtonFormField<DryerAccess>(
                   initialValue: role,
+                  isExpanded: true,
                   items: [
                     for (final r in DryerAccess.values.skip(1))
                       DropdownMenuItem(
                         value: r,
-                        child: Text(app.t('dry.role.${r.name}')),
+                        child: Text(
+                          app.t('dry.role.${r.name}'),
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
                   ],
                   onChanged: (v) => set(() => role = v ?? role),

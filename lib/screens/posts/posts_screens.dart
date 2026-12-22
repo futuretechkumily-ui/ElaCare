@@ -284,7 +284,9 @@ class PostScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Row(children: [PostBadge(post: post)]),
+          Row(
+            children: [Flexible(child: PostBadge(post: post))],
+          ),
           const SizedBox(height: 8),
           Text(
             post.title,

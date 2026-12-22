@@ -529,11 +529,13 @@ class _WorkerStatementScreenState extends State<WorkerStatementScreen> {
                   style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
               ),
-              TextButton.icon(
-                key: const Key('acc-add-advance'),
-                icon: const Icon(Icons.add),
-                label: Text(app.t('acc.addAdvance')),
-                onPressed: () => _addAdvance(app),
+              Flexible(
+                child: TextButton.icon(
+                  key: const Key('acc-add-advance'),
+                  icon: const Icon(Icons.add),
+                  label: Text(app.t('acc.addAdvance')),
+                  onPressed: () => _addAdvance(app),
+                ),
               ),
             ],
           ),

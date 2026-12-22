@@ -11,7 +11,9 @@ import '../../doctor/diseases.dart';
 import '../../doctor/photo_diagnosis.dart';
 import '../../l10n/strings.dart';
 import '../../state/app_state.dart';
+import '../../trust/trust.dart';
 import '../common/photo_strip.dart';
+import '../trust/trust_widgets.dart';
 import 'crop_doctor_screen.dart';
 
 const _green = Color(0xFF1E5B3A);
@@ -37,6 +39,13 @@ class PhotoCheckScreen extends StatefulWidget {
 
   @override
   State<PhotoCheckScreen> createState() => _PhotoCheckScreenState();
+}
+
+/// Short reference for a flagged AI answer: "ai:" and the problems it named.
+String _aiRef(PhotoDiagnosis r) {
+  final ids = [for (final m in r.matches) m.disease.id].join(',');
+  final ref = 'ai:${ids.isEmpty ? (r.isPlant ? 'healthy' : 'not-plant') : ids}';
+  return ref.length > 60 ? ref.substring(0, 60) : ref;
 }
 
 class _PhotoCheckScreenState extends State<PhotoCheckScreen> {
@@ -453,6 +462,30 @@ class _PhotoCheckScreenState extends State<PhotoCheckScreen> {
               icon: const Icon(Icons.support_agent),
               label: Text(app.t('ai.askAdvisor')),
             ),
+            // Google Play: apps with AI answers must let users flag them
+            // without leaving the app. Goes to the admin's complaints list.
+            if (!r.sample)
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: TextButton.icon(
+                  key: const Key('ai-report'),
+                  icon: const Icon(Icons.flag_outlined, size: 18),
+                  label: Text(app.t('report.aiButton')),
+                  onPressed: () => showModalBottomSheet<void>(
+                    context: context,
+                    isScrollControlled: true,
+                    showDragHandle: true,
+                    builder: (_) => ReportSheet(
+                      context_: TrustContext.other,
+                      ref: _aiRef(r),
+                      reasons: const ['quality', 'abuse', 'other'],
+                      labelPrefix: 'report.ai.',
+                      titleKey: 'report.aiTitle',
+                      helpKey: 'report.aiHelp',
+                    ),
+                  ),
+                ),
+              ),
           ],
         ],
       ),

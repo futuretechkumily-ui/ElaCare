@@ -62,7 +62,19 @@ class _WorkerHomeState extends State<WorkerHome> with LoadGuard<WorkerHome> {
   });
 
   Future<void> _join(AppState app) async {
-    final ok = await app.workforce.join(_code.text, app.profile!);
+    final bool ok;
+    try {
+      ok = await app.workforce.join(_code.text, app.profile!);
+    } catch (e) {
+      if (!mounted) return;
+      setState(
+        () => _error = '$e'.contains('too many tries')
+            ? app.t('wf.tooMany')
+            : app.t('error.generic'),
+      );
+      return;
+    }
+    if (!mounted) return;
     if (!ok) {
       setState(() => _error = app.t('wf.wrongCode'));
       return;
@@ -97,12 +109,7 @@ class _WorkerHomeState extends State<WorkerHome> with LoadGuard<WorkerHome> {
         actions: [
           const NotificationBell(),
           const AccountButton(),
-          IconButton(
-            key: const Key('logout'),
-            tooltip: app.t('logout'),
-            icon: const Icon(Icons.logout),
-            onPressed: app.signOut,
-          ),
+          const LogoutButton(),
         ],
       ),
       bottomNavigationBar: OfflineBanner(status: app.offline, lang: app.lang),

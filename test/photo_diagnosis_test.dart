@@ -187,6 +187,63 @@ void main() {
     expect(find.byType(PhotoCheckScreen), findsNothing);
   });
 
+  testWidgets('the AI answer can be flagged to the admin from the result', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1080, 2340);
+    tester.view.devicePixelRatio = 2.75;
+    addTearDown(tester.view.reset);
+    final state =
+        AppState(
+            auth: DemoAuthService(),
+            market: DemoMarketRepository(),
+            isDemo: false,
+            diagnosis: _FakeAi(),
+          )
+          ..setLanguage(AppLang.en)
+          ..setProfile(
+            const Profile(
+              id: 'p',
+              name: 'Joseph',
+              phone: '+91',
+              role: UserRole.planter,
+              lang: 'en',
+            ),
+          );
+    await tester.pumpWidget(
+      AppScope(
+        state: state,
+        child: MaterialApp(
+          home: PhotoCheckScreen(
+            crop: Crop.cardamom,
+            lat: 9.9,
+            lon: 77.1,
+            initialPhotos: [Uint8List.fromList(_png)],
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('ai-check')));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.byKey(const Key('ai-report')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('ai-report')));
+    await tester.pumpAndSettle();
+    expect(find.text('Wrong answer'), findsOneWidget);
+    expect(find.byKey(const Key('report-fraud')), findsNothing);
+    await tester.tap(find.byKey(const Key('report-quality')));
+    await tester.pump();
+    await tester.enterText(find.byKey(const Key('report-note')), 'Not rot');
+    await tester.tap(find.byKey(const Key('report-send')));
+    await tester.pumpAndSettle();
+    final r = (await state.trust.adminReports()).single;
+    expect(r.context, 'other');
+    expect(r.ref, 'ai:cd_capsule_rot');
+    expect(r.reason, 'quality');
+    expect(r.note, 'Not rot');
+  });
+
   testWidgets('unsure AI asks for specific photos, then re-checks with them', (
     tester,
   ) async {
