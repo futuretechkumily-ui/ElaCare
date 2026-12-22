@@ -1212,4 +1212,16 @@ const Map<String, Map<AppLang, String>> batch9Strings = {
     AppLang.hi: 'नई सूचना',
     AppLang.en: 'New notification',
   },
+  'web.help': {
+    AppLang.ml: 'വെബ്സൈറ്റിൽ മുഴുവൻ ഹെൽപ്പും വീഡിയോകളും',
+    AppLang.ta: 'இணையதளத்தில் முழு உதவியும் வீடியோக்களும்',
+    AppLang.hi: 'वेबसाइट पर पूरी मदद और वीडियो',
+    AppLang.en: 'Full help and videos on our website',
+  },
+  'web.site': {
+    AppLang.ml: 'ഞങ്ങളുടെ വെബ്സൈറ്റ്',
+    AppLang.ta: 'எங்கள் இணையதளம்',
+    AppLang.hi: 'हमारी वेबसाइट',
+    AppLang.en: 'Our website',
+  },
 };

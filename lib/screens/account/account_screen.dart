@@ -167,6 +167,14 @@ class AccountScreen extends StatelessWidget {
             onTap: () => openLink(Uri(scheme: 'mailto', path: supportEmail)),
           ),
           ListTile(
+            key: const Key('account-website'),
+            leading: const Icon(Icons.language),
+            title: Text(app.t('web.site')),
+            subtitle: const Text('elacare.in'),
+            trailing: const Icon(Icons.open_in_new, size: 18),
+            onTap: () => openLink(Uri.parse(websiteUrl)),
+          ),
+          ListTile(
             key: const Key('privacy'),
             leading: const Icon(Icons.privacy_tip_outlined),
             title: Text(app.t('account.privacy')),

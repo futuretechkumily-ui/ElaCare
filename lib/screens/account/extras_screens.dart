@@ -5,11 +5,12 @@ import 'package:share_plus/share_plus.dart';
 import '../../account/extras.dart';
 import '../../state/app_state.dart';
 import '../../state/user_role.dart';
+import '../common/brand.dart';
 import '../common/future_load.dart';
 import '../support/support_screens.dart';
 
 /// Where the app can be downloaded (used in the refer-a-friend message).
-const appDownloadUrl = 'https://futuretechkumily-ui.github.io/ElaCare/';
+const appDownloadUrl = websiteUrl;
 
 /// Opens the phone's share sheet with a text. Tests replace it.
 Future<void> Function(String text) shareText = (text) async {

@@ -71,5 +71,5 @@ FPGCI Pvt Ltd, ഇടുക്കി, കേരളം. സഹായത്തി�
 ## Other listing fields
 - Category: Business (or Productivity). Tags: Agriculture, Farming.
 - Contact email: fpgcipvtltd@gmail.com
-- Website: https://futuretechkumily-ui.github.io/ElaCare/
-- Privacy policy: https://futuretechkumily-ui.github.io/ElaCare/privacy.html
+- Website: https://elacare.in/
+- Privacy policy: https://elacare.in/privacy.html

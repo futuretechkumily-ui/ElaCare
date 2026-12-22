@@ -4,7 +4,7 @@
   'use strict';
   var saved = null;
   try { saved = localStorage.getItem('elacare.lang'); } catch (e) {}
-  var lang = saved === 'en' || saved === 'ml' ? saved : 'ml';
+  var lang = saved === 'en' || saved === 'ml' ? saved : 'en';
   document.documentElement.lang = lang;
 
   function t(ml, en) { return '<span class="ml">' + ml + '</span><span class="en">' + en + '</span>'; }

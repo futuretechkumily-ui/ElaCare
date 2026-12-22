@@ -432,11 +432,12 @@ const companyName = 'FPGCI Pvt Ltd';
 /// Support and contact address (Jinu, 2026-12-16).
 const supportEmail = 'fpgcipvtltd@gmail.com';
 
-/// Public pages (GitHub Pages from the repo's docs/ folder).
-const privacyUrl = 'https://futuretechkumily-ui.github.io/ElaCare/privacy.html';
-const termsUrl = 'https://futuretechkumily-ui.github.io/ElaCare/terms.html';
-const deleteAccountUrl =
-    'https://futuretechkumily-ui.github.io/ElaCare/delete-account.html';
+/// Public website elacare.in (GitHub Pages from the repo's docs/ folder).
+const websiteUrl = 'https://elacare.in/';
+const helpWebUrl = 'https://elacare.in/help.html';
+const privacyUrl = 'https://elacare.in/privacy.html';
+const termsUrl = 'https://elacare.in/terms.html';
+const deleteAccountUrl = 'https://elacare.in/delete-account.html';
 
 /// "Powered by FPGCI Pvt Ltd", shown small on home screens. The support
 /// email lives in Help and Account only (Jinu, 2026-12-18).

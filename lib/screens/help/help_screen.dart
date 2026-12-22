@@ -93,6 +93,14 @@ class _HelpScreenState extends State<HelpScreen> {
           ),
           const SizedBox(height: 16),
           ListTile(
+            key: const Key('help-website'),
+            leading: const Icon(Icons.language),
+            title: Text(app.t('web.help')),
+            subtitle: const Text('elacare.in/help'),
+            trailing: const Icon(Icons.open_in_new, size: 18),
+            onTap: () => openLink(Uri.parse(helpWebUrl)),
+          ),
+          ListTile(
             leading: const Icon(Icons.mail_outline),
             title: Text(app.t('help.contact')),
             subtitle: const Text(supportEmail),
