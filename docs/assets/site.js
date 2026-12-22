@@ -49,7 +49,7 @@
       t('ഇടുക്കിയിലെ ഏലം, കുരുമുളക് കർഷകർക്കും വ്യാപാരികൾക്കും കടകൾക്കും ഡ്രയറുകൾക്കും തൊഴിലാളികൾക്കും വേണ്ടി ഒരു ആപ്പ്.',
         'One app for cardamom and pepper planters, dealers, agri stores, dryers and workers of the High Range.') +
       '</p><p class="small">Future Pharma Group of Concerns India Private Limited (FPGCI Pvt Ltd)<br>' +
-      'CIN U46497KL2026PTC100992<br>Vandiperiyar, Idukki, Kerala</p></div>' +
+      'CIN U46497KL2026PTC100992</p></div>' +
       '<div><h4>' + t('പേജുകൾ', 'Pages') + '</h4><ul>' +
       '<li><a href="roles.html">' + t('ആർക്കൊക്കെ ഉപയോഗിക്കാം', 'Who it is for') + '</a></li>' +
       '<li><a href="crop-doctor.html">' + t('ക്രോപ്പ് ഡോക്ടർ', 'Crop Doctor') + '</a></li>' +
