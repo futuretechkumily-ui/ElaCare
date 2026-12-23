@@ -180,6 +180,8 @@ class _LoginScreenState extends State<LoginScreen> {
             controller: _otp,
             keyboardType: TextInputType.number,
             maxLength: 6,
+            // Lets the phone's keyboard/autofill offer the code from the SMS.
+            autofillHints: const [AutofillHints.oneTimeCode],
             decoration: InputDecoration(labelText: app.t('enterOtp')),
           ),
           if (app.isDemo)
