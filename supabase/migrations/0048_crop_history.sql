@@ -29,12 +29,20 @@ create table if not exists crop_history_entries (
   owner_id uuid not null default auth.uid() references profiles(id) on delete cascade,
   day date not null,
   kind text not null
-    check (kind in ('photo', 'spray', 'fertilizer', 'disease', 'result', 'note', 'advice')),
+    check (kind in ('photo', 'spray', 'fertilizer', 'disease', 'result', 'note', 'advice', 'water')),
   stage text check (stage is null or length(stage) <= 30),
   title text not null default '' check (length(title) <= 300),
   -- Problem id of the app's guide (cd_...), so the name shows in any language.
   code text check (code is null or length(code) <= 60),
-  quantity text not null default '' check (length(quantity) <= 100),
+  -- Dose per litre or per plant; one line per medicine when mixed.
+  quantity text not null default '' check (length(quantity) <= 500),
+  -- Spray mix, drench or irrigation water in all, and the plants it was for.
+  water_l numeric(9,1) check (water_l > 0),
+  plants int check (plants > 0),
+  -- Irrigation run by the hour instead of litres.
+  hours numeric(5,1) check (hours > 0),
+  -- Fertiliser put in the soil or sprayed on the leaves.
+  method text check (method in ('soil', 'leaf')),
   note text not null default '' check (length(note) <= 2000),
   outcome text check (outcome in ('better', 'same', 'worse')),
   -- For a result: the spray, fertiliser or disease it is about.

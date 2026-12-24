@@ -39,6 +39,7 @@ class SoilScreen extends StatefulWidget {
 
 class _SoilScreenState extends State<SoilScreen> with LoadGuard<SoilScreen> {
   List<SoilTest>? _tests;
+  List<FarmProfile> _farms = const [];
 
   @override
   void didChangeDependencies() {
@@ -50,7 +51,49 @@ class _SoilScreenState extends State<SoilScreen> with LoadGuard<SoilScreen> {
     final app = AppScope.of(context);
     final t = await app.soil.list(app.profile!.id);
     if (mounted) setState(() => _tests = t);
+    try {
+      final f = await app.farms.list(app.profile!.id);
+      if (mounted) setState(() => _farms = f);
+    } catch (_) {} // Only for the farm names.
   });
+
+  /// For a test saved before tests had a farm.
+  Future<void> _pickFarm(SoilTest t) async {
+    final app = AppScope.of(context);
+    final id = await showDialog<String>(
+      context: context,
+      builder: (c) => SimpleDialog(
+        title: Text(app.t('hist.farm')),
+        children: [
+          for (final f in _farms)
+            SimpleDialogOption(
+              key: Key('soil-pick-${f.id}'),
+              onPressed: () => Navigator.of(c).pop(f.id),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                child: Text(f.label),
+              ),
+            ),
+        ],
+      ),
+    );
+    if (id == null) return;
+    try {
+      await app.soil.setFarm(app.profile!.id, t, id);
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              app.t(isNetworkError(e) ? 'hist.needNet' : 'hist.failed'),
+            ),
+          ),
+        );
+      }
+      return;
+    }
+    if (mounted) await _load();
+  }
 
   void _open(SoilTest t) => Navigator.of(context).push(
     MaterialPageRoute(
@@ -109,9 +152,18 @@ class _SoilScreenState extends State<SoilScreen> with LoadGuard<SoilScreen> {
                         [
                           app.t('ph.${phBand(t.ph, t.crop).name}'),
                           if (t.lab.isNotEmpty) t.lab,
+                          if (_farms.where((f) => f.id == t.farmId).firstOrNull
+                              case final f?)
+                            f.label,
                         ].join(' · '),
                       ),
-                      trailing: const Icon(Icons.chevron_right),
+                      trailing: t.farmId == null && _farms.isNotEmpty
+                          ? TextButton(
+                              key: Key('soil-farm-${t.id}'),
+                              onPressed: () => _pickFarm(t),
+                              child: Text(app.t('hist.farm')),
+                            )
+                          : const Icon(Icons.chevron_right),
                       onTap: () => _open(t),
                     ),
                   ),
@@ -136,6 +188,29 @@ class _SoilFormScreenState extends State<SoilFormScreen> {
   final _p = TextEditingController();
   final _k = TextEditingController();
   final _lab = TextEditingController();
+  List<FarmProfile> _farms = const [];
+  String? _farmId;
+  bool _asked = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_asked) return;
+    _asked = true;
+    _loadFarms();
+  }
+
+  Future<void> _loadFarms() async {
+    final app = AppScope.of(context);
+    try {
+      final f = await app.farms.list(app.profile!.id);
+      if (!mounted) return;
+      setState(() {
+        _farms = f;
+        if (f.length == 1) _farmId = f.single.id;
+      });
+    } catch (_) {} // The test can be saved without a farm.
+  }
 
   @override
   void dispose() {
@@ -177,6 +252,25 @@ class _SoilFormScreenState extends State<SoilFormScreen> {
             onSelectionChanged: (s) => setState(() => _crop = s.first),
           ),
           const SizedBox(height: 12),
+          if (_farms.isNotEmpty) ...[
+            DropdownButtonFormField<String>(
+              // Built again when the only farm is chosen by itself.
+              key: ValueKey('soil-farm-${_farms.length}'),
+              isExpanded: true,
+              initialValue: _farmId,
+              hint: Text(app.t('hist.farmNone')),
+              decoration: InputDecoration(labelText: app.t('hist.farm')),
+              items: [
+                for (final f in _farms)
+                  DropdownMenuItem(
+                    value: f.id,
+                    child: Text(f.label, overflow: TextOverflow.ellipsis),
+                  ),
+              ],
+              onChanged: (v) => setState(() => _farmId = v),
+            ),
+            const SizedBox(height: 10),
+          ],
           _num('soil-ph', app.t('soil.ph'), _ph),
           _num('soil-oc', app.t('soil.oc'), _oc),
           _num('soil-p', app.t('soil.p'), _p),
@@ -218,6 +312,7 @@ class _SoilFormScreenState extends State<SoilFormScreen> {
                       phosphorus: parseNumber(_p.text),
                       potassium: parseNumber(_k.text),
                       lab: _lab.text.trim(),
+                      farmId: _farmId,
                     ),
                   ),
             child: Text(app.t('soil.save')),

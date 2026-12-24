@@ -148,6 +148,32 @@
   }
  },
  {
+  "id": "myAdvisor",
+  "roles": [
+   "planter"
+  ],
+  "ml": {
+   "title": "എന്റെ അഡ്വൈസർ",
+   "sub": "സ്ഥിരം അഡ്വൈസർ, നിർദ്ദേശങ്ങൾ",
+   "steps": [
+    "Crop doctor തുറന്ന് 'എന്റെ അഡ്വൈസർ' അമർത്തി ഒരാളെ തിരഞ്ഞെടുക്കുക. എല്ലാ കൃഷിസ്ഥലവും അല്ലെങ്കിൽ ചിലത് മാത്രം കാണിക്കാം.",
+    "അഡ്വൈസർ സമ്മതിച്ചാൽ നിങ്ങളുടെ ഹിസ്റ്ററിയും മണ്ണ് പരിശോധനയും നോക്കി നിർദ്ദേശം അയയ്ക്കും.",
+    "നിർദ്ദേശം തുറന്ന് 'ചെയ്തു' അമർത്തിയാൽ അത് ഹിസ്റ്ററിയിൽ ചേർക്കാം. സംശയം ഉണ്ടെങ്കിൽ അവിടെ തന്നെ ചോദിക്കുക.",
+    "എപ്പോൾ വേണമെങ്കിലും 'നിർത്തുക' അമർത്താം; പിന്നെ അഡ്വൈസർക്ക് ഒന്നും കാണാൻ കഴിയില്ല."
+   ]
+  },
+  "en": {
+   "title": "My advisor",
+   "sub": "One permanent advisor, suggestions",
+   "steps": [
+    "Open Crop doctor, tap My advisor and choose one. Show all farms or only some.",
+    "Once the advisor accepts, they read your history and soil tests and send suggestions.",
+    "Open a suggestion and tap Done to add it to your history. Ask there if you are not sure.",
+    "Tap Stop at any time; the advisor then sees nothing."
+   ]
+  }
+ },
+ {
   "id": "farm",
   "roles": [
    "planter"
@@ -519,7 +545,8 @@
     "Inbox തുറന്ന് തുറന്നിരിക്കുന്ന case തിരഞ്ഞെടുക്കുക.",
     "ഫോട്ടോയും ഉത്തരങ്ങളും നോക്കി ഉപദേശം അയയ്ക്കുക.",
     "രോഗ പേജിലെ edit ഐക്കൺ ഉപയോഗിച്ച് guide തിരുത്താം.",
-    "കൃഷിയുടെ പഴയ വിവരം വേണമെങ്കിൽ ചോദ്യം തുറന്ന് 'ഹിസ്റ്ററി ചോദിക്കുക' അമർത്തുക; planter സമ്മതിച്ചാൽ കാണാം."
+    "കൃഷിയുടെ പഴയ വിവരം വേണമെങ്കിൽ ചോദ്യം തുറന്ന് 'ഹിസ്റ്ററി ചോദിക്കുക' അമർത്തുക; planter സമ്മതിച്ചാൽ കാണാം.",
+    "'എന്റെ പ്ലാന്റർമാർ' തുറന്നാൽ നിങ്ങളെ സ്ഥിരം അഡ്വൈസറാക്കിയവരുടെ വിവരങ്ങൾ കാണാം, എപ്പോൾ വേണമെങ്കിലും നിർദ്ദേശം അയയ്ക്കാം."
    ]
   },
   "en": {
@@ -529,7 +556,8 @@
     "Open the inbox and pick an open case.",
     "Read the photos and answers, then reply with advice.",
     "Use the edit icon on a disease page to correct the guide.",
-    "To see how the crop did before, open the question and tap Ask for the history; you see it when the planter agrees."
+    "To see how the crop did before, open the question and tap Ask for the history; you see it when the planter agrees.",
+    "Open My planters to read the records of planters who keep you as their advisor, and send suggestions at any time."
    ]
   }
  },

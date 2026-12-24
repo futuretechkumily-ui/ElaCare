@@ -11,6 +11,7 @@ import 'package:highrange_agri/advisory/farm.dart';
 import 'package:highrange_agri/advisory/places.dart';
 import 'package:highrange_agri/history/crop_history.dart';
 import 'package:highrange_agri/history/history_share.dart';
+import 'package:highrange_agri/history/my_advisor.dart';
 import 'package:highrange_agri/l10n/strings.dart';
 import 'package:highrange_agri/market/market_repository.dart';
 import 'package:highrange_agri/screens/history/history_screens.dart';
@@ -82,8 +83,10 @@ void main() {
       historyId: 'h',
       day: DateTime(2026, 12, 4),
       kind: HistoryEntryKind.spray,
-      title: 'Quinalphos 25% EC',
-      quantity: '2 ml / L',
+      title: 'Quinalphos 25% EC, Copper oxychloride',
+      quantity: 'Quinalphos 25% EC: 2 ml\nCopper oxychloride: 2 g',
+      waterL: 200,
+      plants: 100,
     ),
     photos('b', DateTime(2026, 12, 9), [
       'cd_nematode-4',
@@ -92,7 +95,13 @@ void main() {
     ]),
   ];
 
-  Future<void> shot(WidgetTester t, String name, Widget home) async {
+  Future<void> shot(
+    WidgetTester t,
+    String name,
+    Widget home, {
+    Future<void> Function(AppState app)? before,
+    UserRole role = UserRole.planter,
+  }) async {
     t.view.physicalSize = Size(_width * 2, 852 * 2);
     t.view.devicePixelRatio = 2;
     addTearDown(t.view.reset);
@@ -151,6 +160,18 @@ void main() {
     );
     for (final e in entries) {
       await app.history.saveEntry('me', e);
+    }
+    await before?.call(app);
+    if (role == UserRole.advisor) {
+      app.setProfile(
+        const Profile(
+          id: 'demo-advisor',
+          name: 'Dr. Anitha',
+          phone: '+91',
+          role: UserRole.advisor,
+          lang: _lang,
+        ),
+      );
     }
     await t.pumpWidget(HighRangeApp(state: app));
     await t.pumpAndSettle();
@@ -276,4 +297,124 @@ void main() {
     await shot(t, 'c-request', HistoryListScreen(today: today));
     asked = false;
   });
+
+  // "My advisor".
+  Future<void> link(AppState app, {bool accept = true}) async {
+    await app.myAdvisor.setAdvisor('me', (
+      id: 'demo-advisor',
+      name: 'Dr. Anitha',
+      full: false,
+    ), allFarms: true);
+    if (!accept) return;
+    final p = (await app.myAdvisor.planters('demo-advisor'))
+        .firstWhere((p) => p.ownerId == 'me');
+    await app.myAdvisor.accept(p);
+  }
+
+  Suggestion suggestion({String id = 'x', String title = 'Quinalphos'}) =>
+      Suggestion(
+        id: id,
+        ownerId: 'me',
+        advisorId: 'demo-advisor',
+        advisorName: 'Dr. Anitha',
+        kind: title == 'Lime' ? SuggestionKind.soil : SuggestionKind.spray,
+        title: title,
+        dose: title == 'Lime' ? '150 g' : '2 ml',
+        waterL: title == 'Lime' ? null : 200,
+        dueOn: DateTime(2026, 12, 28),
+        reason: 'ഇലയിൽ തണ്ടുതുരപ്പന്റെ ലക്ഷണം കാണുന്നു',
+        createdAt: today,
+      );
+
+  const mary = LinkedPlanter(
+    linkId: 'sample-link',
+    ownerId: samplePlanterId,
+    name: 'Mary Thomas',
+    active: true,
+    shareYield: true,
+    farms: [
+      PlanterFarm(
+        id: 'sample-farm',
+        name: 'Upper estate',
+        place: 'Udumbanchola',
+        acres: 3,
+        plants: 1200,
+      ),
+    ],
+  );
+
+  testWidgets(
+    'my advisor: choose',
+    (t) => shot(t, 'd-choose', const MyAdvisorScreen()),
+  );
+  testWidgets(
+    'my advisor: suggestions',
+    (t) => shot(
+      t,
+      'e-linked',
+      const MyAdvisorScreen(),
+      before: (app) async {
+        await link(app);
+        await app.myAdvisor.send(suggestion());
+        await app.myAdvisor.send(suggestion(id: 'y', title: 'Lime'));
+      },
+    ),
+  );
+  testWidgets(
+    'suggestion',
+    (t) => shot(
+      t,
+      'f-suggestion',
+      SuggestionScreen(suggestion: suggestion(), place: 'Upper estate'),
+      before: (app) async {
+        await link(app);
+        await app.myAdvisor.send(suggestion());
+        await app.myAdvisor.say(
+          suggestion(),
+          'ഏത് ബ്രാൻഡ് വാങ്ങണം?',
+          asAdvisor: false,
+        );
+      },
+    ),
+  );
+  testWidgets(
+    'my planters',
+    (t) => shot(
+      t,
+      'g-planters',
+      const MyPlantersScreen(),
+      role: UserRole.advisor,
+      before: (app) => link(app, accept: false),
+    ),
+  );
+  testWidgets(
+    'planter',
+    (t) => shot(
+      t,
+      'h-planter',
+      const PlanterScreen(planter: mary),
+      role: UserRole.advisor,
+    ),
+  );
+  testWidgets(
+    'suggestion form',
+    (t) => shot(
+      t,
+      'i-form',
+      const SuggestionFormScreen(planter: mary),
+      role: UserRole.advisor,
+    ),
+  );
+  testWidgets(
+    'record from a suggestion',
+    (t) => shot(
+      t,
+      'j-done',
+      AddRecordScreen(
+        history: old,
+        today: today,
+        initial: suggestion().toEntry('h', today),
+      ),
+    ),
+  );
 }

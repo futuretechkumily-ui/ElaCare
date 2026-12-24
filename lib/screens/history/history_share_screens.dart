@@ -166,24 +166,6 @@ class _ShareHistoryScreenState extends State<ShareHistoryScreen>
     await _load();
   });
 
-  Widget _choice(
-    String key,
-    String title,
-    String? sub,
-    bool selected,
-    VoidCallback onTap,
-  ) => ListTile(
-    key: Key(key),
-    contentPadding: EdgeInsets.zero,
-    leading: Icon(
-      selected ? Icons.radio_button_checked : Icons.radio_button_unchecked,
-      color: _green,
-    ),
-    title: Text(title),
-    subtitle: sub == null || sub.isEmpty ? null : Text(sub),
-    onTap: onTap,
-  );
-
   @override
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
@@ -231,7 +213,7 @@ class _ShareHistoryScreenState extends State<ShareHistoryScreen>
                 Text(app.t('hist.shareWhat'), style: bold),
                 if (d.histories.isEmpty) Text(app.t('hist.empty')),
                 for (final h in d.histories)
-                  _choice(
+                  _radio(
                     'hist-what-${h.name}',
                     h.name,
                     _farmName(d.farms, h.farmId),
@@ -244,7 +226,7 @@ class _ShareHistoryScreenState extends State<ShareHistoryScreen>
                 // Only farms that have a history can be shared whole.
                 for (final f in d.farms)
                   if (d.histories.any((h) => h.farmId == f.id))
-                    _choice(
+                    _radio(
                       'hist-farm-${f.id}',
                       app.t('hist.wholeFarm').replaceAll('{farm}', f.label),
                       app.t('hist.wholeFarmHint'),
@@ -258,7 +240,7 @@ class _ShareHistoryScreenState extends State<ShareHistoryScreen>
                 Text(app.t('hist.shareWho'), style: bold),
                 if (d.advisors.isEmpty) Text(app.t('hist.noAdvisor')),
                 for (final a in d.advisors)
-                  _choice(
+                  _radio(
                     'hist-advisor-${a.id}',
                     a.name,
                     null,
@@ -318,7 +300,20 @@ class _SharedHistoriesScreenState extends State<SharedHistoriesScreen> {
 
   void _load() {
     final app = AppScope.of(context);
-    _all = app.historyShare.sharedWith(app.profile!.id);
+    _all = _find(app);
+  }
+
+  /// Without the planters who keep this advisor; those are in "My planters".
+  Future<List<SharedHistory>> _find(AppState app) async {
+    final me = app.profile!.id;
+    final mine = {
+      for (final p in await app.myAdvisor.planters(me))
+        if (p.active) p.ownerId,
+    };
+    return [
+      for (final h in await app.historyShare.sharedWith(me))
+        if (!mine.contains(h.ownerId)) h,
+    ];
   }
 
   @override
@@ -384,8 +379,12 @@ class _SharedHistoriesScreenState extends State<SharedHistoriesScreen> {
 
 /// One shared history: read it, compare, and write advice.
 class SharedHistoryScreen extends StatefulWidget {
-  const SharedHistoryScreen({super.key, required this.shared});
+  const SharedHistoryScreen({super.key, required this.shared, this.planter});
   final SharedHistory shared;
+
+  /// Set when the planter keeps this advisor: then a suggestion is written
+  /// in place of advice.
+  final LinkedPlanter? planter;
 
   @override
   State<SharedHistoryScreen> createState() => _SharedHistoryScreenState();
@@ -506,33 +505,48 @@ class _SharedHistoryScreenState extends State<SharedHistoryScreen>
                   label: Text(app.t('hist.compare')),
                 ),
                 const SizedBox(height: 16),
-                TextField(
-                  key: const Key('shared-advice'),
-                  controller: _advice,
-                  minLines: 2,
-                  maxLines: 6,
-                  maxLength: 2000,
-                  onChanged: (_) => setState(() {}),
-                  decoration: InputDecoration(
-                    labelText: app.t('hist.adviceWrite'),
-                    counterText: '',
-                    suffixIcon: MicButton(
-                      key: const Key('mic-shared-advice'),
-                      controller: _advice,
-                      onDone: () => setState(() {}),
+                if (widget.planter case final p?)
+                  FilledButton.icon(
+                    key: const Key('shared-suggest'),
+                    style: FilledButton.styleFrom(backgroundColor: _green),
+                    onPressed: () => Navigator.of(context).push<void>(
+                      MaterialPageRoute(
+                        builder: (_) =>
+                            SuggestionFormScreen(planter: p, history: h),
+                      ),
+                    ),
+                    icon: const Icon(Icons.add_comment_outlined),
+                    label: Text(app.t('myadv.write')),
+                  )
+                else ...[
+                  TextField(
+                    key: const Key('shared-advice'),
+                    controller: _advice,
+                    minLines: 2,
+                    maxLines: 6,
+                    maxLength: 2000,
+                    onChanged: (_) => setState(() {}),
+                    decoration: InputDecoration(
+                      labelText: app.t('hist.adviceWrite'),
+                      counterText: '',
+                      suffixIcon: MicButton(
+                        key: const Key('mic-shared-advice'),
+                        controller: _advice,
+                        onDone: () => setState(() {}),
+                      ),
                     ),
                   ),
-                ),
-                const SizedBox(height: 8),
-                FilledButton.icon(
-                  key: const Key('shared-send'),
-                  style: FilledButton.styleFrom(backgroundColor: _green),
-                  onPressed: _busy || _advice.text.trim().isEmpty
-                      ? null
-                      : _send,
-                  icon: const Icon(Icons.send),
-                  label: Text(app.t('hist.adviceSend')),
-                ),
+                  const SizedBox(height: 8),
+                  FilledButton.icon(
+                    key: const Key('shared-send'),
+                    style: FilledButton.styleFrom(backgroundColor: _green),
+                    onPressed: _busy || _advice.text.trim().isEmpty
+                        ? null
+                        : _send,
+                    icon: const Icon(Icons.send),
+                    label: Text(app.t('hist.adviceSend')),
+                  ),
+                ],
                 const SizedBox(height: 16),
                 Text(
                   app.t('hist.timeline'),

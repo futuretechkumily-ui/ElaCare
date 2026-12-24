@@ -146,6 +146,7 @@ class _SymptomCheckerState extends State<_SymptomChecker> {
           ),
         ),
         const HistoryEntryCard(),
+        const MyAdvisorCard(),
         Card(
           child: ListTile(
             key: const Key('guide-entry'),

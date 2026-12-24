@@ -526,15 +526,19 @@ Widget _noteField(AppState app, TextEditingController c) => TextField(
   ),
 );
 
-/// A spray, fertiliser, disease or note. Pops the entry to save.
+/// A spray, fertiliser, irrigation, disease or note. Pops the entry to save.
 class AddRecordScreen extends StatefulWidget {
   const AddRecordScreen({
     super.key,
     required this.history,
     required this.today,
+    this.initial,
   });
   final CropHistory history;
   final DateTime today;
+
+  /// Filled in already, from an advisor's suggestion; its id is kept.
+  final HistoryEntry? initial;
 
   @override
   State<AddRecordScreen> createState() => _AddRecordScreenState();
@@ -544,29 +548,45 @@ class _AddRecordScreenState extends State<AddRecordScreen> {
   static const _kinds = [
     HistoryEntryKind.spray,
     HistoryEntryKind.fertilizer,
+    HistoryEntryKind.water,
     HistoryEntryKind.disease,
     HistoryEntryKind.note,
   ];
-  HistoryEntryKind _kind = HistoryEntryKind.spray;
-  late DateTime _day = widget.today;
-  final _title = TextEditingController();
-  final _quantity = TextEditingController();
-  final _note = TextEditingController();
+  late HistoryEntryKind _kind = widget.initial?.kind ?? HistoryEntryKind.spray;
+  late DateTime _day = widget.initial?.day ?? widget.today;
+  late final _title = TextEditingController(text: widget.initial?.title ?? '');
+  late final _note = TextEditingController(text: widget.initial?.note ?? '');
+  late final _input = TreatmentInput(
+    quantity: widget.initial?.quantity ?? '',
+    waterL: widget.initial?.waterL,
+    plants: widget.initial?.plants,
+    hours: widget.initial?.hours,
+    method: widget.initial?.method,
+    names: treatedNames(widget.initial?.title ?? ''),
+  );
   Uint8List? _photo;
 
   @override
   void dispose() {
     _title.dispose();
-    _quantity.dispose();
     _note.dispose();
+    _input.dispose();
     super.dispose();
   }
 
-  bool get _hasQuantity =>
-      _kind == HistoryEntryKind.spray || _kind == HistoryEntryKind.fertilizer;
+  bool get _isWater => _kind == HistoryEntryKind.water;
+  bool get _isTreatment =>
+      _isWater ||
+      _kind == HistoryEntryKind.spray ||
+      _kind == HistoryEntryKind.fertilizer;
+
+  /// Irrigation needs an amount; everything else a name.
+  bool get _ready => _isWater
+      ? _input.waterL != null || _input.hoursValue != null
+      : _title.text.trim().isNotEmpty;
 
   void _save() {
-    final id = newUuid();
+    final id = widget.initial?.id ?? newUuid();
     final owner = AppScope.of(context).profile!.id;
     Navigator.of(context).pop(
       HistoryEntry(
@@ -575,7 +595,15 @@ class _AddRecordScreenState extends State<AddRecordScreen> {
         day: _day,
         kind: _kind,
         title: _title.text.trim(),
-        quantity: _hasQuantity ? _quantity.text.trim() : '',
+        quantity: _isTreatment && !_isWater
+            ? _input.quantity(treatedNames(_title.text))
+            : '',
+        waterL: _isTreatment ? _input.waterL : null,
+        plants: _isTreatment ? _input.plantCount : null,
+        hours: _isWater ? _input.hoursValue : null,
+        method: _kind == HistoryEntryKind.fertilizer
+            ? _input.method ?? GiveMethod.soil
+            : null,
         note: _note.text.trim(),
         photos: [
           if (_photo != null)
@@ -597,20 +625,26 @@ class _AddRecordScreenState extends State<AddRecordScreen> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Wrap(
-            spacing: 8,
-            runSpacing: 4,
-            children: [
-              for (final k in _kinds)
-                ChoiceChip(
-                  key: Key('hist-record-${k.name}'),
-                  avatar: Icon(_entryIcon(k), size: 18),
-                  label: Text(app.t('hist.entry.${k.name}')),
-                  selected: _kind == k,
-                  onSelected: (_) => setState(() => _kind = k),
-                ),
-            ],
-          ),
+          if (widget.initial == null)
+            Wrap(
+              spacing: 8,
+              runSpacing: 4,
+              children: [
+                for (final k in _kinds)
+                  ChoiceChip(
+                    key: Key('hist-record-${k.name}'),
+                    avatar: Icon(_entryIcon(k), size: 18),
+                    label: Text(app.t('hist.entry.${k.name}')),
+                    selected: _kind == k,
+                    onSelected: (_) => setState(() => _kind = k),
+                  ),
+              ],
+            )
+          else
+            Text(
+              '${widget.history.name} · ${app.t('hist.entry.${_kind.name}')}',
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
           _DateTile(
             key: const Key('hist-record-day'),
             label: app.t('hist.day'),
@@ -618,31 +652,30 @@ class _AddRecordScreenState extends State<AddRecordScreen> {
             today: widget.today,
             onChanged: (d) => setState(() => _day = d),
           ),
-          TextField(
-            key: const Key('hist-record-title'),
-            controller: _title,
-            maxLength: 200,
-            decoration: InputDecoration(
-              labelText: app.t('hist.title.${_kind.name}'),
-              counterText: '',
-            ),
-            onChanged: (_) => setState(() {}),
-          ),
-          if (_hasQuantity) ...[
-            const SizedBox(height: 12),
+          if (!_isWater) ...[
             TextField(
-              key: const Key('hist-record-quantity'),
-              controller: _quantity,
-              maxLength: 100,
+              key: const Key('hist-record-title'),
+              controller: _title,
+              maxLength: 200,
               decoration: InputDecoration(
-                labelText: app.t('hist.quantity'),
-                helperText: app.t('hist.quantityHint'),
+                labelText: app.t('hist.title.${_kind.name}'),
+                helperText: _isTreatment ? app.t('hist.namesHint') : null,
                 helperMaxLines: 2,
                 counterText: '',
               ),
+              onChanged: (_) => setState(() {}),
             ),
+            const SizedBox(height: 12),
           ],
-          const SizedBox(height: 12),
+          if (_isTreatment) ...[
+            TreatmentFields(
+              input: _input,
+              kind: _kind,
+              names: treatedNames(_title.text),
+              onChanged: () => setState(() {}),
+            ),
+            const SizedBox(height: 12),
+          ],
           _noteField(app, _note),
           const SizedBox(height: 12),
           SizedBox(
@@ -658,7 +691,7 @@ class _AddRecordScreenState extends State<AddRecordScreen> {
           FilledButton(
             key: const Key('hist-record-save'),
             style: FilledButton.styleFrom(backgroundColor: _green),
-            onPressed: _title.text.trim().isEmpty ? null : _save,
+            onPressed: _ready ? _save : null,
             child: Text(app.t('hist.save')),
           ),
         ],

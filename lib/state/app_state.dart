@@ -24,6 +24,7 @@ import '../workforce/speaker.dart';
 import '../workforce/workforce.dart';
 import '../history/crop_history.dart';
 import '../history/history_share.dart';
+import '../history/my_advisor.dart';
 import '../worksheet/worksheet.dart';
 import '../contact/contact.dart';
 import '../doctor/guide_overrides.dart';
@@ -66,6 +67,7 @@ class AppState extends ChangeNotifier {
     WorksheetRepository? worksheet,
     HistoryRepository? history,
     this._historyShare,
+    this._myAdvisor,
     AdminRepository? admin,
     ContactRepository? contacts,
     GuideRepository? guide,
@@ -150,6 +152,11 @@ class AppState extends ChangeNotifier {
   late final HistoryShareRepository historyShare =
       _historyShare ?? DemoHistoryShareRepository(history, farms);
   final HistoryShareRepository? _historyShare;
+
+  /// The planter's permanent advisor, and the advisor's planters.
+  late final MyAdvisorRepository myAdvisor =
+      _myAdvisor ?? DemoMyAdvisorRepository(historyShare, history, farms, todo);
+  final MyAdvisorRepository? _myAdvisor;
   final ContactRepository contacts;
   final GuideRepository guide;
   final PushService push;

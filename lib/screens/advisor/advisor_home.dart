@@ -116,6 +116,16 @@ class _CaseInboxState extends State<CaseInbox> {
     final app = AppScope.of(context);
     return Column(
       children: [
+        if (app.profile!.role == UserRole.advisor)
+          ListTile(
+            key: const Key('my-planters'),
+            leading: const Icon(Icons.groups_outlined),
+            title: Text(app.t('myadv.planters')),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.of(context).push<void>(
+              MaterialPageRoute(builder: (_) => const MyPlantersScreen()),
+            ),
+          ),
         ListTile(
           key: const Key('shared-histories'),
           leading: const Icon(Icons.timeline),

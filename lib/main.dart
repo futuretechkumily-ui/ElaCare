@@ -38,6 +38,7 @@ import 'workforce/workforce.dart';
 import 'history/crop_history.dart';
 import 'history/history_offline.dart';
 import 'history/history_share.dart';
+import 'history/my_advisor.dart';
 import 'worksheet/worksheet.dart';
 import 'labour/labour.dart';
 import 'state/app_state.dart';
@@ -67,6 +68,7 @@ Future<void> main() async {
   final WorksheetRepository worksheet;
   HistoryRepository? history;
   HistoryShareRepository? historyShare;
+  MyAdvisorRepository? myAdvisor;
   GroupOrderRepository? groups;
   AdminRepository? admin;
   ContactRepository? contacts;
@@ -126,6 +128,7 @@ Future<void> main() async {
     soil = SupabaseSoilRepository(Supabase.instance.client);
     worksheet = SupabaseWorksheetRepository(Supabase.instance.client);
     historyShare = SupabaseHistoryShareRepository(Supabase.instance.client);
+    myAdvisor = SupabaseMyAdvisorRepository(Supabase.instance.client);
     history = OfflineHistoryRepository(
       SupabaseHistoryRepository(Supabase.instance.client),
       store,
@@ -179,6 +182,7 @@ Future<void> main() async {
     worksheet: worksheet,
     history: history,
     historyShare: historyShare,
+    myAdvisor: myAdvisor,
     groups: groups,
     admin: admin,
     contacts: contacts,

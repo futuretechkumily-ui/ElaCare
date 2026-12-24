@@ -20,6 +20,17 @@ IconData _icon(String kind) => switch (kind) {
   'post_new' => Icons.campaign_outlined,
   'todo_today' => Icons.checklist,
   'history_photo' => Icons.photo_camera_outlined,
+  'my_advisor_new' ||
+  'my_advisor_ok' ||
+  'my_advisor_no' ||
+  'my_advisor_end' ||
+  'my_advisor_still' => Icons.support_agent,
+  'suggestion_new' ||
+  'suggestion_done' ||
+  'suggestion_no' ||
+  'suggestion_msg' ||
+  'suggestion_off' ||
+  'suggestion_result' => Icons.tips_and_updates_outlined,
   'history_request' || 'history_shared' || 'history_advice' => Icons.timeline,
   'price_alert' => Icons.notifications_active_outlined,
   'weather_alert' => Icons.thunderstorm_outlined,

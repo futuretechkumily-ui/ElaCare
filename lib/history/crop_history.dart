@@ -18,6 +18,32 @@ enum HistoryEntryKind {
   result,
   note,
   advice,
+
+  /// Irrigation.
+  water,
+}
+
+/// How fertiliser was given.
+enum GiveMethod { soil, leaf }
+
+/// Dose of each medicine as one text: only the dose for a single medicine,
+/// else a line `name: dose` for each.
+String joinDoses(List<String> names, String Function(String name) dose) {
+  final list = [
+    for (final n in names)
+      if (dose(n).trim().isNotEmpty) (n, dose(n).trim()),
+  ];
+  if (names.length == 1) return list.isEmpty ? '' : list.single.$2;
+  return [for (final (n, d) in list) '$n: $d'].join('\n');
+}
+
+/// The dose of [name] in a text made by [joinDoses].
+String doseOf(String text, List<String> names, String name) {
+  if (names.length == 1) return text;
+  for (final line in text.split('\n')) {
+    if (line.startsWith('$name: ')) return line.substring(name.length + 2);
+  }
+  return '';
 }
 
 /// How the plant did after a spray, fertiliser or disease (farmer's words).
@@ -170,6 +196,10 @@ class HistoryEntry {
     this.title = '',
     this.code,
     this.quantity = '',
+    this.waterL,
+    this.plants,
+    this.hours,
+    this.method,
     this.note = '',
     this.outcome,
     this.aboutId,
@@ -191,7 +221,19 @@ class HistoryEntry {
 
   /// Problem id in the app's disease guide.
   final String? code;
+
+  /// Dose per litre or per plant ([joinDoses]).
   final String quantity;
+
+  /// Litres in all: spray mix, drench or irrigation.
+  final double? waterL;
+
+  /// Number of plants the water was for.
+  final int? plants;
+
+  /// Hours of irrigation, when litres are not known.
+  final double? hours;
+  final GiveMethod? method;
   final String note;
   final HistoryOutcome? outcome;
 
@@ -204,6 +246,11 @@ class HistoryEntry {
 
   /// Saved on this phone, not sent yet.
   final bool pending;
+
+  /// Litres each plant got.
+  double? get litresPerPlant => waterL == null || plants == null || plants == 0
+      ? null
+      : waterL! / plants!;
 
   HistoryPhoto? photo(PhotoSlot s) {
     for (final p in photos) {
@@ -222,6 +269,10 @@ class HistoryEntry {
         title: title,
         code: code,
         quantity: quantity,
+        waterL: waterL,
+        plants: plants,
+        hours: hours,
+        method: method,
         note: note,
         outcome: outcome,
         aboutId: aboutId,
@@ -240,6 +291,10 @@ class HistoryEntry {
     title: r['title'] as String? ?? '',
     code: r['code'] as String?,
     quantity: r['quantity'] as String? ?? '',
+    waterL: (r['water_l'] as num?)?.toDouble(),
+    plants: (r['plants'] as num?)?.toInt(),
+    hours: (r['hours'] as num?)?.toDouble(),
+    method: GiveMethod.values.asNameMap()[r['method']],
     note: r['note'] as String? ?? '',
     outcome: HistoryOutcome.values.asNameMap()[r['outcome']],
     aboutId: r['about_id'] as String?,
@@ -260,6 +315,10 @@ class HistoryEntry {
     'title': title.trim(),
     'code': code,
     'quantity': quantity.trim(),
+    'water_l': waterL,
+    'plants': plants,
+    'hours': hours,
+    'method': method?.name,
     'note': note.trim(),
     'outcome': outcome?.name,
     'about_id': aboutId,

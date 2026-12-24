@@ -3,6 +3,10 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../advisory/crop_calendar.dart' show Crop;
 import '../advisory/farm.dart';
 import 'crop_history.dart';
+import 'my_advisor.dart' show AdvisorLink;
+
+/// Owner of the demo advisor's sample planter.
+const samplePlanterId = 'sample-planter';
 
 /// An advisor the planter can share with.
 typedef HistoryAdvisor = ({String id, String name});
@@ -52,12 +56,14 @@ class SharedHistory {
     required this.history,
     required this.planterName,
     required this.sharedAt,
+    this.ownerId = '',
     this.note = '',
     this.farmLabel = '',
     this.acres,
     this.plants,
   });
   final CropHistory history;
+  final String ownerId;
   final String planterName;
   final DateTime sharedAt;
   final String note;
@@ -107,6 +113,18 @@ class DemoHistoryShareRepository implements HistoryShareRepository {
   final FarmRepository _farms;
   final List<(String owner, HistoryShare share, String note)> _shares = [];
   final List<(String owner, HistoryRequest request)> _requests = [];
+
+  /// Permanent links ("My advisor").
+  final List<AdvisorLink> links = [
+    const AdvisorLink(
+      id: 'sample-link',
+      ownerId: samplePlanterId,
+      advisorId: 'demo-advisor',
+      advisorName: 'Dr. Anitha (demo advisor)',
+      shareYield: true,
+      active: true,
+    ),
+  ];
   int _next = 1;
 
   /// Planter of a demo question, for tests; every question by default.
@@ -128,6 +146,36 @@ class DemoHistoryShareRepository implements HistoryShareRepository {
       kind: HistoryEntryKind.spray,
       title: 'Bordeaux mixture 1%',
       quantity: '500 ml',
+    ),
+  ];
+
+  /// Of the planter who is linked to the demo advisor.
+  static CropHistory _linkedHistory() => CropHistory(
+    id: 'sample-linked',
+    name: 'Plot 2 (sample)',
+    kind: HistoryKind.existing,
+    farmId: 'sample-farm',
+    startedOn: DateTime(_sampleDay.year, _sampleDay.month - 3, _sampleDay.day),
+    plantedOn: DateTime(_sampleDay.year - 2, _sampleDay.month, 1),
+  );
+  static final List<HistoryEntry> _linkedSample = [
+    HistoryEntry(
+      id: 'sample-l1',
+      historyId: 'sample-linked',
+      day: DateTime(_sampleDay.year, _sampleDay.month - 1, _sampleDay.day),
+      kind: HistoryEntryKind.spray,
+      title: 'Quinalphos, Copper oxychloride',
+      quantity: 'Quinalphos: 2 ml\nCopper oxychloride: 2 g',
+      waterL: 200,
+      plants: 100,
+    ),
+    HistoryEntry(
+      id: 'sample-l2',
+      historyId: 'sample-linked',
+      day: DateTime(_sampleDay.year, _sampleDay.month, _sampleDay.day - 3),
+      kind: HistoryEntryKind.water,
+      waterL: 6000,
+      plants: 1200,
     ),
   ];
 
@@ -219,6 +267,7 @@ class DemoHistoryShareRepository implements HistoryShareRepository {
         final plot = f?.crops[Crop.cardamom];
         out[h.id] = SharedHistory(
           history: h,
+          ownerId: owner,
           planterName: 'Demo planter',
           sharedAt: DateTime.now(),
           note: note,
@@ -228,8 +277,33 @@ class DemoHistoryShareRepository implements HistoryShareRepository {
         );
       }
     }
+    for (final l in links) {
+      if (l.advisorId != advisorId || !l.active) continue;
+      final farms = await _farms.list(l.ownerId);
+      for (final h in await _histories.list(l.ownerId)) {
+        if (!l.sees(h.farmId)) continue;
+        out[h.id] ??= SharedHistory(
+          history: h,
+          ownerId: l.ownerId,
+          planterName: 'Demo planter',
+          sharedAt: DateTime.now(),
+          farmLabel:
+              farms.where((f) => f.id == h.farmId).firstOrNull?.label ?? '',
+        );
+      }
+    }
     return [
       ...out.values,
+      if (links.any((l) => l.ownerId == samplePlanterId && l.active))
+        SharedHistory(
+          history: _linkedHistory(),
+          ownerId: samplePlanterId,
+          planterName: 'Mary Thomas (sample)',
+          sharedAt: _sampleDay,
+          farmLabel: 'Upper estate · Udumbanchola',
+          acres: 3,
+          plants: 1200,
+        ),
       SharedHistory(
         history: _sampleHistory(),
         planterName: 'Joseph Mathew (sample)',
@@ -268,6 +342,7 @@ class DemoHistoryShareRepository implements HistoryShareRepository {
   @override
   Future<List<HistoryEntry>> entries(SharedHistory h) async {
     if (h.history.id == 'sample-history') return newestFirst(_sample.reversed);
+    if (h.history.id == 'sample-linked') return newestFirst(_linkedSample);
     final owner = await _ownerOf(h);
     return owner == null ? [] : _histories.entries(owner, h.history.id);
   }
@@ -275,6 +350,9 @@ class DemoHistoryShareRepository implements HistoryShareRepository {
   Future<String?> _ownerOf(SharedHistory h) async {
     for (final (owner, s, _) in _shares) {
       if (s.covers(h.history)) return owner;
+    }
+    for (final l in links) {
+      if (l.ownerId == h.ownerId && l.sees(h.history.farmId)) return l.ownerId;
     }
     return null;
   }
@@ -378,6 +456,7 @@ class SupabaseHistoryShareRepository implements HistoryShareRepository {
       for (final r in rows)
         SharedHistory(
           history: CropHistory.fromRow(r['history'] as Map<String, dynamic>),
+          ownerId: (r['history'] as Map)['owner_id'] as String? ?? '',
           planterName: r['planter_name'] as String? ?? '',
           sharedAt: DateTime.parse(r['shared_at'] as String),
           note: r['note'] as String? ?? '',

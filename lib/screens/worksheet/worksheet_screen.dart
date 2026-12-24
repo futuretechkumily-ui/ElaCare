@@ -6,6 +6,7 @@ import '../../history/crop_history.dart';
 import '../../state/app_state.dart';
 import '../../util/format.dart';
 import '../../worksheet/worksheet.dart';
+import '../history/treatment_fields.dart';
 import 'sheet_report_screen.dart';
 import 'worker_accounts_screen.dart';
 
@@ -174,6 +175,11 @@ class _WorksheetScreenState extends State<WorksheetScreen> {
               ? app.t('work.${w.type.name}')
               : w.products.join(', '),
           quantity: form.quantity,
+          waterL: form.waterL,
+          plants: form.plants,
+          method: w.type == WorkType.soilWork && w.products.isNotEmpty
+              ? form.method
+              : null,
           note: w.note,
           workDayId: workDayId,
         ),
@@ -530,10 +536,20 @@ class _WorksheetScreenState extends State<WorksheetScreen> {
 
 /// What the form gives back: the sheet line and the histories to write it in.
 class _FormResult {
-  const _FormResult(this.entry, this.histories, this.quantity);
+  const _FormResult(
+    this.entry,
+    this.histories, {
+    this.quantity = '',
+    this.waterL,
+    this.plants,
+    this.method,
+  });
   final WorkDay entry;
   final Set<String> histories;
   final String quantity;
+  final double? waterL;
+  final int? plants;
+  final GiveMethod? method;
 }
 
 class _WorkForm extends StatefulWidget {
@@ -597,17 +613,26 @@ class _WorkFormState extends State<_WorkForm> {
         ? widget.initial!.products.join(', ')
         : '',
   );
-  late final _quantity = TextEditingController(
-    text: widget.links.firstOrNull?.quantity ?? '',
+  late final _treatment = TreatmentInput(
+    quantity: widget.links.firstOrNull?.quantity ?? '',
+    waterL: widget.links.firstOrNull?.waterL,
+    plants: widget.links.firstOrNull?.plants,
+    method: widget.links.firstOrNull?.method,
+    names: [
+      for (final (i, p) in (widget.initial?.products ?? const []).indexed)
+        (slot: widget.initial!.type == WorkType.spraying ? p : i, name: p),
+    ],
   );
 
-  /// Histories to write this work in. With only one history a new line is
-  /// written there unless switched off.
+  /// Histories to write this work in. With only one history, or all on one
+  /// farm, a new line is written there unless switched off.
   late final Set<String> _histories = {
     if (widget.initial != null)
       for (final e in widget.links) e.historyId
-    else if (widget.histories.length == 1)
-      widget.histories.first.id,
+    else if (widget.histories.map((h) => h.farmId).toSet() case final farms
+        when widget.histories.length == 1 ||
+            (farms.length == 1 && farms.single != null))
+      for (final h in widget.histories) h.id,
   };
   late final _note = TextEditingController(text: widget.initial?.note ?? '');
   late final _remind = TextEditingController(
@@ -626,12 +651,12 @@ class _WorkFormState extends State<_WorkForm> {
       _newPhone,
       _otherProduct,
       _fertilizer,
-      _quantity,
       _note,
       _remind,
     ]) {
       c.dispose();
     }
+    _treatment.dispose();
     super.dispose();
   }
 
@@ -663,10 +688,20 @@ class _WorkFormState extends State<_WorkForm> {
     });
   }
 
+  /// Medicines or fertilisers of this work, in the order of [_build].
+  /// The slot keeps a dose with its medicine when another box is ticked.
+  List<Treated> get _treated => switch (_type) {
+    WorkType.spraying => [
+      for (final p in _productList)
+        if (_products.contains(p)) (slot: p, name: p),
+      ...treatedNames(_otherProduct.text),
+    ],
+    WorkType.soilWork => treatedNames(_fertilizer.text),
+    _ => const [],
+  };
+
   WorkDay? _build() {
     if (_present.isEmpty) return null;
-    final other = _otherProduct.text.trim();
-    final fertilizer = _fertilizer.text.trim();
     final green = _type == WorkType.picking ? parseNumber(_green.text) : null;
     return WorkDay(
       id: '',
@@ -679,16 +714,7 @@ class _WorkFormState extends State<_WorkForm> {
       wage: parseNumber(_wage.text) ?? 0,
       greenKg: green,
       dryKg: _type == WorkType.picking ? parseNumber(_dry.text) : null,
-      products: _type == WorkType.spraying
-          ? [
-              for (final p in _productList)
-                if (_products.contains(p)) p,
-              if (other.isNotEmpty) other,
-            ]
-          : [
-              if (_type == WorkType.soilWork && fertilizer.isNotEmpty)
-                fertilizer,
-            ],
+      products: [for (final t in _treated) t.name],
       remindDays: int.tryParse(_remind.text.trim()),
       note: _note.text.trim(),
     );
@@ -865,6 +891,7 @@ class _WorkFormState extends State<_WorkForm> {
               decoration: InputDecoration(
                 labelText: app.t('sheet.otherProduct'),
               ),
+              onChanged: (_) => setState(() {}),
             ),
           ],
           if (_type == WorkType.soilWork)
@@ -876,6 +903,7 @@ class _WorkFormState extends State<_WorkForm> {
                 labelText: app.t('sheet.fertilizer'),
                 counterText: '',
               ),
+              onChanged: (_) => setState(() {}),
             ),
           if (_linkable && widget.histories.isNotEmpty) ...[
             const SizedBox(height: 12),
@@ -900,18 +928,20 @@ class _WorkFormState extends State<_WorkForm> {
             ),
             if (_histories.isNotEmpty) ...[
               const SizedBox(height: 8),
-              TextField(
-                key: const Key('sheet-quantity'),
-                controller: _quantity,
-                maxLength: 100,
-                decoration: InputDecoration(
-                  labelText: app.t('hist.quantity'),
-                  helperText: app.t('hist.quantityHint'),
-                  helperMaxLines: 2,
-                  counterText: '',
-                ),
+              TreatmentFields(
+                input: _treatment,
+                kind: _type == WorkType.spraying
+                    ? HistoryEntryKind.spray
+                    : HistoryEntryKind.fertilizer,
+                names: _treated,
+                onChanged: () => setState(() {}),
               ),
-            ],
+            ] else
+              Text(
+                app.t('hist.sheetPick'),
+                key: const Key('sheet-pick-history'),
+                style: const TextStyle(color: _amber),
+              ),
             const SizedBox(height: 12),
           ],
           if (_type == WorkType.spraying || _type == WorkType.soilWork) ...[
@@ -952,7 +982,10 @@ class _WorkFormState extends State<_WorkForm> {
                       // last redraw (note, medicine, dry kg).
                       _build()!,
                       _linkable ? _histories : const {},
-                      _quantity.text.trim(),
+                      quantity: _treatment.quantity(_treated),
+                      waterL: _treatment.waterL,
+                      plants: _treatment.plantCount,
+                      method: _treatment.method ?? GiveMethod.soil,
                     ),
                   ),
             child: Text(app.t('sheet.save')),

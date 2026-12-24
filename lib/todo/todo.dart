@@ -249,7 +249,11 @@ class DemoTodoRepository implements TodoRepository {
       return saved;
     }
     final i = list.indexWhere((x) => x.id == t.id);
-    if (i >= 0) list[i] = t;
+    if (i >= 0) {
+      list[i] = t;
+    } else {
+      list.add(t);
+    }
     return t;
   }
 

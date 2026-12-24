@@ -4,9 +4,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:highrange_agri/advisory/crop_calendar.dart';
 import 'package:highrange_agri/advisory/farm.dart';
 import 'package:highrange_agri/advisory/places.dart';
+import 'package:highrange_agri/doctor/advisory_cases.dart';
 import 'package:highrange_agri/history/crop_history.dart';
 import 'package:highrange_agri/history/history_offline.dart';
 import 'package:highrange_agri/history/history_share.dart';
+import 'package:highrange_agri/history/my_advisor.dart';
 import 'package:highrange_agri/l10n/history_strings.dart';
 import 'package:highrange_agri/l10n/strings.dart';
 import 'package:highrange_agri/market/market_repository.dart';
@@ -141,7 +143,8 @@ Future<void> _pump(WidgetTester t, AppState app, Widget home) async {
   await t.pumpWidget(
     AppScope(
       state: app,
-      child: MaterialApp(home: home),
+      // A new navigator, so that pages of the last pump are gone.
+      child: MaterialApp(key: UniqueKey(), home: home),
     ),
   );
   await t.pumpAndSettle();
@@ -367,7 +370,8 @@ void main() {
     await _tap(t, 'hist-add-record');
     await _tap(t, 'hist-record-fertilizer');
     await t.enterText(find.byKey(const Key('hist-record-title')), 'Neem cake');
-    await t.enterText(find.byKey(const Key('hist-record-quantity')), '500 g');
+    await t.pump();
+    await t.enterText(find.byKey(const Key('hist-dose-0')), '500 g');
     await t.pump();
     await _tap(t, 'hist-record-save');
 
@@ -444,8 +448,9 @@ void main() {
       await _tap(t, 'type-soilWork');
       await _tap(t, 'worker-Raju');
       await t.enterText(find.byKey(const Key('sheet-fertilizer')), 'NPK');
+      await t.pump();
       // The only history is chosen already.
-      await t.enterText(find.byKey(const Key('sheet-quantity')), '100 g');
+      await t.enterText(find.byKey(const Key('hist-dose-0')), '100 g');
       await _tap(t, 'sheet-save');
       final day = (await app.worksheet.list('p')).single;
       expect(day.type, WorkType.soilWork);
@@ -456,7 +461,7 @@ void main() {
 
       // Editing keeps one line in the history.
       await _tap(t, 'edit-${day.id}');
-      await t.enterText(find.byKey(const Key('sheet-quantity')), '150 g');
+      await t.enterText(find.byKey(const Key('hist-dose-0')), '150 g');
       await _tap(t, 'sheet-save');
       e = (await app.history.entries('p', 'h')).single;
       expect(e.quantity, '150 g');
@@ -610,5 +615,254 @@ void main() {
       await _tap(t, 'hist-save');
       expect((await app.history.list('p')).single.farmId, f.id);
     });
+  });
+  test('doses of several medicines in one text', () {
+    const names = ['Quinalphos', 'COC'];
+    String dose(String n) => n == 'COC' ? '2 g' : '2 ml ';
+    final text = joinDoses(names, dose);
+    expect(text, 'Quinalphos: 2 ml\nCOC: 2 g');
+    expect(doseOf(text, names, 'COC'), '2 g');
+    expect(joinDoses(['COC'], dose), '2 g');
+    expect(joinDoses(names, (_) => ''), '');
+  });
+
+  testWidgets('spray mix: a dose for each medicine and litres per plant', (
+    t,
+  ) async {
+    final app = _app();
+    await app.history.add('p', _h());
+    await _pump(t, app, HistoryScreen(history: _h(), today: _today));
+    await _tap(t, 'hist-add-record');
+    await t.enterText(
+      find.byKey(const Key('hist-record-title')),
+      'Quinalphos, COC',
+    );
+    await t.pump();
+    await t.enterText(find.byKey(const Key('hist-dose-0')), '2 ml');
+    await t.enterText(find.byKey(const Key('hist-dose-1')), '2 g');
+    await t.enterText(find.byKey(const Key('hist-water')), '200');
+    await t.enterText(find.byKey(const Key('hist-plants')), '100');
+    await t.pump();
+    expect(_text(t, 'hist-per-plant'), '2.0 litres per plant');
+    await _tap(t, 'hist-record-save');
+    final e = (await app.history.entries('p', 'h')).single;
+    expect(e.quantity, 'Quinalphos: 2 ml\nCOC: 2 g');
+    expect((e.waterL, e.plants, e.litresPerPlant), (200.0, 100, 2.0));
+    expect(HistoryEntry.fromRow(e.toRow('p')).waterL, 200);
+    expect(find.text('Water: 200 litres'), findsOneWidget);
+  });
+
+  testWidgets('irrigation needs litres or hours', (t) async {
+    final app = _app();
+    await app.history.add('p', _h());
+    await _pump(t, app, HistoryScreen(history: _h(), today: _today));
+    await _tap(t, 'hist-add-record');
+    await _tap(t, 'hist-record-water');
+    final save = find.byKey(const Key('hist-record-save'));
+    expect(t.widget<FilledButton>(save).onPressed, isNull);
+    await t.enterText(find.byKey(const Key('hist-hours')), '3');
+    await t.pump();
+    await _tap(t, 'hist-record-save');
+    final e = (await app.history.entries('p', 'h')).single;
+    expect((e.kind, e.hours, e.waterL), (HistoryEntryKind.water, 3.0, null));
+  });
+
+  testWidgets('sheet asks for a history when they are on two farms', (t) async {
+    final app = _app();
+    for (final id in ['a', 'b']) {
+      await app.history.add('p', _h(id: id).copyWith(farmId: 'farm-$id'));
+    }
+    await _pump(t, app, WorksheetScreen(today: _today));
+    await _tap(t, 'sheet-add');
+    await _tap(t, 'type-spraying');
+    expect(find.byKey(const Key('sheet-pick-history')), findsOneWidget);
+    expect(find.byKey(const Key('hist-water')), findsNothing);
+    await _tap(t, 'sheet-history-Plot b');
+    expect(find.byKey(const Key('hist-water')), findsOneWidget);
+  });
+
+  group('my advisor', () {
+    const advisor = Profile(
+      id: 'demo-advisor',
+      name: 'Dr. Anitha',
+      phone: '+91',
+      role: UserRole.advisor,
+      lang: 'en',
+    );
+    const planter = Profile(
+      id: 'p',
+      name: 'Joseph',
+      phone: '+91',
+      role: UserRole.planter,
+      lang: 'en',
+    );
+
+    Future<(AppState, String, String)> twoFarms() async {
+      final app = _app();
+      for (final n in ['Upper', 'Lower']) {
+        await app.farms.save(
+          'p',
+          FarmProfile(name: n, place: idukkiPlaces.first, crops: const {}),
+        );
+      }
+      final [a, b] = await app.farms.list('p');
+      await app.history.add('p', _h(id: 'u').copyWith(farmId: a.id));
+      await app.history.add('p', _h(id: 'l').copyWith(farmId: b.id));
+      return (app, a.id!, b.id!);
+    }
+
+    Future<List<String>> seen(AppState app) async => [
+      for (final s in await app.historyShare.sharedWith('demo-advisor'))
+        if (s.ownerId == 'p') s.history.id,
+    ];
+
+    testWidgets('one farm: nothing before accepting, nothing after stop', (
+      t,
+    ) async {
+      final (app, upper, _) = await twoFarms();
+      await _pump(t, app, const MyAdvisorScreen());
+      await _tap(t, 'myadv-some');
+      // A farm must be chosen first.
+      final save = find.byKey(const Key('myadv-save'));
+      expect(t.widget<FilledButton>(save).onPressed, isNull);
+      await _tap(t, 'myadv-farm-$upper');
+      await _tap(t, 'myadv-save');
+      expect(_text(t, 'myadv-status'), contains('Waiting for'));
+      expect(await seen(app), isEmpty);
+
+      app.setProfile(advisor);
+      await _pump(t, app, const MyPlantersScreen());
+      await _tap(t, 'planter-accept-p');
+      expect(await seen(app), ['u']);
+      await _tap(t, 'planter-p');
+      expect(find.byKey(const Key('planter-history-Plot u')), findsOneWidget);
+      expect(find.byKey(const Key('planter-history-Plot l')), findsNothing);
+
+      app.setProfile(planter);
+      await _pump(t, app, MyAdvisorScreen(key: UniqueKey()));
+      await _tap(t, 'myadv-change');
+      await _tap(t, 'myadv-all');
+      await _tap(t, 'myadv-save');
+      expect(await seen(app), unorderedEquals(['u', 'l']));
+      await _tap(t, 'myadv-stop');
+      await _tap(t, 'hist-delete-yes');
+      expect(await seen(app), isEmpty);
+      expect(await app.myAdvisor.link('p'), isNull);
+    });
+
+    Future<AppState> linked() async {
+      final (app, _, _) = await twoFarms();
+      await app.myAdvisor.setAdvisor('p', (
+        id: 'demo-advisor',
+        name: 'Dr. Anitha',
+        full: false,
+      ), allFarms: true);
+      final p = (await app.myAdvisor.planters('demo-advisor'))
+          .firstWhere((p) => p.ownerId == 'p');
+      await app.myAdvisor.accept(p);
+      return app;
+    }
+
+    testWidgets('a suggestion is done, goes into the history and back', (
+      t,
+    ) async {
+      final app = await linked();
+      app.setProfile(advisor);
+      await _pump(t, app, const MyPlantersScreen());
+      await _tap(t, 'planter-p');
+      await _tap(t, 'planter-history-Plot u');
+      await _tap(t, 'shared-suggest');
+      await t.enterText(find.byKey(const Key('suggest-title')), 'Quinalphos');
+      await t.pump();
+      expect(_text(t, 'myadv-wait'), contains('Spices Board'));
+      await t.enterText(find.byKey(const Key('suggest-dose')), '2 ml');
+      await t.enterText(find.byKey(const Key('suggest-water')), '200');
+      await _tap(t, 'suggest-due');
+      await t.tap(find.text('OK'));
+      await t.pumpAndSettle();
+      await _tap(t, 'suggest-send');
+      expect((await app.todo.list(planter)).single.title, 'Quinalphos');
+
+      app.setProfile(planter);
+      await _pump(t, app, const Scaffold(body: MyAdvisorCard()));
+      expect(find.text('Suggestions to do: 1'), findsOneWidget);
+      await _tap(t, 'my-advisor-entry');
+      await _tap(t, 'suggestion-Quinalphos');
+      await t.enterText(
+        find.byKey(const Key('suggestion-text')),
+        'Which brand?',
+      );
+      await t.pump();
+      await _tap(t, 'suggestion-say');
+      expect(find.text('Which brand?'), findsOneWidget);
+      await _tap(t, 'suggestion-done');
+      // Everything is filled in already.
+      await _tap(t, 'hist-record-save');
+      expect(_text(t, 'suggestion-status'), 'Done');
+      final e = (await app.history.entries('p', 'u')).single;
+      expect((e.title, e.quantity, e.waterL), ('Quinalphos', '2 ml', 200.0));
+      expect((await app.todo.list(planter)).single.doneDays, isNotEmpty);
+
+      await app.history.saveEntry(
+        'p',
+        HistoryEntry(
+          id: 'r',
+          historyId: 'u',
+          day: _today,
+          kind: HistoryEntryKind.result,
+          outcome: HistoryOutcome.better,
+          aboutId: e.id,
+        ),
+      );
+      final s = (await app.myAdvisor.suggestions('p')).single;
+      expect(s.outcome, HistoryOutcome.better);
+    });
+
+    testWidgets('not doing it, with a reason; the advisor takes one back', (
+      t,
+    ) async {
+      final app = await linked();
+      for (final title in ['Lime', 'Shade']) {
+        await app.myAdvisor.send(
+          Suggestion(
+            id: title,
+            ownerId: 'p',
+            advisorId: advisor.id,
+            advisorName: advisor.name,
+            kind: title == 'Lime' ? SuggestionKind.soil : SuggestionKind.other,
+            title: title,
+            createdAt: _today,
+          ),
+        );
+      }
+      await _pump(t, app, const MyAdvisorScreen());
+      await _tap(t, 'suggestion-Lime');
+      await _tap(t, 'suggestion-decline');
+      await t.enterText(find.byKey(const Key('decline-why')), 'No lime here');
+      await _tap(t, 'decline-send');
+      expect(_text(t, 'suggestion-status'), 'Not doing');
+      expect(find.text('No lime here'), findsOneWidget);
+
+      app.setProfile(advisor);
+      final shade = (await app.myAdvisor.suggestions('p'))
+          .firstWhere((s) => s.open);
+      await _pump(t, app, SuggestionScreen(suggestion: shade, asAdvisor: true));
+      await _tap(t, 'suggestion-withdraw');
+      expect(find.byKey(const Key('suggestion-withdraw')), findsNothing);
+      expect(
+        (await app.myAdvisor.suggestions('p')).where((s) => s.open),
+        isEmpty,
+      );
+    });
+  });
+
+  test('old and new addresses of question photos give one path', () {
+    for (final u in [
+      'https://x.supabase.co/storage/v1/object/public/case-photos/u1/1_0.jpg',
+      'https://x.supabase.co/storage/v1/object/sign/case-photos/u1/1_0.jpg?token=a',
+      'u1/1_0.jpg',
+    ]) {
+      expect(SupabaseAdvisoryRepository.photoPath(u), 'u1/1_0.jpg');
+    }
   });
 }

@@ -127,6 +127,24 @@ Future<NotificationTarget?> notificationTarget(
       return go(const PostsScreen());
     case 'todo_today':
       return go(const WorkPlanScreen());
+    case 'my_advisor_ok' ||
+        'my_advisor_no' ||
+        'my_advisor_still' ||
+        'suggestion_new' ||
+        'suggestion_off':
+      return go(const MyAdvisorScreen());
+    case 'my_advisor_new' ||
+        'suggestion_done' ||
+        'suggestion_no' ||
+        'suggestion_result':
+      return go(const MyPlantersScreen());
+    case 'suggestion_msg' || 'my_advisor_end':
+      // Both sides get these.
+      return go(
+        role == UserRole.planter
+            ? const MyAdvisorScreen()
+            : const MyPlantersScreen(),
+      );
     case 'history_shared':
       return go(const SharedHistoriesScreen());
     case 'history_photo' || 'history_request' || 'history_advice':

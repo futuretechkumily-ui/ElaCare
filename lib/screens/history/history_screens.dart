@@ -6,21 +6,29 @@ import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../advisory/farm.dart';
+import '../../doctor/advisory_cases.dart';
 import '../../doctor/diseases.dart';
+import '../../doctor/plant_protection_code.dart';
 import '../../history/crop_history.dart';
 import '../../history/history_share.dart';
+import '../../history/my_advisor.dart';
 import '../../l10n/strings.dart';
+import '../../soil/soil.dart';
 import '../../state/app_state.dart';
 import '../../todo/todo.dart' show dayOnly, daysBetween;
+import '../../util/format.dart';
 import '../common/future_load.dart';
 import '../common/load_error.dart';
 import '../common/load_guard.dart';
 import '../common/photo_viewer.dart';
 import '../common/voice_widgets.dart';
+import '../market/lot_widgets.dart';
+import 'treatment_fields.dart';
 
 part 'history_forms.dart';
 part 'history_compare.dart';
 part 'history_share_screens.dart';
+part 'my_advisor_screens.dart';
 
 const _green = Color(0xFF1E5B3A);
 const _amber = Color(0xFF8A5A00);
@@ -72,6 +80,7 @@ IconData _entryIcon(HistoryEntryKind k) => switch (k) {
   HistoryEntryKind.result => Icons.fact_check_outlined,
   HistoryEntryKind.note => Icons.notes,
   HistoryEntryKind.advice => Icons.support_agent,
+  HistoryEntryKind.water => Icons.water_drop_outlined,
 };
 
 ({IconData icon, Color color}) _outcomeLook(HistoryOutcome o) => switch (o) {
@@ -95,7 +104,11 @@ void _tell(BuildContext context, String key) {
 
 String _failKey(Object e) => isNetworkError(e) ? 'hist.needNet' : 'hist.failed';
 
-Future<bool> _confirm(BuildContext context, String text) async {
+Future<bool> _confirm(
+  BuildContext context,
+  String text, {
+  String yes = 'hist.yesDelete',
+}) async {
   final app = AppScope.of(context);
   return await showDialog<bool>(
         context: context,
@@ -110,7 +123,7 @@ Future<bool> _confirm(BuildContext context, String text) async {
             TextButton(
               key: const Key('hist-delete-yes'),
               onPressed: () => Navigator.of(c).pop(true),
-              child: Text(app.t('hist.yesDelete')),
+              child: Text(app.t(yes)),
             ),
           ],
         ),
@@ -781,7 +794,7 @@ class _EntryCard extends StatelessWidget {
               ],
             ),
             if (title.isNotEmpty) Text(title),
-            if (e.quantity.isNotEmpty) Text(e.quantity),
+            for (final line in treatmentLines(app, e)) Text(line),
             if (e.outcome case final o?)
               Row(
                 children: [
