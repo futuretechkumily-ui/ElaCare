@@ -4,6 +4,7 @@ import 'package:highrange_agri/inputs/inputs_repository.dart';
 import 'package:highrange_agri/inputs/models.dart';
 import 'package:highrange_agri/l10n/strings.dart';
 import 'package:highrange_agri/market/market_repository.dart';
+import 'package:highrange_agri/screens/worksheet/worksheet_screen.dart';
 import 'package:highrange_agri/services/auth_service.dart';
 import 'package:highrange_agri/state/app_state.dart';
 import 'package:highrange_agri/state/user_role.dart';
@@ -200,5 +201,46 @@ void main() {
       tester.widget<Text>(find.byKey(const Key('week-days-Raju'))).data,
       '1 days',
     );
+  });
+
+  testWidgets('text typed last is saved', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2340);
+    tester.view.devicePixelRatio = 2.75;
+    addTearDown(tester.view.reset);
+    final state =
+        AppState(
+            auth: DemoAuthService(),
+            market: DemoMarketRepository(),
+            worksheet: DemoWorksheetRepository(seed: false),
+            isDemo: true,
+          )
+          ..setLanguage(AppLang.en)
+          ..setProfile(_planter);
+    await tester.pumpWidget(
+      AppScope(
+        state: state,
+        child: const MaterialApp(home: WorksheetScreen()),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('sheet-add')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('type-spraying')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('worker-Raju')));
+    await tester.pump();
+    await tester.enterText(
+      find.byKey(const Key('sheet-other-product')),
+      'Neem oil',
+    );
+    await tester.enterText(find.byKey(const Key('sheet-note')), 'Lower plot');
+    final save = find.byKey(const Key('sheet-save'));
+    await tester.ensureVisible(save);
+    await tester.pumpAndSettle();
+    await tester.tap(save);
+    await tester.pumpAndSettle();
+    final day = (await state.worksheet.list('p')).single;
+    expect(day.products, contains('Neem oil'));
+    expect(day.note, 'Lower plot');
   });
 }
