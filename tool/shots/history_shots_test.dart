@@ -1,6 +1,7 @@
 // Renders the cardamom history screens to PNG for review. Run on demand:
 //   flutter test tool/shots/history_shots_test.dart --update-goldens
 // Options: --dart-define=LANG=ta  --dart-define=SCALE=1.3  --dart-define=WIDTH=320
+// Website (docs/assets/shots): --dart-define=HEIGHT=699
 import 'dart:io';
 
 import 'package:flutter/services.dart';
@@ -23,6 +24,7 @@ import 'package:material_ui/material_ui.dart';
 const _lang = String.fromEnvironment('LANG', defaultValue: 'ml');
 const _scale = String.fromEnvironment('SCALE', defaultValue: '1');
 const _width = int.fromEnvironment('WIDTH', defaultValue: 393);
+const _height = int.fromEnvironment('HEIGHT', defaultValue: 852);
 
 Future<void> _font(String family, List<String> files) async {
   final loader = FontLoader(family);
@@ -102,7 +104,7 @@ void main() {
     Future<void> Function(AppState app)? before,
     UserRole role = UserRole.planter,
   }) async {
-    t.view.physicalSize = Size(_width * 2, 852 * 2);
+    t.view.physicalSize = Size(_width * 2, _height * 2);
     t.view.devicePixelRatio = 2;
     addTearDown(t.view.reset);
     final app =
