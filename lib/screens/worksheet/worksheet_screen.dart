@@ -789,9 +789,11 @@ class _WorkFormState extends State<_WorkForm> {
           const SizedBox(height: 16),
           FilledButton(
             key: const Key('sheet-save'),
+            // Built again on save: [draft] misses text typed since the last
+            // redraw (note, other medicine, dry kg).
             onPressed: draft == null
                 ? null
-                : () => Navigator.of(context).pop(draft),
+                : () => Navigator.of(context).pop(_build()),
             child: Text(app.t('sheet.save')),
           ),
         ],
