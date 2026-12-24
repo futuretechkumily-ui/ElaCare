@@ -22,11 +22,12 @@
       '<span>' + t('ഏല-കെയർ', 'Ela-Care') + '<small>' + t('ഏലം കർഷകരുടെ ആപ്പ്', 'Cardamom farm manager') + '</small></span></a>' +
       '<nav class="nav" id="nav">' +
       link('index.html', 'home', 'ഹോം', 'Home') +
+      link('features.html', 'features', 'എന്ത് ഗുണം?', 'What it does') +
       link('roles.html', 'roles', 'ആർക്കൊക്കെ', 'Who it is for') +
       link('crop-doctor.html', 'doctor', 'ക്രോപ്പ് ഡോക്ടർ', 'Crop Doctor') +
-      link('help.html', 'help', 'സഹായം, വീഡിയോ', 'Help & videos') +
+      link('history.html', 'history', 'ഏലം ഹിസ്റ്ററി', 'Crop history') +
+      link('help.html', 'help', 'സഹായം', 'Help & videos') +
       link('index.html#plans', 'plans', 'പ്ലാനുകൾ', 'Plans') +
-      link('index.html#contact', 'contact', 'ബന്ധപ്പെടുക', 'Contact') +
       '</nav>' +
       '<button class="lang" id="langBtn" title="Language">' + t('English', 'മലയാളം') + '</button>' +
       '<button class="menu-btn" aria-label="Menu" id="menuBtn">☰</button></div>';
@@ -51,8 +52,10 @@
       '</p><p class="small">Future Pharma Group of Concerns India Private Limited (FPGCI Pvt Ltd)<br>' +
       'CIN U46497KL2026PTC100992</p></div>' +
       '<div><h4>' + t('പേജുകൾ', 'Pages') + '</h4><ul>' +
+      '<li><a href="features.html">' + t('എനിക്ക് എന്ത് ഗുണം?', 'What it does for me') + '</a></li>' +
       '<li><a href="roles.html">' + t('ആർക്കൊക്കെ ഉപയോഗിക്കാം', 'Who it is for') + '</a></li>' +
       '<li><a href="crop-doctor.html">' + t('ക്രോപ്പ് ഡോക്ടർ', 'Crop Doctor') + '</a></li>' +
+      '<li><a href="history.html">' + t('ഏലം ഹിസ്റ്ററി, എന്റെ അഡ്വൈസർ', 'Cardamom history, My advisor') + '</a></li>' +
       '<li><a href="help.html">' + t('സഹായം, വീഡിയോ', 'Help & videos') + '</a></li>' +
       '<li><a href="index.html#plans">' + t('പ്ലാനുകൾ', 'Plans') + '</a></li></ul></div>' +
       '<div><h4>' + t('നിയമം, സ്വകാര്യത', 'Legal') + '</h4><ul>' +
