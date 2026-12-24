@@ -9,7 +9,16 @@ import '../todo/todo.dart' show addDays, dayOnly, daysBetween;
 enum HistoryKind { planting, existing }
 
 /// What one line of the timeline is about.
-enum HistoryEntryKind { photo, spray, fertilizer, disease, result, note }
+/// [advice] is written by an advisor the history is shared with.
+enum HistoryEntryKind {
+  photo,
+  spray,
+  fertilizer,
+  disease,
+  result,
+  note,
+  advice,
+}
 
 /// How the plant did after a spray, fertiliser or disease (farmer's words).
 enum HistoryOutcome { better, same, worse }
@@ -96,6 +105,7 @@ class CropHistory {
 
   CropHistory copyWith({
     String? name,
+    String? farmId,
     DateTime? plantedOn,
     DateTime? nextPhotoOn,
   }) => CropHistory(
@@ -103,7 +113,7 @@ class CropHistory {
     name: name ?? this.name,
     kind: kind,
     startedOn: startedOn,
-    farmId: farmId,
+    farmId: farmId ?? this.farmId,
     plantedOn: plantedOn ?? this.plantedOn,
     nextPhotoOn: nextPhotoOn ?? this.nextPhotoOn,
   );

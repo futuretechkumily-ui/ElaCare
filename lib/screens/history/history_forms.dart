@@ -61,6 +61,36 @@ class _HistoryFormScreenState extends State<HistoryFormScreen> {
   bool _busy = false;
   String? _error;
 
+  /// The planter's farms; the picker shows only when there are any.
+  List<FarmProfile> _farms = const [];
+  late String? _farmId = widget.initial?.farmId;
+  bool _farmsAsked = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_farmsAsked) return;
+    _farmsAsked = true;
+    _loadFarms();
+  }
+
+  Future<void> _loadFarms() async {
+    final app = AppScope.of(context);
+    try {
+      final farms = await app.farms.list(app.profile!.id);
+      if (!mounted) return;
+      setState(() {
+        _farms = farms;
+        // With several farms the planter must say which one.
+        if (widget.initial == null && farms.length == 1) {
+          _farmId = farms.single.id;
+        }
+      });
+    } catch (_) {
+      // Without signal the farm can be added later.
+    }
+  }
+
   @override
   void dispose() {
     _name.dispose();
@@ -79,7 +109,11 @@ class _HistoryFormScreenState extends State<HistoryFormScreen> {
     try {
       final old = widget.initial;
       if (old != null) {
-        final h = old.copyWith(name: _name.text.trim(), plantedOn: _planted);
+        final h = old.copyWith(
+          name: _name.text.trim(),
+          plantedOn: _planted,
+          farmId: _farmId,
+        );
         await app.history.update(me, h);
         if (mounted) nav.pop(h);
         return;
@@ -90,6 +124,7 @@ class _HistoryFormScreenState extends State<HistoryFormScreen> {
         kind: _kind,
         startedOn: _today,
         plantedOn: _planted,
+        farmId: _farmId,
       );
       h = h.copyWith(nextPhotoOn: nextPhotoDay(h, const []));
       await app.history.add(me, h);
@@ -153,6 +188,24 @@ class _HistoryFormScreenState extends State<HistoryFormScreen> {
             decoration: InputDecoration(labelText: app.t('hist.name')),
             onChanged: (_) => setState(() {}),
           ),
+          if (_farms.isNotEmpty) ...[
+            DropdownButtonFormField<String>(
+              key: const Key('hist-farm'),
+              isExpanded: true,
+              initialValue: _farms.any((f) => f.id == _farmId) ? _farmId : null,
+              hint: Text(app.t('hist.farmNone')),
+              decoration: InputDecoration(labelText: app.t('hist.farm')),
+              items: [
+                for (final f in _farms)
+                  DropdownMenuItem(
+                    value: f.id,
+                    child: Text(f.label, overflow: TextOverflow.ellipsis),
+                  ),
+              ],
+              onChanged: (v) => setState(() => _farmId = v),
+            ),
+            const SizedBox(height: 8),
+          ],
           _DateTile(
             key: const Key('hist-planted'),
             label: app.t('hist.plantedOn'),

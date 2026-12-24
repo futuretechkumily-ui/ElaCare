@@ -6,7 +6,11 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:highrange_agri/app.dart';
+import 'package:highrange_agri/advisory/crop_calendar.dart' show Crop;
+import 'package:highrange_agri/advisory/farm.dart';
+import 'package:highrange_agri/advisory/places.dart';
 import 'package:highrange_agri/history/crop_history.dart';
+import 'package:highrange_agri/history/history_share.dart';
 import 'package:highrange_agri/l10n/strings.dart';
 import 'package:highrange_agri/market/market_repository.dart';
 import 'package:highrange_agri/screens/history/history_screens.dart';
@@ -45,6 +49,7 @@ void main() {
   });
 
   final today = DateTime(2026, 12, 24);
+  var asked = false;
 
   HistoryEntry photos(String id, DateTime day, List<String> pics) =>
       HistoryEntry(
@@ -107,9 +112,26 @@ void main() {
               lang: _lang,
             ),
           );
+    final farm = await app.farms.save(
+      'me',
+      FarmProfile(
+        name: 'Upper estate',
+        place: idukkiPlaces.first,
+        crops: const {Crop.cardamom: CropPlot(ageYears: 2, acres: 1.5)},
+      ),
+    );
+    if (asked) {
+      (app.historyShare as DemoHistoryShareRepository).demoOwner = 'me';
+      await app.historyShare.request(
+        (id: 'demo-advisor', name: 'Dr. Anitha'),
+        'c',
+        'പഴയ മരുന്നുകൾ അറിയണം',
+      );
+    }
     await app.history.add(
       'me',
       CropHistory(
+        farmId: farm.id,
         id: 'h',
         name: 'Plot 1',
         kind: HistoryKind.existing,
@@ -217,4 +239,41 @@ void main() {
     'compare',
     (t) => shot(t, '8-compare', CompareScreen(entries: newestFirst(entries))),
   );
+  testWidgets(
+    'share',
+    (t) => shot(t, '9-share', ShareHistoryScreen(history: old)),
+  );
+  testWidgets(
+    'advisor list',
+    (t) => shot(t, 'a-shared', const SharedHistoriesScreen()),
+  );
+  testWidgets(
+    'advisor view',
+    (t) => shot(
+      t,
+      'b-advisor',
+      SharedHistoryScreen(
+        shared: SharedHistory(
+          history: CropHistory(
+            id: 'sample-history',
+            name: 'Plot 1',
+            kind: HistoryKind.existing,
+            startedOn: DateTime(2026, 6, 24),
+            plantedOn: DateTime(2025, 6, 10),
+          ),
+          planterName: 'Joseph',
+          sharedAt: today,
+          farmLabel: 'Upper estate · Kumily',
+          acres: 1.5,
+          plants: 600,
+          note: 'ഇല മഞ്ഞളിക്കുന്നു',
+        ),
+      ),
+    ),
+  );
+  testWidgets('list with request', (t) async {
+    asked = true;
+    await shot(t, 'c-request', HistoryListScreen(today: today));
+    asked = false;
+  });
 }

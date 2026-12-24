@@ -127,7 +127,9 @@ Future<NotificationTarget?> notificationTarget(
       return go(const PostsScreen());
     case 'todo_today':
       return go(const WorkPlanScreen());
-    case 'history_photo':
+    case 'history_shared':
+      return go(const SharedHistoriesScreen());
+    case 'history_photo' || 'history_request' || 'history_advice':
       return go(const HistoryListScreen());
     case 'price_alert':
       return go(const AuctionScreen());

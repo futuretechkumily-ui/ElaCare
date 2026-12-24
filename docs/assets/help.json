@@ -518,7 +518,8 @@
    "steps": [
     "Inbox തുറന്ന് തുറന്നിരിക്കുന്ന case തിരഞ്ഞെടുക്കുക.",
     "ഫോട്ടോയും ഉത്തരങ്ങളും നോക്കി ഉപദേശം അയയ്ക്കുക.",
-    "രോഗ പേജിലെ edit ഐക്കൺ ഉപയോഗിച്ച് guide തിരുത്താം."
+    "രോഗ പേജിലെ edit ഐക്കൺ ഉപയോഗിച്ച് guide തിരുത്താം.",
+    "കൃഷിയുടെ പഴയ വിവരം വേണമെങ്കിൽ ചോദ്യം തുറന്ന് 'ഹിസ്റ്ററി ചോദിക്കുക' അമർത്തുക; planter സമ്മതിച്ചാൽ കാണാം."
    ]
   },
   "en": {
@@ -527,7 +528,8 @@
    "steps": [
     "Open the inbox and pick an open case.",
     "Read the photos and answers, then reply with advice.",
-    "Use the edit icon on a disease page to correct the guide."
+    "Use the edit icon on a disease page to correct the guide.",
+    "To see how the crop did before, open the question and tap Ask for the history; you see it when the planter agrees."
    ]
   }
  },

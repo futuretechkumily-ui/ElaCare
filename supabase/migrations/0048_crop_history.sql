@@ -29,7 +29,7 @@ create table if not exists crop_history_entries (
   owner_id uuid not null default auth.uid() references profiles(id) on delete cascade,
   day date not null,
   kind text not null
-    check (kind in ('photo', 'spray', 'fertilizer', 'disease', 'result', 'note')),
+    check (kind in ('photo', 'spray', 'fertilizer', 'disease', 'result', 'note', 'advice')),
   stage text check (stage is null or length(stage) <= 30),
   title text not null default '' check (length(title) <= 300),
   -- Problem id of the app's guide (cd_...), so the name shows in any language.

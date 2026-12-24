@@ -23,6 +23,7 @@ import '../soil/soil.dart';
 import '../workforce/speaker.dart';
 import '../workforce/workforce.dart';
 import '../history/crop_history.dart';
+import '../history/history_share.dart';
 import '../worksheet/worksheet.dart';
 import '../contact/contact.dart';
 import '../doctor/guide_overrides.dart';
@@ -64,6 +65,7 @@ class AppState extends ChangeNotifier {
     GroupOrderRepository? groups,
     WorksheetRepository? worksheet,
     HistoryRepository? history,
+    this._historyShare,
     AdminRepository? admin,
     ContactRepository? contacts,
     GuideRepository? guide,
@@ -143,6 +145,11 @@ class AppState extends ChangeNotifier {
   final SoilRepository soil;
   final WorksheetRepository worksheet;
   final HistoryRepository history;
+
+  /// Sharing a history with an advisor.
+  late final HistoryShareRepository historyShare =
+      _historyShare ?? DemoHistoryShareRepository(history, farms);
+  final HistoryShareRepository? _historyShare;
   final ContactRepository contacts;
   final GuideRepository guide;
   final PushService push;

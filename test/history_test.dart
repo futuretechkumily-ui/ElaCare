@@ -2,12 +2,16 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:highrange_agri/advisory/crop_calendar.dart';
+import 'package:highrange_agri/advisory/farm.dart';
+import 'package:highrange_agri/advisory/places.dart';
 import 'package:highrange_agri/history/crop_history.dart';
 import 'package:highrange_agri/history/history_offline.dart';
+import 'package:highrange_agri/history/history_share.dart';
 import 'package:highrange_agri/l10n/history_strings.dart';
 import 'package:highrange_agri/l10n/strings.dart';
 import 'package:highrange_agri/market/market_repository.dart';
 import 'package:highrange_agri/offline/offline.dart' show MemoryStore;
+import 'package:highrange_agri/screens/advisor/advisor_home.dart';
 import 'package:highrange_agri/screens/doctor/photo_check_screen.dart';
 import 'package:highrange_agri/screens/history/history_screens.dart';
 import 'package:highrange_agri/screens/worksheet/worksheet_screen.dart';
@@ -465,4 +469,146 @@ void main() {
       expect(await app.worksheet.list('p'), hasLength(1));
     },
   );
+
+  group('sharing with an advisor', () {
+    const advisor = Profile(
+      id: 'demo-advisor',
+      name: 'Dr. Anitha',
+      phone: '+91',
+      role: UserRole.advisor,
+      lang: 'en',
+    );
+    const planter = Profile(
+      id: 'p',
+      name: 'Joseph',
+      phone: '+91',
+      role: UserRole.planter,
+      lang: 'en',
+    );
+
+    Future<AppState> twoFarms() async {
+      final app = _app();
+      for (final n in ['Upper', 'Lower']) {
+        await app.farms.save(
+          'p',
+          FarmProfile(
+            name: n,
+            place: idukkiPlaces.first,
+            crops: const {
+              Crop.cardamom: CropPlot(ageYears: 2, acres: 1.5, plants: 600),
+            },
+          ),
+        );
+      }
+      final farms = await app.farms.list('p');
+      for (final (id, farm) in [
+        ('u1', farms[0].id),
+        ('u2', farms[0].id),
+        ('l1', farms[1].id),
+      ]) {
+        await app.history.add('p', _h(id: id).copyWith(farmId: farm));
+      }
+      return app;
+    }
+
+    Future<List<String>> seen(AppState app) async => [
+      for (final s in await app.historyShare.sharedWith('demo-advisor'))
+        if (!s.history.id.startsWith('sample')) s.history.id,
+    ];
+
+    testWidgets('one plot, then a whole farm, then stop', (t) async {
+      final app = await twoFarms();
+      final farm = (await app.farms.list('p')).first;
+      await _pump(t, app, HistoryListScreen(today: _today));
+      await _tap(t, 'hist-share-list');
+      await _tap(t, 'hist-what-Plot l1');
+      await _tap(t, 'hist-share-send');
+      expect(await seen(app), ['l1']);
+      await t.pump(const Duration(seconds: 3)); // The message goes away.
+      await t.pumpAndSettle();
+
+      await _tap(t, 'hist-share-list');
+      await _tap(t, 'hist-farm-${farm.id}');
+      await _tap(t, 'hist-share-send');
+      expect(await seen(app), unorderedEquals(['l1', 'u1', 'u2']));
+      final s = (await app.historyShare.sharedWith('demo-advisor'))
+          .firstWhere((s) => s.history.id == 'u1');
+      expect((s.acres, s.plants), (1.5, 600));
+      expect(s.farmLabel, contains('Upper'));
+
+      final share = (await app.historyShare.shares('p'))
+          .firstWhere((s) => s.farmId != null);
+      await _tap(t, 'hist-share-list');
+      await _tap(t, 'hist-stop-${share.id}');
+      expect(await seen(app), ['l1']);
+    });
+
+    testWidgets('advisor asks, planter agrees, advisor sends advice', (
+      t,
+    ) async {
+      final app = await twoFarms();
+      (app.historyShare as DemoHistoryShareRepository).demoOwner = 'p';
+      app.setProfile(advisor);
+      final question = (await app.advisory.inbox(answered: false)).first;
+      await _pump(t, app, CaseReplyScreen(item: question));
+      await _tap(t, 'case-request-history');
+      await t.enterText(
+        find.byKey(const Key('hist-request-note')),
+        'Need old sprays',
+      );
+      await _tap(t, 'hist-request-send');
+      expect(find.byKey(const Key('case-request-status')), findsOneWidget);
+      expect(await seen(app), isEmpty);
+
+      app.setProfile(planter);
+      await _pump(t, app, HistoryListScreen(key: UniqueKey(), today: _today));
+      expect(find.text('Need old sprays'), findsOneWidget);
+      final r = (await app.historyShare.requests('p')).single;
+      await _tap(t, 'hist-request-share-${r.id}');
+      await _tap(t, 'hist-what-Plot u2');
+      await _tap(t, 'hist-share-send');
+      expect(await app.historyShare.requests('p'), isEmpty);
+      expect(find.text('Need old sprays'), findsNothing);
+
+      app.setProfile(advisor);
+      await _pump(t, app, SharedHistoriesScreen(key: UniqueKey()));
+      expect(find.byKey(const Key('shared-Plot u1')), findsNothing);
+      await _tap(t, 'shared-Plot u2');
+      await t.enterText(find.byKey(const Key('shared-advice')), 'Add lime');
+      await t.pump();
+      await _tap(t, 'shared-send');
+      final e = (await app.history.entries('p', 'u2')).single;
+      expect(e.kind, HistoryEntryKind.advice);
+      expect((e.title, e.note), ('Dr. Anitha', 'Add lime'));
+    });
+
+    testWidgets('a declined request shows nothing to the advisor', (t) async {
+      final app = await twoFarms();
+      final share = app.historyShare as DemoHistoryShareRepository
+        ..demoOwner = 'p';
+      await share.request((id: 'demo-advisor', name: 'Dr'), 'c1', '');
+      await _pump(t, app, HistoryListScreen(today: _today));
+      final r = (await share.requests('p')).single;
+      await _tap(t, 'hist-request-decline-${r.id}');
+      expect(await share.requests('p'), isEmpty);
+      expect(await seen(app), isEmpty);
+      expect(
+        await share.requestStatus('demo-advisor', 'c1'),
+        HistoryRequestStatus.declined,
+      );
+    });
+
+    testWidgets('new history: the only farm is chosen already', (t) async {
+      final app = _app();
+      final f = await app.farms.save(
+        'p',
+        FarmProfile(place: idukkiPlaces.first, crops: const {}),
+      );
+      await _pump(t, app, HistoryFormScreen(today: _today));
+      await t.enterText(find.byKey(const Key('hist-name')), 'A');
+      await t.pump();
+      await _tap(t, 'hist-save');
+      expect((await app.history.list('p')).single.farmId, f.id);
+    });
+  });
 }

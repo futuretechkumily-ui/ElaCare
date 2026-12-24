@@ -5,11 +5,14 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../advisory/farm.dart';
 import '../../doctor/diseases.dart';
 import '../../history/crop_history.dart';
+import '../../history/history_share.dart';
 import '../../l10n/strings.dart';
 import '../../state/app_state.dart';
 import '../../todo/todo.dart' show dayOnly, daysBetween;
+import '../common/future_load.dart';
 import '../common/load_error.dart';
 import '../common/load_guard.dart';
 import '../common/photo_viewer.dart';
@@ -17,6 +20,7 @@ import '../common/voice_widgets.dart';
 
 part 'history_forms.dart';
 part 'history_compare.dart';
+part 'history_share_screens.dart';
 
 const _green = Color(0xFF1E5B3A);
 const _amber = Color(0xFF8A5A00);
@@ -67,6 +71,7 @@ IconData _entryIcon(HistoryEntryKind k) => switch (k) {
   HistoryEntryKind.disease => Icons.coronavirus_outlined,
   HistoryEntryKind.result => Icons.fact_check_outlined,
   HistoryEntryKind.note => Icons.notes,
+  HistoryEntryKind.advice => Icons.support_agent,
 };
 
 ({IconData icon, Color color}) _outcomeLook(HistoryOutcome o) => switch (o) {
@@ -78,9 +83,14 @@ IconData _entryIcon(HistoryEntryKind k) => switch (k) {
   ),
 };
 
+/// Short, so that it does not cover a button at the bottom for long.
 void _tell(BuildContext context, String key) {
-  ScaffoldMessenger.of(context)
-      .showSnackBar(SnackBar(content: Text(AppScope.of(context).t(key))));
+  ScaffoldMessenger.of(context).showSnackBar(
+    SnackBar(
+      content: Text(AppScope.of(context).t(key)),
+      duration: const Duration(seconds: 2),
+    ),
+  );
 }
 
 String _failKey(Object e) => isNetworkError(e) ? 'hist.needNet' : 'hist.failed';
@@ -222,6 +232,8 @@ class _HistoryListScreenState extends State<HistoryListScreen>
     with LoadGuard<HistoryListScreen> {
   late final DateTime _today = dayOnly(widget.today ?? DateTime.now());
   List<CropHistory>? _all;
+  List<FarmProfile> _farms = const [];
+  List<HistoryRequest> _requests = const [];
 
   @override
   void didChangeDependencies() {
@@ -233,7 +245,36 @@ class _HistoryListScreenState extends State<HistoryListScreen>
     final app = AppScope.of(context);
     final all = await app.history.list(app.profile!.id);
     if (mounted) setState(() => _all = all);
+    // Without signal the list still opens.
+    var farms = _farms;
+    var requests = _requests;
+    try {
+      farms = await app.farms.list(app.profile!.id);
+      requests = await app.historyShare.requests(app.profile!.id);
+    } catch (_) {}
+    if (mounted) {
+      setState(() {
+        _farms = farms;
+        _requests = requests;
+      });
+    }
   });
+
+  Future<void> _share({HistoryRequest? request}) async {
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute(builder: (_) => ShareHistoryScreen(request: request)),
+    );
+    if (mounted) await _load();
+  }
+
+  Future<void> _decline(HistoryRequest r) async {
+    try {
+      await AppScope.of(context).historyShare.decline(r);
+      if (mounted) await _load();
+    } catch (e) {
+      if (mounted) _tell(context, _failKey(e));
+    }
+  }
 
   Future<void> _open(CropHistory h) async {
     await Navigator.of(context).push<void>(
@@ -254,7 +295,18 @@ class _HistoryListScreenState extends State<HistoryListScreen>
     final app = AppScope.of(context);
     final all = _all;
     return Scaffold(
-      appBar: AppBar(title: Text(app.t('hist.screenTitle'))),
+      appBar: AppBar(
+        title: Text(app.t('hist.screenTitle')),
+        actions: [
+          if (all != null && all.isNotEmpty)
+            IconButton(
+              key: const Key('hist-share-list'),
+              tooltip: app.t('hist.shareTitle'),
+              icon: const Icon(Icons.share_outlined),
+              onPressed: () => _share(),
+            ),
+        ],
+      ),
       floatingActionButton: all == null
           ? null
           : FloatingActionButton.extended(
@@ -272,6 +324,11 @@ class _HistoryListScreenState extends State<HistoryListScreen>
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
                 children: [
+                  _RequestCards(
+                    requests: _requests,
+                    onShare: (r) => _share(request: r),
+                    onDecline: _decline,
+                  ),
                   if (all.isEmpty)
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 24),
@@ -311,6 +368,7 @@ class _HistoryListScreenState extends State<HistoryListScreen>
         ),
         subtitle: Text(
           [
+            if (_farmName(_farms, h.farmId) case final f when f.isNotEmpty) f,
             age == null ? app.t('hist.kind.${h.kind.name}') : _age(app, age),
             if (next != null) next.text,
           ].join('\n'),
@@ -472,6 +530,16 @@ class _HistoryScreenState extends State<HistoryScreen>
       appBar: AppBar(
         title: Text(_h.name, overflow: TextOverflow.ellipsis),
         actions: [
+          IconButton(
+            key: const Key('hist-share'),
+            tooltip: app.t('hist.shareTitle'),
+            icon: const Icon(Icons.share_outlined),
+            onPressed: () => Navigator.of(context).push<void>(
+              MaterialPageRoute(
+                builder: (_) => ShareHistoryScreen(history: _h),
+              ),
+            ),
+          ),
           PopupMenuButton<String>(
             key: const Key('hist-menu'),
             onSelected: (v) => v == 'edit' ? _edit() : _delete(),
@@ -657,11 +725,13 @@ class _EntryCard extends StatelessWidget {
     super.key,
     required this.history,
     required this.entry,
-    required this.onDelete,
+    this.onDelete,
   });
   final CropHistory history;
   final HistoryEntry entry;
-  final VoidCallback onDelete;
+
+  /// Null for an advisor, who can only read.
+  final VoidCallback? onDelete;
 
   @override
   Widget build(BuildContext context) {
@@ -701,12 +771,13 @@ class _EntryCard extends StatelessWidget {
                     ],
                   ),
                 ),
-                IconButton(
-                  key: Key('hist-entry-delete-${e.id}'),
-                  tooltip: app.t('hist.yesDelete'),
-                  icon: const Icon(Icons.delete_outline),
-                  onPressed: onDelete,
-                ),
+                if (onDelete != null)
+                  IconButton(
+                    key: Key('hist-entry-delete-${e.id}'),
+                    tooltip: app.t('hist.yesDelete'),
+                    icon: const Icon(Icons.delete_outline),
+                    onPressed: onDelete,
+                  ),
               ],
             ),
             if (title.isNotEmpty) Text(title),

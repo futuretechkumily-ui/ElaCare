@@ -958,6 +958,7 @@ const helpGuides = <HelpGuide>[
           'Inbox തുറന്ന് തുറന്നിരിക്കുന്ന case തിരഞ്ഞെടുക്കുക.',
           'ഫോട്ടോയും ഉത്തരങ്ങളും നോക്കി ഉപദേശം അയയ്ക്കുക.',
           'രോഗ പേജിലെ edit ഐക്കൺ ഉപയോഗിച്ച് guide തിരുത്താം.',
+          'കൃഷിയുടെ പഴയ വിവരം വേണമെങ്കിൽ ചോദ്യം തുറന്ന് \'ഹിസ്റ്ററി ചോദിക്കുക\' അമർത്തുക; planter സമ്മതിച്ചാൽ കാണാം.',
         ],
       ),
       AppLang.ta: (
@@ -967,6 +968,7 @@ const helpGuides = <HelpGuide>[
           'இன்பாக்ஸ் திறந்து திறந்த வழக்கைத் தேர்வு செய்யவும்.',
           'படங்களையும் பதில்களையும் படித்து ஆலோசனை அனுப்பவும்.',
           'நோய்ப் பக்கத்தின் திருத்து ஐகானால் வழிகாட்டியைத் திருத்தலாம்.',
+          'பழைய விவரம் வேண்டுமெனில் கேள்வியைத் திறந்து \'வரலாற்றைக் கேள்\' அழுத்தவும்; விவசாயி சம்மதித்தால் பார்க்கலாம்.',
         ],
       ),
       AppLang.hi: (
@@ -976,6 +978,7 @@ const helpGuides = <HelpGuide>[
           'इनबॉक्स खोलें और खुला केस चुनें।',
           'फ़ोटो और जवाब देखकर सलाह भेजें।',
           'रोग पेज के एडिट आइकन से गाइड सुधारें।',
+          'पुरानी जानकारी चाहिए तो सवाल खोलकर \'इतिहास माँगें\' दबाएँ; किसान सहमत हो तो दिखेगा।',
         ],
       ),
       AppLang.en: (
@@ -985,6 +988,7 @@ const helpGuides = <HelpGuide>[
           'Open the inbox and pick an open case.',
           'Read the photos and answers, then reply with advice.',
           'Use the edit icon on a disease page to correct the guide.',
+          'To see how the crop did before, open the question and tap Ask for the history; you see it when the planter agrees.',
         ],
       ),
     },
