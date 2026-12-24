@@ -1,0 +1,220 @@
+// Renders the cardamom history screens to PNG for review. Run on demand:
+//   flutter test tool/shots/history_shots_test.dart --update-goldens
+// Options: --dart-define=LANG=ta  --dart-define=SCALE=1.3  --dart-define=WIDTH=320
+import 'dart:io';
+
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:highrange_agri/app.dart';
+import 'package:highrange_agri/history/crop_history.dart';
+import 'package:highrange_agri/l10n/strings.dart';
+import 'package:highrange_agri/market/market_repository.dart';
+import 'package:highrange_agri/screens/history/history_screens.dart';
+import 'package:highrange_agri/services/auth_service.dart';
+import 'package:highrange_agri/state/app_state.dart';
+import 'package:highrange_agri/state/user_role.dart';
+import 'package:material_ui/material_ui.dart';
+
+const _lang = String.fromEnvironment('LANG', defaultValue: 'ml');
+const _scale = String.fromEnvironment('SCALE', defaultValue: '1');
+const _width = int.fromEnvironment('WIDTH', defaultValue: 393);
+
+Future<void> _font(String family, List<String> files) async {
+  final loader = FontLoader(family);
+  for (final f in files) {
+    loader.addFont(
+      Future.value(ByteData.sublistView(File(f).readAsBytesSync())),
+    );
+  }
+  await loader.load();
+}
+
+/// Library pictures stand in for a farmer's photos.
+Uint8List _pic(String name) =>
+    File('assets/images/diseases/$name.jpg').readAsBytesSync();
+
+void main() {
+  setUpAll(() async {
+    await _font('Roboto', [
+      '/usr/share/fonts/truetype/freefont/FreeSans.ttf',
+      '/usr/share/fonts/truetype/freefont/FreeSansBold.ttf',
+    ]);
+    await _font('MaterialIcons', [
+      '/opt/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+    ]);
+  });
+
+  final today = DateTime(2026, 12, 24);
+
+  HistoryEntry photos(String id, DateTime day, List<String> pics) =>
+      HistoryEntry(
+        id: id,
+        historyId: 'h',
+        day: day,
+        kind: HistoryEntryKind.photo,
+        photos: [
+          for (final (i, p) in pics.indexed)
+            HistoryPhoto(growthSlots[i], '$id$i', bytes: _pic(p)),
+        ],
+      );
+
+  final entries = [
+    photos('a', DateTime(2026, 6, 24), [
+      'cd_nematode-2',
+      'cd_shoot_borer-3',
+      'cd_thrips-1',
+    ]),
+    HistoryEntry(
+      id: 'f',
+      historyId: 'h',
+      day: DateTime(2026, 8, 2),
+      kind: HistoryEntryKind.fertilizer,
+      title: 'NPK 18:18:18',
+      quantity: '100 g',
+    ),
+    HistoryEntry(
+      id: 's',
+      historyId: 'h',
+      day: DateTime(2026, 12, 4),
+      kind: HistoryEntryKind.spray,
+      title: 'Quinalphos 25% EC',
+      quantity: '2 ml / L',
+    ),
+    photos('b', DateTime(2026, 12, 9), [
+      'cd_nematode-4',
+      'cd_shoot_borer-4',
+      'cd_thrips-5',
+    ]),
+  ];
+
+  Future<void> shot(WidgetTester t, String name, Widget home) async {
+    t.view.physicalSize = Size(_width * 2, 852 * 2);
+    t.view.devicePixelRatio = 2;
+    addTearDown(t.view.reset);
+    final app =
+        AppState(
+            auth: DemoAuthService(),
+            market: DemoMarketRepository(),
+            isDemo: true,
+          )
+          ..setLanguage(AppLang.values.byName(_lang))
+          ..setProfile(
+            const Profile(
+              id: 'me',
+              name: 'Jose',
+              phone: '+91',
+              role: UserRole.planter,
+              lang: _lang,
+            ),
+          );
+    await app.history.add(
+      'me',
+      CropHistory(
+        id: 'h',
+        name: 'Plot 1',
+        kind: HistoryKind.existing,
+        startedOn: DateTime(2026, 6, 24),
+        nextPhotoOn: today,
+        plantedOn: DateTime(2025, 6, 10),
+      ),
+    );
+    await app.history.add(
+      'me',
+      CropHistory(
+        id: 'n',
+        name: 'Plot 2',
+        kind: HistoryKind.planting,
+        startedOn: today,
+      ),
+    );
+    for (final e in entries) {
+      await app.history.saveEntry('me', e);
+    }
+    await t.pumpWidget(HighRangeApp(state: app));
+    await t.pumpAndSettle();
+    final nav = t.state<NavigatorState>(find.byType(Navigator).first);
+    nav.push(
+      MaterialPageRoute<void>(
+        builder: (_) => MediaQuery.withClampedTextScaling(
+          minScaleFactor: double.parse(_scale),
+          child: home,
+        ),
+      ),
+    );
+    await t.pumpAndSettle();
+    Future<void> snap(String file) async {
+      for (final e in find.byType(Image).evaluate()) {
+        final img = e.widget as Image;
+        await t.runAsync(() => precacheImage(img.image, e));
+      }
+      await t.pumpAndSettle();
+      await expectLater(
+        find.byType(HighRangeApp),
+        matchesGoldenFile('history/$file.png'),
+      );
+    }
+
+    await snap(name);
+    final list = find.byType(Scrollable).last;
+    if (t.state<ScrollableState>(list).position.maxScrollExtent > 0) {
+      await t.drag(list, const Offset(0, -650));
+      await t.pumpAndSettle();
+      await snap('$name-b');
+    }
+  }
+
+  CropHistory plot(String id, HistoryKind k, {DateTime? planted}) =>
+      CropHistory(
+        id: id,
+        name: id == 'h' ? 'Plot 1' : 'Plot 2',
+        kind: k,
+        startedOn: DateTime(2026, 6, 24),
+        nextPhotoOn: k == HistoryKind.existing ? today : null,
+        plantedOn: planted,
+      );
+  final old = plot('h', HistoryKind.existing, planted: DateTime(2025, 6, 10));
+  final fresh = plot('n', HistoryKind.planting);
+
+  testWidgets(
+    'list',
+    (t) => shot(t, '1-list', HistoryListScreen(today: today)),
+  );
+  testWidgets('new', (t) => shot(t, '2-new', HistoryFormScreen(today: today)));
+  testWidgets(
+    'planting',
+    (t) => shot(t, '3-planting', HistoryScreen(history: fresh, today: today)),
+  );
+  testWidgets(
+    'existing',
+    (t) => shot(t, '4-existing', HistoryScreen(history: old, today: today)),
+  );
+  testWidgets(
+    'photos',
+    (t) => shot(
+      t,
+      '5-photos',
+      AddPhotosScreen(history: old, entries: entries, today: today),
+    ),
+  );
+  testWidgets(
+    'stage photos',
+    (t) => shot(
+      t,
+      '6-stage',
+      AddPhotosScreen(
+        history: fresh,
+        entries: const [],
+        today: today,
+        stage: SetupStage.beforePrep,
+      ),
+    ),
+  );
+  testWidgets(
+    'record',
+    (t) => shot(t, '7-record', AddRecordScreen(history: old, today: today)),
+  );
+  testWidgets(
+    'compare',
+    (t) => shot(t, '8-compare', CompareScreen(entries: newestFirst(entries))),
+  );
+}

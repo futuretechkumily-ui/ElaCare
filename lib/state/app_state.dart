@@ -22,6 +22,7 @@ import '../services/auth_service.dart';
 import '../soil/soil.dart';
 import '../workforce/speaker.dart';
 import '../workforce/workforce.dart';
+import '../history/crop_history.dart';
 import '../worksheet/worksheet.dart';
 import '../contact/contact.dart';
 import '../doctor/guide_overrides.dart';
@@ -62,6 +63,7 @@ class AppState extends ChangeNotifier {
     SoilRepository? soil,
     GroupOrderRepository? groups,
     WorksheetRepository? worksheet,
+    HistoryRepository? history,
     AdminRepository? admin,
     ContactRepository? contacts,
     GuideRepository? guide,
@@ -95,6 +97,7 @@ class AppState extends ChangeNotifier {
        diary = diary ?? DemoDiaryRepository(),
        soil = soil ?? DemoSoilRepository(),
        worksheet = worksheet ?? DemoWorksheetRepository(),
+       history = history ?? DemoHistoryRepository(),
        contacts = contacts ?? DemoContactRepository(),
        guide = guide ?? DemoGuideRepository(),
        push = push ?? NoPushService(),
@@ -139,6 +142,7 @@ class AppState extends ChangeNotifier {
   final DiaryRepository diary;
   final SoilRepository soil;
   final WorksheetRepository worksheet;
+  final HistoryRepository history;
   final ContactRepository contacts;
   final GuideRepository guide;
   final PushService push;

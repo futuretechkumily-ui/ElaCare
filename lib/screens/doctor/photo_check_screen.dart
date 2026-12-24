@@ -9,10 +9,12 @@ import '../common/voice_widgets.dart';
 import '../../advisory/crop_calendar.dart';
 import '../../doctor/diseases.dart';
 import '../../doctor/photo_diagnosis.dart';
+import '../../history/crop_history.dart';
 import '../../l10n/strings.dart';
 import '../../state/app_state.dart';
 import '../../trust/trust.dart';
 import '../common/photo_strip.dart';
+import '../history/history_screens.dart';
 import '../trust/trust_widgets.dart';
 import 'crop_doctor_screen.dart';
 
@@ -54,6 +56,11 @@ class _PhotoCheckScreenState extends State<PhotoCheckScreen> {
   late List<Uint8List> _photos = List.of(widget.initialPhotos);
   bool _busy = false;
   PhotoDiagnosis? _result;
+
+  /// Crop and photos of [_result], and whether it is in a history already.
+  Crop? _resultCrop;
+  List<Uint8List> _resultPhotos = const [];
+  bool _inHistory = false;
   String? _error;
 
   /// Extra photos the AI asked for, by view.
@@ -105,13 +112,22 @@ class _PhotoCheckScreenState extends State<PhotoCheckScreen> {
       }
     });
     try {
+      final crop = _crop;
+      final photos = _photos;
       final r = await app.diagnosis.diagnose(
-        crop: _crop,
+        crop: crop,
         part: _part,
-        photos: DiagnosisPhotos(_photos, followUp ? _extra : const {}),
+        photos: DiagnosisPhotos(photos, followUp ? _extra : const {}),
         lang: app.lang,
       );
-      if (mounted) setState(() => _result = r);
+      if (mounted) {
+        setState(() {
+          _result = r;
+          _resultCrop = crop;
+          _resultPhotos = photos;
+          _inHistory = false;
+        });
+      }
       unawaited(_loadQuota(app));
     } on ScanLimitException {
       if (mounted) {
@@ -130,6 +146,39 @@ class _PhotoCheckScreenState extends State<PhotoCheckScreen> {
     } finally {
       if (mounted) setState(() => _busy = false);
     }
+  }
+
+  Future<void> _addToHistory(PhotoDiagnosis r) async {
+    final app = AppScope.of(context);
+    final top = r.matches.firstOrNull;
+    final ok = await addToHistory(context, (owner, historyId) {
+      final id = newUuid();
+      return HistoryEntry(
+        id: id,
+        historyId: historyId,
+        day: DateUtils.dateOnly(DateTime.now()),
+        kind: top == null ? HistoryEntryKind.note : HistoryEntryKind.disease,
+        title: top == null
+            ? app.t('ai.healthy')
+            : pickLang(top.disease.name, app.lang),
+        code: top?.disease.id,
+        note: [
+          app.t('hist.aiNote'),
+          if (top != null) app.t('conf.${top.confidence.name}'),
+          if (top != null && top.reason.isNotEmpty) top.reason,
+        ].join('. '),
+        photos: [
+          for (final (i, s) in freeSlots.indexed)
+            if (i < _resultPhotos.length)
+              HistoryPhoto(
+                s,
+                HistoryPhoto.pathFor(owner, id, s),
+                bytes: _resultPhotos[i],
+              ),
+        ],
+      );
+    });
+    if (ok && mounted) setState(() => _inHistory = true);
   }
 
   Widget _morePhotos(AppState app, PhotoDiagnosis r) {
@@ -456,6 +505,15 @@ class _PhotoCheckScreenState extends State<PhotoCheckScreen> {
               style: Theme.of(context).textTheme.bodySmall,
             ),
             const SizedBox(height: 8),
+            if (r.isPlant && _resultCrop == Crop.cardamom) ...[
+              OutlinedButton.icon(
+                key: const Key('ai-history'),
+                onPressed: _inHistory ? null : () => _addToHistory(r),
+                icon: Icon(_inHistory ? Icons.check : Icons.timeline),
+                label: Text(app.t(_inHistory ? 'hist.saved' : 'hist.addTo')),
+              ),
+              const SizedBox(height: 8),
+            ],
             OutlinedButton.icon(
               key: const Key('ai-ask'),
               onPressed: () => Navigator.of(context).pop(true),

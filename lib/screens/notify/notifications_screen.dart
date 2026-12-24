@@ -19,6 +19,7 @@ IconData _icon(String kind) => switch (kind) {
   'referral_joined' => Icons.card_giftcard_outlined,
   'post_new' => Icons.campaign_outlined,
   'todo_today' => Icons.checklist,
+  'history_photo' => Icons.photo_camera_outlined,
   'price_alert' => Icons.notifications_active_outlined,
   'weather_alert' => Icons.thunderstorm_outlined,
   'report_new' || 'report_closed' => Icons.report_outlined,

@@ -226,7 +226,15 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('ai-check')));
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.byKey(const Key('ai-report')));
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('ai-report')),
+      200,
+      scrollable: find
+          .byWidgetPredicate(
+            (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+          )
+          .last,
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('ai-report')));
     await tester.pumpAndSettle();

@@ -84,7 +84,15 @@ void main() {
 
     await tester.tap(find.byKey(const Key('feature-doctor')));
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.byKey(const Key('part-capsule')));
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('part-capsule')),
+      200,
+      scrollable: find
+          .byWidgetPredicate(
+            (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+          )
+          .last,
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('part-capsule')));
     await tester.ensureVisible(find.byKey(const Key('symptom-rotting')));

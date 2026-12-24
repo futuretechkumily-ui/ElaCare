@@ -10,6 +10,7 @@ import '../admin/admin_home.dart';
 import '../auction/auction_screen.dart';
 import '../doctor/crop_doctor_screen.dart';
 import '../dryer/dryer_planter.dart';
+import '../history/history_screens.dart';
 import '../groups/group_orders_screen.dart';
 import '../inputs/my_bookings_screen.dart';
 import '../labour/leader_screen.dart';
@@ -126,6 +127,8 @@ Future<NotificationTarget?> notificationTarget(
       return go(const PostsScreen());
     case 'todo_today':
       return go(const WorkPlanScreen());
+    case 'history_photo':
+      return go(const HistoryListScreen());
     case 'price_alert':
       return go(const AuctionScreen());
     case 'report_new':

@@ -35,6 +35,8 @@ import 'advisory/weather.dart';
 import 'services/auth_service.dart';
 import 'soil/soil.dart';
 import 'workforce/workforce.dart';
+import 'history/crop_history.dart';
+import 'history/history_offline.dart';
 import 'worksheet/worksheet.dart';
 import 'labour/labour.dart';
 import 'state/app_state.dart';
@@ -62,6 +64,7 @@ Future<void> main() async {
   final DiaryRepository diary;
   final SoilRepository soil;
   final WorksheetRepository worksheet;
+  HistoryRepository? history;
   GroupOrderRepository? groups;
   AdminRepository? admin;
   ContactRepository? contacts;
@@ -120,6 +123,11 @@ Future<void> main() async {
     diary = SupabaseDiaryRepository(Supabase.instance.client);
     soil = SupabaseSoilRepository(Supabase.instance.client);
     worksheet = SupabaseWorksheetRepository(Supabase.instance.client);
+    history = OfflineHistoryRepository(
+      SupabaseHistoryRepository(Supabase.instance.client),
+      store,
+      DiskPhotoFiles(),
+    );
     admin = SupabaseAdminRepository(Supabase.instance.client);
     contacts = SupabaseContactRepository(Supabase.instance.client);
     help = SupabaseHelpRepository(Supabase.instance.client);
@@ -166,6 +174,7 @@ Future<void> main() async {
     diary: diary,
     soil: soil,
     worksheet: worksheet,
+    history: history,
     groups: groups,
     admin: admin,
     contacts: contacts,

@@ -1,0 +1,468 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:highrange_agri/advisory/crop_calendar.dart';
+import 'package:highrange_agri/history/crop_history.dart';
+import 'package:highrange_agri/history/history_offline.dart';
+import 'package:highrange_agri/l10n/history_strings.dart';
+import 'package:highrange_agri/l10n/strings.dart';
+import 'package:highrange_agri/market/market_repository.dart';
+import 'package:highrange_agri/offline/offline.dart' show MemoryStore;
+import 'package:highrange_agri/screens/doctor/photo_check_screen.dart';
+import 'package:highrange_agri/screens/history/history_screens.dart';
+import 'package:highrange_agri/screens/worksheet/worksheet_screen.dart';
+import 'package:highrange_agri/services/auth_service.dart';
+import 'package:highrange_agri/state/app_state.dart';
+import 'package:highrange_agri/state/user_role.dart';
+import 'package:highrange_agri/worksheet/worksheet.dart'
+    show DemoWorksheetRepository, WorkType;
+import 'package:material_ui/material_ui.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
+
+final _photo = File('store/play-icon-512.png').readAsBytesSync();
+
+final _today = DateTime(2026, 12, 24);
+
+CropHistory _h({
+  String id = 'h',
+  HistoryKind kind = HistoryKind.existing,
+  DateTime? planted,
+  DateTime? started,
+}) => CropHistory(
+  id: id,
+  name: 'Plot $id',
+  kind: kind,
+  startedOn: started ?? _today,
+  plantedOn: planted,
+);
+
+HistoryEntry _set(
+  DateTime day, {
+  String? id,
+  SetupStage? stage,
+  List<PhotoSlot> slots = growthSlots,
+}) {
+  final eid = id ?? 'e${isoDay(day)}';
+  return HistoryEntry(
+    id: eid,
+    historyId: 'h',
+    day: day,
+    kind: HistoryEntryKind.photo,
+    stage: stage,
+    photos: [
+      for (final s in slots)
+        HistoryPhoto(s, HistoryPhoto.pathFor('p', eid, s), bytes: _photo),
+    ],
+  );
+}
+
+HistoryEntry _spray(DateTime day, {String id = 's', String? about}) =>
+    HistoryEntry(
+      id: id,
+      historyId: 'h',
+      day: day,
+      kind: about == null ? HistoryEntryKind.spray : HistoryEntryKind.result,
+      title: 'Quinalphos',
+      outcome: about == null ? null : HistoryOutcome.better,
+      aboutId: about,
+    );
+
+/// A server that can lose its signal or refuse an entry.
+class _Server extends DemoHistoryRepository {
+  bool offline = false;
+  Object? refuse;
+  final saved = <String>[];
+
+  void _net() {
+    if (offline) throw const SocketException('Failed host lookup');
+  }
+
+  @override
+  Future<List<CropHistory>> list(String o) async {
+    _net();
+    return super.list(o);
+  }
+
+  @override
+  Future<void> update(String o, CropHistory h) async {
+    _net();
+    await super.update(o, h);
+  }
+
+  @override
+  Future<List<HistoryEntry>> entries(String o, String h) async {
+    _net();
+    return super.entries(o, h);
+  }
+
+  @override
+  Future<void> saveEntry(String o, HistoryEntry e) async {
+    _net();
+    if (refuse != null) throw refuse!;
+    saved.add(e.id);
+    await super.saveEntry(o, e);
+  }
+
+  @override
+  Future<void> deleteEntry(String o, HistoryEntry e) async {
+    _net();
+    await super.deleteEntry(o, e);
+  }
+}
+
+AppState _app({HistoryRepository? history, AppLang lang = AppLang.en}) =>
+    AppState(
+        auth: DemoAuthService(),
+        market: DemoMarketRepository(),
+        history: history,
+        worksheet: DemoWorksheetRepository(seed: false),
+        isDemo: true,
+      )
+      ..setLanguage(lang)
+      ..setProfile(
+        const Profile(
+          id: 'p',
+          name: 'Joseph',
+          phone: '+91',
+          role: UserRole.planter,
+          lang: 'en',
+        ),
+      );
+
+Future<void> _pump(WidgetTester t, AppState app, Widget home) async {
+  t.view.physicalSize = const Size(1080, 2340);
+  t.view.devicePixelRatio = 2.75;
+  addTearDown(t.view.reset);
+  pickHistoryPhoto = (_) async => _photo;
+  await t.pumpWidget(
+    AppScope(
+      state: app,
+      child: MaterialApp(home: home),
+    ),
+  );
+  await t.pumpAndSettle();
+}
+
+Future<void> _tap(WidgetTester t, String key) async {
+  final f = find.byKey(Key(key));
+  if (f.evaluate().isEmpty) {
+    await t.scrollUntilVisible(
+      f,
+      200,
+      scrollable: find
+          .byWidgetPredicate(
+            (w) =>
+                w is Scrollable &&
+                w.axisDirection == AxisDirection.down &&
+                w.restorationId != 'editable',
+          )
+          .last,
+    );
+  }
+  await t.ensureVisible(f);
+  await t.pumpAndSettle();
+  await t.tap(f);
+  await t.pumpAndSettle();
+}
+
+String _text(WidgetTester t, String key) =>
+    t.widget<Text>(find.byKey(Key(key))).data!;
+
+void main() {
+  test('every text is in the four main languages', () {
+    for (final e in historyStrings.entries) {
+      expect(e.value.keys, containsAll(coreLangs), reason: e.key);
+    }
+  });
+
+  group('next photo day', () {
+    test('plants already there: today, then every 15 days', () {
+      final h = _h();
+      expect(nextPhotoDay(h, const []), _today);
+      expect(nextPhotoDay(h, [_set(_today)]), DateTime(2027, 1, 8));
+    });
+
+    test('new planting: day 10, 15, 45, then every 30 days', () {
+      final p = DateTime(2026, 6, 1);
+      final h = _h(kind: HistoryKind.planting, planted: p, started: p);
+      DateTime d(int n) => DateTime(2026, 6, 1 + n);
+      final planted = _set(p, stage: SetupStage.planted);
+      expect(nextPhotoDay(h, [planted]), d(10));
+      expect(nextPhotoDay(h, [planted, _set(d(10))]), d(15));
+      // One day early still counts as the day-15 photo.
+      expect(nextPhotoDay(h, [_set(d(14))]), d(45));
+      expect(nextPhotoDay(h, [_set(d(45))]), d(75));
+      expect(nextPhotoDay(h, [_set(d(80))]), d(105));
+    });
+
+    test('no photo day before planting; at once when planted long ago', () {
+      expect(nextPhotoDay(_h(kind: HistoryKind.planting), const []), isNull);
+      final old = _h(kind: HistoryKind.planting, planted: DateTime(2026, 1, 1));
+      expect(nextPhotoDay(old, const []), _today);
+    });
+  });
+
+  test('setup steps go in order and a skipped step stays skipped', () {
+    final h = _h(kind: HistoryKind.planting);
+    expect(nextSetupStage(h, const []), SetupStage.beforePrep);
+    expect(
+      nextSetupStage(h, [_set(_today, stage: SetupStage.pits)]),
+      SetupStage.suckers,
+    );
+    expect(nextSetupStage(h.copyWith(plantedOn: _today), const []), isNull);
+    expect(nextSetupStage(_h(), const []), isNull);
+  });
+
+  test('asks for the result from day 14 to day 60, once', () {
+    final s = _spray(_today);
+    DateTime d(int n) => DateTime(2026, 12, 24 + n);
+    expect(awaitingResult([s], d(13)), isEmpty);
+    expect(awaitingResult([s], d(14)), [s]);
+    expect(awaitingResult([s], d(61)), isEmpty);
+    expect(
+      awaitingResult([s, _spray(d(14), id: 'r', about: 's')], d(20)),
+      isEmpty,
+    );
+  });
+
+  test('compares with the photos nearest to six months before', () {
+    final sets = [
+      _set(DateTime(2025, 6, 1), stage: SetupStage.pits, slots: freeSlots),
+      _set(DateTime(2025, 9, 1)),
+      _set(DateTime(2026, 6, 20)),
+      _set(DateTime(2026, 12, 1)),
+      _set(_today),
+    ];
+    expect(defaultThen(sets), 2);
+  });
+
+  test('rows go to the database and back', () {
+    final h = _h(planted: DateTime(2026, 6, 1)).copyWith(nextPhotoOn: _today);
+    expect(CropHistory.fromRow(h.toRow('p')).toRow('p'), h.toRow('p'));
+    final e = _set(_today, stage: SetupStage.planted);
+    final back = HistoryEntry.fromRow(e.toRow('p'));
+    expect(back.toRow('p'), e.toRow('p'));
+    expect(back.photos.map((p) => p.slot), growthSlots);
+    expect(newUuid(), matches(RegExp(r'^[0-9a-f-]{36}$')));
+  });
+
+  group('without signal', () {
+    late _Server server;
+    late MemoryStore store;
+    late MemoryPhotoFiles files;
+    late OfflineHistoryRepository repo;
+    setUp(() async {
+      server = _Server();
+      store = MemoryStore();
+      files = MemoryPhotoFiles();
+      repo = OfflineHistoryRepository(server, store, files);
+      await repo.add('p', _h());
+      await repo.list('p');
+      await repo.entries('p', 'h');
+      server.offline = true;
+    });
+
+    test('photos wait on the phone, survive a restart, then go out', () async {
+      await repo.saveEntry('p', _set(_today));
+      await repo.update('p', _h().copyWith(nextPhotoOn: DateTime(2027, 1, 8)));
+      expect(files.data, hasLength(3));
+      // A new repository: the app was closed and opened again.
+      final again = OfflineHistoryRepository(server, store, files);
+      final waiting = (await again.entries('p', 'h')).single;
+      expect(waiting.pending, isTrue);
+      expect(waiting.photos.first.bytes, _photo);
+      expect((await again.list('p')).single.nextPhotoOn, DateTime(2027, 1, 8));
+
+      server.offline = false;
+      final sent = (await again.entries('p', 'h')).single;
+      expect(sent.pending, isFalse);
+      expect(files.data, isEmpty);
+      expect((await server.list('p')).single.nextPhotoOn, DateTime(2027, 1, 8));
+      await again.entries('p', 'h');
+      expect(server.saved, hasLength(1));
+    });
+
+    test('two opens at the same time send an entry once', () async {
+      await repo.saveEntry('p', _set(_today));
+      server.offline = false;
+      await Future.wait([repo.list('p'), repo.entries('p', 'h')]);
+      expect(server.saved, hasLength(1));
+    });
+
+    test('an entry about a waiting one waits behind it', () async {
+      await repo.saveEntry('p', _spray(_today));
+      server.offline = false;
+      await repo.saveEntry('p', _spray(_today, id: 'r', about: 's'));
+      expect(server.saved, isEmpty);
+      await repo.flush('p');
+      expect(server.saved, ['s', 'r']);
+    });
+
+    test('deleting a waiting entry removes it and its photos', () async {
+      await repo.saveEntry('p', _set(_today));
+      await repo.deleteEntry('p', (await repo.entries('p', 'h')).single);
+      expect(await repo.entries('p', 'h'), isEmpty);
+      expect(files.data, isEmpty);
+    });
+
+    test(
+      'a refused entry is kept, one of a deleted history is dropped',
+      () async {
+        await repo.saveEntry('p', _spray(_today));
+        server
+          ..offline = false
+          ..refuse = const PostgrestException(message: 'busy', code: '500');
+        expect((await repo.entries('p', 'h')).single.pending, isTrue);
+        server.refuse = const PostgrestException(message: 'fk', code: '23503');
+        expect(await repo.entries('p', 'h'), isEmpty);
+      },
+    );
+  });
+
+  testWidgets('new planting: land photo, then planted, then day 10', (t) async {
+    final app = _app();
+    await _pump(t, app, HistoryListScreen(today: _today));
+    expect(find.byKey(const Key('hist-empty')), findsOneWidget);
+    await _tap(t, 'hist-new');
+    await _tap(t, 'hist-kind-planting');
+    await t.enterText(find.byKey(const Key('hist-name')), 'Lower plot');
+    await t.pump();
+    await _tap(t, 'hist-save');
+    expect(_text(t, 'hist-next-text'), 'Before preparing the land');
+
+    await _tap(t, 'hist-add-photos');
+    await _tap(t, 'hist-camera-p1');
+    await _tap(t, 'hist-photos-save');
+    expect(_text(t, 'hist-next-text'), 'After preparing the land');
+
+    // Skip to the planting day.
+    await _tap(t, 'hist-add-photos');
+    await _tap(t, 'hist-stage-planted');
+    await _tap(t, 'hist-gallery-p1');
+    await _tap(t, 'hist-photos-save');
+    expect(_text(t, 'hist-next-text'), contains('3 January 2027'));
+    expect(_text(t, 'hist-age'), '0 days after planting');
+
+    final h = (await app.history.list('p')).single;
+    expect(h.plantedOn, _today);
+    expect(h.nextPhotoOn, DateTime(2027, 1, 3));
+  });
+
+  testWidgets('existing plant: records, result, compare and delete', (t) async {
+    final app = _app();
+    final h = _h();
+    await app.history.add('p', h);
+    await app.history.saveEntry('p', _set(DateTime(2026, 11, 20)));
+    await app.history.saveEntry('p', _spray(DateTime(2026, 12, 4)));
+    await _pump(t, app, HistoryScreen(history: h, today: _today));
+
+    expect(find.textContaining('20 days ago: Quinalphos'), findsOneWidget);
+    await _tap(t, 'hist-outcome-better');
+    expect(find.byKey(const Key('hist-result')), findsNothing);
+
+    await _tap(t, 'hist-add-record');
+    await _tap(t, 'hist-record-fertilizer');
+    await t.enterText(find.byKey(const Key('hist-record-title')), 'Neem cake');
+    await t.enterText(find.byKey(const Key('hist-record-quantity')), '500 g');
+    await t.pump();
+    await _tap(t, 'hist-record-save');
+
+    // Last time's photos are shown beside the new ones.
+    await _tap(t, 'hist-add-photos');
+    expect(find.text('Last time'), findsWidgets);
+    await _tap(t, 'hist-camera-wholeClump');
+    await _tap(t, 'hist-photos-save');
+
+    await _tap(t, 'hist-compare');
+    expect(_text(t, 'hist-gap'), '34 days apart');
+    expect(find.byKey(const Key('hist-cmp-0-wholeClump')), findsOneWidget);
+    expect(find.byKey(const Key('hist-cmp-0-panicle')), findsNothing);
+    expect(find.text('Fertiliser: Neem cake'), findsOneWidget);
+    expect(find.text('Spray: Quinalphos'), findsOneWidget);
+    await t.pageBack();
+    await t.pumpAndSettle();
+
+    await _tap(t, 'hist-menu');
+    await _tap(t, 'hist-delete');
+    await _tap(t, 'hist-delete-yes');
+    expect(await app.history.list('p'), isEmpty);
+  });
+
+  testWidgets('the plan limit is explained', (t) async {
+    final app = _app(history: DemoHistoryRepository(max: 1));
+    await app.history.add('p', _h());
+    await _pump(t, app, HistoryFormScreen(today: _today));
+    await t.enterText(find.byKey(const Key('hist-name')), 'Two');
+    await t.pump();
+    await _tap(t, 'hist-save');
+    expect(_text(t, 'hist-form-error'), contains('yearly plan'));
+  });
+
+  testWidgets('Crop Doctor card names the plot whose photo is due', (t) async {
+    final app = _app();
+    await app.history.add('p', _h().copyWith(nextPhotoOn: _today));
+    await _pump(t, app, Scaffold(body: HistoryEntryCard(today: _today)));
+    expect(find.text('Photo due today: Plot h'), findsOneWidget);
+  });
+
+  testWidgets('AI result goes into the chosen history', (t) async {
+    final app = _app();
+    await app.history.add('p', _h());
+    await _pump(
+      t,
+      app,
+      PhotoCheckScreen(
+        crop: Crop.cardamom,
+        lat: 9.9,
+        lon: 77.1,
+        initialPhotos: [_photo],
+      ),
+    );
+    await _tap(t, 'ai-check');
+    await _tap(t, 'ai-history');
+    await _tap(t, 'hist-pick-Plot h');
+    final e = (await app.history.entries('p', 'h')).single;
+    expect(e.kind, HistoryEntryKind.disease);
+    expect(e.code, isNotNull);
+    expect(e.note, contains('not certain'));
+    expect(e.photos, hasLength(1));
+  });
+
+  testWidgets(
+    'daily sheet: spray and fertiliser reach the history, edits too',
+    (t) async {
+      final app = _app();
+      await app.history.add('p', _h());
+      await _pump(t, app, WorksheetScreen(today: _today));
+      await _tap(t, 'sheet-add');
+      // Picking is not a treatment.
+      expect(find.byKey(const Key('sheet-history-Plot h')), findsNothing);
+      await _tap(t, 'type-soilWork');
+      await _tap(t, 'worker-Raju');
+      await t.enterText(find.byKey(const Key('sheet-fertilizer')), 'NPK');
+      // The only history is chosen already.
+      await t.enterText(find.byKey(const Key('sheet-quantity')), '100 g');
+      await _tap(t, 'sheet-save');
+      final day = (await app.worksheet.list('p')).single;
+      expect(day.type, WorkType.soilWork);
+      expect(day.products, ['NPK']);
+      var e = (await app.history.entries('p', 'h')).single;
+      expect(e.kind, HistoryEntryKind.fertilizer);
+      expect((e.title, e.quantity, e.workDayId), ('NPK', '100 g', day.id));
+
+      // Editing keeps one line in the history.
+      await _tap(t, 'edit-${day.id}');
+      await t.enterText(find.byKey(const Key('sheet-quantity')), '150 g');
+      await _tap(t, 'sheet-save');
+      e = (await app.history.entries('p', 'h')).single;
+      expect(e.quantity, '150 g');
+
+      // Taken off: the sheet line stays, the history line goes.
+      await _tap(t, 'edit-${day.id}');
+      await _tap(t, 'sheet-history-Plot h');
+      await _tap(t, 'sheet-save');
+      expect(await app.history.entries('p', 'h'), isEmpty);
+      expect(await app.worksheet.list('p'), hasLength(1));
+    },
+  );
+}

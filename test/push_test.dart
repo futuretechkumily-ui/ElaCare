@@ -47,6 +47,7 @@ const _kinds = [
   'support_reply',
   'post_new',
   'todo_today',
+  'history_photo',
   'price_alert',
   'weather_alert',
   'report_new',

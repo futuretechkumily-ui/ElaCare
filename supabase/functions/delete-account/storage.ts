@@ -22,6 +22,7 @@ export const USER_FOLDER_BUCKETS = [
   "support-files",
   "dryer-photos", // <uid>/<dryer id>/<file>
   "post-files",
+  "history-photos",
 ];
 
 /** Attendance selfies live under <store_staff id>/... instead. */

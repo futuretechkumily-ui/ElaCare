@@ -50,7 +50,7 @@ class WorkDay {
   final double? greenKg;
   final double? dryKg;
 
-  /// Spraying only: medicines used.
+  /// Spraying: medicines used. Soil work: the fertiliser given, if any.
   final List<String> products;
 
   /// Remind again this many days after [day].
@@ -349,7 +349,9 @@ class WorkerStatement {
 abstract class WorksheetRepository {
   /// Newest first.
   Future<List<WorkDay>> list(String ownerId);
-  Future<void> add(String ownerId, WorkDay entry);
+
+  /// Adds [entry] and returns its new id.
+  Future<String> add(String ownerId, WorkDay entry);
   Future<void> update(String ownerId, WorkDay entry);
   Future<void> delete(String id);
 
@@ -422,8 +424,11 @@ class DemoWorksheetRepository implements WorksheetRepository {
       List.of(_of(ownerId))..sort((a, b) => b.day.compareTo(a.day));
 
   @override
-  Future<void> add(String ownerId, WorkDay entry) async =>
-      _of(ownerId).add(entry.withId('w${_next++}'));
+  Future<String> add(String ownerId, WorkDay entry) async {
+    final id = 'w${_next++}';
+    _of(ownerId).add(entry.withId(id));
+    return id;
+  }
 
   @override
   Future<void> update(String ownerId, WorkDay entry) async {
@@ -487,8 +492,14 @@ class SupabaseWorksheetRepository implements WorksheetRepository {
   }
 
   @override
-  Future<void> add(String ownerId, WorkDay e) =>
-      _db.from('work_days').insert(e.toRow(ownerId));
+  Future<String> add(String ownerId, WorkDay e) async {
+    final row = await _db
+        .from('work_days')
+        .insert(e.toRow(ownerId))
+        .select('id')
+        .single();
+    return row['id'] as String;
+  }
 
   @override
   Future<void> update(String ownerId, WorkDay e) =>

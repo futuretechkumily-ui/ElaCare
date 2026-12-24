@@ -7,6 +7,7 @@ import 'labour_strings.dart';
 import 'lock_strings.dart';
 import 'loc_strings.dart';
 import 'help_strings.dart';
+import 'history_strings.dart';
 import 'dryer_strings.dart';
 import 'media_strings.dart';
 import 'photo_view_strings.dart';
@@ -94,6 +95,7 @@ const Map<String, Map<AppLang, String>> _strings = {
   ...guideStrings,
   ...expertStrings,
   ...worksheetStrings,
+  ...historyStrings,
   ...adminStrings,
   ...ppcStrings,
   ...callStrings,
