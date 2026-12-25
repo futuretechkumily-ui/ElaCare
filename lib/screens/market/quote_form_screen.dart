@@ -198,13 +198,18 @@ class _QuoteFormScreenState extends State<QuoteFormScreen> {
                       style: const TextStyle(color: brown),
                     ),
                   ),
-                  Text(
-                    price != null && qty != null ? formatInr(price * qty) : '—',
-                    key: const Key('quote-total'),
-                    style: const TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.w700,
-                      color: brown,
+                  const SizedBox(width: 8),
+                  Flexible(
+                    child: Text(
+                      price != null && qty != null
+                          ? formatInr(price * qty)
+                          : '—',
+                      key: const Key('quote-total'),
+                      style: const TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.w700,
+                        color: brown,
+                      ),
                     ),
                   ),
                 ],

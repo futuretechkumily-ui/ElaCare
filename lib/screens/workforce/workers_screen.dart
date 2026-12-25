@@ -330,10 +330,12 @@ class _WorkersScreenState extends State<WorkersScreen>
                           children: [
                             const Icon(Icons.volume_up_outlined, size: 18),
                             const SizedBox(width: 6),
-                            Text(
-                              app.t('wf.playAloud'),
-                              style: const TextStyle(
-                                fontWeight: FontWeight.w700,
+                            Flexible(
+                              child: Text(
+                                app.t('wf.playAloud'),
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w700,
+                                ),
                               ),
                             ),
                           ],
@@ -428,11 +430,13 @@ class _Bubble extends StatelessWidget {
             Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(
-                  formatDateTime(m.createdAt),
-                  style: TextStyle(
-                    fontSize: 11,
-                    color: mine ? const Color(0xFFCFE3D3) : Colors.grey,
+                Flexible(
+                  child: Text(
+                    formatDateTime(m.createdAt),
+                    style: TextStyle(
+                      fontSize: 11,
+                      color: mine ? const Color(0xFFCFE3D3) : Colors.grey,
+                    ),
                   ),
                 ),
                 if (m.doneAt != null) ...[

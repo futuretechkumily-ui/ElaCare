@@ -148,22 +148,36 @@ class _SoilScreenState extends State<SoilScreen> with LoadGuard<SoilScreen> {
                       title: Text(
                         '${app.t('crop.${t.crop.name}')} · ${formatDate(t.testedOn)}',
                       ),
-                      subtitle: Text(
-                        [
-                          app.t('ph.${phBand(t.ph, t.crop).name}'),
-                          if (t.lab.isNotEmpty) t.lab,
-                          if (_farms.where((f) => f.id == t.farmId).firstOrNull
-                              case final f?)
-                            f.label,
-                        ].join(' · '),
-                      ),
-                      trailing: t.farmId == null && _farms.isNotEmpty
-                          ? TextButton(
+                      // The farm button sits under the text: as a trailing
+                      // widget it took the whole width on small phones with
+                      // large fonts.
+                      subtitle: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            [
+                              app.t('ph.${phBand(t.ph, t.crop).name}'),
+                              if (t.lab.isNotEmpty) t.lab,
+                              if (_farms
+                                      .where((f) => f.id == t.farmId)
+                                      .firstOrNull
+                                  case final f?)
+                                f.label,
+                            ].join(' · '),
+                          ),
+                          if (t.farmId == null && _farms.isNotEmpty)
+                            TextButton(
                               key: Key('soil-farm-${t.id}'),
+                              style: TextButton.styleFrom(
+                                padding: EdgeInsets.zero,
+                                minimumSize: const Size(48, 36),
+                              ),
                               onPressed: () => _pickFarm(t),
                               child: Text(app.t('hist.farm')),
-                            )
-                          : const Icon(Icons.chevron_right),
+                            ),
+                        ],
+                      ),
+                      trailing: const Icon(Icons.chevron_right),
                       onTap: () => _open(t),
                     ),
                   ),
@@ -351,6 +365,7 @@ class SoilResultScreen extends StatelessWidget {
       title: Text(label),
       subtitle: Text(value),
       trailing: Container(
+        constraints: const BoxConstraints(maxWidth: 120),
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
         decoration: BoxDecoration(
           color: c.withValues(alpha: 0.12),

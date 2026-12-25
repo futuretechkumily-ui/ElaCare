@@ -171,13 +171,21 @@ class _QuoteCard extends StatelessWidget {
               ].join(' · '),
               style: const TextStyle(fontWeight: FontWeight.w700),
             ),
-            subtitle: Text(
-              '${app.t('qh.yourQuote')}: ${formatInr(q.pricePerKg)}${app.t('perKg')} · ${formatInr(q.total)}'
-              '${q.createdAt == null ? '' : ' · ${formatDate(q.createdAt!)}'}',
-            ),
-            trailing: StatusChip(
-              label: app.t('quote.status.${status.name}'),
-              color: quoteStatusColor(status),
+            // Status sits under the text: as a trailing widget it took the
+            // whole width on small phones with large fonts.
+            subtitle: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  '${app.t('qh.yourQuote')}: ${formatInr(q.pricePerKg)}${app.t('perKg')} · ${formatInr(q.total)}'
+                  '${q.createdAt == null ? '' : ' · ${formatDate(q.createdAt!)}'}',
+                ),
+                const SizedBox(height: 6),
+                StatusChip(
+                  label: app.t('quote.status.${status.name}'),
+                  color: quoteStatusColor(status),
+                ),
+              ],
             ),
           ),
           if (lostSale)
