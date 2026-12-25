@@ -13,6 +13,7 @@ import '../../auction/auction.dart';
 import '../../l10n/strings.dart';
 import '../../offline/offline.dart';
 import '../../state/app_state.dart';
+import 'test_mode_screen.dart';
 import '../../state/user_role.dart';
 import '../../util/format.dart';
 import '../advisor/advisor_home.dart';
@@ -280,6 +281,13 @@ class _AdminHomeState extends State<AdminHome> {
                 app.t('report.adminSub'),
                 const AdminReportsScreen(),
                 badge: (s?.extra['reports_open'] ?? 0).toInt(),
+              ),
+              tile(
+                'testmode',
+                Icons.science_outlined,
+                app.t('tm.title'),
+                app.t('tm.sub'),
+                const TestModeScreen(),
               ),
               tile(
                 'staff',

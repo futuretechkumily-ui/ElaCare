@@ -286,20 +286,32 @@ class ActingFrame extends StatelessWidget {
     return Column(
       children: [
         Material(
-          color: const Color(0xFFE8A33D),
+          color: app.testMode
+              ? const Color(0xFFFF8A50)
+              : const Color(0xFFE8A33D),
           child: SafeArea(
             bottom: false,
             child: Padding(
               padding: const EdgeInsets.fromLTRB(12, 4, 4, 4),
               child: Row(
                 children: [
-                  const Icon(Icons.supervisor_account, color: Colors.black87),
+                  Icon(
+                    app.testMode ? Icons.science : Icons.supervisor_account,
+                    color: Colors.black87,
+                  ),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      app
-                          .t('fam.banner')
-                          .replaceAll('{name}', app.profile?.name ?? ''),
+                      app.testMode
+                          ? app
+                                .t('tm.banner')
+                                .replaceAll(
+                                  '{role}',
+                                  app.t(app.profile?.role.labelKey ?? ''),
+                                )
+                          : app
+                                .t('fam.banner')
+                                .replaceAll('{name}', app.profile?.name ?? ''),
                       key: const Key('acting-banner'),
                       style: const TextStyle(fontWeight: FontWeight.w700),
                     ),
@@ -307,7 +319,7 @@ class ActingFrame extends StatelessWidget {
                   TextButton(
                     key: const Key('acting-back'),
                     onPressed: app.stopActing,
-                    child: Text(app.t('fam.back')),
+                    child: Text(app.t(app.testMode ? 'tm.exit' : 'fam.back')),
                   ),
                 ],
               ),

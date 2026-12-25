@@ -22,6 +22,7 @@ import '../services/auth_service.dart';
 import '../soil/soil.dart';
 import '../workforce/speaker.dart';
 import '../workforce/workforce.dart';
+import '../admin/test_mode.dart';
 import '../history/ai_compare.dart';
 import '../history/crop_history.dart';
 import '../history/history_share.dart';
@@ -68,6 +69,7 @@ class AppState extends ChangeNotifier {
     WorksheetRepository? worksheet,
     HistoryRepository? history,
     AiCompareService? aiCompare,
+    TestModeRepository? testMode,
     this._historyShare,
     this._myAdvisor,
     AdminRepository? admin,
@@ -105,6 +107,7 @@ class AppState extends ChangeNotifier {
        worksheet = worksheet ?? DemoWorksheetRepository(),
        history = history ?? DemoHistoryRepository(),
        aiCompare = aiCompare ?? DemoAiCompareService(),
+       testAccounts = testMode ?? DemoTestModeRepository(),
        contacts = contacts ?? DemoContactRepository(),
        guide = guide ?? DemoGuideRepository(),
        push = push ?? NoPushService(),
@@ -153,6 +156,9 @@ class AppState extends ChangeNotifier {
 
   /// AI says what changed between two photo sets of a history.
   final AiCompareService aiCompare;
+
+  /// Admin test mode: test accounts of each role (migration 0052).
+  final TestModeRepository testAccounts;
 
   /// Sharing a history with an advisor.
   late final HistoryShareRepository historyShare =
@@ -245,11 +251,30 @@ class AppState extends ChangeNotifier {
   /// The helper's own profile while acting, else null.
   Profile? get ownProfile => _ownProfile;
 
+  /// True while the admin has a test account open (admin test mode).
+  bool get testMode => _testMode;
+  bool _testMode = false;
+
   /// Opens [ownerId]'s account on this phone as their helper.
-  Future<void> actFor(String ownerId) async {
+  Future<void> actFor(String ownerId) => _actFor(ownerId, test: false);
+
+  /// The admin opens a test account (admin test mode).
+  Future<void> openTestAccount(TestAccount a) async {
+    await testAccounts.logOpen(a.id);
+    final f = family;
+    if (f is DemoFamilyRepository) {
+      f.rememberOwner(
+        Profile(id: a.id, name: a.name, phone: '', role: a.role, lang: 'ml'),
+      );
+    }
+    await _actFor(a.id, test: true);
+  }
+
+  Future<void> _actFor(String ownerId, {required bool test}) async {
     final me = _ownProfile ?? _profile;
     final owner = await family.startActing(ownerId);
     _ownProfile = me;
+    _testMode = test;
     setProfile(owner);
   }
 
@@ -259,6 +284,7 @@ class AppState extends ChangeNotifier {
     if (me == null) return;
     await family.stopActing();
     _ownProfile = null;
+    _testMode = false;
     setProfile(me);
   }
 
