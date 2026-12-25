@@ -2,8 +2,12 @@ part of 'history_screens.dart';
 
 /// Photos of two days side by side, with what was done in between.
 class CompareScreen extends StatefulWidget {
-  const CompareScreen({super.key, required this.entries});
+  const CompareScreen({super.key, required this.entries, this.ai = true});
   final List<HistoryEntry> entries;
+
+  /// The owner can ask AI what changed; an advisor viewing a shared
+  /// history cannot.
+  final bool ai;
 
   @override
   State<CompareScreen> createState() => _CompareScreenState();
@@ -137,6 +141,14 @@ class _CompareScreenState extends State<CompareScreen> {
                     app.t('hist.outcome.${e.outcome!.name}'),
                 ].join(' · '),
               ),
+            ),
+          const SizedBox(height: 8),
+          if (widget.ai)
+            AiCompareCard(
+              key: ValueKey('aicmp-${a.id}-${b.id}'),
+              historyId: b.historyId,
+              then: a,
+              now: b,
             ),
         ],
       ),

@@ -498,7 +498,8 @@ class _SharedHistoryScreenState extends State<SharedHistoryScreen>
                       ? null
                       : () => Navigator.of(context).push<void>(
                           MaterialPageRoute(
-                            builder: (_) => CompareScreen(entries: entries),
+                            builder: (_) =>
+                                CompareScreen(entries: entries, ai: false),
                           ),
                         ),
                   icon: const Icon(Icons.compare),

@@ -1,6 +1,7 @@
 import 'package:flutter_tts/flutter_tts.dart';
 
 import '../l10n/strings.dart';
+import 'speech_text.dart';
 
 /// Reads text aloud in the given language.
 abstract class Speaker {
@@ -37,7 +38,7 @@ class TtsSpeaker implements Speaker {
     await _tts.stop();
     await _tts.setLanguage(locale(lang));
     await _tts.setSpeechRate(0.45);
-    await _tts.speak(text);
+    await _tts.speak(forSpeech(text, lang));
   }
 }
 

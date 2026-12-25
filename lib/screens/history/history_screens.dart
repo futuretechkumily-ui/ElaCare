@@ -9,6 +9,7 @@ import '../../advisory/farm.dart';
 import '../../doctor/advisory_cases.dart';
 import '../../doctor/diseases.dart';
 import '../../doctor/plant_protection_code.dart';
+import '../../history/ai_compare.dart';
 import '../../history/crop_history.dart';
 import '../../history/history_share.dart';
 import '../../history/my_advisor.dart';
@@ -23,10 +24,13 @@ import '../common/load_guard.dart';
 import '../common/photo_viewer.dart';
 import '../common/voice_widgets.dart';
 import '../market/lot_widgets.dart';
+import '../trust/trust_widgets.dart';
+import '../../trust/trust.dart' show TrustContext;
 import 'treatment_fields.dart';
 
 part 'history_forms.dart';
 part 'history_compare.dart';
+part 'history_ai_compare.dart';
 part 'history_share_screens.dart';
 part 'my_advisor_screens.dart';
 

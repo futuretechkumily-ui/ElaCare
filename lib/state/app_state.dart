@@ -22,6 +22,7 @@ import '../services/auth_service.dart';
 import '../soil/soil.dart';
 import '../workforce/speaker.dart';
 import '../workforce/workforce.dart';
+import '../history/ai_compare.dart';
 import '../history/crop_history.dart';
 import '../history/history_share.dart';
 import '../history/my_advisor.dart';
@@ -66,6 +67,7 @@ class AppState extends ChangeNotifier {
     GroupOrderRepository? groups,
     WorksheetRepository? worksheet,
     HistoryRepository? history,
+    AiCompareService? aiCompare,
     this._historyShare,
     this._myAdvisor,
     AdminRepository? admin,
@@ -102,6 +104,7 @@ class AppState extends ChangeNotifier {
        soil = soil ?? DemoSoilRepository(),
        worksheet = worksheet ?? DemoWorksheetRepository(),
        history = history ?? DemoHistoryRepository(),
+       aiCompare = aiCompare ?? DemoAiCompareService(),
        contacts = contacts ?? DemoContactRepository(),
        guide = guide ?? DemoGuideRepository(),
        push = push ?? NoPushService(),
@@ -147,6 +150,9 @@ class AppState extends ChangeNotifier {
   final SoilRepository soil;
   final WorksheetRepository worksheet;
   final HistoryRepository history;
+
+  /// AI says what changed between two photo sets of a history.
+  final AiCompareService aiCompare;
 
   /// Sharing a history with an advisor.
   late final HistoryShareRepository historyShare =

@@ -5,6 +5,7 @@ import 'package:highrange_agri/advisory/crop_calendar.dart';
 import 'package:highrange_agri/advisory/farm.dart';
 import 'package:highrange_agri/advisory/places.dart';
 import 'package:highrange_agri/doctor/advisory_cases.dart';
+import 'package:highrange_agri/history/ai_compare.dart';
 import 'package:highrange_agri/history/crop_history.dart';
 import 'package:highrange_agri/history/history_offline.dart';
 import 'package:highrange_agri/history/history_share.dart';
@@ -116,11 +117,16 @@ class _Server extends DemoHistoryRepository {
   }
 }
 
-AppState _app({HistoryRepository? history, AppLang lang = AppLang.en}) =>
+AppState _app({
+  HistoryRepository? history,
+  AiCompareService? aiCompare,
+  AppLang lang = AppLang.en,
+}) =>
     AppState(
         auth: DemoAuthService(),
         market: DemoMarketRepository(),
         history: history,
+        aiCompare: aiCompare,
         worksheet: DemoWorksheetRepository(seed: false),
         isDemo: true,
       )
@@ -394,6 +400,53 @@ void main() {
     await _tap(t, 'hist-delete');
     await _tap(t, 'hist-delete-yes');
     expect(await app.history.list('p'), isEmpty);
+  });
+
+  group('AI compare', () {
+    Future<AppState> open(WidgetTester t, {int limit = 2}) async {
+      final app = _app(aiCompare: DemoAiCompareService(limit: limit));
+      final h = _h();
+      await app.history.add('p', h);
+      await app.history.saveEntry('p', _set(DateTime(2026, 11, 20)));
+      await app.history.saveEntry('p', _spray(DateTime(2026, 12, 4)));
+      await app.history.saveEntry('p', _set(DateTime(2026, 12, 20)));
+      final entries = await app.history.entries('p', h.id);
+      await _pump(t, app, CompareScreen(entries: entries));
+      await t.scrollUntilVisible(
+        find.byKey(const Key('aicmp-card')),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await t.pumpAndSettle();
+      return app;
+    }
+
+    testWidgets('asks, shows the answer and counts the month', (t) async {
+      await open(t);
+      expect(_text(t, 'aicmp-left'), 'Left this month: 2 of 2');
+      await _tap(t, 'aicmp-ask');
+      await _tap(t, 'aicmp-go');
+      expect(find.byKey(const Key('aicmp-answer')), findsOneWidget);
+      expect(
+        find.text('Sample only (demo). Not a real AI answer'),
+        findsOneWidget,
+      );
+      expect(find.text('Whole clump · Better'), findsOneWidget);
+      expect(_text(t, 'aicmp-left'), 'Left this month: 1 of 2');
+      await _tap(t, 'aicmp-ask');
+      await _tap(t, 'aicmp-go');
+      expect(_text(t, 'aicmp-left'), contains('used up'));
+      final ask = t.widget<ButtonStyleButton>(
+        find.byKey(const Key('aicmp-ask')),
+      );
+      expect(ask.onPressed, isNull);
+    });
+
+    testWidgets('free plan: no button, says why', (t) async {
+      await open(t, limit: 0);
+      expect(find.byKey(const Key('aicmp-noplan')), findsOneWidget);
+      expect(find.byKey(const Key('aicmp-ask')), findsNothing);
+    });
   });
 
   testWidgets('the plan limit is explained', (t) async {

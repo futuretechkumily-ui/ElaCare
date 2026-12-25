@@ -3,6 +3,7 @@ import 'batch6_strings.dart';
 import 'batch7_strings.dart';
 import 'batch8_strings.dart';
 import 'batch9_strings.dart';
+import 'ai_compare_strings.dart';
 import 'labour_strings.dart';
 import 'lock_strings.dart';
 import 'loc_strings.dart';
@@ -113,6 +114,7 @@ const Map<String, Map<AppLang, String>> _strings = {
   ...batch7Strings,
   ...batch8Strings,
   ...batch9Strings,
+  ...aiCompareStrings,
   'app.name': {
     AppLang.ml: 'ഏല-കെയർ',
     AppLang.ta: 'ஏல-கேர்',

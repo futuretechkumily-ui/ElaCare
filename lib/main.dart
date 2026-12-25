@@ -35,6 +35,7 @@ import 'advisory/weather.dart';
 import 'services/auth_service.dart';
 import 'soil/soil.dart';
 import 'workforce/workforce.dart';
+import 'history/ai_compare.dart';
 import 'history/crop_history.dart';
 import 'history/history_offline.dart';
 import 'history/history_share.dart';
@@ -67,6 +68,7 @@ Future<void> main() async {
   final SoilRepository soil;
   final WorksheetRepository worksheet;
   HistoryRepository? history;
+  AiCompareService? aiCompare;
   HistoryShareRepository? historyShare;
   MyAdvisorRepository? myAdvisor;
   GroupOrderRepository? groups;
@@ -129,6 +131,7 @@ Future<void> main() async {
     worksheet = SupabaseWorksheetRepository(Supabase.instance.client);
     historyShare = SupabaseHistoryShareRepository(Supabase.instance.client);
     myAdvisor = SupabaseMyAdvisorRepository(Supabase.instance.client);
+    aiCompare = SupabaseAiCompareService(Supabase.instance.client);
     history = OfflineHistoryRepository(
       SupabaseHistoryRepository(Supabase.instance.client),
       store,
@@ -181,6 +184,7 @@ Future<void> main() async {
     soil: soil,
     worksheet: worksheet,
     history: history,
+    aiCompare: aiCompare,
     historyShare: historyShare,
     myAdvisor: myAdvisor,
     groups: groups,
