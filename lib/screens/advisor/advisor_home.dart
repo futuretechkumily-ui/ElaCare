@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../advisory/crop_calendar.dart' show Crop;
 import '../../doctor/advisory_cases.dart';
 import '../../l10n/strings.dart';
 import '../../offline/offline.dart';
@@ -7,6 +8,7 @@ import '../../state/app_state.dart';
 import '../../state/user_role.dart';
 import '../common/brand.dart';
 import '../guide/farm_guide_screen.dart';
+import '../history/history_screens.dart';
 import '../market/lot_widgets.dart';
 import '../notify/notifications_screen.dart';
 import '../account/account_screen.dart';
@@ -114,6 +116,25 @@ class _CaseInboxState extends State<CaseInbox> {
     final app = AppScope.of(context);
     return Column(
       children: [
+        if (app.profile!.role == UserRole.advisor)
+          ListTile(
+            key: const Key('my-planters'),
+            leading: const Icon(Icons.groups_outlined),
+            title: Text(app.t('myadv.planters')),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.of(context).push<void>(
+              MaterialPageRoute(builder: (_) => const MyPlantersScreen()),
+            ),
+          ),
+        ListTile(
+          key: const Key('shared-histories'),
+          leading: const Icon(Icons.timeline),
+          title: Text(app.t('hist.sharedTitle')),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => Navigator.of(context).push<void>(
+            MaterialPageRoute(builder: (_) => const SharedHistoriesScreen()),
+          ),
+        ),
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
           child: SegmentedButton<bool>(
@@ -344,6 +365,10 @@ class _CaseReplyScreenState extends State<CaseReplyScreen> {
             ),
             child: Text(c.note.isEmpty ? '—' : c.note),
           ),
+          if (c.crop == Crop.cardamom) ...[
+            const SizedBox(height: 8),
+            RequestHistoryButton(caseId: c.id),
+          ],
           const SizedBox(height: 16),
           if (answered) ...[
             Text(

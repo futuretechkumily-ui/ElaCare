@@ -13,6 +13,7 @@ import '../../doctor/diseases.dart';
 import '../../l10n/strings.dart';
 import '../../state/app_state.dart';
 import '../common/photo_strip.dart';
+import '../history/history_screens.dart';
 import 'photo_check_screen.dart';
 import 'ppc_widgets.dart';
 import '../common/call_buttons.dart';
@@ -144,6 +145,8 @@ class _SymptomCheckerState extends State<_SymptomChecker> {
             },
           ),
         ),
+        const HistoryEntryCard(),
+        const MyAdvisorCard(),
         Card(
           child: ListTile(
             key: const Key('guide-entry'),

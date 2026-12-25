@@ -10,6 +10,7 @@ import '../admin/admin_home.dart';
 import '../auction/auction_screen.dart';
 import '../doctor/crop_doctor_screen.dart';
 import '../dryer/dryer_planter.dart';
+import '../history/history_screens.dart';
 import '../groups/group_orders_screen.dart';
 import '../inputs/my_bookings_screen.dart';
 import '../labour/leader_screen.dart';
@@ -126,6 +127,28 @@ Future<NotificationTarget?> notificationTarget(
       return go(const PostsScreen());
     case 'todo_today':
       return go(const WorkPlanScreen());
+    case 'my_advisor_ok' ||
+        'my_advisor_no' ||
+        'my_advisor_still' ||
+        'suggestion_new' ||
+        'suggestion_off':
+      return go(const MyAdvisorScreen());
+    case 'my_advisor_new' ||
+        'suggestion_done' ||
+        'suggestion_no' ||
+        'suggestion_result':
+      return go(const MyPlantersScreen());
+    case 'suggestion_msg' || 'my_advisor_end':
+      // Both sides get these.
+      return go(
+        role == UserRole.planter
+            ? const MyAdvisorScreen()
+            : const MyPlantersScreen(),
+      );
+    case 'history_shared':
+      return go(const SharedHistoriesScreen());
+    case 'history_photo' || 'history_request' || 'history_advice':
+      return go(const HistoryListScreen());
     case 'price_alert':
       return go(const AuctionScreen());
     case 'report_new':

@@ -2,9 +2,11 @@ import '../common/voice_widgets.dart';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../history/crop_history.dart';
 import '../../state/app_state.dart';
 import '../../util/format.dart';
 import '../../worksheet/worksheet.dart';
+import '../history/treatment_fields.dart';
 import 'sheet_report_screen.dart';
 import 'worker_accounts_screen.dart';
 
@@ -88,11 +90,22 @@ class _WorksheetScreenState extends State<WorksheetScreen> {
         _today,
       );
     } catch (_) {}
+    // Plants whose history this work can also be written in.
+    List<CropHistory> histories = const [];
+    List<HistoryEntry> links = const [];
+    try {
+      histories = await app.history.list(app.profile!.id);
+      if (initial != null && histories.isNotEmpty) {
+        links = await app.history.forWorkDay(app.profile!.id, initial.id);
+      }
+    } catch (_) {
+      histories = const []; // No signal: the sheet still works without them.
+    }
     if (!mounted) return;
     final lastWage = (_all ?? const <WorkDay>[])
         .map((e) => e.wage)
         .firstWhere((w) => w > 0, orElse: () => 700);
-    final entry = await Navigator.of(context).push<WorkDay>(
+    final form = await Navigator.of(context).push<_FormResult>(
       MaterialPageRoute(
         builder: (_) => AppScope(
           state: app,
@@ -102,17 +115,76 @@ class _WorksheetScreenState extends State<WorksheetScreen> {
             bought: bought,
             wage: lastWage,
             initial: initial,
+            histories: histories,
+            links: links,
           ),
         ),
       ),
     );
-    if (entry == null) return;
+    if (form == null) return;
+    final String id;
     if (initial == null) {
-      await app.worksheet.add(app.profile!.id, entry);
+      id = await app.worksheet.add(app.profile!.id, form.entry);
     } else {
-      await app.worksheet.update(app.profile!.id, entry.withId(initial.id));
+      id = initial.id;
+      await app.worksheet.update(app.profile!.id, form.entry.withId(id));
+    }
+    if (histories.isNotEmpty) {
+      try {
+        await _saveLinks(app, form, id, links);
+      } catch (_) {
+        if (mounted) {
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(app.t('hist.sheetLinkFail'))));
+        }
+      }
     }
     await _load();
+  }
+
+  /// Writes the sheet line into the chosen histories and takes it out of
+  /// those no longer chosen.
+  Future<void> _saveLinks(
+    AppState app,
+    _FormResult form,
+    String workDayId,
+    List<HistoryEntry> old,
+  ) async {
+    final me = app.profile!.id;
+    final w = form.entry;
+    for (final e in old) {
+      if (!form.histories.contains(e.historyId)) {
+        await app.history.deleteEntry(me, e);
+      }
+    }
+    for (final h in form.histories) {
+      final before = old.where((e) => e.historyId == h).firstOrNull;
+      await app.history.saveEntry(
+        me,
+        HistoryEntry(
+          id: before?.id ?? newUuid(),
+          historyId: h,
+          day: w.day,
+          kind: w.type == WorkType.spraying
+              ? HistoryEntryKind.spray
+              : w.products.isNotEmpty
+              ? HistoryEntryKind.fertilizer
+              : HistoryEntryKind.note,
+          title: w.products.isEmpty
+              ? app.t('work.${w.type.name}')
+              : w.products.join(', '),
+          quantity: form.quantity,
+          waterL: form.waterL,
+          plants: form.plants,
+          method: w.type == WorkType.soilWork && w.products.isNotEmpty
+              ? form.method
+              : null,
+          note: w.note,
+          workDayId: workDayId,
+        ),
+      );
+    }
   }
 
   Future<void> _confirmDelete(WorkDay e) async {
@@ -462,6 +534,24 @@ class _WorksheetScreenState extends State<WorksheetScreen> {
   }
 }
 
+/// What the form gives back: the sheet line and the histories to write it in.
+class _FormResult {
+  const _FormResult(
+    this.entry,
+    this.histories, {
+    this.quantity = '',
+    this.waterL,
+    this.plants,
+    this.method,
+  });
+  final WorkDay entry;
+  final Set<String> histories;
+  final String quantity;
+  final double? waterL;
+  final int? plants;
+  final GiveMethod? method;
+}
+
 class _WorkForm extends StatefulWidget {
   const _WorkForm({
     required this.today,
@@ -469,6 +559,8 @@ class _WorkForm extends StatefulWidget {
     required this.bought,
     required this.wage,
     this.initial,
+    this.histories = const [],
+    this.links = const [],
   });
   final DateTime today;
   final List<String> knownWorkers;
@@ -477,6 +569,10 @@ class _WorkForm extends StatefulWidget {
 
   /// Entry being edited; null for a new one.
   final WorkDay? initial;
+  final List<CropHistory> histories;
+
+  /// History entries already written from [initial].
+  final List<HistoryEntry> links;
 
   @override
   State<_WorkForm> createState() => _WorkFormState();
@@ -496,8 +592,9 @@ class _WorkFormState extends State<_WorkForm> {
   };
   late final List<String> _productList = [
     ...widget.bought,
-    for (final p in widget.initial?.products ?? const <String>[])
-      if (!widget.bought.contains(p)) p,
+    if (widget.initial?.type == WorkType.spraying)
+      for (final p in widget.initial!.products)
+        if (!widget.bought.contains(p)) p,
   ];
   late final _wage = TextEditingController(
     text: _kg(widget.initial?.wage ?? widget.wage),
@@ -511,6 +608,32 @@ class _WorkFormState extends State<_WorkForm> {
   final _newWorker = TextEditingController();
   final _newPhone = TextEditingController();
   final _otherProduct = TextEditingController();
+  late final _fertilizer = TextEditingController(
+    text: widget.initial?.type == WorkType.soilWork
+        ? widget.initial!.products.join(', ')
+        : '',
+  );
+  late final _treatment = TreatmentInput(
+    quantity: widget.links.firstOrNull?.quantity ?? '',
+    waterL: widget.links.firstOrNull?.waterL,
+    plants: widget.links.firstOrNull?.plants,
+    method: widget.links.firstOrNull?.method,
+    names: [
+      for (final (i, p) in (widget.initial?.products ?? const []).indexed)
+        (slot: widget.initial!.type == WorkType.spraying ? p : i, name: p),
+    ],
+  );
+
+  /// Histories to write this work in. With only one history, or all on one
+  /// farm, a new line is written there unless switched off.
+  late final Set<String> _histories = {
+    if (widget.initial != null)
+      for (final e in widget.links) e.historyId
+    else if (widget.histories.map((h) => h.farmId).toSet() case final farms
+        when widget.histories.length == 1 ||
+            (farms.length == 1 && farms.single != null))
+      for (final h in widget.histories) h.id,
+  };
   late final _note = TextEditingController(text: widget.initial?.note ?? '');
   late final _remind = TextEditingController(
     text: widget.initial == null
@@ -527,13 +650,19 @@ class _WorkFormState extends State<_WorkForm> {
       _newWorker,
       _newPhone,
       _otherProduct,
+      _fertilizer,
       _note,
       _remind,
     ]) {
       c.dispose();
     }
+    _treatment.dispose();
     super.dispose();
   }
+
+  /// Picking and other work are not part of a plant's treatment.
+  bool get _linkable =>
+      _type == WorkType.spraying || _type == WorkType.soilWork;
 
   void _setType(WorkType t) => setState(() {
     _type = t;
@@ -559,9 +688,20 @@ class _WorkFormState extends State<_WorkForm> {
     });
   }
 
+  /// Medicines or fertilisers of this work, in the order of [_build].
+  /// The slot keeps a dose with its medicine when another box is ticked.
+  List<Treated> get _treated => switch (_type) {
+    WorkType.spraying => [
+      for (final p in _productList)
+        if (_products.contains(p)) (slot: p, name: p),
+      ...treatedNames(_otherProduct.text),
+    ],
+    WorkType.soilWork => treatedNames(_fertilizer.text),
+    _ => const [],
+  };
+
   WorkDay? _build() {
     if (_present.isEmpty) return null;
-    final other = _otherProduct.text.trim();
     final green = _type == WorkType.picking ? parseNumber(_green.text) : null;
     return WorkDay(
       id: '',
@@ -574,13 +714,7 @@ class _WorkFormState extends State<_WorkForm> {
       wage: parseNumber(_wage.text) ?? 0,
       greenKg: green,
       dryKg: _type == WorkType.picking ? parseNumber(_dry.text) : null,
-      products: _type == WorkType.spraying
-          ? [
-              for (final p in _productList)
-                if (_products.contains(p)) p,
-              if (other.isNotEmpty) other,
-            ]
-          : const [],
+      products: [for (final t in _treated) t.name],
       remindDays: int.tryParse(_remind.text.trim()),
       note: _note.text.trim(),
     );
@@ -757,7 +891,58 @@ class _WorkFormState extends State<_WorkForm> {
               decoration: InputDecoration(
                 labelText: app.t('sheet.otherProduct'),
               ),
+              onChanged: (_) => setState(() {}),
             ),
+          ],
+          if (_type == WorkType.soilWork)
+            TextField(
+              key: const Key('sheet-fertilizer'),
+              controller: _fertilizer,
+              maxLength: 200,
+              decoration: InputDecoration(
+                labelText: app.t('sheet.fertilizer'),
+                counterText: '',
+              ),
+              onChanged: (_) => setState(() {}),
+            ),
+          if (_linkable && widget.histories.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            Text(
+              app.t('hist.sheetLink'),
+              style: const TextStyle(fontWeight: FontWeight.w700),
+            ),
+            Wrap(
+              spacing: 6,
+              runSpacing: 2,
+              children: [
+                for (final h in widget.histories)
+                  FilterChip(
+                    key: Key('sheet-history-${h.name}'),
+                    label: Text(h.name),
+                    selected: _histories.contains(h.id),
+                    onSelected: (v) => setState(
+                      () => v ? _histories.add(h.id) : _histories.remove(h.id),
+                    ),
+                  ),
+              ],
+            ),
+            if (_histories.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              TreatmentFields(
+                input: _treatment,
+                kind: _type == WorkType.spraying
+                    ? HistoryEntryKind.spray
+                    : HistoryEntryKind.fertilizer,
+                names: _treated,
+                onChanged: () => setState(() {}),
+              ),
+            ] else
+              Text(
+                app.t('hist.sheetPick'),
+                key: const Key('sheet-pick-history'),
+                style: const TextStyle(color: _amber),
+              ),
+            const SizedBox(height: 12),
           ],
           if (_type == WorkType.spraying || _type == WorkType.soilWork) ...[
             TextField(
@@ -789,11 +974,20 @@ class _WorkFormState extends State<_WorkForm> {
           const SizedBox(height: 16),
           FilledButton(
             key: const Key('sheet-save'),
-            // Built again on save: [draft] misses text typed since the last
-            // redraw (note, other medicine, dry kg).
             onPressed: draft == null
                 ? null
-                : () => Navigator.of(context).pop(_build()),
+                : () => Navigator.of(context).pop(
+                    _FormResult(
+                      // Built again: [draft] misses text typed since the
+                      // last redraw (note, medicine, dry kg).
+                      _build()!,
+                      _linkable ? _histories : const {},
+                      quantity: _treatment.quantity(_treated),
+                      waterL: _treatment.waterL,
+                      plants: _treatment.plantCount,
+                      method: _treatment.method ?? GiveMethod.soil,
+                    ),
+                  ),
             child: Text(app.t('sheet.save')),
           ),
         ],

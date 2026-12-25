@@ -76,7 +76,12 @@ const _kinds = [
   'dryer_received', 'dryer_delivered', 'dryer_slot_new', 'dryer_slot_reply',
   'dryer_new', 'lot_closing', 'lot_auto_closed', 'gst_new', 'gst_verified',
   'gst_rejected', 'referral_joined', 'support_new', 'support_reply',
-  'post_new', 'todo_today', 'price_alert', 'weather_alert', 'report_new',
+  'post_new', 'todo_today', 'history_photo',
+  'history_request', 'history_shared', 'history_advice',
+  'my_advisor_new', 'my_advisor_ok', 'my_advisor_no', 'my_advisor_end',
+  'my_advisor_still', 'suggestion_new', 'suggestion_done', 'suggestion_no',
+  'suggestion_msg', 'suggestion_off', 'suggestion_result',
+  'price_alert', 'weather_alert', 'report_new',
   'staff_in', 'staff_late', 'staff_out', 'staff_leave_new',
   'staff_leave_ok', 'staff_leave_no', 'staff_notice',
 ];

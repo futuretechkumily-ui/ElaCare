@@ -295,6 +295,126 @@
     "or": "आज के काम ({n}): {titles}",
     "bn": "आज के काम ({n}): {titles}"
   },
+  "history_photo": {
+    "ml": "ഏലം ഹിസ്റ്ററി: ഫോട്ടോ എടുക്കാൻ സമയമായി ({names})",
+    "ta": "ஏலச்செடி வரலாறு: படம் எடுக்கும் நேரம் ({names})",
+    "hi": "इलायची का इतिहास: फ़ोटो लेने का समय ({names})",
+    "en": "Cardamom history: time to take photos ({names})",
+    "or": "इलायची का इतिहास: फ़ोटो लेने का समय ({names})",
+    "bn": "इलायची का इतिहास: फ़ोटो लेने का समय ({names})"
+  },
+  "history_request": {
+    "ml": "അഡ്വൈസർ {name} നിങ്ങളുടെ ഏലം ഹിസ്റ്ററി ചോദിക്കുന്നു",
+    "ta": "ஆலோசகர் {name} உங்கள் ஏலச்செடி வரலாற்றைக் கேட்கிறார்",
+    "hi": "सलाहकार {name} आपका इलायची का इतिहास माँग रहे हैं",
+    "en": "Advisor {name} asks for your cardamom history",
+    "or": "सलाहकार {name} आपका इलायची का इतिहास माँग रहे हैं",
+    "bn": "सलाहकार {name} आपका इलायची का इतिहास माँग रहे हैं"
+  },
+  "history_shared": {
+    "ml": "{name} ഹിസ്റ്ററി ഷെയർ ചെയ്തു: {plot}",
+    "ta": "{name} வரலாற்றைப் பகிர்ந்தார்: {plot}",
+    "hi": "{name} ने इतिहास शेयर किया: {plot}",
+    "en": "{name} shared a history: {plot}",
+    "or": "{name} ने इतिहास शेयर किया: {plot}",
+    "bn": "{name} ने इतिहास शेयर किया: {plot}"
+  },
+  "history_advice": {
+    "ml": "അഡ്വൈസർ {name} ഉപദേശം അയച്ചു: {plot}",
+    "ta": "ஆலோசகர் {name} ஆலோசனை அனுப்பினார்: {plot}",
+    "hi": "सलाहकार {name} ने सलाह भेजी: {plot}",
+    "en": "Advisor {name} sent advice: {plot}",
+    "or": "सलाहकार {name} ने सलाह भेजी: {plot}",
+    "bn": "सलाहकार {name} ने सलाह भेजी: {plot}"
+  },
+  "my_advisor_new": {
+    "ml": "{name} നിങ്ങളെ സ്ഥിരം അഡ്വൈസറായി ചോദിക്കുന്നു",
+    "ta": "{name} உங்களை நிரந்தர ஆலோசகராகக் கேட்கிறார்",
+    "hi": "{name} आपको स्थायी सलाहकार बनाना चाहते हैं",
+    "en": "{name} asks you to be their advisor",
+    "or": "{name} आपको स्थायी सलाहकार बनाना चाहते हैं",
+    "bn": "{name} आपको स्थायी सलाहकार बनाना चाहते हैं"
+  },
+  "my_advisor_ok": {
+    "ml": "{name} ഇനി നിങ്ങളുടെ അഡ്വൈസർ",
+    "ta": "{name} இனி உங்கள் ஆலோசகர்",
+    "hi": "{name} अब आपके सलाहकार हैं",
+    "en": "{name} is now your advisor",
+    "or": "{name} अब आपके सलाहकार हैं",
+    "bn": "{name} अब आपके सलाहकार हैं"
+  },
+  "my_advisor_no": {
+    "ml": "{name} ഇപ്പോൾ പുതിയ പ്ലാന്റർമാരെ എടുക്കുന്നില്ല",
+    "ta": "{name} இப்போது புதிய பிளாண்டர்களை ஏற்கவில்லை",
+    "hi": "{name} अभी नए प्लांटर नहीं ले रहे",
+    "en": "{name} can't take you as a planter now",
+    "or": "{name} अभी नए प्लांटर नहीं ले रहे",
+    "bn": "{name} अभी नए प्लांटर नहीं ले रहे"
+  },
+  "my_advisor_end": {
+    "ml": "{name}: സ്ഥിരം ഷെയറിംഗ് നിർത്തി",
+    "ta": "{name}: நிரந்தரப் பகிர்வு நிறுத்தப்பட்டது",
+    "hi": "{name}: स्थायी शेयरिंग बंद हुई",
+    "en": "{name}: permanent sharing has ended",
+    "or": "{name}: स्थायी शेयरिंग बंद हुई",
+    "bn": "{name}: स्थायी शेयरिंग बंद हुई"
+  },
+  "my_advisor_still": {
+    "ml": "നിങ്ങളുടെ കൃഷി വിവരങ്ങൾ {name} ഇപ്പോഴും കാണുന്നുണ്ട്. മാറ്റണമെങ്കിൽ തുറക്കുക.",
+    "ta": "உங்கள் சாகுபடி தகவலை {name} இன்னும் பார்க்கிறார். மாற்ற திறக்கவும்.",
+    "hi": "{name} अब भी आपकी खेती की जानकारी देख रहे हैं। बदलना हो तो खोलें।",
+    "en": "{name} still sees your farm records. Open to change this.",
+    "or": "{name} अब भी आपकी खेती की जानकारी देख रहे हैं। बदलना हो तो खोलें।",
+    "bn": "{name} अब भी आपकी खेती की जानकारी देख रहे हैं। बदलना हो तो खोलें।"
+  },
+  "suggestion_new": {
+    "ml": "അഡ്വൈസർ {name} നിർദ്ദേശം അയച്ചു: {what}",
+    "ta": "ஆலோசகர் {name} பரிந்துரை அனுப்பினார்: {what}",
+    "hi": "सलाहकार {name} ने सुझाव भेजा: {what}",
+    "en": "Advisor {name} sent a suggestion: {what}",
+    "or": "सलाहकार {name} ने सुझाव भेजा: {what}",
+    "bn": "सलाहकार {name} ने सुझाव भेजा: {what}"
+  },
+  "suggestion_done": {
+    "ml": "{name} ചെയ്തു: {what}",
+    "ta": "{name} செய்தார்: {what}",
+    "hi": "{name} ने कर दिया: {what}",
+    "en": "{name} did it: {what}",
+    "or": "{name} ने कर दिया: {what}",
+    "bn": "{name} ने कर दिया: {what}"
+  },
+  "suggestion_no": {
+    "ml": "{name} ചെയ്യുന്നില്ല: {what}",
+    "ta": "{name} செய்யவில்லை: {what}",
+    "hi": "{name} नहीं करेंगे: {what}",
+    "en": "{name} is not doing it: {what}",
+    "or": "{name} नहीं करेंगे: {what}",
+    "bn": "{name} नहीं करेंगे: {what}"
+  },
+  "suggestion_msg": {
+    "ml": "{name} മെസേജ് അയച്ചു: {what}",
+    "ta": "{name} செய்தி அனுப்பினார்: {what}",
+    "hi": "{name} ने मैसेज भेजा: {what}",
+    "en": "{name} wrote about: {what}",
+    "or": "{name} ने मैसेज भेजा: {what}",
+    "bn": "{name} ने मैसेज भेजा: {what}"
+  },
+  "suggestion_off": {
+    "ml": "അഡ്വൈസർ {name} നിർദ്ദേശം പിൻവലിച്ചു: {what}",
+    "ta": "ஆலோசகர் {name} பரிந்துரையைத் திரும்பப் பெற்றார்: {what}",
+    "hi": "सलाहकार {name} ने सुझाव वापस लिया: {what}",
+    "en": "Advisor {name} took back a suggestion: {what}",
+    "or": "सलाहकार {name} ने सुझाव वापस लिया: {what}",
+    "bn": "सलाहकार {name} ने सुझाव वापस लिया: {what}"
+  },
+  "suggestion_result": {
+    "ml": "{name} ഫലം അറിയിച്ചു: {what}",
+    "ta": "{name} பலனைத் தெரிவித்தார்: {what}",
+    "hi": "{name} ने नतीजा बताया: {what}",
+    "en": "{name} told how it went: {what}",
+    "or": "{name} ने नतीजा बताया: {what}",
+    "bn": "{name} ने नतीजा बताया: {what}"
+  },
   "price_alert": {
     "ml": "ഏലക്ക ലേല ശരാശരി {price} ({day}). നിങ്ങൾ വെച്ച പരിധി {limit} എത്തി",
     "ta": "ஏலக்காய் ஏல சராசரி {price} ({day}). நீங்கள் வைத்த வரம்பு {limit} எட்டியது",

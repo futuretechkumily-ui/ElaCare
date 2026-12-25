@@ -19,6 +19,7 @@ class SoilTest {
     this.phosphorus,
     this.potassium,
     this.lab = '',
+    this.farmId,
   });
 
   final String id;
@@ -30,6 +31,21 @@ class SoilTest {
   final double? potassium; // kg/ha
   final String lab;
 
+  /// The farm the soil came from; null for older tests.
+  final String? farmId;
+
+  SoilTest withFarm(String farmId) => SoilTest(
+    id: id,
+    testedOn: testedOn,
+    crop: crop,
+    ph: ph,
+    organicCarbon: organicCarbon,
+    phosphorus: phosphorus,
+    potassium: potassium,
+    lab: lab,
+    farmId: farmId,
+  );
+
   factory SoilTest.fromRow(Map<String, dynamic> r) => SoilTest(
     id: r['id'] as String,
     testedOn: DateTime.parse(r['tested_on'] as String),
@@ -39,6 +55,7 @@ class SoilTest {
     phosphorus: (r['phosphorus_kg_ha'] as num?)?.toDouble(),
     potassium: (r['potassium_kg_ha'] as num?)?.toDouble(),
     lab: r['lab'] as String? ?? '',
+    farmId: r['farm_id'] as String?,
   );
 }
 
@@ -99,6 +116,9 @@ abstract class SoilRepository {
   /// Newest first.
   Future<List<SoilTest>> list(String planterId);
   Future<void> add(String planterId, SoilTest test);
+
+  /// Says which farm an older test belongs to.
+  Future<void> setFarm(String planterId, SoilTest test, String farmId);
 }
 
 class DemoSoilRepository implements SoilRepository {
@@ -137,8 +157,16 @@ class DemoSoilRepository implements SoilRepository {
         phosphorus: t.phosphorus,
         potassium: t.potassium,
         lab: t.lab,
+        farmId: t.farmId,
       ),
     );
+  }
+
+  @override
+  Future<void> setFarm(String planterId, SoilTest t, String farmId) async {
+    final all = _by[planterId] ?? [];
+    final i = all.indexWhere((x) => x.id == t.id);
+    if (i >= 0) all[i] = t.withFarm(farmId);
   }
 }
 
@@ -167,7 +195,12 @@ class SupabaseSoilRepository implements SoilRepository {
         'phosphorus_kg_ha': t.phosphorus,
         'potassium_kg_ha': t.potassium,
         'lab': t.lab,
+        'farm_id': t.farmId,
       });
+
+  @override
+  Future<void> setFarm(String planterId, SoilTest t, String farmId) =>
+      _db.from('soil_tests').update({'farm_id': farmId}).eq('id', t.id);
 }
 
 /// Lime per plant from the soil pH, from the agri expert's rule (DRAFT):
