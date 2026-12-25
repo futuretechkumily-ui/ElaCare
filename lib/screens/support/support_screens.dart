@@ -10,6 +10,7 @@ import '../../state/user_role.dart';
 import '../../support/support.dart';
 import '../common/call_buttons.dart';
 import '../common/future_load.dart';
+import '../common/app_theme.dart';
 
 void _toast(BuildContext context, String text) => ScaffoldMessenger.of(context)
   ..hideCurrentSnackBar()
@@ -226,8 +227,8 @@ class _SupportChatScreenState extends State<SupportChatScreen> {
                         ),
                         decoration: BoxDecoration(
                           color: mine
-                              ? const Color(0xFFDCF3E4)
-                              : Colors.grey.shade200,
+                              ? context.tint(Color(0xFFDCF3E4))
+                              : context.tint(Colors.grey.shade200),
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Column(
@@ -259,9 +260,9 @@ class _SupportChatScreenState extends State<SupportChatScreen> {
                             const SizedBox(height: 2),
                             Text(
                               _time(m.at),
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 10,
-                                color: Colors.black54,
+                                color: context.ink(Colors.black54),
                               ),
                             ),
                           ],

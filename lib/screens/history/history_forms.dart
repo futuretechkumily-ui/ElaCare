@@ -162,7 +162,7 @@ class _HistoryFormScreenState extends State<HistoryFormScreen> {
           if (isNew)
             for (final k in HistoryKind.values)
               Card(
-                color: _kind == k ? const Color(0xFFE8F1EA) : null,
+                color: _kind == k ? context.tint(Color(0xFFE8F1EA)) : null,
                 child: ListTile(
                   key: Key('hist-kind-${k.name}'),
                   selected: _kind == k,
@@ -170,7 +170,7 @@ class _HistoryFormScreenState extends State<HistoryFormScreen> {
                     _kind == k
                         ? Icons.radio_button_checked
                         : Icons.radio_button_unchecked,
-                    color: _green,
+                    color: context.ink(_green),
                   ),
                   title: Text(
                     app.t('hist.kind.${k.name}'),
@@ -231,7 +231,10 @@ class _HistoryFormScreenState extends State<HistoryFormScreen> {
           const SizedBox(height: 16),
           FilledButton(
             key: const Key('hist-save'),
-            style: FilledButton.styleFrom(backgroundColor: _green),
+            style: FilledButton.styleFrom(
+              foregroundColor: Colors.white,
+              backgroundColor: _green,
+            ),
             onPressed: _busy || _name.text.trim().isEmpty ? null : _save,
             child: Text(app.t(isNew ? 'hist.start' : 'hist.save')),
           ),
@@ -438,7 +441,10 @@ class _AddPhotosScreenState extends State<AddPhotosScreen> {
           const SizedBox(height: 16),
           FilledButton(
             key: const Key('hist-photos-save'),
-            style: FilledButton.styleFrom(backgroundColor: _green),
+            style: FilledButton.styleFrom(
+              foregroundColor: Colors.white,
+              backgroundColor: _green,
+            ),
             onPressed: _photos.isEmpty ? null : _save,
             child: Text(app.t('hist.save')),
           ),
@@ -690,7 +696,10 @@ class _AddRecordScreenState extends State<AddRecordScreen> {
           const SizedBox(height: 16),
           FilledButton(
             key: const Key('hist-record-save'),
-            style: FilledButton.styleFrom(backgroundColor: _green),
+            style: FilledButton.styleFrom(
+              foregroundColor: Colors.white,
+              backgroundColor: _green,
+            ),
             onPressed: _ready ? _save : null,
             child: Text(app.t('hist.save')),
           ),
@@ -728,7 +737,7 @@ Future<CropHistory?> pickHistory(BuildContext context) async {
             for (final h in all)
               ListTile(
                 key: Key('hist-pick-${h.name}'),
-                leading: const Icon(Icons.spa_outlined, color: _green),
+                leading: Icon(Icons.spa_outlined, color: context.ink(_green)),
                 title: Text(h.name),
                 onTap: () => Navigator.of(c).pop(h),
               ),

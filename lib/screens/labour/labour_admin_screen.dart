@@ -6,6 +6,7 @@ import '../../labour/labour.dart';
 import '../../state/app_state.dart';
 import '../../util/format.dart';
 import 'labour_widgets.dart';
+import '../common/app_theme.dart';
 
 const _admin = Color(0xFF37474F);
 
@@ -100,7 +101,7 @@ class _LabourAdminScreenState extends State<LabourAdminScreen>
                 for (final r in _reports)
                   Card(
                     key: Key('report-${r.id}'),
-                    color: const Color(0xFFFBEAEA),
+                    color: context.tint(Color(0xFFFBEAEA)),
                     child: ListTile(
                       title: Text(r.reason),
                       subtitle: Text(

@@ -4,6 +4,7 @@ import '../../admin/test_mode.dart';
 import '../../state/app_state.dart';
 import '../../state/user_role.dart';
 import '../common/future_load.dart';
+import '../common/app_theme.dart';
 
 const _orange = Color(0xFFB5501A);
 
@@ -129,7 +130,7 @@ class _AccountCard extends StatelessWidget {
               children: [
                 CircleAvatar(
                   backgroundColor: a.role.color.withValues(alpha: 0.12),
-                  child: Icon(a.role.icon, color: a.role.color),
+                  child: Icon(a.role.icon, color: context.ink(a.role.color)),
                 ),
                 const SizedBox(width: 10),
                 Expanded(
@@ -145,7 +146,7 @@ class _AccountCard extends StatelessWidget {
                         Text(
                           '${app.t('tm.plan')}: ${app.t('tm.plan.${a.plan.name}')}',
                           key: Key('tm-plan-$key'),
-                          style: const TextStyle(color: _orange),
+                          style: TextStyle(color: context.ink(_orange)),
                         ),
                     ],
                   ),
@@ -160,6 +161,7 @@ class _AccountCard extends StatelessWidget {
                 FilledButton.icon(
                   key: Key('tm-open-$key'),
                   style: FilledButton.styleFrom(
+                    foregroundColor: Colors.white,
                     minimumSize: const Size(72, 44),
                     backgroundColor: _orange,
                   ),
@@ -338,7 +340,11 @@ class _TestChecklistScreenState extends State<TestChecklistScreen> {
                             ])
                               ChoiceChip(
                                 key: Key('tm-$item-${v ? 'ok' : 'bad'}'),
-                                avatar: Icon(icon, color: color, size: 18),
+                                avatar: Icon(
+                                  icon,
+                                  color: context.ink(color),
+                                  size: 18,
+                                ),
                                 label: Text(app.t(label)),
                                 selected: _checks[item]?.ok == v,
                                 onSelected: (on) => _save(

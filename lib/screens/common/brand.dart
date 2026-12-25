@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/strings.dart';
+import 'app_theme.dart';
 
 const brandGreen = Color(0xFF1E5B3A);
 const podGreen = Color(0xFF6DAA2C);
@@ -297,7 +298,7 @@ class BrandBlock extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final fg = onPhoto ? Colors.white : brandGreen;
+    final fg = onPhoto ? Colors.white : context.ink(brandGreen);
     final shadow = onPhoto
         ? const [Shadow(color: Color(0xAA000000), blurRadius: 8)]
         : null;
@@ -337,7 +338,7 @@ class BrandBlock extends StatelessWidget {
           child: Text(
             tr('app.farmManager', lang),
             style: theme.textTheme.titleSmall?.copyWith(
-              color: onPhoto ? Colors.white : brandGreen,
+              color: onPhoto ? Colors.white : context.ink(brandGreen),
               fontWeight: FontWeight.w700,
             ),
           ),

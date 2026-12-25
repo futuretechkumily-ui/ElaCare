@@ -14,6 +14,7 @@ import '../common/call_buttons.dart';
 import '../common/location_actions.dart';
 import 'dryer_widgets.dart';
 import 'receipt_card.dart';
+import '../common/app_theme.dart';
 
 /// Planter side: nearby dryers with today's free space, rate and contact.
 class DryerFinderScreen extends StatefulWidget {
@@ -157,7 +158,7 @@ class _DryerFinderScreenState extends State<DryerFinderScreen>
                           style: TextStyle(
                             fontWeight: FontWeight.w700,
                             color: s.status == 'accepted'
-                                ? const Color(0xFF1B7F4B)
+                                ? context.ink(Color(0xFF1B7F4B))
                                 : s.status == 'declined'
                                 ? Colors.red
                                 : null,
@@ -243,7 +244,10 @@ class _DryerFinderScreenState extends State<DryerFinderScreen>
               ),
               child: Text(
                 label,
-                style: TextStyle(color: color, fontWeight: FontWeight.w700),
+                style: TextStyle(
+                  color: context.ink(color),
+                  fontWeight: FontWeight.w700,
+                ),
               ),
             ),
             const SizedBox(height: 6),
@@ -273,7 +277,10 @@ class _DryerFinderScreenState extends State<DryerFinderScreen>
             const SizedBox(height: 6),
             FilledButton.icon(
               key: Key('ask-${d.id}'),
-              style: FilledButton.styleFrom(backgroundColor: dryerColor),
+              style: FilledButton.styleFrom(
+                foregroundColor: Colors.white,
+                backgroundColor: dryerColor,
+              ),
               icon: const Icon(Icons.event_available),
               label: Text(app.t('dry.requestSlot')),
               onPressed: () => _ask(d),
@@ -351,8 +358,10 @@ class _MyDryingScreenState extends State<MyDryingScreen> {
     final children = <Widget>[
       Text(
         book.dryer.name,
-        style: Theme.of(context).textTheme.titleMedium
-            ?.copyWith(fontWeight: FontWeight.w700, color: dryerColor),
+        style: Theme.of(context).textTheme.titleMedium?.copyWith(
+          fontWeight: FontWeight.w700,
+          color: context.ink(dryerColor),
+        ),
       ),
     ];
     for (final p in book.planters) {
@@ -391,7 +400,11 @@ class _MyDryingScreenState extends State<MyDryingScreen> {
                     ),
                     body: ListView(
                       padding: const EdgeInsets.all(12),
-                      children: [ReceiptCard(book: book, receipt: r)],
+                      children: [
+                        LightPicture(
+                          child: ReceiptCard(book: book, receipt: r),
+                        ),
+                      ],
                     ),
                   ),
                 ),
@@ -547,10 +560,13 @@ class InviteDryerCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
     return Card(
-      color: const Color(0xFFFFF4E0),
+      color: context.tint(Color(0xFFFFF4E0)),
       child: ListTile(
         key: const Key('invite-dryer'),
-        leading: const Icon(Icons.person_add_alt_1_outlined, color: dryerColor),
+        leading: Icon(
+          Icons.person_add_alt_1_outlined,
+          color: context.ink(dryerColor),
+        ),
         title: Text(app.t('dry.invite')),
         subtitle: Text(app.t('dry.inviteSub')),
         trailing: const Icon(Icons.share_outlined),

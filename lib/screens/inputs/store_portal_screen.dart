@@ -17,6 +17,7 @@ import '../../offline/offline.dart';
 import '../../groups/group_orders.dart';
 import '../groups/group_orders_screen.dart';
 import '../account/account_screen.dart';
+import '../common/app_theme.dart';
 
 const _blue = Color(0xFF24507F);
 
@@ -149,9 +150,9 @@ class _StorePortalScreenState extends State<StorePortalScreen> {
                 Card(
                   child: ListTile(
                     key: const Key('setup-store'),
-                    leading: const Icon(
+                    leading: Icon(
                       Icons.storefront_outlined,
-                      color: _blue,
+                      color: context.ink(_blue),
                     ),
                     title: Text(
                       app.t('store.setup'),
@@ -235,6 +236,7 @@ class _StorePortalScreenState extends State<StorePortalScreen> {
                                     child: FilledButton(
                                       key: Key('close-${b.id}'),
                                       style: FilledButton.styleFrom(
+                                        foregroundColor: Colors.white,
                                         backgroundColor: _blue,
                                       ),
                                       onPressed: () => _close(app, b),
@@ -292,10 +294,13 @@ class _StorePortalScreenState extends State<StorePortalScreen> {
                     ),
                   const SizedBox(height: 12),
                   Card(
-                    color: const Color(0xFFE8F0FB),
+                    color: context.tint(Color(0xFFE8F0FB)),
                     child: ListTile(
                       key: const Key('staff-attendance-card'),
-                      leading: const Icon(Icons.fingerprint, color: _blue),
+                      leading: Icon(
+                        Icons.fingerprint,
+                        color: context.ink(_blue),
+                      ),
                       title: Text(
                         app.t('stf.title'),
                         style: const TextStyle(fontWeight: FontWeight.w700),
@@ -317,7 +322,7 @@ class _StorePortalScreenState extends State<StorePortalScreen> {
 
   Widget _stat(String label, String value) => Expanded(
     child: Card(
-      color: const Color(0xFFE7EEF8),
+      color: context.tint(Color(0xFFE7EEF8)),
       child: Padding(
         padding: const EdgeInsets.all(10),
         child: Column(
@@ -325,17 +330,20 @@ class _StorePortalScreenState extends State<StorePortalScreen> {
           children: [
             Text(
               label,
-              style: const TextStyle(fontSize: 11, color: Color(0xFF1D3F64)),
+              style: TextStyle(
+                fontSize: 11,
+                color: context.ink(Color(0xFF1D3F64)),
+              ),
               maxLines: 2,
             ),
             const SizedBox(height: 4),
             FittedBox(
               child: Text(
                 value,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
-                  color: _blue,
+                  color: context.ink(_blue),
                 ),
               ),
             ),
@@ -622,7 +630,10 @@ class _ProductSheetState extends State<_ProductSheet> {
             const SizedBox(height: 14),
             FilledButton(
               key: const Key('save-product'),
-              style: FilledButton.styleFrom(backgroundColor: _blue),
+              style: FilledButton.styleFrom(
+                foregroundColor: Colors.white,
+                backgroundColor: _blue,
+              ),
               onPressed: () async {
                 if (!_form.currentState!.validate()) return;
                 final nav = Navigator.of(context);

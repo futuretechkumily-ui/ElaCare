@@ -7,6 +7,7 @@ import '../../util/format.dart';
 import '../common/call_buttons.dart';
 import '../common/location_actions.dart';
 import 'labour_widgets.dart';
+import '../common/app_theme.dart';
 
 /// A booking in a list, opens [BookingScreen].
 class BookingTile extends StatelessWidget {
@@ -28,7 +29,9 @@ class BookingTile extends StatelessWidget {
     final b = booking;
     return Card(
       key: Key('booking-${b.id}'),
-      color: b.status == BookingStatus.booked ? const Color(0xFFE6F0E8) : null,
+      color: b.status == BookingStatus.booked
+          ? context.tint(Color(0xFFE6F0E8))
+          : null,
       child: ListTile(
         leading: const Icon(Icons.handshake_outlined),
         title: Text(
@@ -207,7 +210,7 @@ class _BookingScreenState extends State<BookingScreen> {
             width: 120,
             child: Text(
               app.t(k),
-              style: const TextStyle(color: Color(0xFF555555)),
+              style: TextStyle(color: context.ink(Color(0xFF555555))),
             ),
           ),
           Expanded(
@@ -234,10 +237,10 @@ class _BookingScreenState extends State<BookingScreen> {
           children: [
             Text(
               app.t('lab.slip'),
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w800,
-                color: labourGreen,
+                color: context.ink(labourGreen),
               ),
             ),
             const Divider(),
@@ -349,7 +352,7 @@ class _BookingScreenState extends State<BookingScreen> {
           ),
         ),
       Card(
-        color: const Color(0xFFF4F1E8),
+        color: context.tint(Color(0xFFF4F1E8)),
         child: ListTile(
           key: const Key('amount-due'),
           title: Text(app.t('lab.total')),
@@ -366,7 +369,10 @@ class _BookingScreenState extends State<BookingScreen> {
       if (planter && b.status == BookingStatus.booked)
         FilledButton.icon(
           key: const Key('mark-paid'),
-          style: FilledButton.styleFrom(backgroundColor: labourGreen),
+          style: FilledButton.styleFrom(
+            foregroundColor: Colors.white,
+            backgroundColor: labourGreen,
+          ),
           icon: const Icon(Icons.payments_outlined),
           label: Text(app.t('lab.markPaid')),
           onPressed: () => _step('paid'),
@@ -375,7 +381,9 @@ class _BookingScreenState extends State<BookingScreen> {
         ListTile(
           leading: Icon(
             b.paidConfirmed ? Icons.verified : Icons.hourglass_bottom,
-            color: b.paidConfirmed ? labourGreen : const Color(0xFF9A6A00),
+            color: b.paidConfirmed
+                ? labourGreen
+                : context.ink(Color(0xFF9A6A00)),
           ),
           title: Text(
             app.t(b.paidConfirmed ? 'lab.paidConfirmed' : 'lab.paidMarked'),
@@ -384,7 +392,10 @@ class _BookingScreenState extends State<BookingScreen> {
       if (!planter && b.paidMarked && !b.paidConfirmed)
         FilledButton.icon(
           key: const Key('confirm-paid'),
-          style: FilledButton.styleFrom(backgroundColor: labourPurple),
+          style: FilledButton.styleFrom(
+            foregroundColor: Colors.white,
+            backgroundColor: labourPurple,
+          ),
           icon: const Icon(Icons.check),
           label: Text(app.t('lab.confirmPaid')),
           onPressed: () => _step('received'),

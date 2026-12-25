@@ -5,6 +5,7 @@ import '../common/photo_viewer.dart';
 import '../../market/models.dart';
 import '../../state/app_state.dart';
 import '../../util/format.dart';
+import '../common/app_theme.dart';
 
 /// Shows a lot photo from memory or network, or a placeholder.
 class LotPhotoView extends StatelessWidget {
@@ -24,14 +25,14 @@ class LotPhotoView extends StatelessWidget {
         errorBuilder: (_, _, _) => const Icon(Icons.broken_image_outlined),
       );
     } else {
-      child = const Icon(Icons.spa_outlined, color: Color(0xFF1E5B3A));
+      child = Icon(Icons.spa_outlined, color: context.ink(Color(0xFF1E5B3A)));
     }
     return ClipRRect(
       borderRadius: BorderRadius.circular(12),
       child: Container(
         width: size,
         height: size,
-        color: const Color(0xFFDCE7DA),
+        color: context.tint(Color(0xFFDCE7DA)),
         child: child,
       ),
     );
@@ -91,7 +92,11 @@ class StatusChip extends StatelessWidget {
     ),
     child: Text(
       label,
-      style: TextStyle(color: color, fontSize: 12, fontWeight: FontWeight.w700),
+      style: TextStyle(
+        color: context.ink(color),
+        fontSize: 12,
+        fontWeight: FontWeight.w700,
+      ),
     ),
   );
 }
@@ -261,10 +266,10 @@ class LotCard extends StatelessWidget {
                         if (lot.askingPrice != null)
                           Text(
                             '${app.t('buyer.asking')}: ${formatInr(lot.askingPrice!)}${app.t('perKg')}',
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w600,
-                              color: Color(0xFF8A5A12),
+                              color: context.ink(Color(0xFF8A5A12)),
                             ),
                           ),
                       ],

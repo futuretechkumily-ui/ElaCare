@@ -9,6 +9,7 @@ import '../../state/app_state.dart';
 import '../../workforce/phrasebook.dart';
 import '../../workforce/workforce.dart';
 import '../market/lot_widgets.dart';
+import '../common/app_theme.dart';
 
 const _green = Color(0xFF1E5B3A);
 const _purple = Color(0xFF5A2F6E);
@@ -157,18 +158,18 @@ class _WorkersScreenState extends State<WorkersScreen>
                 padding: const EdgeInsets.all(16),
                 children: [
                   Card(
-                    color: const Color(0xFFF1E8F5),
+                    color: context.tint(Color(0xFFF1E8F5)),
                     child: ListTile(
                       title: Text(app.t('wf.joinCode')),
                       subtitle: Text(app.t('wf.joinHint')),
                       trailing: Text(
                         _code ?? '—',
                         key: const Key('join-code'),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 22,
                           fontWeight: FontWeight.w700,
                           letterSpacing: 2,
-                          color: _purple,
+                          color: context.ink(_purple),
                         ),
                       ),
                     ),
@@ -192,7 +193,9 @@ class _WorkersScreenState extends State<WorkersScreen>
                                 ? Icons.check_circle
                                 : Icons.schedule,
                             size: 18,
-                            color: w.checkedInToday ? _green : Colors.grey,
+                            color: w.checkedInToday
+                                ? context.ink(_green)
+                                : Colors.grey,
                           ),
                           label: Text(
                             '${w.name} · ${app.t(w.checkedInToday ? 'wf.present' : 'wf.absent')}',
@@ -301,7 +304,7 @@ class _WorkersScreenState extends State<WorkersScreen>
                   Container(
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFF1E8F5),
+                      color: context.tint(Color(0xFFF1E8F5)),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Column(
@@ -319,10 +322,10 @@ class _WorkersScreenState extends State<WorkersScreen>
                         Text(
                           draft[AppLang.hi]!,
                           key: const Key('preview-hi'),
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 15,
                             fontWeight: FontWeight.w600,
-                            color: _purple,
+                            color: context.ink(_purple),
                           ),
                         ),
                         const Divider(height: 20),
@@ -401,7 +404,7 @@ class _Bubble extends StatelessWidget {
         margin: const EdgeInsets.symmetric(vertical: 4),
         padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
-          color: mine ? _green : Colors.white,
+          color: mine ? _green : context.tint(Colors.white),
           borderRadius: BorderRadius.circular(14),
           border: mine ? null : Border.all(color: const Color(0xFFE3E7E1)),
         ),
@@ -411,10 +414,10 @@ class _Bubble extends StatelessWidget {
             if (!mine)
               Text(
                 m.senderName,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
-                  color: _purple,
+                  color: context.ink(_purple),
                 ),
               ),
             Text(
@@ -444,7 +447,7 @@ class _Bubble extends StatelessWidget {
                   Icon(
                     Icons.done_all,
                     size: 14,
-                    color: mine ? Colors.white : _green,
+                    color: mine ? Colors.white : context.ink(_green),
                   ),
                 ],
                 const SizedBox(width: 4),
@@ -455,7 +458,7 @@ class _Bubble extends StatelessWidget {
                   icon: Icon(
                     Icons.volume_up_outlined,
                     size: 18,
-                    color: mine ? Colors.white : _purple,
+                    color: mine ? Colors.white : context.ink(_purple),
                   ),
                   onSelected: (l) => app.speaker.speak(m.textIn(l), l),
                   itemBuilder: (_) => [

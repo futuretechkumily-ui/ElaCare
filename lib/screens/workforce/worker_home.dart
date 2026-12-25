@@ -11,6 +11,7 @@ import '../notify/notifications_screen.dart';
 import '../../offline/offline.dart';
 import '../account/account_screen.dart';
 import '../staff/staff_self_screens.dart';
+import '../common/app_theme.dart';
 
 const _purple = Color(0xFF5A2F6E);
 const _green = Color(0xFF1E5B3A);
@@ -151,7 +152,10 @@ class _WorkerHomeState extends State<WorkerHome> with LoadGuard<WorkerHome> {
                 const SizedBox(height: 12),
                 FilledButton(
                   key: const Key('join-farm'),
-                  style: FilledButton.styleFrom(backgroundColor: _purple),
+                  style: FilledButton.styleFrom(
+                    foregroundColor: Colors.white,
+                    backgroundColor: _purple,
+                  ),
                   onPressed: () => _join(app),
                   child: Text(app.t('wf.join')),
                 ),
@@ -166,6 +170,7 @@ class _WorkerHomeState extends State<WorkerHome> with LoadGuard<WorkerHome> {
                   FilledButton.icon(
                     key: const Key('check-in'),
                     style: FilledButton.styleFrom(
+                      foregroundColor: Colors.white,
                       backgroundColor: _checkedIn ? _green : _purple,
                       minimumSize: const Size.fromHeight(56),
                     ),
@@ -243,6 +248,7 @@ class _WorkerHomeState extends State<WorkerHome> with LoadGuard<WorkerHome> {
                                   child: FilledButton.icon(
                                     key: Key('done-${m.id}'),
                                     style: FilledButton.styleFrom(
+                                      foregroundColor: Colors.white,
                                       backgroundColor: _purple,
                                     ),
                                     onPressed: () async {
@@ -291,7 +297,10 @@ class _WorkerHomeState extends State<WorkerHome> with LoadGuard<WorkerHome> {
                     ),
                     for (final m in done)
                       ListTile(
-                        leading: const Icon(Icons.done_all, color: _green),
+                        leading: Icon(
+                          Icons.done_all,
+                          color: context.ink(_green),
+                        ),
                         title: Text(m.textIn(app.lang)),
                       ),
                   ],
@@ -313,10 +322,14 @@ class LabourGroupCard extends StatelessWidget {
     final app = AppScope.of(context);
     return Card(
       key: const Key('labour-card'),
-      color: const Color(0xFFF1E9F5),
+      color: context.tint(Color(0xFFF1E9F5)),
       child: ListTile(
         contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-        leading: const Icon(Icons.groups_2_outlined, color: _purple, size: 34),
+        leading: Icon(
+          Icons.groups_2_outlined,
+          color: context.ink(_purple),
+          size: 34,
+        ),
         title: Text(
           app.t('lab.workerTile'),
           style: const TextStyle(fontWeight: FontWeight.w700),

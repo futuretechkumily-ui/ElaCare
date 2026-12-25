@@ -13,6 +13,7 @@ import '../market/lot_widgets.dart';
 import '../notify/notifications_screen.dart';
 import '../account/account_screen.dart';
 import '../guide/guide_editor_screen.dart';
+import '../common/app_theme.dart';
 
 /// "5 min" / "3 h" / "2 d" since [t].
 String sinceLabel(DateTime t, DateTime now) {
@@ -223,7 +224,10 @@ class _CaseCard extends StatelessWidget {
                     backgroundColor: UserRole.advisor.color.withValues(
                       alpha: 0.12,
                     ),
-                    child: Icon(Icons.eco, color: UserRole.advisor.color),
+                    child: Icon(
+                      Icons.eco,
+                      color: context.ink(UserRole.advisor.color),
+                    ),
                   ),
                 ),
               Expanded(
@@ -261,7 +265,9 @@ class _CaseCard extends StatelessWidget {
                         '↳ ${item.reply}',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: TextStyle(color: UserRole.advisor.color),
+                        style: TextStyle(
+                          color: context.ink(UserRole.advisor.color),
+                        ),
                       ),
                     ],
                   ],
@@ -360,7 +366,7 @@ class _CaseReplyScreenState extends State<CaseReplyScreen> {
             key: const Key('case-note'),
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: const Color(0xFFF1F5F0),
+              color: context.tint(Color(0xFFF1F5F0)),
               borderRadius: BorderRadius.circular(12),
             ),
             child: Text(c.note.isEmpty ? '—' : c.note),
@@ -407,6 +413,7 @@ class _CaseReplyScreenState extends State<CaseReplyScreen> {
             FilledButton.icon(
               key: const Key('reply-send'),
               style: FilledButton.styleFrom(
+                foregroundColor: Colors.white,
                 backgroundColor: UserRole.advisor.color,
               ),
               onPressed: _busy || _reply.text.trim().isEmpty

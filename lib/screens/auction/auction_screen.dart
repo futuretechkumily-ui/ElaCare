@@ -9,6 +9,7 @@ import '../../util/format.dart';
 import '../market/lot_widgets.dart';
 import '../../auction/price_tools.dart';
 import 'price_tools_screens.dart';
+import '../common/app_theme.dart';
 
 const _green = Color(0xFF1E5B3A);
 const _red = Color(0xFFB3261E);
@@ -34,12 +35,12 @@ class ChangeBadge extends StatelessWidget {
           Icon(
             up ? Icons.arrow_upward : Icons.arrow_downward,
             size: 14,
-            color: c,
+            color: context.ink(c),
           ),
           Text(
             '${p.abs().toStringAsFixed(1)}%',
             style: TextStyle(
-              color: c,
+              color: context.ink(c),
               fontWeight: FontWeight.w700,
               fontSize: 13,
             ),
@@ -91,7 +92,7 @@ class _AuctionSummaryCardState extends State<AuctionSummaryCard> {
                 children: [
                   Row(
                     children: [
-                      const Icon(Icons.show_chart, color: _green),
+                      Icon(Icons.show_chart, color: context.ink(_green)),
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
@@ -153,8 +154,9 @@ class _AuctionSummaryCardState extends State<AuctionSummaryCard> {
                     const SizedBox(height: 6),
                     Text(
                       app.t('auction.sample'),
-                      style: Theme.of(context).textTheme.bodySmall
-                          ?.copyWith(color: Colors.orange.shade800),
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: context.ink(Colors.orange.shade800),
+                      ),
                     ),
                   ],
                 ],
@@ -188,7 +190,7 @@ class AuctionDayLine extends StatelessWidget {
       ].join(' · '),
       style: TextStyle(
         fontSize: 11.5,
-        color: old ? Colors.orange.shade900 : Colors.black54,
+        color: old ? Colors.orange.shade900 : context.ink(Colors.black54),
         fontWeight: old ? FontWeight.w600 : null,
       ),
     );
@@ -302,7 +304,7 @@ class _CropPricesState extends State<_CropPrices> {
                 ),
               ),
             Card(
-              color: const Color(0xFFE8F1EA),
+              color: context.tint(Color(0xFFE8F1EA)),
               child: Padding(
                 padding: const EdgeInsets.all(16),
                 child: Column(
@@ -327,10 +329,10 @@ class _CropPricesState extends State<_CropPrices> {
                         Text(
                           '${formatInr(latest.avgPrice)}$perKg',
                           key: const Key('latest-avg'),
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 28,
                             fontWeight: FontWeight.w800,
-                            color: _green,
+                            color: context.ink(_green),
                           ),
                         ),
                         ChangeBadge(dayChangePercent(list)),
@@ -470,10 +472,10 @@ class _SessionCard extends StatelessWidget {
                 ),
                 Text(
                   '${formatInr(s.avgPrice)}$perKg',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w800,
-                    color: _green,
+                    color: context.ink(_green),
                   ),
                 ),
               ],

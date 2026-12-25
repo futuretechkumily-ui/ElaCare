@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../advisory/places.dart';
 import '../../state/app_state.dart';
+import '../common/app_theme.dart';
 
 /// Phone GPS position, or null when location is off or not allowed.
 Future<LatLng?> deviceLocation() async {
@@ -148,10 +149,10 @@ class _MapPickScreenState extends State<MapPickScreen> {
                       width: 44,
                       height: 44,
                       alignment: Alignment.topCenter,
-                      child: const Icon(
+                      child: Icon(
                         Icons.location_on,
                         size: 44,
-                        color: Color(0xFFC62828),
+                        color: context.ink(Color(0xFFC62828)),
                       ),
                     ),
                   ],

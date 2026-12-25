@@ -4,6 +4,7 @@ import '../../advisory/places.dart';
 import '../../labour/labour.dart';
 import '../../state/app_state.dart';
 import '../../util/format.dart';
+import '../common/app_theme.dart';
 
 const labourGreen = Color(0xFF1E5B3A);
 const labourPurple = Color(0xFF5A2F6E);
@@ -69,7 +70,10 @@ class WageFitChip extends StatelessWidget {
     return Chip(
       visualDensity: VisualDensity.compact,
       side: BorderSide(color: color),
-      label: Text(app.t(key), style: TextStyle(color: color, fontSize: 12)),
+      label: Text(
+        app.t(key),
+        style: TextStyle(color: context.ink(color), fontSize: 12),
+      ),
     );
   }
 }
@@ -105,11 +109,11 @@ class VerifiedBadge extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const Icon(Icons.verified, size: 16, color: Color(0xFF24507F)),
+        Icon(Icons.verified, size: 16, color: context.ink(Color(0xFF24507F))),
         const SizedBox(width: 2),
         Text(
           app.t('lab.verified'),
-          style: const TextStyle(color: Color(0xFF24507F), fontSize: 12),
+          style: TextStyle(color: context.ink(Color(0xFF24507F)), fontSize: 12),
         ),
       ],
     );
@@ -391,7 +395,7 @@ class OfferTile extends StatelessWidget {
     ];
     return Card(
       key: Key('offer-${o.id}'),
-      color: myMove ? const Color(0xFFFFF6E0) : null,
+      color: myMove ? context.tint(Color(0xFFFFF6E0)) : null,
       child: Padding(
         padding: const EdgeInsets.all(12),
         child: Column(

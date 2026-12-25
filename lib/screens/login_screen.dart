@@ -8,6 +8,7 @@ import '../services/sms_code.dart';
 import '../state/app_state.dart';
 import '../state/user_role.dart';
 import 'common/brand.dart';
+import 'common/app_theme.dart';
 
 enum _Step { phone, otp, profile }
 
@@ -239,7 +240,10 @@ class _LoginScreenState extends State<LoginScreen> {
               key: const Key('invited-role'),
               color: _invited!.color.withValues(alpha: 0.1),
               child: ListTile(
-                leading: Icon(_invited!.icon, color: _invited!.color),
+                leading: Icon(
+                  _invited!.icon,
+                  color: context.ink(_invited!.color),
+                ),
                 title: Text(
                   tr(
                     'login.invited',
@@ -279,7 +283,10 @@ class _LoginScreenState extends State<LoginScreen> {
     if (_error != null) {
       children.addAll([
         const SizedBox(height: 12),
-        Text(_error!, style: TextStyle(color: theme.colorScheme.error)),
+        Text(
+          _error!,
+          style: TextStyle(color: context.ink(theme.colorScheme.error)),
+        ),
       ]);
     }
 
@@ -330,7 +337,9 @@ class _RoleCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
     return Material(
-      color: selected ? role.color.withValues(alpha: 0.12) : Colors.white,
+      color: selected
+          ? role.color.withValues(alpha: 0.12)
+          : context.tint(Colors.white),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
         side: BorderSide(
@@ -347,7 +356,7 @@ class _RoleCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(role.icon, color: role.color),
+              Icon(role.icon, color: context.ink(role.color)),
               const Spacer(),
               Text(
                 app.t(role.labelKey),

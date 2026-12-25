@@ -16,6 +16,7 @@ import '../../util/format.dart';
 import '../common/call_buttons.dart';
 import '../common/photo_viewer.dart';
 import '../market/lot_widgets.dart';
+import '../common/app_theme.dart';
 
 const dryerColor = Color(0xFF8A4B12);
 
@@ -101,7 +102,7 @@ class Metric extends StatelessWidget {
             Row(
               children: [
                 if (icon != null) ...[
-                  Icon(icon, size: 18, color: c),
+                  Icon(icon, size: 18, color: context.ink(c)),
                   const SizedBox(width: 6),
                 ],
                 Expanded(
@@ -117,8 +118,10 @@ class Metric extends StatelessWidget {
             const SizedBox(height: 6),
             Text(
               value,
-              style: Theme.of(context).textTheme.titleMedium
-                  ?.copyWith(fontWeight: FontWeight.w700, color: c),
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w700,
+                color: context.ink(c),
+              ),
             ),
           ],
         ),
@@ -179,7 +182,11 @@ class StatusChip extends StatelessWidget {
       ),
       child: Text(
         app.t('dry.status.${status.name}'),
-        style: TextStyle(color: c, fontSize: 12, fontWeight: FontWeight.w600),
+        style: TextStyle(
+          color: context.ink(c),
+          fontSize: 12,
+          fontWeight: FontWeight.w600,
+        ),
       ),
     );
   }
@@ -284,7 +291,7 @@ class ShareRow extends StatelessWidget {
         OutlinedButton.icon(
           key: Key('share-wa-$id'),
           style: OutlinedButton.styleFrom(
-            foregroundColor: const Color(0xFF1B7F4B),
+            foregroundColor: context.ink(Color(0xFF1B7F4B)),
           ),
           onPressed: () => openLink(waText(phone, text)),
           icon: const Icon(Icons.chat_outlined, size: 18),

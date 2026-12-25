@@ -5,6 +5,7 @@ import '../../state/app_state.dart';
 import '../../state/user_role.dart';
 import '../common/load_error.dart';
 import '../common/load_guard.dart';
+import '../common/app_theme.dart';
 
 const _green = Color(0xFF1E5B3A);
 
@@ -99,6 +100,7 @@ class _FamilyScreenState extends State<FamilyScreen>
           FilledButton(
             key: const Key('fam-remove-yes'),
             style: FilledButton.styleFrom(
+              foregroundColor: Colors.white,
               backgroundColor: const Color(0xFFB3261E),
             ),
             onPressed: () => Navigator.of(ctx).pop(true),
@@ -143,7 +145,7 @@ class _FamilyScreenState extends State<FamilyScreen>
               children: [
                 if (app.acting) ...[
                   Card(
-                    color: const Color(0xFFFFF4E0),
+                    color: context.tint(Color(0xFFFFF4E0)),
                     child: ListTile(
                       leading: const Icon(Icons.supervisor_account),
                       title: Text(
@@ -179,7 +181,7 @@ class _FamilyScreenState extends State<FamilyScreen>
                     Card(
                       child: ListTile(
                         key: Key('helper-${h.phone}'),
-                        leading: const Icon(Icons.person, color: _green),
+                        leading: Icon(Icons.person, color: context.ink(_green)),
                         title: Text(h.name),
                         subtitle: Text(h.phone),
                         trailing: IconButton(
@@ -213,7 +215,10 @@ class _FamilyScreenState extends State<FamilyScreen>
                     const SizedBox(height: 12),
                     FilledButton.icon(
                       key: const Key('fam-add'),
-                      style: FilledButton.styleFrom(backgroundColor: _green),
+                      style: FilledButton.styleFrom(
+                        foregroundColor: Colors.white,
+                        backgroundColor: _green,
+                      ),
                       icon: const Icon(Icons.person_add_alt),
                       label: Text(app.t('fam.add')),
                       onPressed: _busy ? null : _add,
@@ -247,7 +252,10 @@ class _FamilyScreenState extends State<FamilyScreen>
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
                             ListTile(
-                              leading: Icon(a.role.icon, color: a.role.color),
+                              leading: Icon(
+                                a.role.icon,
+                                color: context.ink(a.role.color),
+                              ),
                               title: Text(a.name),
                               subtitle: Text(app.t(a.role.labelKey)),
                             ),
@@ -297,7 +305,7 @@ class ActingFrame extends StatelessWidget {
                 children: [
                   Icon(
                     app.testMode ? Icons.science : Icons.supervisor_account,
-                    color: Colors.black87,
+                    color: context.ink(Colors.black87),
                   ),
                   const SizedBox(width: 8),
                   Expanded(

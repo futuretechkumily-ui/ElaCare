@@ -44,6 +44,7 @@ class _RequestCards extends StatelessWidget {
                       FilledButton(
                         key: Key('hist-request-share-${r.id}'),
                         style: FilledButton.styleFrom(
+                          foregroundColor: Colors.white,
                           backgroundColor: _green,
                           minimumSize: const Size(88, 44),
                         ),
@@ -186,7 +187,10 @@ class _ShareHistoryScreenState extends State<ShareHistoryScreen>
                     ListTile(
                       key: Key('hist-share-${s.id}'),
                       contentPadding: EdgeInsets.zero,
-                      leading: const Icon(Icons.visibility, color: _green),
+                      leading: Icon(
+                        Icons.visibility,
+                        color: context.ink(_green),
+                      ),
                       title: Text(s.advisorName),
                       subtitle: Text(
                         s.farmId != null
@@ -214,6 +218,7 @@ class _ShareHistoryScreenState extends State<ShareHistoryScreen>
                 if (d.histories.isEmpty) Text(app.t('hist.empty')),
                 for (final h in d.histories)
                   _radio(
+                    context,
                     'hist-what-${h.name}',
                     h.name,
                     _farmName(d.farms, h.farmId),
@@ -227,6 +232,7 @@ class _ShareHistoryScreenState extends State<ShareHistoryScreen>
                 for (final f in d.farms)
                   if (d.histories.any((h) => h.farmId == f.id))
                     _radio(
+                      context,
                       'hist-farm-${f.id}',
                       app.t('hist.wholeFarm').replaceAll('{farm}', f.label),
                       app.t('hist.wholeFarmHint'),
@@ -241,6 +247,7 @@ class _ShareHistoryScreenState extends State<ShareHistoryScreen>
                 if (d.advisors.isEmpty) Text(app.t('hist.noAdvisor')),
                 for (final a in d.advisors)
                   _radio(
+                    context,
                     'hist-advisor-${a.id}',
                     a.name,
                     null,
@@ -271,7 +278,10 @@ class _ShareHistoryScreenState extends State<ShareHistoryScreen>
                 const SizedBox(height: 12),
                 FilledButton.icon(
                   key: const Key('hist-share-send'),
-                  style: FilledButton.styleFrom(backgroundColor: _green),
+                  style: FilledButton.styleFrom(
+                    foregroundColor: Colors.white,
+                    backgroundColor: _green,
+                  ),
                   onPressed:
                       _busy ||
                           _advisor == null ||
@@ -347,7 +357,10 @@ class _SharedHistoriesScreenState extends State<SharedHistoriesScreen> {
                     Card(
                       child: ListTile(
                         key: Key('shared-${s.history.name}'),
-                        leading: const Icon(Icons.timeline, color: _green),
+                        leading: Icon(
+                          Icons.timeline,
+                          color: context.ink(_green),
+                        ),
                         title: Text(
                           s.planterName,
                           style: const TextStyle(fontWeight: FontWeight.w700),
@@ -451,7 +464,7 @@ class _SharedHistoryScreenState extends State<SharedHistoryScreen>
               padding: const EdgeInsets.all(16),
               children: [
                 Card(
-                  color: const Color(0xFFE8F1EA),
+                  color: context.tint(Color(0xFFE8F1EA)),
                   child: Padding(
                     padding: const EdgeInsets.all(12),
                     child: Column(
@@ -509,7 +522,10 @@ class _SharedHistoryScreenState extends State<SharedHistoryScreen>
                 if (widget.planter case final p?)
                   FilledButton.icon(
                     key: const Key('shared-suggest'),
-                    style: FilledButton.styleFrom(backgroundColor: _green),
+                    style: FilledButton.styleFrom(
+                      foregroundColor: Colors.white,
+                      backgroundColor: _green,
+                    ),
                     onPressed: () => Navigator.of(context).push<void>(
                       MaterialPageRoute(
                         builder: (_) =>
@@ -540,7 +556,10 @@ class _SharedHistoryScreenState extends State<SharedHistoryScreen>
                   const SizedBox(height: 8),
                   FilledButton.icon(
                     key: const Key('shared-send'),
-                    style: FilledButton.styleFrom(backgroundColor: _green),
+                    style: FilledButton.styleFrom(
+                      foregroundColor: Colors.white,
+                      backgroundColor: _green,
+                    ),
                     onPressed: _busy || _advice.text.trim().isEmpty
                         ? null
                         : _send,

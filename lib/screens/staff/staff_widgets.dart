@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../staff/staff.dart';
 import '../../state/app_state.dart';
+import '../common/app_theme.dart';
 
 /// Phone GPS and front camera for punching. Tests replace both.
 class StaffDevice {
@@ -150,7 +151,7 @@ class StaffMonthGrid extends StatelessWidget {
         ),
       for (var i = 0; i < lead; i++) const SizedBox.shrink(),
       for (var d = 1; d <= days; d++)
-        _cell(DateTime(month.year, month.month, d)),
+        _cell(context, DateTime(month.year, month.month, d)),
     ];
     return GridView.count(
       crossAxisCount: 7,
@@ -163,7 +164,7 @@ class StaffMonthGrid extends StatelessWidget {
     );
   }
 
-  Widget _cell(DateTime d) {
+  Widget _cell(BuildContext context, DateTime d) {
     final i = info(d);
     final color = statusColors[i.status];
     return InkWell(
@@ -186,7 +187,7 @@ class StaffMonthGrid extends StatelessWidget {
                 '${d.day}',
                 style: TextStyle(
                   fontWeight: FontWeight.w700,
-                  color: color ?? const Color(0xFF757575),
+                  color: context.ink(color ?? const Color(0xFF757575)),
                 ),
               ),
             ),
@@ -328,7 +329,7 @@ class PunchTile extends StatelessWidget {
         '${clockText(p.at)}  ${app.t(p.isIn ? 'stf.in' : 'stf.out')}',
         style: TextStyle(
           fontWeight: FontWeight.w600,
-          color: p.late ? const Color(0xFFEF6C00) : null,
+          color: p.late ? context.ink(Color(0xFFEF6C00)) : null,
         ),
       ),
       subtitle: sub.isEmpty ? null : Text(sub),

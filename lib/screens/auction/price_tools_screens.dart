@@ -7,6 +7,7 @@ import '../../state/app_state.dart';
 import '../../util/format.dart';
 import '../common/future_load.dart';
 import '../market/lot_widgets.dart' show formatDate;
+import '../common/app_theme.dart';
 
 const _green = Color(0xFF1E5B3A);
 
@@ -59,7 +60,7 @@ class RangeSummary extends StatelessWidget {
           Text(
             '${up ? '▲' : '▼'} ${change.abs().toStringAsFixed(1)}%',
             style: TextStyle(
-              color: up ? _green : const Color(0xFF9B2C2C),
+              color: up ? context.ink(_green) : context.ink(Color(0xFF9B2C2C)),
               fontWeight: FontWeight.w700,
             ),
           ),
@@ -92,7 +93,10 @@ class AuctionScheduleCard extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    const Icon(Icons.event_available_outlined, color: _green),
+                    Icon(
+                      Icons.event_available_outlined,
+                      color: context.ink(_green),
+                    ),
                     const SizedBox(width: 8),
                     Text(
                       app.t('sched.title'),

@@ -11,13 +11,17 @@
 // Narrow: --dart-define=CRAWL_ROLES=planter,buyer --dart-define=CRAWL_LANGS=ml
 //         --dart-define=CRAWL_WIDTH=360 (logical px; default 360 x 780)
 import 'dart:async';
+import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:highrange_agri/advisory/weather.dart';
 import 'package:highrange_agri/app.dart';
 import 'package:highrange_agri/l10n/strings.dart';
+import 'package:highrange_agri/screens/common/app_theme.dart';
 import 'package:highrange_agri/market/market_repository.dart';
 import 'package:highrange_agri/services/auth_service.dart';
 import 'package:highrange_agri/state/app_state.dart';
@@ -37,6 +41,10 @@ const _simple = bool.fromEnvironment('CRAWL_SIMPLE');
 const maxDepth = int.fromEnvironment('CRAWL_DEPTH', defaultValue: 4);
 const _debug = String.fromEnvironment('CRAWL_DEBUG');
 const maxTaps = int.fromEnvironment('CRAWL_MAX_TAPS', defaultValue: 2500);
+// --dart-define=CRAWL_DARK=true runs the app in dark mode and checks that
+// every text can be read on what is behind it (contrast ratio >= 3).
+const _dark = bool.fromEnvironment('CRAWL_DARK');
+const _contrast = bool.fromEnvironment('CRAWL_CONTRAST', defaultValue: _dark);
 
 /// Keys or labels the crawler never taps: they end the session or switch
 /// the whole app to another language or role.
@@ -211,6 +219,141 @@ class Crawler {
       if (RegExp(r'\.(in|com|org|html|jpg|png)$').hasMatch(d)) continue;
       if (shownKeys.add(d)) {
         problems.add(Problem('raw text key shown: $d', '', '$where0: $_path'));
+      }
+    }
+  }
+
+  final shownContrast = <String>{};
+
+  static double _lum(Color c) {
+    double ch(double v) => v <= 0.03928
+        ? v / 12.92
+        : math.pow((v + 0.055) / 1.055, 2.4).toDouble();
+    return 0.2126 * ch(c.r) + 0.7152 * ch(c.g) + 0.0722 * ch(c.b);
+  }
+
+  static double ratio(Color a, Color b) {
+    final x = _lum(a), y = _lum(b);
+    return (math.max(x, y) + 0.05) / (math.min(x, y) + 0.05);
+  }
+
+  /// What is painted behind [e], or null when it can't be told (a photo,
+  /// a chip, a see-through layer over nothing).
+  Color? backgroundOf(Element e) {
+    final ups = <Widget>[];
+    e.visitAncestorElements((a) {
+      ups.add(a.widget);
+      return true;
+    });
+    ThemeData themeAbove(int i) {
+      for (var j = i; j < ups.length; j++) {
+        final w = ups[j];
+        if (w is Theme) return w.data;
+      }
+      return appTheme(_dark ? Brightness.dark : Brightness.light);
+    }
+
+    final layers = <Color>[];
+    for (var i = 0; i < ups.length; i++) {
+      final w = ups[i];
+      Color? c;
+      if (w is ColoredBox) {
+        c = w.color;
+      } else if (w is DecoratedBox) {
+        final d = w.decoration;
+        if (d is BoxDecoration) {
+          if (d.image != null) return null;
+          c = d.gradient?.colors.first ?? d.color;
+        } else if (d is ShapeDecoration) {
+          c = d.color;
+        }
+      } else if (w is Ink) {
+        final d = w.decoration;
+        if (d is BoxDecoration) c = d.color;
+      } else if (w is Material) {
+        if (w.type != MaterialType.transparency) {
+          final th = themeAbove(i);
+          c =
+              w.color ??
+              (w.type == MaterialType.card ? th.cardColor : th.canvasColor);
+        }
+      } else if (w is Scaffold) {
+        c = w.backgroundColor ?? themeAbove(i).scaffoldBackgroundColor;
+      } else if (w is RawChip || w is Image || w is Opacity) {
+        return null;
+      }
+      if (c == null || c.a == 0) continue;
+      layers.add(c);
+      if (c.a >= 0.99) {
+        var out = c;
+        for (final l in layers.reversed.skip(1)) {
+          out = Color.alphaBlend(l, out);
+        }
+        return out;
+      }
+    }
+    return null;
+  }
+
+  /// The app's own widget that made [ro], as lib/file.dart:line.
+  String whereMade(RenderObject ro) {
+    try {
+      final w = WidgetInspectorService.instance;
+      w.selection.current = ro;
+      final json = w.getSelectedSummaryWidget(null, 'contrast');
+      // ignore: invalid_use_of_protected_member
+      w.disposeGroup('contrast');
+      final m = RegExp(r'"file":"[^"]*?/(lib/[^"]+)","line":(\d+)')
+          .firstMatch(json);
+      return m == null ? '' : '${m.group(1)}:${m.group(2)}';
+    } catch (_) {
+      return '';
+    }
+  }
+
+  /// Texts that can't be read on their background.
+  void scanContrast() {
+    final top = routes.stack.isEmpty ? null : routes.stack.last;
+    for (final e in find.byType(RichText).evaluate()) {
+      final ro = e.renderObject;
+      if (ro is! RenderParagraph || !ro.attached || !ro.hasSize) continue;
+      if (top != null && routeOf(e) != top) continue;
+      final colors = <Color>{};
+      final words = StringBuffer();
+      void walk(InlineSpan sp, Color? inherited) {
+        final c = sp.style?.color ?? inherited;
+        if (sp is TextSpan) {
+          if ((sp.text ?? '').trim().isNotEmpty && c != null) {
+            colors.add(c);
+            words.write(sp.text);
+          }
+          for (final k in sp.children ?? const <InlineSpan>[]) {
+            walk(k, c);
+          }
+        }
+      }
+
+      walk(ro.text, null);
+      final text = words.toString().trim();
+      if (text.isEmpty) continue;
+      final bg = backgroundOf(e);
+      if (bg == null) continue;
+      for (final fg in colors) {
+        if (fg.a < 0.5) continue; // hint / disabled
+        final r = ratio(Color.alphaBlend(fg, bg), bg);
+        if (r >= 3) continue;
+        final short = text.length > 40 ? text.substring(0, 40) : text;
+        final id = '$short|${fg.toARGB32()}|${bg.toARGB32()}';
+        if (!shownContrast.add(id)) continue;
+        problems.add(
+          Problem(
+            'low contrast ${r.toStringAsFixed(1)}: "$short" '
+                '#${fg.toARGB32().toRadixString(16)} on '
+                '#${bg.toARGB32().toRadixString(16)}',
+            whereMade(ro),
+            '$where0: $_path',
+          ),
+        );
       }
     }
   }
@@ -433,6 +576,7 @@ class Crawler {
       taps++;
       await settle();
       scanTexts();
+      if (_contrast) scanContrast();
       return true;
     } catch (err, s) {
       report(err, s, 'while tapping');
@@ -596,6 +740,7 @@ void main() {
               )
               ..setLanguage(lang)
               ..setProfile(me);
+        if (_dark) s.setThemeMode(ThemeMode.dark);
         final crawler = Crawler(t, routes, '${lang.code}/${role.name}', () {
           if (s.lang != lang) s.setLanguage(lang);
           if (s.profile?.role != role) s.setProfile(me);
@@ -607,6 +752,10 @@ void main() {
           d.context?.toString(),
           d.toDiagnosticsNode(style: DiagnosticsTreeStyle.error).toStringDeep(),
         );
+        // ignore: invalid_use_of_protected_member
+        WidgetInspectorService.instance.addPubRootDirectories([
+          '${Directory.current.path}/lib',
+        ]);
         final finished = Completer<void>();
         runZonedGuarded(() async {
           try {

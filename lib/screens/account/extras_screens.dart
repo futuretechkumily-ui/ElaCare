@@ -8,6 +8,7 @@ import '../../state/user_role.dart';
 import '../common/brand.dart';
 import '../common/future_load.dart';
 import '../support/support_screens.dart';
+import '../common/app_theme.dart';
 
 /// Where the app can be downloaded (used in the refer-a-friend message).
 const appDownloadUrl = websiteUrl;
@@ -420,10 +421,13 @@ class _GstScreenState extends State<GstScreen> {
               Card(
                 key: const Key('gst-status'),
                 child: ListTile(
-                  leading: Icon(icon, color: color),
+                  leading: Icon(icon, color: context.ink(color)),
                   title: Text(
                     app.t('gst.status.${g.status.name}'),
-                    style: TextStyle(color: color, fontWeight: FontWeight.w700),
+                    style: TextStyle(
+                      color: context.ink(color),
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                   subtitle: Text(
                     [
@@ -544,11 +548,15 @@ class _GstBannerState extends State<GstBanner> {
         final b2b = app.profile!.role == UserRole.b2b;
         return Card(
           key: const Key('gst-banner'),
-          color: pending ? Colors.orange.shade50 : Colors.red.shade50,
+          color: pending
+              ? context.tint(Colors.orange.shade50)
+              : context.tint(Colors.red.shade50),
           child: ListTile(
             leading: Icon(
               pending ? Icons.hourglass_top : Icons.warning_amber,
-              color: pending ? Colors.orange.shade800 : Colors.red.shade700,
+              color: pending
+                  ? Colors.orange.shade800
+                  : context.ink(Colors.red.shade700),
             ),
             title: Text(
               app.t(
@@ -639,7 +647,11 @@ class _ReferScreenState extends State<ReferScreen> {
         builder: (context, r) => ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            const Icon(Icons.card_giftcard, size: 56, color: Color(0xFF1E5B3A)),
+            Icon(
+              Icons.card_giftcard,
+              size: 56,
+              color: context.ink(Color(0xFF1E5B3A)),
+            ),
             const SizedBox(height: 8),
             Text(app.t('ref.how'), textAlign: TextAlign.center),
             const SizedBox(height: 16),

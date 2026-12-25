@@ -9,6 +9,7 @@ import '../../state/app_state.dart';
 import '../../util/format.dart';
 import '../inputs/inputs_search_screen.dart';
 import '../market/lot_widgets.dart';
+import '../common/app_theme.dart';
 
 const _green = Color(0xFF1E5B3A);
 const _amber = Color(0xFFE08A00);
@@ -142,7 +143,13 @@ class _SoilScreenState extends State<SoilScreen> with LoadGuard<SoilScreen> {
                       key: Key('soil-${t.id}'),
                       leading: CircleAvatar(
                         backgroundColor: _phColor(phBand(t.ph, t.crop)),
-                        foregroundColor: Colors.white,
+                        foregroundColor:
+                            ThemeData.estimateBrightnessForColor(
+                                  _phColor(phBand(t.ph, t.crop)),
+                                ) ==
+                                Brightness.dark
+                            ? Colors.white
+                            : const Color(0xFF1B1B1B),
                         child: Text(t.ph.toStringAsFixed(1)),
                       ),
                       title: Text(
@@ -311,6 +318,7 @@ class _SoilFormScreenState extends State<SoilFormScreen> {
           FilledButton(
             key: const Key('soil-save'),
             style: FilledButton.styleFrom(
+              foregroundColor: Colors.white,
               backgroundColor: _green,
               minimumSize: const Size.fromHeight(48),
             ),
@@ -373,7 +381,7 @@ class SoilResultScreen extends StatelessWidget {
         ),
         child: Text(
           rating,
-          style: TextStyle(color: c, fontWeight: FontWeight.w700),
+          style: TextStyle(color: context.ink(c), fontWeight: FontWeight.w700),
         ),
       ),
     );
@@ -431,7 +439,7 @@ class SoilResultScreen extends StatelessWidget {
                 children: [
                   Icon(
                     a.urgent ? Icons.priority_high : Icons.check_circle_outline,
-                    color: a.urgent ? _red : _green,
+                    color: context.ink(a.urgent ? _red : _green),
                     size: 20,
                   ),
                   const SizedBox(width: 8),
@@ -509,10 +517,10 @@ class _LimeCard extends StatelessWidget {
                     '$grams g × $count ${app.t('lime.plants')} = '
                     '${plan.totalKg.toStringAsFixed(plan.totalKg < 10 ? 1 : 0)} kg',
                     key: const Key('lime-total'),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.w700,
-                      color: _green,
+                      color: context.ink(_green),
                     ),
                   )
                 else

@@ -13,6 +13,7 @@ import '../common/photo_viewer.dart';
 import '../common/voice_widgets.dart';
 import '../market/lot_widgets.dart' show formatDate;
 import '../support/support_screens.dart' show pickSupportFile;
+import '../common/app_theme.dart';
 
 const _official = Color(0xFF1B5E7A);
 const _tip = Color(0xFF1E5B3A);
@@ -42,7 +43,7 @@ class PostBadge extends StatelessWidget {
           Icon(
             post.official ? Icons.verified : Icons.lightbulb_outline,
             size: 14,
-            color: color,
+            color: context.ink(color),
           ),
           const SizedBox(width: 4),
           Flexible(
@@ -51,7 +52,7 @@ class PostBadge extends StatelessWidget {
                   ? '${app.t('post.official')} · ${app.t('post.src.${post.source}')}'
                   : app.t('post.tip'),
               style: TextStyle(
-                color: color,
+                color: context.ink(color),
                 fontSize: 12,
                 fontWeight: FontWeight.w700,
               ),
@@ -602,7 +603,7 @@ class _LatestPostCardState extends State<LatestPostCard> {
           child: ListTile(
             leading: Icon(
               p.official ? Icons.campaign_outlined : Icons.lightbulb_outline,
-              color: color,
+              color: context.ink(color),
             ),
             title: Text(
               p.title,

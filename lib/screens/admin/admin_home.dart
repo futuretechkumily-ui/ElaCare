@@ -26,6 +26,7 @@ import '../support/support_screens.dart';
 import '../auction/price_tools_screens.dart';
 import '../posts/posts_screens.dart';
 import '../trust/admin_reports_screen.dart';
+import '../common/app_theme.dart';
 
 final _admin = UserRole.admin.color;
 
@@ -80,7 +81,7 @@ class _ActivityCard extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 17,
                               fontWeight: FontWeight.w800,
-                              color: _admin,
+                              color: context.ink(_admin),
                             ),
                           ),
                           Text(
@@ -141,7 +142,7 @@ class _AdminHomeState extends State<AdminHome> {
         key: Key('admin-$key'),
         leading: CircleAvatar(
           backgroundColor: _admin.withValues(alpha: 0.1),
-          child: Icon(icon, color: _admin),
+          child: Icon(icon, color: context.ink(_admin)),
         ),
         title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
         subtitle: Text(sub),
@@ -200,7 +201,7 @@ class _AdminHomeState extends State<AdminHome> {
                 ),
                 child: Column(
                   children: [
-                    Icon(icon, color: _admin, size: 20),
+                    Icon(icon, color: context.ink(_admin), size: 20),
                     Text(
                       n == null ? '–' : '$n',
                       style: const TextStyle(
@@ -244,7 +245,11 @@ class _AdminHomeState extends State<AdminHome> {
                         if ((s.byRole[r] ?? 0) > 0)
                           Chip(
                             visualDensity: VisualDensity.compact,
-                            avatar: Icon(r.icon, size: 16, color: r.color),
+                            avatar: Icon(
+                              r.icon,
+                              size: 16,
+                              color: context.ink(r.color),
+                            ),
                             label: Text('${app.t(r.labelKey)} ${s.byRole[r]}'),
                           ),
                     ],
@@ -387,13 +392,13 @@ class _AdminHomeState extends State<AdminHome> {
               ),
               const SizedBox(height: 8),
               Card(
-                color: const Color(0xFFEFF4F7),
+                color: context.tint(Color(0xFFEFF4F7)),
                 child: Padding(
                   padding: const EdgeInsets.all(12),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Icon(Icons.info_outline, color: _admin),
+                      Icon(Icons.info_outline, color: context.ink(_admin)),
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
@@ -454,7 +459,10 @@ class _UsersScreenState extends State<UsersScreen> with LoadGuard<UsersScreen> {
             ),
             FilledButton(
               key: const Key('confirm-yes'),
-              style: FilledButton.styleFrom(backgroundColor: Colors.red[700]),
+              style: FilledButton.styleFrom(
+                foregroundColor: Colors.white,
+                backgroundColor: Colors.red[700],
+              ),
               onPressed: () => Navigator.pop(context, true),
               child: Text(app.t('admin.yes')),
             ),
@@ -529,12 +537,15 @@ class _UsersScreenState extends State<UsersScreen> with LoadGuard<UsersScreen> {
                 const SizedBox(height: 4),
                 for (final u in shown)
                   Card(
-                    color: u.blocked ? const Color(0xFFFBECEC) : null,
+                    color: u.blocked ? context.tint(Color(0xFFFBECEC)) : null,
                     child: ListTile(
                       key: Key('user-${u.id}'),
                       leading: CircleAvatar(
                         backgroundColor: u.role.color.withValues(alpha: 0.12),
-                        child: Icon(u.role.icon, color: u.role.color),
+                        child: Icon(
+                          u.role.icon,
+                          color: context.ink(u.role.color),
+                        ),
                       ),
                       title: Text(u.name),
                       subtitle: Text(
@@ -650,7 +661,10 @@ class _StaffScreenState extends State<StaffScreen> with LoadGuard<StaffScreen> {
                   Card(
                     child: ListTile(
                       key: Key('staff-${u.id}'),
-                      leading: Icon(u.role.icon, color: u.role.color),
+                      leading: Icon(
+                        u.role.icon,
+                        color: context.ink(u.role.color),
+                      ),
                       title: Text(u.name),
                       subtitle: Text(
                         '${app.t(u.role.labelKey)} · ${u.phone}'
@@ -668,7 +682,10 @@ class _StaffScreenState extends State<StaffScreen> with LoadGuard<StaffScreen> {
                     Card(
                       child: ListTile(
                         key: Key('invite-${i.phone}'),
-                        leading: Icon(Icons.hourglass_top, color: i.role.color),
+                        leading: Icon(
+                          Icons.hourglass_top,
+                          color: context.ink(i.role.color),
+                        ),
                         title: Text(i.name ?? '+91 ${i.phone}'),
                         subtitle: Text(
                           '${app.t(i.role.labelKey)} · +91 ${i.phone}',
@@ -778,7 +795,10 @@ class _AddStaffSheetState extends State<_AddStaffSheet> {
           const SizedBox(height: 16),
           FilledButton(
             key: const Key('staff-save'),
-            style: FilledButton.styleFrom(backgroundColor: _admin),
+            style: FilledButton.styleFrom(
+              foregroundColor: Colors.white,
+              backgroundColor: _admin,
+            ),
             onPressed: () => _save(app),
             child: Text(app.t('admin.add')),
           ),
@@ -830,7 +850,7 @@ class _StoreApprovalScreenState extends State<StoreApprovalScreen> {
                     key: Key('store-${s.id}'),
                     leading: Icon(
                       Icons.storefront_outlined,
-                      color: UserRole.storeOwner.color,
+                      color: context.ink(UserRole.storeOwner.color),
                     ),
                     title: Text(s.name),
                     subtitle: Text(
@@ -840,6 +860,7 @@ class _StoreApprovalScreenState extends State<StoreApprovalScreen> {
                     trailing: FilledButton(
                       key: Key('approve-${s.id}'),
                       style: FilledButton.styleFrom(
+                        foregroundColor: Colors.white,
                         backgroundColor: _admin,
                         minimumSize: const Size(0, 40),
                       ),
@@ -1022,7 +1043,10 @@ class _AuctionEntryScreenState extends State<AuctionEntryScreen> {
           const SizedBox(height: 16),
           FilledButton(
             key: const Key('auc-save'),
-            style: FilledButton.styleFrom(backgroundColor: _admin),
+            style: FilledButton.styleFrom(
+              foregroundColor: Colors.white,
+              backgroundColor: _admin,
+            ),
             onPressed: () => _save(app),
             child: Text(app.t('admin.save')),
           ),
@@ -1092,7 +1116,7 @@ class _AnnounceScreenState extends State<AnnounceScreen> {
               for (final r in UserRole.values.where((r) => r != UserRole.admin))
                 FilterChip(
                   key: Key('ann-${r.dbValue}'),
-                  avatar: Icon(r.icon, size: 16, color: r.color),
+                  avatar: Icon(r.icon, size: 16, color: context.ink(r.color)),
                   label: Text(app.t(r.labelKey)),
                   selected: _to.contains(r),
                   onSelected: (on) =>
@@ -1103,7 +1127,10 @@ class _AnnounceScreenState extends State<AnnounceScreen> {
           const SizedBox(height: 16),
           FilledButton.icon(
             key: const Key('ann-send'),
-            style: FilledButton.styleFrom(backgroundColor: _admin),
+            style: FilledButton.styleFrom(
+              foregroundColor: Colors.white,
+              backgroundColor: _admin,
+            ),
             onPressed: _busy || _text.text.trim().isEmpty
                 ? null
                 : () => _send(app),

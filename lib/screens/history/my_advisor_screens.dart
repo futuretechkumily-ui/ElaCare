@@ -34,14 +34,17 @@ class _MedicineNotes extends StatelessWidget {
             Text(
               '${p.name}: ${app.t('myadv.banned')}',
               key: const Key('myadv-banned'),
-              style: const TextStyle(color: _red, fontWeight: FontWeight.w700),
+              style: TextStyle(
+                color: context.ink(_red),
+                fontWeight: FontWeight.w700,
+              ),
             ),
           if (p.waitDays case final n?)
             Text(
               '${p.name}: ${app.t('ppc.wait').replaceAll('{n}', '$n')}'
               ' (Spices Board)',
               key: const Key('myadv-wait'),
-              style: const TextStyle(color: _red),
+              style: TextStyle(color: context.ink(_red)),
             ),
         ],
       ],
@@ -95,7 +98,7 @@ class _MyAdvisorCardState extends State<MyAdvisorCard> {
       color: _open == 0 ? null : _dueColor,
       child: ListTile(
         key: const Key('my-advisor-entry'),
-        leading: const Icon(Icons.support_agent, color: _green),
+        leading: Icon(Icons.support_agent, color: context.ink(_green)),
         title: Text(
           app.t('myadv.title'),
           style: const TextStyle(fontWeight: FontWeight.w700),
@@ -220,6 +223,7 @@ class _MyAdvisorScreenState extends State<MyAdvisorScreen>
     children: [
       Text(app.t('myadv.what'), style: Theme.of(context).textTheme.titleMedium),
       _radio(
+        context,
         'myadv-all',
         app.t('myadv.all'),
         app.t('myadv.allHint'),
@@ -228,6 +232,7 @@ class _MyAdvisorScreenState extends State<MyAdvisorScreen>
       ),
       if (farms.isNotEmpty)
         _radio(
+          context,
           'myadv-some',
           app.t('myadv.some'),
           null,
@@ -260,7 +265,10 @@ class _MyAdvisorScreenState extends State<MyAdvisorScreen>
       const SizedBox(height: 12),
       FilledButton(
         key: const Key('myadv-save'),
-        style: FilledButton.styleFrom(backgroundColor: _green),
+        style: FilledButton.styleFrom(
+          foregroundColor: Colors.white,
+          backgroundColor: _green,
+        ),
         onPressed: _busy || _advisor == null || (!_all && _farmIds.isEmpty)
             ? null
             : _save,
@@ -278,7 +286,7 @@ class _MyAdvisorScreenState extends State<MyAdvisorScreen>
               .join(', ');
     return Card(
       key: const Key('myadv-link'),
-      color: const Color(0xFFE8F1EA),
+      color: context.tint(Color(0xFFE8F1EA)),
       child: Padding(
         padding: const EdgeInsets.all(12),
         child: Column(
@@ -349,6 +357,7 @@ class _MyAdvisorScreenState extends State<MyAdvisorScreen>
                     if (d.advisors.isEmpty) Text(app.t('hist.noAdvisor')),
                     for (final a in d.advisors)
                       _radio(
+                        context,
                         'myadv-advisor-${a.id}',
                         a.name,
                         a.full ? app.t('myadv.err.advisor_full') : null,
@@ -395,6 +404,7 @@ List<Suggestion> _openFirst(List<Suggestion> all) => [
 ];
 
 Widget _radio(
+  BuildContext context,
   String key,
   String title,
   String? sub,
@@ -406,7 +416,7 @@ Widget _radio(
   enabled: onTap != null,
   leading: Icon(
     selected ? Icons.radio_button_checked : Icons.radio_button_unchecked,
-    color: onTap == null ? null : _green,
+    color: onTap == null ? null : context.ink(_green),
   ),
   title: Text(title),
   subtitle: sub == null || sub.isEmpty ? null : Text(sub),
@@ -431,7 +441,7 @@ class _SuggestionTile extends StatelessWidget {
       color: s.open ? _dueColor : null,
       child: ListTile(
         key: Key('suggestion-${s.title}'),
-        leading: Icon(_suggestionIcon(s.kind), color: _green),
+        leading: Icon(_suggestionIcon(s.kind), color: context.ink(_green)),
         title: Text(
           s.title,
           style: const TextStyle(fontWeight: FontWeight.w700),
@@ -547,7 +557,7 @@ class _SuggestionScreenState extends State<SuggestionScreen>
               for (final h in all)
                 ListTile(
                   key: Key('myadv-in-${h.name}'),
-                  leading: const Icon(Icons.spa_outlined, color: _green),
+                  leading: Icon(Icons.spa_outlined, color: context.ink(_green)),
                   title: Text(h.name),
                   onTap: () => Navigator.of(c).pop(h),
                 ),
@@ -638,7 +648,7 @@ class _SuggestionScreenState extends State<SuggestionScreen>
               children: [
                 if (_busy) const LinearProgressIndicator(),
                 Card(
-                  color: const Color(0xFFE8F1EA),
+                  color: context.tint(Color(0xFFE8F1EA)),
                   child: Padding(
                     padding: const EdgeInsets.all(12),
                     child: Column(
@@ -647,7 +657,10 @@ class _SuggestionScreenState extends State<SuggestionScreen>
                         Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Icon(_suggestionIcon(s.kind), color: _green),
+                            Icon(
+                              _suggestionIcon(s.kind),
+                              color: context.ink(_green),
+                            ),
                             const SizedBox(width: 8),
                             Expanded(
                               child: Text(
@@ -699,7 +712,10 @@ class _SuggestionScreenState extends State<SuggestionScreen>
                   const SizedBox(height: 12),
                   FilledButton.icon(
                     key: const Key('suggestion-done'),
-                    style: FilledButton.styleFrom(backgroundColor: _green),
+                    style: FilledButton.styleFrom(
+                      foregroundColor: Colors.white,
+                      backgroundColor: _green,
+                    ),
                     onPressed: _busy ? null : _done,
                     icon: const Icon(Icons.check),
                     label: Text(app.t('myadv.done')),
@@ -735,7 +751,7 @@ class _SuggestionScreenState extends State<SuggestionScreen>
                         : Alignment.centerLeft,
                     child: Card(
                       color: m.fromAdvisor == widget.asAdvisor
-                          ? const Color(0xFFE8F1EA)
+                          ? context.tint(Color(0xFFE8F1EA))
                           : null,
                       child: Padding(
                         padding: const EdgeInsets.all(10),
@@ -894,6 +910,7 @@ class _MyPlantersScreenState extends State<MyPlantersScreen> {
                   FilledButton(
                     key: Key('planter-accept-${p.ownerId}'),
                     style: FilledButton.styleFrom(
+                      foregroundColor: Colors.white,
                       backgroundColor: _green,
                       minimumSize: const Size(88, 44),
                     ),
@@ -916,7 +933,7 @@ class _MyPlantersScreenState extends State<MyPlantersScreen> {
       color: p.unseen > 0 ? _dueColor : null,
       child: ListTile(
         key: Key('planter-${p.ownerId}'),
-        leading: const Icon(Icons.person_outline, color: _green),
+        leading: Icon(Icons.person_outline, color: context.ink(_green)),
         title: Text(
           p.name,
           style: const TextStyle(fontWeight: FontWeight.w700),
@@ -1057,7 +1074,7 @@ class _PlanterScreenState extends State<PlanterScreen>
 
   Widget _soilCard(AppState app, SoilTest t) => Card(
     child: ListTile(
-      leading: const Icon(Icons.landscape_outlined, color: _green),
+      leading: Icon(Icons.landscape_outlined, color: context.ink(_green)),
       title: Text(
         '${app.t('soil.ph')}: ${t.ph}',
         style: const TextStyle(fontWeight: FontWeight.w700),
@@ -1120,7 +1137,7 @@ class _PlanterScreenState extends State<PlanterScreen>
                 children: [
                   for (final f in p.farms)
                     Card(
-                      color: const Color(0xFFE8F1EA),
+                      color: context.tint(Color(0xFFE8F1EA)),
                       child: ListTile(
                         leading: const Icon(Icons.home_work_outlined),
                         title: Text(f.label),
@@ -1158,7 +1175,10 @@ class _PlanterScreenState extends State<PlanterScreen>
                       Card(
                         child: ListTile(
                           key: Key('planter-history-${h.history.name}'),
-                          leading: const Icon(Icons.timeline, color: _green),
+                          leading: Icon(
+                            Icons.timeline,
+                            color: context.ink(_green),
+                          ),
                           title: Text(h.history.name),
                           subtitle: h.farmLabel.isEmpty
                               ? null
@@ -1194,7 +1214,10 @@ class _PlanterScreenState extends State<PlanterScreen>
                       Card(
                         child: ListTile(
                           leading: c.photos.isEmpty
-                              ? const Icon(Icons.help_outline, color: _green)
+                              ? Icon(
+                                  Icons.help_outline,
+                                  color: context.ink(_green),
+                                )
                               : LotPhotoView(photo: c.photos.first, size: 48),
                           title: Text(c.note.isEmpty ? '—' : c.note),
                           subtitle: Text(
@@ -1440,7 +1463,10 @@ class _SuggestionFormScreenState extends State<SuggestionFormScreen> {
           const SizedBox(height: 16),
           FilledButton.icon(
             key: const Key('suggest-send'),
-            style: FilledButton.styleFrom(backgroundColor: _green),
+            style: FilledButton.styleFrom(
+              foregroundColor: Colors.white,
+              backgroundColor: _green,
+            ),
             onPressed: _busy || _title.text.trim().isEmpty ? null : _send,
             icon: const Icon(Icons.send),
             label: Text(app.t('myadv.send')),

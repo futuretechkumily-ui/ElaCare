@@ -5,6 +5,7 @@ import '../../state/app_state.dart';
 import '../common/future_load.dart';
 import 'pay_screens.dart';
 import 'staff_widgets.dart';
+import '../common/app_theme.dart';
 
 const _blue = Color(0xFF1F5FAD);
 
@@ -41,12 +42,12 @@ class _StaffJobsCardState extends State<StaffJobsCard> {
           children: [
             for (final j in jobs)
               Card(
-                color: const Color(0xFFE8F0FB),
+                color: context.tint(Color(0xFFE8F0FB)),
                 child: ListTile(
                   key: Key('job-${j.staffId}'),
-                  leading: const Icon(
+                  leading: Icon(
                     Icons.fingerprint,
-                    color: _blue,
+                    color: context.ink(_blue),
                     size: 32,
                   ),
                   title: Text(
@@ -255,12 +256,15 @@ class _StaffPunchScreenState extends State<StaffPunchScreen> {
                       if (j.branchId == null)
                         Text(
                           app.t('stf.err.no_branch'),
-                          style: const TextStyle(color: Color(0xFFC62828)),
+                          style: TextStyle(
+                            color: context.ink(Color(0xFFC62828)),
+                          ),
                         )
                       else
                         FilledButton.icon(
                           key: const Key('punch-btn'),
                           style: FilledButton.styleFrom(
+                            foregroundColor: Colors.white,
                             minimumSize: const Size.fromHeight(64),
                             backgroundColor: inNow
                                 ? const Color(0xFFC62828)
@@ -307,7 +311,7 @@ class _StaffPunchScreenState extends State<StaffPunchScreen> {
                 ),
                 for (final n in m.notices.take(3))
                   Card(
-                    color: const Color(0xFFFFF8E1),
+                    color: context.tint(Color(0xFFFFF8E1)),
                     child: ListTile(
                       key: Key('my-notice-${n.id}'),
                       leading: const Icon(Icons.campaign_outlined),
@@ -370,9 +374,9 @@ class _StaffPunchScreenState extends State<StaffPunchScreen> {
                     style: TextStyle(
                       fontWeight: FontWeight.w700,
                       color: switch (l.status) {
-                        'approved' => const Color(0xFF2E7D32),
-                        'rejected' => const Color(0xFFC62828),
-                        _ => const Color(0xFFEF6C00),
+                        'approved' => context.ink(Color(0xFF2E7D32)),
+                        'rejected' => context.ink(Color(0xFFC62828)),
+                        _ => context.ink(Color(0xFFEF6C00)),
                       },
                     ),
                   ),

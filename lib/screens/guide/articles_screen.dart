@@ -5,6 +5,7 @@ import '../common/voice_widgets.dart';
 import '../../guide/articles.dart';
 import '../../l10n/strings.dart';
 import '../../state/app_state.dart';
+import '../common/app_theme.dart';
 
 const _green = Color(0xFF1E5B3A);
 
@@ -27,7 +28,10 @@ class ArticlesScreen extends StatelessWidget {
             Card(
               child: ListTile(
                 key: Key('article-${a.id}'),
-                leading: const Icon(Icons.article_outlined, color: _green),
+                leading: Icon(
+                  Icons.article_outlined,
+                  color: context.ink(_green),
+                ),
                 title: Text(_l(a.title, app)),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => Navigator.of(context).push(
@@ -50,7 +54,7 @@ class ArticleScreen extends StatelessWidget {
     final app = AppScope.of(context);
     final rows = <Widget>[
       Card(
-        color: const Color(0xFFFFF4E0),
+        color: context.tint(Color(0xFFFFF4E0)),
         child: Padding(
           padding: const EdgeInsets.all(10),
           child: Text(
@@ -69,10 +73,10 @@ class ArticleScreen extends StatelessWidget {
               padding: const EdgeInsets.only(top: 12, bottom: 4),
               child: Text(
                 line.substring(3),
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w700,
-                  color: _green,
+                  color: context.ink(_green),
                 ),
               ),
             ),

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import '../../state/app_state.dart';
+import 'app_theme.dart';
 
 /// Mic button for a text field: the user speaks and the words are added
 /// to [controller].
@@ -47,7 +48,7 @@ Future<String?> listenOnce(BuildContext context) async {
         key: const Key('voice-dialog'),
         title: Row(
           children: [
-            const Icon(Icons.mic, color: Color(0xFFB3261E)),
+            Icon(Icons.mic, color: context.ink(Color(0xFFB3261E))),
             const SizedBox(width: 8),
             Expanded(child: Text(app.t('voice.listening'))),
           ],

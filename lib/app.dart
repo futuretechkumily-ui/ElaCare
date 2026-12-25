@@ -2,6 +2,7 @@ import 'l10n/strings.dart';
 
 import 'package:material_ui/material_ui.dart';
 
+import 'screens/common/app_theme.dart';
 import 'screens/common/lock_screen.dart';
 import 'screens/home/role_home.dart';
 import 'screens/language_screen.dart';
@@ -39,31 +40,14 @@ class HighRangeApp extends StatelessWidget {
             Locale('en'),
           ],
           localizationsDelegates: GlobalMaterialLocalizations.delegates,
-          theme: ThemeData(
-            colorScheme: ColorScheme.fromSeed(
-              seedColor: const Color(0xFF1E5B3A),
-              primary: const Color(0xFF1E5B3A),
-            ),
-            scaffoldBackgroundColor: const Color(0xFFF6F7F3),
-            filledButtonTheme: FilledButtonThemeData(
-              style: FilledButton.styleFrom(
-                minimumSize: const Size.fromHeight(52),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
-              ),
-            ),
-            inputDecorationTheme: const InputDecorationTheme(
-              border: OutlineInputBorder(),
-              filled: true,
-              fillColor: Colors.white,
-            ),
-          ),
+          theme: appTheme(Brightness.light),
+          darkTheme: appTheme(Brightness.dark),
+          themeMode: state.themeMode,
           // Android 15+ draws apps under the system navigation bar. Keep
           // every screen above it, so the last button of a long form is
           // never hidden behind the back/home buttons.
           builder: (context, child) => ColoredBox(
-            color: const Color(0xFFF6F7F3),
+            color: Theme.of(context).scaffoldBackgroundColor,
             child: SafeArea(
               top: false,
               left: false,

@@ -8,6 +8,7 @@ import '../../labour/labour.dart';
 import '../../state/app_state.dart';
 import 'booking_screen.dart';
 import 'labour_widgets.dart';
+import '../common/app_theme.dart';
 
 /// Planter: post jobs, see matching groups and offers, open bookings.
 class PlanterLabourScreen extends StatefulWidget {
@@ -89,7 +90,7 @@ class _PlanterLabourScreenState extends State<PlanterLabourScreen> {
                 padding: const EdgeInsets.fromLTRB(12, 8, 12, 96),
                 children: [
                   Card(
-                    color: const Color(0xFFE6F0E8),
+                    color: context.tint(Color(0xFFE6F0E8)),
                     child: Padding(
                       padding: const EdgeInsets.all(12),
                       child: Text(app.t('lab.planterIntro')),
@@ -336,6 +337,7 @@ class _JobFormScreenState extends State<JobFormScreen> {
           FilledButton(
             key: const Key('job-save'),
             style: FilledButton.styleFrom(
+              foregroundColor: Colors.white,
               backgroundColor: labourGreen,
               minimumSize: const Size.fromHeight(52),
             ),

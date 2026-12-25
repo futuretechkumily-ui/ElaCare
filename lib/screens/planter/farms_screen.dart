@@ -5,6 +5,7 @@ import '../common/load_guard.dart';
 import '../../advisory/farm.dart';
 import '../../state/app_state.dart';
 import 'farm_setup_screen.dart';
+import '../common/app_theme.dart';
 
 /// All of a planter's farms. Tapping one makes it the farm the home screen
 /// shows (weather, tasks, spray advice); the pencil edits it.
@@ -88,7 +89,7 @@ class _FarmsScreenState extends State<FarmsScreen> with LoadGuard<FarmsScreen> {
                         f.id == _active
                             ? Icons.radio_button_checked
                             : Icons.radio_button_unchecked,
-                        color: const Color(0xFF1B5E20),
+                        color: context.ink(Color(0xFF1B5E20)),
                       ),
                       title: Text(
                         f.label,

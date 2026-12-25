@@ -7,6 +7,7 @@ import '../../labour/labour.dart';
 import '../../state/app_state.dart';
 import 'booking_screen.dart';
 import 'labour_widgets.dart';
+import '../common/app_theme.dart';
 
 /// Group leader: group profile, matching jobs, offers and bookings.
 class LeaderScreen extends StatefulWidget {
@@ -148,10 +149,10 @@ class _LeaderScreenState extends State<LeaderScreen> {
           ? ListView(
               padding: const EdgeInsets.all(20),
               children: [
-                const Icon(
+                Icon(
                   Icons.groups_2_outlined,
                   size: 64,
-                  color: labourPurple,
+                  color: context.ink(labourPurple),
                 ),
                 const SizedBox(height: 12),
                 Text(
@@ -162,6 +163,7 @@ class _LeaderScreenState extends State<LeaderScreen> {
                 FilledButton(
                   key: const Key('make-group'),
                   style: FilledButton.styleFrom(
+                    foregroundColor: Colors.white,
                     backgroundColor: labourPurple,
                     minimumSize: const Size.fromHeight(52),
                   ),
@@ -207,7 +209,7 @@ class _LeaderScreenState extends State<LeaderScreen> {
                   ),
                   if (!g.verified)
                     Card(
-                      color: const Color(0xFFFFF6E0),
+                      color: context.tint(Color(0xFFFFF6E0)),
                       child: Padding(
                         padding: const EdgeInsets.all(12),
                         child: Text(app.t('lab.notVerified')),
@@ -513,12 +515,13 @@ class _GroupFormScreenState extends State<GroupFormScreen> {
               padding: const EdgeInsets.only(bottom: 8),
               child: Text(
                 _error!,
-                style: const TextStyle(color: Color(0xFF9B2C2C)),
+                style: TextStyle(color: context.ink(Color(0xFF9B2C2C))),
               ),
             ),
           FilledButton(
             key: const Key('grp-save'),
             style: FilledButton.styleFrom(
+              foregroundColor: Colors.white,
               backgroundColor: labourPurple,
               minimumSize: const Size.fromHeight(52),
             ),

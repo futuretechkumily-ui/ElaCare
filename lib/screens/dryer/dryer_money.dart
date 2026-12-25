@@ -12,6 +12,7 @@ import '../common/call_buttons.dart';
 import '../help/help_screen.dart';
 import 'dryer_home.dart';
 import 'dryer_widgets.dart';
+import '../common/app_theme.dart';
 
 /// Adds a planter account; returns its id.
 Future<String?> addPlanterDialog(BuildContext context, String dryerId) async {
@@ -167,7 +168,10 @@ class _PlantersTabState extends State<PlantersTab> {
                 backgroundColor: dryerColor.withValues(alpha: 0.12),
                 child: Text(
                   p.code,
-                  style: const TextStyle(fontSize: 11, color: dryerColor),
+                  style: TextStyle(
+                    fontSize: 11,
+                    color: context.ink(dryerColor),
+                  ),
                 ),
               ),
               title: Text(p.name),
@@ -378,7 +382,11 @@ class _PlanterAccountScreenState extends State<PlanterAccountScreen>
             padding: const EdgeInsets.only(top: 4),
             child: Row(
               children: [
-                const Icon(Icons.verified, size: 16, color: Color(0xFF1B7F4B)),
+                Icon(
+                  Icons.verified,
+                  size: 16,
+                  color: context.ink(Color(0xFF1B7F4B)),
+                ),
                 const SizedBox(width: 4),
                 Text(app.t('dry.linked')),
               ],
@@ -408,7 +416,10 @@ class _PlanterAccountScreenState extends State<PlanterAccountScreen>
               if (widget.access.canPay)
                 FilledButton.icon(
                   key: const Key('add-payment'),
-                  style: FilledButton.styleFrom(backgroundColor: dryerColor),
+                  style: FilledButton.styleFrom(
+                    foregroundColor: Colors.white,
+                    backgroundColor: dryerColor,
+                  ),
                   icon: const Icon(Icons.payments_outlined),
                   label: Text(app.t('dry.addPayment')),
                   onPressed: () => _money(payment: true),
@@ -470,7 +481,7 @@ class MoreTab extends StatelessWidget {
     Widget tile(String key, IconData icon, String title, Widget screen) => Card(
       child: ListTile(
         key: Key(key),
-        leading: Icon(icon, color: dryerColor),
+        leading: Icon(icon, color: context.ink(dryerColor)),
         title: Text(title),
         trailing: const Icon(Icons.chevron_right),
         onTap: () =>
@@ -851,7 +862,10 @@ class _ExpensesScreenState extends State<ExpensesScreen>
           const SizedBox(height: 8),
           FilledButton.icon(
             key: const Key('day-close'),
-            style: FilledButton.styleFrom(backgroundColor: dryerColor),
+            style: FilledButton.styleFrom(
+              foregroundColor: Colors.white,
+              backgroundColor: dryerColor,
+            ),
             icon: const Icon(Icons.lock_outline),
             label: Text(app.t('dry.closeDay')),
             onPressed: () async {
@@ -1124,16 +1138,19 @@ class _DryerSettingsScreenState extends State<DryerSettingsScreen>
               children: [
                 ListTile(
                   key: const Key('set-rate'),
-                  leading: const Icon(Icons.currency_rupee, color: dryerColor),
+                  leading: Icon(
+                    Icons.currency_rupee,
+                    color: context.ink(dryerColor),
+                  ),
                   title: Text(app.t('dry.ratePerKg')),
                   subtitle: Text('₹${kgText(d.ratePerKg)}'),
                   trailing: const Icon(Icons.edit_outlined),
                   onTap: _rate,
                 ),
                 ListTile(
-                  leading: const Icon(
+                  leading: Icon(
                     Icons.pie_chart_outline,
-                    color: dryerColor,
+                    color: context.ink(dryerColor),
                   ),
                   title: Text(app.t('dry.allocMethod')),
                   subtitle: Wrap(
@@ -1150,7 +1167,10 @@ class _DryerSettingsScreenState extends State<DryerSettingsScreen>
                 ),
                 SwitchListTile(
                   key: const Key('set-recover'),
-                  secondary: const Icon(Icons.call_split, color: dryerColor),
+                  secondary: Icon(
+                    Icons.call_split,
+                    color: context.ink(dryerColor),
+                  ),
                   title: Text(app.t('dry.recoverToggle')),
                   subtitle: Text(app.t('dry.recoverHint')),
                   value: d.recoverExpenses,
@@ -1159,9 +1179,9 @@ class _DryerSettingsScreenState extends State<DryerSettingsScreen>
                 const Divider(),
                 ListTile(
                   key: const Key('set-details'),
-                  leading: const Icon(
+                  leading: Icon(
                     Icons.edit_location_alt_outlined,
-                    color: dryerColor,
+                    color: context.ink(dryerColor),
                   ),
                   title: Text(app.t('dry.setup')),
                   subtitle: Text('${d.name}  •  ${d.place}'),

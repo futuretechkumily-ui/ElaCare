@@ -15,6 +15,7 @@ import '../help/help_screen.dart';
 import '../plan/plan_screen.dart';
 import '../family/family_screen.dart';
 import 'extras_screens.dart';
+import '../common/app_theme.dart';
 
 /// App-bar button that opens the account screen.
 class AccountButton extends StatelessWidget {
@@ -199,6 +200,39 @@ class AccountScreen extends StatelessWidget {
                 onChanged: app.setSimpleHome,
               ),
             ),
+          ListTile(
+            key: const Key('account-theme'),
+            leading: Icon(
+              app.themeMode == ThemeMode.dark
+                  ? Icons.dark_mode_outlined
+                  : Icons.light_mode_outlined,
+            ),
+            title: Text(app.t('theme.title')),
+            subtitle: Text(app.t('theme.${app.themeMode.name}')),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () async {
+              final m = await showDialog<ThemeMode>(
+                context: context,
+                builder: (c) => SimpleDialog(
+                  title: Text(app.t('theme.title')),
+                  children: [
+                    for (final m in ThemeMode.values.reversed)
+                      ListTile(
+                        key: Key('theme-${m.name}'),
+                        leading: Icon(
+                          m == app.themeMode
+                              ? Icons.radio_button_checked
+                              : Icons.radio_button_unchecked,
+                        ),
+                        title: Text(app.t('theme.${m.name}')),
+                        onTap: () => Navigator.pop(c, m),
+                      ),
+                  ],
+                ),
+              );
+              if (m != null) app.setThemeMode(m);
+            },
+          ),
           const AccountExtrasTiles(),
           if (p.role != UserRole.planter) const MyLocationTile(),
           const AppLockTile(),
@@ -242,13 +276,13 @@ class AccountScreen extends StatelessWidget {
           if (!app.acting)
             ListTile(
               key: const Key('delete-account'),
-              leading: const Icon(
+              leading: Icon(
                 Icons.delete_forever_outlined,
-                color: Color(0xFFB3261E),
+                color: context.ink(Color(0xFFB3261E)),
               ),
               title: Text(
                 app.t('account.delete'),
-                style: const TextStyle(color: Color(0xFFB3261E)),
+                style: TextStyle(color: context.ink(Color(0xFFB3261E))),
               ),
               onTap: () => _delete(context, app),
             ),
@@ -299,6 +333,7 @@ class _DeleteDialogState extends State<_DeleteDialog> {
         FilledButton(
           key: const Key('delete-yes'),
           style: FilledButton.styleFrom(
+            foregroundColor: Colors.white,
             backgroundColor: const Color(0xFFB3261E),
             minimumSize: const Size(0, 40),
           ),

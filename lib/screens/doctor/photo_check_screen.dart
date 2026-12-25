@@ -17,6 +17,7 @@ import '../common/photo_strip.dart';
 import '../history/history_screens.dart';
 import '../trust/trust_widgets.dart';
 import 'crop_doctor_screen.dart';
+import '../common/app_theme.dart';
 
 const _green = Color(0xFF1E5B3A);
 
@@ -191,7 +192,7 @@ class _PhotoCheckScreenState extends State<PhotoCheckScreen> {
         );
     return Card(
       key: const Key('ai-more-photos'),
-      color: const Color(0xFFFFF4E0),
+      color: context.tint(Color(0xFFFFF4E0)),
       child: Padding(
         padding: const EdgeInsets.all(12),
         child: Column(
@@ -199,9 +200,9 @@ class _PhotoCheckScreenState extends State<PhotoCheckScreen> {
           children: [
             Row(
               children: [
-                const Icon(
+                Icon(
                   Icons.add_a_photo_outlined,
-                  color: Color(0xFFB26A00),
+                  color: context.ink(Color(0xFFB26A00)),
                 ),
                 const SizedBox(width: 8),
                 Expanded(
@@ -303,6 +304,7 @@ class _PhotoCheckScreenState extends State<PhotoCheckScreen> {
             FilledButton.icon(
               key: const Key('ai-recheck'),
               style: FilledButton.styleFrom(
+                foregroundColor: Colors.white,
                 backgroundColor: _green,
                 minimumSize: const Size.fromHeight(48),
               ),
@@ -392,6 +394,7 @@ class _PhotoCheckScreenState extends State<PhotoCheckScreen> {
           FilledButton.icon(
             key: const Key('ai-check'),
             style: FilledButton.styleFrom(
+              foregroundColor: Colors.white,
               backgroundColor: _green,
               minimumSize: const Size.fromHeight(48),
             ),
@@ -419,7 +422,9 @@ class _PhotoCheckScreenState extends State<PhotoCheckScreen> {
                           .replaceAll('{limit}', '${_quota!.limit}'),
                 key: const Key('ai-quota'),
                 style: TextStyle(
-                  color: _noneLeft ? Colors.red.shade700 : Colors.black54,
+                  color: _noneLeft
+                      ? context.ink(Colors.red.shade700)
+                      : context.ink(Colors.black54),
                   fontSize: 13,
                 ),
               ),

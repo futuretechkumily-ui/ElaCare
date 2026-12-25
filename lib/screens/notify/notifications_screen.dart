@@ -6,6 +6,7 @@ import '../../notify/notifications.dart';
 import '../../state/app_state.dart';
 import '../market/lot_widgets.dart';
 import 'notification_routes.dart';
+import '../common/app_theme.dart';
 
 IconData _icon(String kind) => switch (kind) {
   'quote_new' || 'quote_accepted' => Icons.request_quote_outlined,
@@ -150,10 +151,10 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                   return ListTile(
                     key: Key('notification-${n.id}'),
                     leading: CircleAvatar(
-                      backgroundColor: const Color(0xFFE8F1EA),
+                      backgroundColor: context.tint(Color(0xFFE8F1EA)),
                       child: Icon(
                         _icon(n.kind),
-                        color: const Color(0xFF1E5B3A),
+                        color: context.ink(Color(0xFF1E5B3A)),
                       ),
                     ),
                     title: Text(
@@ -167,10 +168,10 @@ class _NotificationsScreenState extends State<NotificationsScreen>
                     subtitle: Text(formatDateTime(n.createdAt)),
                     onTap: () => _open(n),
                     trailing: n.unread
-                        ? const Icon(
+                        ? Icon(
                             Icons.circle,
                             size: 10,
-                            color: Color(0xFF1E5B3A),
+                            color: context.ink(Color(0xFF1E5B3A)),
                           )
                         : null,
                   );

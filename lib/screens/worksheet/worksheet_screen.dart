@@ -9,6 +9,7 @@ import '../../worksheet/worksheet.dart';
 import '../history/treatment_fields.dart';
 import 'sheet_report_screen.dart';
 import 'worker_accounts_screen.dart';
+import '../common/app_theme.dart';
 
 const _green = Color(0xFF1E5B3A);
 const _red = Color(0xFFB3261E);
@@ -206,6 +207,7 @@ class _WorksheetScreenState extends State<WorksheetScreen> {
           FilledButton(
             key: const Key('delete-yes'),
             style: FilledButton.styleFrom(
+              foregroundColor: Colors.white,
               backgroundColor: const Color(0xFF9B2C2C),
             ),
             onPressed: () => Navigator.pop(c, true),
@@ -282,9 +284,12 @@ class _WorksheetScreenState extends State<WorksheetScreen> {
               children: [
                 Card(
                   key: const Key('sheet-private'),
-                  color: const Color(0xFFEFF5F1),
+                  color: context.tint(Color(0xFFEFF5F1)),
                   child: ListTile(
-                    leading: const Icon(Icons.lock_outline, color: _green),
+                    leading: Icon(
+                      Icons.lock_outline,
+                      color: context.ink(_green),
+                    ),
                     title: Text(app.t('sheet.private')),
                   ),
                 ),
@@ -341,12 +346,18 @@ class _WorksheetScreenState extends State<WorksheetScreen> {
       if (wait != null)
         Card(
           key: const Key('safe-pick'),
-          color: const Color(0xFFFDECEA),
+          color: context.tint(Color(0xFFFDECEA)),
           child: ListTile(
-            leading: const Icon(Icons.do_not_touch_outlined, color: _red),
+            leading: Icon(
+              Icons.do_not_touch_outlined,
+              color: context.ink(_red),
+            ),
             title: Text(
               app.t('ppc.notYet'),
-              style: const TextStyle(fontWeight: FontWeight.w700, color: _red),
+              style: TextStyle(
+                fontWeight: FontWeight.w700,
+                color: context.ink(_red),
+              ),
             ),
             subtitle: Text(
               [
@@ -362,14 +373,14 @@ class _WorksheetScreenState extends State<WorksheetScreen> {
         Card(
           key: Key('reminder-${r.from.type.name}'),
           color: r.daysLeft <= 0
-              ? const Color(0xFFFDECEA)
+              ? context.tint(Color(0xFFFDECEA))
               : r.daysLeft <= 3
-              ? const Color(0xFFFFF4E0)
+              ? context.tint(Color(0xFFFFF4E0))
               : null,
           child: ListTile(
             leading: Icon(
               _icon(r.from.type),
-              color: r.daysLeft <= 0 ? _red : _amber,
+              color: r.daysLeft <= 0 ? context.ink(_red) : context.ink(_amber),
             ),
             title: Text(
               '${app.t(switch (r.from.type) {
@@ -393,7 +404,9 @@ class _WorksheetScreenState extends State<WorksheetScreen> {
               key: Key('reminder-${r.from.type.name}-left'),
               style: TextStyle(
                 fontWeight: FontWeight.w700,
-                color: r.daysLeft <= 0 ? _red : _amber,
+                color: r.daysLeft <= 0
+                    ? context.ink(_red)
+                    : context.ink(_amber),
               ),
             ),
           ),
@@ -507,7 +520,7 @@ class _WorksheetScreenState extends State<WorksheetScreen> {
     return Card(
       key: Key('entry-${e.id}'),
       child: ListTile(
-        leading: Icon(_icon(e.type), color: _green),
+        leading: Icon(_icon(e.type), color: context.ink(_green)),
         title: Text('${app.t('work.${e.type.name}')} · ${_date(e.day)}'),
         subtitle: Text(lines.join('\n')),
         isThreeLine: lines.length > 1,
@@ -940,7 +953,7 @@ class _WorkFormState extends State<_WorkForm> {
               Text(
                 app.t('hist.sheetPick'),
                 key: const Key('sheet-pick-history'),
-                style: const TextStyle(color: _amber),
+                style: TextStyle(color: context.ink(_amber)),
               ),
             const SizedBox(height: 12),
           ],

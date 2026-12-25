@@ -6,6 +6,7 @@ import '../../guide/farm_guide.dart';
 import '../../l10n/strings.dart';
 import '../../state/app_state.dart';
 import '../inputs/inputs_search_screen.dart';
+import '../common/app_theme.dart';
 
 const _green = Color(0xFF1E5B3A);
 
@@ -88,9 +89,9 @@ class FarmGuideScreen extends StatelessWidget {
         0,
         Card(
           key: const Key('guide-lime-first'),
-          color: const Color(0xFFFFF4E0),
+          color: context.tint(Color(0xFFFFF4E0)),
           child: ListTile(
-            leading: const Icon(Icons.priority_high, color: _green),
+            leading: Icon(Icons.priority_high, color: context.ink(_green)),
             title: Text(app.t('guide.limeFirst')),
           ),
         ),
@@ -207,7 +208,11 @@ class _GuideProblemScreenState extends State<GuideProblemScreen> {
     final h = _history;
     Widget chem(String name, [Dose? dose]) => ActionChip(
       key: Key('guide-chem-$name'),
-      avatar: const Icon(Icons.storefront_outlined, size: 18, color: _green),
+      avatar: Icon(
+        Icons.storefront_outlined,
+        size: 18,
+        color: context.ink(_green),
+      ),
       label: Text(dose == null ? name : '$name  ·  ${dose.label}'),
       onPressed: () => Navigator.of(context).push(
         MaterialPageRoute(
@@ -254,7 +259,7 @@ class _GuideProblemScreenState extends State<GuideProblemScreen> {
         children: [
           Card(
             key: const Key('guide-draft'),
-            color: const Color(0xFFFFF4E0),
+            color: context.tint(Color(0xFFFFF4E0)),
             child: Padding(
               padding: const EdgeInsets.all(10),
               child: Text(
@@ -274,7 +279,7 @@ class _GuideProblemScreenState extends State<GuideProblemScreen> {
             if (h.sprayedRecently)
               Card(
                 key: const Key('hist-recent'),
-                color: const Color(0xFFFDECEC),
+                color: context.tint(Color(0xFFFDECEC)),
                 child: Padding(
                   padding: const EdgeInsets.all(10),
                   child: Text(app.t('hist.recent')),
@@ -290,7 +295,7 @@ class _GuideProblemScreenState extends State<GuideProblemScreen> {
           if (p.notes.isNotEmpty)
             Card(
               key: const Key('guide-notes'),
-              color: const Color(0xFFE8F1EA),
+              color: context.tint(Color(0xFFE8F1EA)),
               child: Padding(
                 padding: const EdgeInsets.all(12),
                 child: Text(_l(p.notes, app)),
@@ -300,7 +305,10 @@ class _GuideProblemScreenState extends State<GuideProblemScreen> {
             Card(
               child: ListTile(
                 key: const Key('guide-pending'),
-                leading: const Icon(Icons.hourglass_empty, color: _green),
+                leading: Icon(
+                  Icons.hourglass_empty,
+                  color: context.ink(_green),
+                ),
                 title: Text(app.t('guide.pending')),
               ),
             ),
@@ -331,9 +339,9 @@ class _GuideProblemScreenState extends State<GuideProblemScreen> {
                   children: [
                     Text(
                       '${app.t('guide.option')} ${i + 1}',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontWeight: FontWeight.w700,
-                        color: _green,
+                        color: context.ink(_green),
                       ),
                     ),
                     const SizedBox(height: 6),

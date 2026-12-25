@@ -15,6 +15,7 @@ import '../planter/map_pick_screen.dart';
 import 'dryer_money.dart';
 import 'dryer_ops.dart';
 import 'dryer_widgets.dart';
+import '../common/app_theme.dart';
 
 /// Home of the "Cardamom dryer" login: unit setup, then the drying ERP.
 class DryerHome extends StatefulWidget {
@@ -244,8 +245,10 @@ class _DryerSetupFormState extends State<DryerSetupForm> {
       children: [
         Text(
           app.t('dry.setup'),
-          style: Theme.of(context).textTheme.titleMedium
-              ?.copyWith(color: dryerColor, fontWeight: FontWeight.w700),
+          style: Theme.of(context).textTheme.titleMedium?.copyWith(
+            color: context.ink(dryerColor),
+            fontWeight: FontWeight.w700,
+          ),
         ),
         const SizedBox(height: 8),
         TextField(
@@ -323,7 +326,10 @@ class _DryerSetupFormState extends State<DryerSetupForm> {
         const SizedBox(height: 16),
         FilledButton(
           key: const Key('dry-save'),
-          style: FilledButton.styleFrom(backgroundColor: dryerColor),
+          style: FilledButton.styleFrom(
+            foregroundColor: Colors.white,
+            backgroundColor: dryerColor,
+          ),
           onPressed: _saving ? null : _save,
           child: Text(app.t('dry.save')),
         ),
@@ -361,7 +367,7 @@ class DryerDashboard extends StatelessWidget {
       children: [
         if (!book.dryer.approved)
           Card(
-            color: const Color(0xFFFFF4E0),
+            color: context.tint(Color(0xFFFFF4E0)),
             child: ListTile(
               leading: const Icon(Icons.hourglass_top),
               title: Text(app.t('dry.notApproved')),
@@ -370,7 +376,10 @@ class DryerDashboard extends StatelessWidget {
         Card(
           child: ListTile(
             key: const Key('dry-free'),
-            leading: const Icon(Icons.event_available, color: dryerColor),
+            leading: Icon(
+              Icons.event_available,
+              color: context.ink(dryerColor),
+            ),
             title: Text(app.t('dry.free')),
             subtitle: Text(
               free == null
@@ -409,9 +418,9 @@ class DryerDashboard extends StatelessWidget {
                           IconButton(
                             key: Key('slot-yes-${s.id}'),
                             tooltip: app.t('dry.slotAccept'),
-                            icon: const Icon(
+                            icon: Icon(
                               Icons.check_circle_outline,
-                              color: Color(0xFF1B7F4B),
+                              color: context.ink(Color(0xFF1B7F4B)),
                             ),
                             onPressed: () => _answer(context, s.id, true),
                           ),

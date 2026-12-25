@@ -23,6 +23,7 @@ import '../guide/farm_guide_screen.dart';
 import '../market/lot_widgets.dart';
 import '../guide/guide_editor_screen.dart';
 import '../../state/user_role.dart';
+import '../common/app_theme.dart';
 
 const _green = Color(0xFF1E5B3A);
 
@@ -120,10 +121,13 @@ class _SymptomCheckerState extends State<_SymptomChecker> {
       padding: const EdgeInsets.all(16),
       children: [
         Card(
-          color: const Color(0xFFE8F1EA),
+          color: context.tint(Color(0xFFE8F1EA)),
           child: ListTile(
             key: const Key('ai-photo'),
-            leading: const Icon(Icons.photo_camera_outlined, color: _green),
+            leading: Icon(
+              Icons.photo_camera_outlined,
+              color: context.ink(_green),
+            ),
             title: Text(
               app.t('ai.title'),
               style: const TextStyle(fontWeight: FontWeight.w700),
@@ -150,7 +154,7 @@ class _SymptomCheckerState extends State<_SymptomChecker> {
         Card(
           child: ListTile(
             key: const Key('guide-entry'),
-            leading: const Icon(Icons.menu_book_outlined, color: _green),
+            leading: Icon(Icons.menu_book_outlined, color: context.ink(_green)),
             title: Text(
               app.t('guide.pick'),
               style: const TextStyle(fontWeight: FontWeight.w700),
@@ -168,7 +172,7 @@ class _SymptomCheckerState extends State<_SymptomChecker> {
         Card(
           child: ListTile(
             key: const Key('articles-entry'),
-            leading: const Icon(Icons.article_outlined, color: _green),
+            leading: Icon(Icons.article_outlined, color: context.ink(_green)),
             title: Text(
               app.t('articles.title'),
               style: const TextStyle(fontWeight: FontWeight.w700),
@@ -265,10 +269,10 @@ class _GuideState extends State<_Guide> {
       padding: const EdgeInsets.all(16),
       children: [
         Card(
-          color: const Color(0xFFE8F1EA),
+          color: context.tint(Color(0xFFE8F1EA)),
           child: ListTile(
             key: const Key('ppc-open'),
-            leading: const Icon(Icons.verified_outlined, color: _green),
+            leading: Icon(Icons.verified_outlined, color: context.ink(_green)),
             title: Text(
               app.t('ppc.title'),
               style: const TextStyle(fontWeight: FontWeight.w700),
@@ -324,14 +328,14 @@ class _DiseaseTile extends StatelessWidget {
                   height: 48,
                   fit: BoxFit.cover,
                   errorBuilder: (_, _, _) =>
-                      const Icon(Icons.eco_outlined, color: _green),
+                      Icon(Icons.eco_outlined, color: context.ink(_green)),
                 ),
               )
             : Icon(
                 disease.urgent
                     ? Icons.warning_amber_rounded
                     : Icons.eco_outlined,
-                color: disease.urgent ? _red : _green,
+                color: context.ink(disease.urgent ? _red : _green),
               ),
         title: Text(
           _l(disease.name, app),
@@ -422,13 +426,13 @@ class DiseaseScreen extends StatelessWidget {
             Container(
               height: 120,
               decoration: BoxDecoration(
-                color: const Color(0xFFDCE7DA),
+                color: context.tint(Color(0xFFDCE7DA)),
                 borderRadius: BorderRadius.circular(16),
               ),
               child: Icon(
                 d.urgent ? Icons.warning_amber_rounded : Icons.eco_outlined,
                 size: 56,
-                color: d.urgent ? _red : _green,
+                color: context.ink(d.urgent ? _red : _green),
               ),
             ),
           MediaGallery(topic: mediaTopic(d.id), title: _l(d.name, app)),
@@ -472,8 +476,8 @@ class DiseaseScreen extends StatelessWidget {
                   .t('ppc.src.checked')
                   .replaceAll('{date}', shortDate(d.checkedAt!)),
               key: const Key('disease-checked'),
-              style: const TextStyle(
-                color: _green,
+              style: TextStyle(
+                color: context.ink(_green),
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -568,7 +572,7 @@ class _AskAdvisorState extends State<_AskAdvisor> {
             if (list.isEmpty) return const SizedBox.shrink();
             return Card(
               key: const Key('advisor-contacts'),
-              color: const Color(0xFFE8F1EA),
+              color: context.tint(Color(0xFFE8F1EA)),
               child: Padding(
                 padding: const EdgeInsets.all(12),
                 child: Column(
@@ -635,7 +639,7 @@ class _AskAdvisorState extends State<_AskAdvisor> {
         if (_error != null)
           Padding(
             padding: const EdgeInsets.only(top: 8),
-            child: Text(_error!, style: const TextStyle(color: _red)),
+            child: Text(_error!, style: TextStyle(color: context.ink(_red))),
           ),
         const SizedBox(height: 12),
         FilledButton.icon(

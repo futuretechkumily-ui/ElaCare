@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../state/app_state.dart';
 import '../../state/user_role.dart';
 import '../common/voice_widgets.dart';
+import '../common/app_theme.dart';
 
 /// Icons of the three tour pages of each role.
 const Map<UserRole, List<IconData>> walkIcons = {
@@ -133,6 +134,7 @@ class _WalkthroughScreenState extends State<WalkthroughScreen> {
                 child: FilledButton(
                   key: const Key('walk-next'),
                   style: FilledButton.styleFrom(
+                    foregroundColor: Colors.white,
                     backgroundColor: color,
                     minimumSize: const Size.fromHeight(52),
                   ),
@@ -177,7 +179,7 @@ class _WalkPage extends StatelessWidget {
           CircleAvatar(
             radius: 56,
             backgroundColor: color.withValues(alpha: 0.12),
-            child: Icon(icon, size: 56, color: color),
+            child: Icon(icon, size: 56, color: context.ink(color)),
           ),
           const SizedBox(height: 28),
           Text(

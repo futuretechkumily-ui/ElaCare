@@ -26,6 +26,7 @@ import '../officer/officer_home.dart';
 import '../posts/posts_screens.dart';
 import 'walkthrough_screen.dart';
 import '../notify/notification_routes.dart';
+import '../common/app_theme.dart';
 
 /// One feature tile on a role's home screen.
 class HomeFeature {
@@ -170,8 +171,10 @@ class RoleHome extends StatelessWidget {
         children: [
           Text(
             app.t(p.role.labelKey),
-            style: Theme.of(context).textTheme.titleMedium
-                ?.copyWith(color: color, fontWeight: FontWeight.w700),
+            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+              color: context.ink(color),
+              fontWeight: FontWeight.w700,
+            ),
           ),
           const SizedBox(height: 12),
           const GstBanner(),
@@ -179,7 +182,7 @@ class RoleHome extends StatelessWidget {
             Card(
               child: ListTile(
                 key: Key('feature-${f.route ?? f.titles['en']}'),
-                leading: Icon(f.icon, color: color),
+                leading: Icon(f.icon, color: context.ink(color)),
                 title: Text(f.titles[app.lang.code] ?? f.titles['en']!),
                 subtitle: f.route == null ? Text(app.t('comingSoon')) : null,
                 trailing: f.route == null

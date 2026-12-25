@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../inputs/models.dart';
 import '../../state/app_state.dart';
+import '../common/app_theme.dart';
 
 /// Order of categories in the picker.
 const chemicalCategories = [
@@ -148,9 +149,9 @@ class _PickerSheetState extends State<_PickerSheet> {
                       padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
                       child: Text(
                         categoryLabel(app, c),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontWeight: FontWeight.w700,
-                          color: Color(0xFF1B5E20),
+                          color: context.ink(Color(0xFF1B5E20)),
                         ),
                       ),
                     ),

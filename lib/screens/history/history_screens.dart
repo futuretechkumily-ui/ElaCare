@@ -31,6 +31,7 @@ import '../market/lot_widgets.dart';
 import '../trust/trust_widgets.dart';
 import '../../trust/trust.dart' show TrustContext;
 import 'treatment_fields.dart';
+import '../common/app_theme.dart';
 
 part 'history_forms.dart';
 part 'history_compare.dart';
@@ -211,10 +212,10 @@ class _HistoryEntryCardState extends State<HistoryEntryCard> {
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
     return Card(
-      color: _due.isEmpty ? null : _dueColor,
+      color: _due.isEmpty ? null : context.tint(_dueColor),
       child: ListTile(
         key: const Key('history-entry'),
-        leading: const Icon(Icons.timeline, color: _green),
+        leading: Icon(Icons.timeline, color: context.ink(_green)),
         title: Text(
           app.t('hist.screenTitle'),
           style: const TextStyle(fontWeight: FontWeight.w700),
@@ -356,7 +357,11 @@ class _HistoryListScreenState extends State<HistoryListScreen>
                       padding: const EdgeInsets.symmetric(vertical: 24),
                       child: Column(
                         children: [
-                          const Icon(Icons.timeline, size: 56, color: _green),
+                          Icon(
+                            Icons.timeline,
+                            size: 56,
+                            color: context.ink(_green),
+                          ),
                           const SizedBox(height: 12),
                           Text(
                             app.t('hist.empty'),
@@ -377,12 +382,12 @@ class _HistoryListScreenState extends State<HistoryListScreen>
     final next = _nextPhoto(app, h, _today);
     final age = h.ageOn(_today);
     return Card(
-      color: next?.due == true ? _dueColor : null,
+      color: next?.due == true ? context.tint(_dueColor) : null,
       child: ListTile(
         key: Key('hist-${h.name}'),
         leading: Icon(
           h.kind == HistoryKind.planting ? Icons.grass : Icons.spa_outlined,
-          color: _green,
+          color: context.ink(_green),
         ),
         title: Text(
           h.name,
@@ -672,7 +677,7 @@ class _HistoryScreenState extends State<HistoryScreen>
     final due = stage != null || next?.due == true;
     return Card(
       key: const Key('hist-next'),
-      color: due ? _dueColor : const Color(0xFFE8F1EA),
+      color: due ? context.tint(_dueColor) : context.tint(Color(0xFFE8F1EA)),
       child: Padding(
         padding: const EdgeInsets.all(12),
         child: Column(
@@ -704,7 +709,10 @@ class _HistoryScreenState extends State<HistoryScreen>
             const SizedBox(height: 10),
             FilledButton.icon(
               key: const Key('hist-add-photos'),
-              style: FilledButton.styleFrom(backgroundColor: _green),
+              style: FilledButton.styleFrom(
+                foregroundColor: Colors.white,
+                backgroundColor: _green,
+              ),
               onPressed: _busy ? null : _addPhotos,
               icon: const Icon(Icons.photo_camera_outlined),
               label: Text(app.t('hist.addPhotos')),
@@ -790,7 +798,7 @@ class _EntryCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                Icon(_entryIcon(e.kind), color: _green),
+                Icon(_entryIcon(e.kind), color: context.ink(_green)),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Column(
@@ -891,7 +899,7 @@ class _Photo extends StatelessWidget {
                   AppScope.of(context).t('hist.noPhoto'),
                   textAlign: TextAlign.center,
                 )
-              : const Icon(Icons.image_outlined, color: Colors.black45),
+              : Icon(Icons.image_outlined, color: context.ink(Colors.black45)),
         ),
       );
     }
@@ -912,7 +920,10 @@ class _Photo extends StatelessWidget {
           fit: BoxFit.cover,
           errorBuilder: (_, _, _) => Container(
             color: Colors.black12,
-            child: const Icon(Icons.image_outlined, color: Colors.black45),
+            child: Icon(
+              Icons.image_outlined,
+              color: context.ink(Colors.black45),
+            ),
           ),
         ),
       ),

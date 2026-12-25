@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../l10n/strings.dart';
 import '../state/app_state.dart';
 import 'common/brand.dart';
+import 'common/app_theme.dart';
 
 /// Screen 1: pick one of the four languages, over the plantation photo.
 /// Each button also shows the app name in that language.
@@ -55,7 +56,7 @@ class LanguageScreen extends StatelessWidget {
                         Text(
                           appName(l),
                           style: theme.textTheme.bodySmall?.copyWith(
-                            color: brandGreen,
+                            color: context.ink(brandGreen),
                           ),
                         ),
                       ],

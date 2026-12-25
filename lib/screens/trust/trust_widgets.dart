@@ -10,6 +10,7 @@ import '../../util/format.dart';
 import '../common/future_load.dart';
 import '../dryer/receipt_card.dart' show capturePng, shareImageFiles;
 import '../market/lot_widgets.dart' show formatDate, formatKg;
+import '../common/app_theme.dart';
 
 const _amber = Color(0xFFB7791F);
 
@@ -26,7 +27,7 @@ class StarsLine extends StatelessWidget {
   Widget build(BuildContext context) => Row(
     mainAxisSize: MainAxisSize.min,
     children: [
-      const Icon(Icons.star_rounded, size: 16, color: _amber),
+      Icon(Icons.star_rounded, size: 16, color: context.ink(_amber)),
       const SizedBox(width: 2),
       Text(
         '${summary.stars.toStringAsFixed(1)} (${summary.count})',
@@ -228,7 +229,7 @@ class _RateSheetState extends State<RateSheet> {
                     i <= _stars
                         ? Icons.star_rounded
                         : Icons.star_border_rounded,
-                    color: _amber,
+                    color: context.ink(_amber),
                   ),
                   onPressed: () => setState(() => _stars = i),
                 ),
@@ -440,7 +441,7 @@ class _InvoiceScreenState extends State<InvoiceScreen> {
           children: [
             RepaintBoundary(
               key: _card,
-              child: InvoiceCard(invoice: inv),
+              child: LightPicture(child: InvoiceCard(invoice: inv)),
             ),
             const SizedBox(height: 12),
             FilledButton.icon(
@@ -494,10 +495,10 @@ class InvoiceCard extends StatelessWidget {
         );
     return Container(
       key: const Key('invoice-card'),
-      color: Colors.white,
+      color: context.tint(Colors.white),
       padding: const EdgeInsets.all(16),
       child: DefaultTextStyle(
-        style: const TextStyle(color: Colors.black87, fontSize: 13),
+        style: TextStyle(color: context.ink(Colors.black87), fontSize: 13),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -545,7 +546,10 @@ class InvoiceCard extends StatelessWidget {
             Text(
               app.t('inv.footer'),
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 11, color: Colors.black54),
+              style: TextStyle(
+                fontSize: 11,
+                color: context.ink(Colors.black54),
+              ),
             ),
           ],
         ),

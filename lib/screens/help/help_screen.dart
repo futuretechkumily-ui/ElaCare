@@ -9,6 +9,7 @@ import '../../state/app_state.dart';
 import '../../state/user_role.dart';
 import '../common/brand.dart';
 import '../common/call_buttons.dart';
+import '../common/app_theme.dart';
 
 /// Help & Tutorials: a full walkthrough video for the user's role, then
 /// step-by-step guides, all in the user's language.
@@ -54,7 +55,7 @@ class _HelpScreenState extends State<HelpScreen> {
                 backgroundColor: role.color.withValues(alpha: 0.12),
                 child: Icon(
                   walk == null ? Icons.menu_book_outlined : Icons.play_arrow,
-                  color: role.color,
+                  color: context.ink(role.color),
                   size: 30,
                 ),
               ),
@@ -126,7 +127,7 @@ class _GuideTile extends StatelessWidget {
       key: Key('guide-${guide.id}'),
       leading: CircleAvatar(
         backgroundColor: color.withValues(alpha: 0.1),
-        child: Icon(guide.icon, color: color),
+        child: Icon(guide.icon, color: context.ink(color)),
       ),
       title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
       subtitle: Text(sub),
@@ -169,7 +170,7 @@ class GuideScreen extends StatelessWidget {
           else
             Text(
               app.t('help.noVideo'),
-              style: TextStyle(color: Colors.grey.shade700),
+              style: TextStyle(color: context.ink(Colors.grey.shade700)),
             ),
           const SizedBox(height: 16),
           Text(

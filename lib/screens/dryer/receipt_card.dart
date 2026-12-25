@@ -4,6 +4,9 @@ import 'dart:ui' as ui;
 
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
+
+import '../common/app_theme.dart';
+
 import 'package:flutter/rendering.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
@@ -403,13 +406,16 @@ class _ReceiptShareState extends State<ReceiptShare> {
           key: _boundary,
           child: Padding(
             padding: const EdgeInsets.all(4),
-            child: ReceiptCard(book: widget.book, receipt: widget.receipt),
+            child: LightPicture(
+              child: ReceiptCard(book: widget.book, receipt: widget.receipt),
+            ),
           ),
         ),
         const SizedBox(height: 10),
         FilledButton.icon(
           key: const Key('receipt-send'),
           style: FilledButton.styleFrom(
+            foregroundColor: Colors.white,
             backgroundColor: const Color(0xFF1F8F4E),
           ),
           onPressed: _busy ? null : _send,

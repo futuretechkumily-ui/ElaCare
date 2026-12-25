@@ -8,6 +8,7 @@ import '../../l10n/strings.dart';
 import '../../state/app_state.dart';
 import '../common/photo_viewer.dart';
 import '../inputs/inputs_search_screen.dart';
+import '../common/app_theme.dart';
 
 const _green = Color(0xFF1E5B3A);
 const _red = Color(0xFF9B2C2C);
@@ -55,8 +56,8 @@ class DiseasePhotos extends StatelessWidget {
                   errorBuilder: (_, _, _) => Container(
                     width: height * 4 / 3,
                     height: height,
-                    color: const Color(0xFFDCE7DA),
-                    child: const Icon(Icons.eco_outlined, color: _green),
+                    color: context.tint(Color(0xFFDCE7DA)),
+                    child: Icon(Icons.eco_outlined, color: context.ink(_green)),
                   ),
                 ),
                 // Hint that the photo opens bigger.
@@ -138,7 +139,7 @@ class PpcProductCard extends StatelessWidget {
                 : tr('ppc.wait', app.lang).replaceAll('{n}', '${p.waitDays}'),
             key: Key('wait-${p.id}'),
             style: TextStyle(
-              color: p.waitDays == null ? theme.hintColor : _red,
+              color: p.waitDays == null ? theme.hintColor : context.ink(_red),
               fontSize: 13,
             ),
           ),
@@ -178,7 +179,7 @@ class PpcProductCard extends StatelessWidget {
                 p?.kind == PpcKind.bio
                     ? Icons.spa_outlined
                     : Icons.science_outlined,
-                color: _green,
+                color: context.ink(_green),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -198,7 +199,7 @@ class PpcProductCard extends StatelessWidget {
                         child: Text(
                           badge.$1,
                           style: TextStyle(
-                            color: badge.$2,
+                            color: context.ink(badge.$2),
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
                           ),
@@ -209,7 +210,7 @@ class PpcProductCard extends StatelessWidget {
                 ),
               ),
               if (p?.bannedInKerala != true)
-                const Icon(Icons.storefront_outlined, color: _green),
+                Icon(Icons.storefront_outlined, color: context.ink(_green)),
             ],
           ),
         ),
@@ -296,7 +297,11 @@ class PpcScreen extends StatelessWidget {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Icon(Icons.lightbulb_outline, size: 20, color: _green),
+                  Icon(
+                    Icons.lightbulb_outline,
+                    size: 20,
+                    color: context.ink(_green),
+                  ),
                   const SizedBox(width: 10),
                   Expanded(child: Text(_l(r, app.lang))),
                 ],

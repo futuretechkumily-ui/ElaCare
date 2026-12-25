@@ -308,12 +308,28 @@ class AppState extends ChangeNotifier {
     unawaited(prefs?.write('simple_home', on ? '1' : '0') ?? Future.value());
   }
 
+  ThemeMode _themeMode = ThemeMode.light;
+
+  /// Light (default), dark, or as the phone is set.
+  ThemeMode get themeMode => _themeMode;
+
+  void setThemeMode(ThemeMode m) {
+    _themeMode = m;
+    notifyListeners();
+    unawaited(prefs?.write('theme', m.name) ?? Future.value());
+  }
+
   /// Reads saved settings; the simple home is on unless turned off.
   Future<void> loadPrefs() async {
     try {
       final v = await prefs?.read('simple_home');
       _simpleHome = v != '0';
       _planterView = await prefs?.read('planter_view') == '1';
+      final theme = await prefs?.read('theme');
+      _themeMode = ThemeMode.values.firstWhere(
+        (m) => m.name == theme,
+        orElse: () => ThemeMode.light,
+      );
       final km = int.tryParse(await prefs?.read('radius_km') ?? '');
       _radiusKm = km == null || km <= 0 ? null : km;
       final seen = await prefs?.read('walk_seen') ?? '';

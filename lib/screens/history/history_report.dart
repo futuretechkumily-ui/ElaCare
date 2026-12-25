@@ -159,17 +159,20 @@ class _HistoryReportScreenState extends State<HistoryReportScreen> {
         children: [
           RepaintBoundary(
             key: _boundary,
-            child: HistoryReportCard(
-              history: widget.history,
-              entries: widget.entries,
-              today: _today,
-              ai: _ai,
+            child: LightPicture(
+              child: HistoryReportCard(
+                history: widget.history,
+                entries: widget.entries,
+                today: _today,
+                ai: _ai,
+              ),
             ),
           ),
           const SizedBox(height: 12),
           FilledButton.icon(
             key: const Key('rep-send-picture'),
             style: FilledButton.styleFrom(
+              foregroundColor: Colors.white,
               backgroundColor: const Color(0xFF1F8F4E),
             ),
             onPressed: _busy ? null : _sendPicture,
@@ -241,17 +244,17 @@ class HistoryReportCard extends StatelessWidget {
         children: [
           Text(
             value,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.w800,
-              color: _green,
+              color: context.ink(_green),
             ),
           ),
           Text(
             app.t(key),
             textAlign: TextAlign.center,
             maxLines: 2,
-            style: const TextStyle(fontSize: 11, color: soft),
+            style: TextStyle(fontSize: 11, color: context.ink(soft)),
           ),
         ],
       ),
@@ -266,7 +269,7 @@ class HistoryReportCard extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             historyDate(app, e.day),
-            style: const TextStyle(fontSize: 12, color: ink),
+            style: TextStyle(fontSize: 12, color: context.ink(ink)),
           ),
         ],
       ),
@@ -275,11 +278,11 @@ class HistoryReportCard extends StatelessWidget {
       data: ThemeData(brightness: Brightness.light, colorSchemeSeed: _green),
       child: Material(
         key: const Key('rep-card'),
-        color: Colors.white,
+        color: context.tint(Colors.white),
         borderRadius: BorderRadius.circular(12),
         clipBehavior: Clip.antiAlias,
         child: DefaultTextStyle(
-          style: const TextStyle(color: ink, fontSize: 13),
+          style: TextStyle(color: context.ink(ink), fontSize: 13),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -358,7 +361,7 @@ class HistoryReportCard extends StatelessWidget {
                                   '${daysBetween(first.day, last.day)}',
                                 ),
                             textAlign: TextAlign.center,
-                            style: const TextStyle(color: soft),
+                            style: TextStyle(color: context.ink(soft)),
                           ),
                         ),
                     ],
@@ -378,7 +381,7 @@ class HistoryReportCard extends StatelessWidget {
                     if (done.isEmpty)
                       Text(
                         app.t('hist.timelineEmpty'),
-                        style: const TextStyle(color: soft),
+                        style: TextStyle(color: context.ink(soft)),
                       ),
                     for (final e in done)
                       Padding(
@@ -386,7 +389,11 @@ class HistoryReportCard extends StatelessWidget {
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Icon(_entryIcon(e.kind), size: 16, color: _green),
+                            Icon(
+                              _entryIcon(e.kind),
+                              size: 16,
+                              color: context.ink(_green),
+                            ),
                             const SizedBox(width: 6),
                             Expanded(child: Text(historyLine(app, e))),
                           ],
@@ -395,7 +402,7 @@ class HistoryReportCard extends StatelessWidget {
                     const SizedBox(height: 10),
                     Text(
                       '${app.t('rep.made')}: ${historyDate(app, today)} · elacare.in',
-                      style: const TextStyle(fontSize: 11, color: soft),
+                      style: TextStyle(fontSize: 11, color: context.ink(soft)),
                     ),
                   ],
                 ),

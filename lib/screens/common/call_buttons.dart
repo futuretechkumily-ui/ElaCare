@@ -3,6 +3,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../contact/contact.dart';
 import '../../state/app_state.dart';
+import 'app_theme.dart';
 
 /// Opens a link; tests replace this to record the link instead.
 Future<bool> Function(Uri) openLink = (u) =>
@@ -54,7 +55,7 @@ class CallButtons extends StatelessWidget {
             key: Key('wa-$id'),
             style: OutlinedButton.styleFrom(
               minimumSize: const Size(0, 40),
-              foregroundColor: const Color(0xFF1B7F4B),
+              foregroundColor: context.ink(Color(0xFF1B7F4B)),
             ),
             onPressed: () => _open(context, waUri(phone)),
             icon: const Icon(Icons.chat_outlined, size: 18),

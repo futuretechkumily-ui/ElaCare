@@ -9,6 +9,7 @@ import '../../worksheet/worksheet.dart';
 import '../dryer/dryer_widgets.dart' show ReportView, ShareRow, tableText;
 import '../../util/format.dart';
 import '../market/lot_widgets.dart';
+import '../common/app_theme.dart';
 
 const _green = Color(0xFF1E5B3A);
 const _red = Color(0xFFB3261E);
@@ -174,7 +175,11 @@ class _DiaryScreenState extends State<DiaryScreen> {
                 Row(
                   key: const Key('diary-private'),
                   children: [
-                    const Icon(Icons.lock_outline, size: 16, color: _green),
+                    Icon(
+                      Icons.lock_outline,
+                      size: 16,
+                      color: context.ink(_green),
+                    ),
                     const SizedBox(width: 6),
                     Expanded(
                       child: Text(
@@ -366,11 +371,11 @@ class _DiaryScreenState extends State<DiaryScreen> {
                       contentPadding: EdgeInsets.zero,
                       leading: CircleAvatar(
                         backgroundColor: e.isIncome
-                            ? const Color(0xFFE8F1EA)
-                            : const Color(0xFFF8E9E8),
+                            ? context.tint(Color(0xFFE8F1EA))
+                            : context.tint(Color(0xFFF8E9E8)),
                         child: Icon(
                           _icon(e.category),
-                          color: e.isIncome ? _green : _red,
+                          color: context.ink(e.isIncome ? _green : _red),
                         ),
                       ),
                       title: Text(app.t('cat.${e.category.name}')),
@@ -386,7 +391,7 @@ class _DiaryScreenState extends State<DiaryScreen> {
                         '${e.isIncome ? '+' : '−'}${formatInr(e.amount)}',
                         style: TextStyle(
                           fontWeight: FontWeight.w700,
-                          color: e.isIncome ? _green : _red,
+                          color: context.ink(e.isIncome ? _green : _red),
                         ),
                       ),
                     ),
@@ -402,7 +407,11 @@ class _DiaryScreenState extends State<DiaryScreen> {
       Text(
         formatInr(v),
         key: Key(key),
-        style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: c),
+        style: TextStyle(
+          fontSize: 18,
+          fontWeight: FontWeight.w800,
+          color: context.ink(c),
+        ),
       ),
     ],
   );
@@ -517,7 +526,10 @@ class _EntryFormState extends State<_EntryForm> {
             const SizedBox(height: 12),
             FilledButton(
               key: const Key('diary-save'),
-              style: FilledButton.styleFrom(backgroundColor: _green),
+              style: FilledButton.styleFrom(
+                foregroundColor: Colors.white,
+                backgroundColor: _green,
+              ),
               onPressed: amount == null || amount <= 0
                   ? null
                   : () => Navigator.of(context).pop(

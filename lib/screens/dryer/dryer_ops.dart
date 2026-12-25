@@ -14,6 +14,7 @@ import '../common/photo_strip.dart';
 import 'dryer_money.dart';
 import 'dryer_widgets.dart';
 import 'receipt_card.dart';
+import '../common/app_theme.dart';
 
 /// Receiving form: planter, green kg, bags, moisture; labour shown live.
 class ReceiveTab extends StatefulWidget {
@@ -118,8 +119,10 @@ class _ReceiveTabState extends State<ReceiveTab> {
       children: [
         Text(
           app.t('dry.receive'),
-          style: Theme.of(context).textTheme.titleMedium
-              ?.copyWith(color: dryerColor, fontWeight: FontWeight.w700),
+          style: Theme.of(context).textTheme.titleMedium?.copyWith(
+            color: context.ink(dryerColor),
+            fontWeight: FontWeight.w700,
+          ),
         ),
         Row(
           children: [
@@ -184,7 +187,7 @@ class _ReceiveTabState extends State<ReceiveTab> {
         TextField(controller: _remarks, decoration: dec('dry.remarks')),
         const SizedBox(height: 12),
         Card(
-          color: const Color(0xFFFFF4E0),
+          color: context.tint(Color(0xFFFFF4E0)),
           child: Padding(
             padding: const EdgeInsets.all(12),
             child: Text(
@@ -218,7 +221,10 @@ class _ReceiveTabState extends State<ReceiveTab> {
         const SizedBox(height: 12),
         FilledButton(
           key: const Key('rcv-save'),
-          style: FilledButton.styleFrom(backgroundColor: dryerColor),
+          style: FilledButton.styleFrom(
+            foregroundColor: Colors.white,
+            backgroundColor: dryerColor,
+          ),
           onPressed: _saving ? null : _save,
           child: Text(app.t('dry.save')),
         ),
@@ -400,7 +406,10 @@ class _ReceiptScreenState extends State<ReceiptScreen>
                 if (book.unbatchedGreen(r) > 0)
                   FilledButton.icon(
                     key: const Key('start-batch'),
-                    style: FilledButton.styleFrom(backgroundColor: dryerColor),
+                    style: FilledButton.styleFrom(
+                      foregroundColor: Colors.white,
+                      backgroundColor: dryerColor,
+                    ),
                     icon: const Icon(Icons.local_fire_department_outlined),
                     label: Text(app.t('dry.startBatch')),
                     onPressed: () => _startBatch(r),
@@ -816,7 +825,10 @@ class _BatchScreenState extends State<BatchScreen> with LoadGuard<BatchScreen> {
                   const SizedBox(height: 12),
                   FilledButton.icon(
                     key: const Key('batch-deliver'),
-                    style: FilledButton.styleFrom(backgroundColor: dryerColor),
+                    style: FilledButton.styleFrom(
+                      foregroundColor: Colors.white,
+                      backgroundColor: dryerColor,
+                    ),
                     icon: const Icon(Icons.local_shipping_outlined),
                     label: Text(app.t('dry.deliver')),
                     onPressed: () => _deliver(b),

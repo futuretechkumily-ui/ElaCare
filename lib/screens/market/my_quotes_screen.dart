@@ -7,6 +7,7 @@ import '../../state/user_role.dart';
 import '../../util/format.dart';
 import 'deal_contact.dart';
 import 'lot_widgets.dart';
+import '../common/app_theme.dart';
 
 /// Buyer's history: every quote sent (with the price the lot finally sold
 /// for, when someone else won it) and the lots bought, by month.
@@ -127,7 +128,7 @@ class _MyQuotesScreenState extends State<MyQuotesScreen> {
         if (showTotal)
           Card(
             key: const Key('hist-total'),
-            color: const Color(0xFFE8F3EA),
+            color: context.tint(Color(0xFFE8F3EA)),
             child: ListTile(
               title: Text(
                 '${app.t('qh.total')}: ${formatKg(kg)} · ${formatInr(rupees)}',
@@ -228,7 +229,7 @@ class _SoldPrice extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
-        color: const Color(0xFFFFF5E0),
+        color: context.tint(Color(0xFFFFF5E0)),
         borderRadius: BorderRadius.circular(10),
       ),
       child: Column(

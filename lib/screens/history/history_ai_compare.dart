@@ -211,7 +211,7 @@ class AiCompareAnswer extends StatelessWidget {
             padding: const EdgeInsets.only(bottom: 6),
             child: Text(
               app.t('aicmp.sampleLabel'),
-              style: const TextStyle(color: _amber),
+              style: TextStyle(color: context.ink(_amber)),
             ),
           ),
         if (!a.isPlant || !a.samePlant)

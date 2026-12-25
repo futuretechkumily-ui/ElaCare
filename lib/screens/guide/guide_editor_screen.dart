@@ -6,6 +6,7 @@ import '../../doctor/plant_protection_code.dart';
 import '../../guide/farm_guide.dart';
 import '../../l10n/strings.dart';
 import '../../state/app_state.dart';
+import '../common/app_theme.dart';
 
 const _green = Color(0xFF1E5B3A);
 
@@ -68,7 +69,9 @@ class _GuideEditorScreenState extends State<GuideEditorScreen> {
                   d.checkedAt != null
                       ? Icons.verified
                       : Icons.radio_button_unchecked,
-                  color: d.checkedAt != null ? _green : Colors.grey,
+                  color: d.checkedAt != null
+                      ? context.ink(_green)
+                      : Colors.grey,
                 ),
                 title: Text(d.name[app.lang] ?? d.name[AppLang.en]!),
                 subtitle: Text(app.t('crop.${d.crop.name}')),

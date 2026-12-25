@@ -125,7 +125,7 @@ class _CompareScreenState extends State<CompareScreen> {
           for (final e in between)
             ListTile(
               contentPadding: EdgeInsets.zero,
-              leading: Icon(_entryIcon(e.kind), color: _green),
+              leading: Icon(_entryIcon(e.kind), color: context.ink(_green)),
               title: Text(
                 [
                   app.t('hist.entry.${e.kind.name}'),

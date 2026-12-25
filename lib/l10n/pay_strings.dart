@@ -299,4 +299,28 @@ const Map<String, Map<AppLang, String>> payStrings = {
     AppLang.hi: '{store}: {month} का वेतन ₹{net} दिया गया',
     AppLang.en: '{store}: salary for {month}, ₹{net}, is paid',
   },
+  'theme.title': {
+    AppLang.ml: 'നിറം (ലൈറ്റ് / ഡാർക്ക്)',
+    AppLang.ta: 'நிறம் (லைட் / டார்க்)',
+    AppLang.hi: 'रंग (लाइट / डार्क)',
+    AppLang.en: 'Colours (light / dark)',
+  },
+  'theme.light': {
+    AppLang.ml: 'ലൈറ്റ് (വെളുത്ത പശ്ചാത്തലം)',
+    AppLang.ta: 'லைட் (வெள்ளை பின்னணி)',
+    AppLang.hi: 'लाइट (सफ़ेद पृष्ठभूमि)',
+    AppLang.en: 'Light',
+  },
+  'theme.dark': {
+    AppLang.ml: 'ഡാർക്ക് (ഇരുണ്ട പശ്ചാത്തലം)',
+    AppLang.ta: 'டார்க் (இருண்ட பின்னணி)',
+    AppLang.hi: 'डार्क (गहरी पृष्ठभूमि)',
+    AppLang.en: 'Dark',
+  },
+  'theme.system': {
+    AppLang.ml: 'ഫോണിലെ സെറ്റിങ് പോലെ',
+    AppLang.ta: 'போன் அமைப்பின்படி',
+    AppLang.hi: 'फ़ोन की सेटिंग जैसा',
+    AppLang.en: 'Same as the phone',
+  },
 };

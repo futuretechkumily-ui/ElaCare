@@ -9,6 +9,7 @@ import '../dryer/dryer_widgets.dart' show ShareRow;
 import '../planter/map_pick_screen.dart';
 import 'pay_screens.dart';
 import 'staff_widgets.dart';
+import '../common/app_theme.dart';
 
 const _blue = Color(0xFF1F5FAD);
 
@@ -100,7 +101,7 @@ class _StaffAttendanceScreenState extends State<StaffAttendanceScreen> {
           }) => Card(
             child: ListTile(
               key: Key('stf-$key'),
-              leading: Icon(icon, color: _blue),
+              leading: Icon(icon, color: context.ink(_blue)),
               title: Text(title),
               subtitle: Text(sub),
               trailing: badge > 0
@@ -117,7 +118,7 @@ class _StaffAttendanceScreenState extends State<StaffAttendanceScreen> {
             children: [
               if (b.branches.isEmpty)
                 Card(
-                  color: const Color(0xFFFFF4E0),
+                  color: context.tint(Color(0xFFFFF4E0)),
                   child: ListTile(
                     key: const Key('stf-first-branch'),
                     leading: const Icon(Icons.add_location_alt_outlined),
@@ -224,7 +225,10 @@ class _StaffAttendanceScreenState extends State<StaffAttendanceScreen> {
           backgroundColor: color.withValues(alpha: 0.15),
           child: Text(
             s.name.isEmpty ? '?' : s.name.characters.first.toUpperCase(),
-            style: TextStyle(color: color, fontWeight: FontWeight.w800),
+            style: TextStyle(
+              color: context.ink(color),
+              fontWeight: FontWeight.w800,
+            ),
           ),
         ),
         title: Text(s.name),
@@ -592,7 +596,7 @@ class _StaffListScreenState extends State<StaffListScreen> {
                     key: Key('staff-${s.id}'),
                     leading: Icon(
                       Icons.badge_outlined,
-                      color: s.active ? _blue : Colors.grey,
+                      color: s.active ? context.ink(_blue) : Colors.grey,
                     ),
                     title: Text(s.name),
                     subtitle: Text(
@@ -1233,8 +1237,8 @@ class _LeavesAdminScreenState extends State<LeavesAdminScreen> {
                             style: TextStyle(
                               fontWeight: FontWeight.w700,
                               color: l.status == 'approved'
-                                  ? const Color(0xFF2E7D32)
-                                  : const Color(0xFFC62828),
+                                  ? context.ink(Color(0xFF2E7D32))
+                                  : context.ink(Color(0xFFC62828)),
                             ),
                           ),
                       ],
@@ -1550,7 +1554,9 @@ class _StaffReportScreenState extends State<StaffReportScreen> {
                           app
                               .t('stf.missingOut')
                               .replaceAll('{n}', '${m.missingOut}'),
-                          style: const TextStyle(color: Color(0xFFEF6C00)),
+                          style: TextStyle(
+                            color: context.ink(Color(0xFFEF6C00)),
+                          ),
                         ),
                     ],
                   ),

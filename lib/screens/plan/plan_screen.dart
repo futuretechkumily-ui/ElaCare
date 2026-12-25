@@ -11,6 +11,7 @@ import '../account/account_screen.dart';
 import '../auction/auction_screen.dart';
 import '../common/brand.dart';
 import '../common/call_buttons.dart';
+import '../common/app_theme.dart';
 
 String _day(DateTime d) =>
     '${d.day.toString().padLeft(2, '0')}-${d.month.toString().padLeft(2, '0')}-${d.year}';
@@ -50,7 +51,9 @@ class TrialFrame extends StatelessWidget {
     return Column(
       children: [
         Material(
-          color: urgent ? const Color(0xFFFFF1D6) : const Color(0xFFE6F2EA),
+          color: urgent
+              ? context.tint(Color(0xFFFFF1D6))
+              : context.tint(Color(0xFFE6F2EA)),
           child: SafeArea(
             bottom: false,
             child: InkWell(
@@ -68,8 +71,8 @@ class TrialFrame extends StatelessWidget {
                       Icons.hourglass_bottom,
                       size: 18,
                       color: urgent
-                          ? const Color(0xFF8A5A00)
-                          : const Color(0xFF1E5B3A),
+                          ? context.ink(Color(0xFF8A5A00))
+                          : context.ink(Color(0xFF1E5B3A)),
                     ),
                     const SizedBox(width: 8),
                     Expanded(
@@ -82,8 +85,8 @@ class TrialFrame extends StatelessWidget {
                     ),
                     Text(
                       app.t('plan.see'),
-                      style: const TextStyle(
-                        color: Color(0xFF1E5B3A),
+                      style: TextStyle(
+                        color: context.ink(Color(0xFF1E5B3A)),
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -139,7 +142,7 @@ class PlanLockedHome extends StatelessWidget {
           Card(
             child: ListTile(
               key: const Key('locked-auction'),
-              leading: Icon(Icons.show_chart, color: p.role.color),
+              leading: Icon(Icons.show_chart, color: context.ink(p.role.color)),
               title: Text(app.t('auction.title')),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => Navigator.of(
@@ -261,7 +264,10 @@ class _PayCardState extends State<PayCard> {
           children: [
             Text(
               app.t(s.role.labelKey),
-              style: TextStyle(color: color, fontWeight: FontWeight.w700),
+              style: TextStyle(
+                color: context.ink(color),
+                fontWeight: FontWeight.w700,
+              ),
             ),
             Text(
               _fill(app.t('plan.yearly'), {
@@ -298,14 +304,17 @@ class _PayCardState extends State<PayCard> {
                 Text(
                   app.t('plan.noUpi'),
                   key: const Key('plan-no-upi'),
-                  style: const TextStyle(color: Color(0xFF8A5A00)),
+                  style: TextStyle(color: context.ink(Color(0xFF8A5A00))),
                 )
               else ...[
                 SelectableText('${app.t('plan.upiId')}: $upiId'),
                 const SizedBox(height: 8),
                 FilledButton.icon(
                   key: const Key('pay-upi'),
-                  style: FilledButton.styleFrom(backgroundColor: color),
+                  style: FilledButton.styleFrom(
+                    foregroundColor: Colors.white,
+                    backgroundColor: color,
+                  ),
                   onPressed: () => _openUpi(app, price),
                   icon: const Icon(Icons.currency_rupee),
                   label: Text(
@@ -338,7 +347,7 @@ class _PayCardState extends State<PayCard> {
                   Center(
                     child: Container(
                       key: const Key('upi-qr'),
-                      color: Colors.white,
+                      color: context.tint(Colors.white),
                       padding: const EdgeInsets.all(8),
                       child: QrImageView(
                         data: upiPayUri(
@@ -533,12 +542,15 @@ class _PlayPayButtonState extends State<PlayPayButton> {
               Text(
                 app.t('plan.playMissing'),
                 key: const Key('play-missing'),
-                style: const TextStyle(color: Color(0xFF8A5A00)),
+                style: TextStyle(color: context.ink(Color(0xFF8A5A00))),
               )
             else
               FilledButton.icon(
                 key: const Key('pay-play'),
-                style: FilledButton.styleFrom(backgroundColor: color),
+                style: FilledButton.styleFrom(
+                  foregroundColor: Colors.white,
+                  backgroundColor: color,
+                ),
                 onPressed: _busy ? null : () => _buy(app),
                 icon: const Icon(Icons.shop),
                 label: Text(
@@ -558,7 +570,7 @@ class _PlayPayButtonState extends State<PlayPayButton> {
                 style: TextStyle(
                   fontWeight: FontWeight.w600,
                   color: notice == 'plan.playFailed'
-                      ? const Color(0xFFB3261E)
+                      ? context.ink(Color(0xFFB3261E))
                       : color,
                 ),
               ),

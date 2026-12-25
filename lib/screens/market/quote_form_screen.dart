@@ -7,6 +7,7 @@ import '../../market/models.dart';
 import '../../state/app_state.dart';
 import '../../util/format.dart';
 import 'lot_widgets.dart';
+import '../common/app_theme.dart';
 
 /// Buyer quotes a price per kg for a lot.
 class QuoteFormScreen extends StatefulWidget {
@@ -187,7 +188,7 @@ class _QuoteFormScreenState extends State<QuoteFormScreen> {
             Container(
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
-                color: const Color(0xFFF5E9D3),
+                color: context.tint(Color(0xFFF5E9D3)),
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Row(
@@ -195,7 +196,7 @@ class _QuoteFormScreenState extends State<QuoteFormScreen> {
                   Expanded(
                     child: Text(
                       app.t('buyer.total'),
-                      style: const TextStyle(color: brown),
+                      style: TextStyle(color: context.ink(brown)),
                     ),
                   ),
                   const SizedBox(width: 8),
@@ -205,10 +206,10 @@ class _QuoteFormScreenState extends State<QuoteFormScreen> {
                           ? formatInr(price * qty)
                           : '—',
                       key: const Key('quote-total'),
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.w700,
-                        color: brown,
+                        color: context.ink(brown),
                       ),
                     ),
                   ),
@@ -218,7 +219,10 @@ class _QuoteFormScreenState extends State<QuoteFormScreen> {
             const SizedBox(height: 20),
             FilledButton(
               key: const Key('send-quote'),
-              style: FilledButton.styleFrom(backgroundColor: brown),
+              style: FilledButton.styleFrom(
+                foregroundColor: Colors.white,
+                backgroundColor: brown,
+              ),
               onPressed: _busy ? null : () => _submit(app),
               child: Text(app.t('buyer.send')),
             ),

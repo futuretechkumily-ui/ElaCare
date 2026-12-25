@@ -30,6 +30,7 @@ import '../common/voice_widgets.dart';
 import '../family/family_screen.dart';
 import '../posts/posts_screens.dart';
 import '../todo/todo_screens.dart';
+import '../common/app_theme.dart';
 
 const _green = Color(0xFF1E5B3A);
 
@@ -158,9 +159,9 @@ class _PlanterHomeState extends State<PlanterHome> {
                   Card(
                     child: ListTile(
                       key: const Key('setup-farm'),
-                      leading: const Icon(
+                      leading: Icon(
                         Icons.agriculture_outlined,
-                        color: _green,
+                        color: context.ink(_green),
                       ),
                       title: Text(
                         app.t('farm.setup'),
@@ -214,7 +215,7 @@ class _PlanterHomeState extends State<PlanterHome> {
                     key: const Key('home-more'),
                     style: OutlinedButton.styleFrom(
                       minimumSize: const Size.fromHeight(56),
-                      foregroundColor: _green,
+                      foregroundColor: context.ink(_green),
                       textStyle: const TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.w700,
@@ -280,11 +281,15 @@ class _PlanterHomeState extends State<PlanterHome> {
           ),
         Card(
           key: const Key('spray-advice'),
-          color: postpone ? const Color(0xFFFBEDE1) : const Color(0xFFE6F0E8),
+          color: postpone
+              ? context.tint(Color(0xFFFBEDE1))
+              : context.tint(Color(0xFFE6F0E8)),
           child: ListTile(
             leading: Icon(
               postpone ? Icons.umbrella_outlined : Icons.check_circle_outline,
-              color: postpone ? const Color(0xFF8C3D12) : _green,
+              color: postpone
+                  ? context.ink(Color(0xFF8C3D12))
+                  : context.ink(_green),
             ),
             title: Text(
               app.t(postpone ? 'spray.postpone' : 'spray.go'),
@@ -303,11 +308,11 @@ class _PlanterHomeState extends State<PlanterHome> {
         ),
         if (advice.fungalRisk)
           Card(
-            color: const Color(0xFFFBEAEA),
+            color: context.tint(Color(0xFFFBEAEA)),
             child: ListTile(
-              leading: const Icon(
+              leading: Icon(
                 Icons.warning_amber_outlined,
-                color: Color(0xFF9B2C2C),
+                color: context.ink(Color(0xFF9B2C2C)),
               ),
               title: Text(app.t('risk.fungal')),
             ),
@@ -499,7 +504,7 @@ class _PlanterHomeState extends State<PlanterHome> {
         Card(
           child: ListTile(
             key: Key(key),
-            leading: Icon(icon, color: _green),
+            leading: Icon(icon, color: context.ink(_green)),
             title: Text(title),
             subtitle: screen == null ? Text(app.t('comingSoon')) : null,
             trailing: screen == null ? null : const Icon(Icons.chevron_right),
@@ -660,7 +665,7 @@ class TaskTile extends StatelessWidget {
                 formatDate(task.due),
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  color: color,
+                  color: context.ink(color),
                   fontWeight: FontWeight.w700,
                   fontSize: 12,
                 ),
@@ -687,7 +692,11 @@ class TaskTile extends StatelessWidget {
               ),
             ),
             if (onTap != null)
-              const Icon(Icons.storefront_outlined, size: 18, color: _green),
+              Icon(
+                Icons.storefront_outlined,
+                size: 18,
+                color: context.ink(_green),
+              ),
           ],
         ),
       ),
@@ -705,13 +714,13 @@ class SeasonAlertCard extends StatelessWidget {
     final app = AppScope.of(context);
     return Card(
       key: Key('season-${alert.kind.name}'),
-      color: const Color(0xFFFFF4E0),
+      color: context.tint(Color(0xFFFFF4E0)),
       child: ListTile(
         leading: Icon(
           alert.isFungal
               ? Icons.coronavirus_outlined
               : Icons.landscape_outlined,
-          color: const Color(0xFF9C5B00),
+          color: context.ink(Color(0xFF9C5B00)),
         ),
         title: Text(
           app.t(alert.titleKey),
@@ -794,7 +803,7 @@ class CalendarScreen extends StatelessWidget {
                       Card(
                         key: Key('rule-${k.name}'),
                         color: active.contains(k)
-                            ? const Color(0xFFFFF4E0)
+                            ? context.tint(Color(0xFFFFF4E0))
                             : null,
                         child: ListTile(
                           leading: Icon(
@@ -802,8 +811,8 @@ class CalendarScreen extends StatelessWidget {
                                 ? Icons.notifications_active
                                 : Icons.schedule,
                             color: active.contains(k)
-                                ? const Color(0xFF9C5B00)
-                                : Colors.black38,
+                                ? context.ink(Color(0xFF9C5B00))
+                                : context.ink(Colors.black38),
                           ),
                           title: Text(app.t('season.${k.name}')),
                           subtitle: Text(

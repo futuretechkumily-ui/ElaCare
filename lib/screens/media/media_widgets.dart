@@ -7,6 +7,7 @@ import '../../media/media.dart';
 import '../../l10n/strings.dart';
 import '../../state/app_state.dart';
 import '../common/call_buttons.dart';
+import '../common/app_theme.dart';
 
 /// Network images with a disk cache (seen once = works offline later).
 /// Tests replace this so no network is touched.
@@ -159,7 +160,7 @@ class _Thumb extends StatelessWidget {
               errorBuilder: (_, _, _) => Container(
                 width: size,
                 height: size,
-                color: const Color(0xFFDCE7DA),
+                color: context.tint(Color(0xFFDCE7DA)),
                 child: const Icon(Icons.image_outlined),
               ),
             ),

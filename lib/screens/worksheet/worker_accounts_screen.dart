@@ -9,6 +9,7 @@ import '../../worksheet/worksheet.dart';
 import '../common/call_buttons.dart';
 import '../common/load_error.dart';
 import '../dryer/dryer_widgets.dart' show waText;
+import '../common/app_theme.dart';
 
 const _green = Color(0xFF1E5B3A);
 
@@ -186,9 +187,12 @@ class _WorkerAccountsScreenState extends State<WorkerAccountsScreen> {
                       return Card(
                         key: Key('acc-$n'),
                         child: ListTile(
-                          leading: const CircleAvatar(
-                            backgroundColor: Color(0xFFEFF5F1),
-                            child: Icon(Icons.person, color: _green),
+                          leading: CircleAvatar(
+                            backgroundColor: context.tint(Color(0xFFEFF5F1)),
+                            child: Icon(
+                              Icons.person,
+                              color: context.ink(_green),
+                            ),
                           ),
                           title: Text(n),
                           subtitle: Text(
@@ -407,6 +411,7 @@ class _WorkerStatementScreenState extends State<WorkerStatementScreen> {
           FilledButton(
             key: const Key('adv-delete-yes'),
             style: FilledButton.styleFrom(
+              foregroundColor: Colors.white,
               backgroundColor: const Color(0xFF9B2C2C),
             ),
             onPressed: () => Navigator.pop(ctx, true),
@@ -471,7 +476,7 @@ class _WorkerStatementScreenState extends State<WorkerStatementScreen> {
           Card(
             child: ListTile(
               key: const Key('acc-phone-tile'),
-              leading: const Icon(Icons.phone_android, color: _green),
+              leading: Icon(Icons.phone_android, color: context.ink(_green)),
               title: Text(_phone ?? app.t('acc.noPhone')),
               subtitle: Text(app.t('acc.phoneHint')),
               trailing: const Icon(Icons.edit_outlined),
@@ -585,6 +590,7 @@ class _WorkerStatementScreenState extends State<WorkerStatementScreen> {
                 FilledButton.icon(
                   key: Key('acc-send-${l.code}'),
                   style: FilledButton.styleFrom(
+                    foregroundColor: Colors.white,
                     backgroundColor: const Color(0xFF1F8F4E),
                   ),
                   icon: const Icon(Icons.chat_outlined, size: 18),

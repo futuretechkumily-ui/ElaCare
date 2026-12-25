@@ -9,6 +9,7 @@ import '../auction/auction.dart';
 import '../l10n/strings.dart';
 import '../services/auth_service.dart';
 import '../workforce/workforce.dart';
+import '../screens/common/app_theme.dart';
 
 /// Small string store. SharedPreferences on phones, memory in tests.
 abstract class KeyValueStore {
@@ -430,11 +431,15 @@ class OfflineBanner extends StatelessWidget {
       return Container(
         key: const Key('offline-banner'),
         width: double.infinity,
-        color: const Color(0xFFFFF3CD),
+        color: context.tint(Color(0xFFFFF3CD)),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         child: Row(
           children: [
-            const Icon(Icons.cloud_off, size: 18, color: Color(0xFF8A6D00)),
+            Icon(
+              Icons.cloud_off,
+              size: 18,
+              color: context.ink(Color(0xFF8A6D00)),
+            ),
             const SizedBox(width: 8),
             Expanded(child: Text(parts.join(' · '))),
           ],

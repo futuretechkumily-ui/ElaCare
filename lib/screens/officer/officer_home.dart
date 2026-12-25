@@ -10,6 +10,7 @@ import '../common/brand.dart';
 import '../common/future_load.dart';
 import '../notify/notifications_screen.dart';
 import '../posts/posts_screens.dart';
+import '../common/app_theme.dart';
 
 /// Questions from one place about one crop part, in the last days.
 class AreaCount {
@@ -92,7 +93,7 @@ class OfficerHome extends StatelessWidget {
         key: Key('officer-$key'),
         leading: CircleAvatar(
           backgroundColor: color.withValues(alpha: 0.1),
-          child: Icon(icon, color: color),
+          child: Icon(icon, color: context.ink(color)),
         ),
         title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
         subtitle: Text(sub),
@@ -231,7 +232,7 @@ class _OfficeCardState extends State<_OfficeCard> {
         final office = snap.data;
         final missing = (office ?? '').isEmpty;
         return Card(
-          color: missing ? const Color(0xFFFFF4E0) : null,
+          color: missing ? context.tint(Color(0xFFFFF4E0)) : null,
           child: ListTile(
             key: const Key('officer-office'),
             leading: const Icon(Icons.account_balance_outlined),

@@ -10,6 +10,7 @@ import '../../staff/staff.dart';
 import '../../state/app_state.dart';
 import '../../util/format.dart';
 import '../dryer/receipt_card.dart' show capturePng;
+import '../common/app_theme.dart';
 
 const _green = Color(0xFF1E5B3A);
 
@@ -176,7 +177,7 @@ class _PayCardState extends State<PayCard> {
           children: [
             Row(
               children: [
-                const Icon(Icons.payments_outlined, color: _green),
+                Icon(Icons.payments_outlined, color: context.ink(_green)),
                 const SizedBox(width: 8),
                 Expanded(child: Text(app.t('pay.title'), style: bold)),
               ],
@@ -242,7 +243,10 @@ class _PayCardState extends State<PayCard> {
               const SizedBox(height: 4),
               FilledButton.icon(
                 key: const Key('pay-slip'),
-                style: FilledButton.styleFrom(backgroundColor: _green),
+                style: FilledButton.styleFrom(
+                  foregroundColor: Colors.white,
+                  backgroundColor: _green,
+                ),
                 onPressed: pay == null ? null : _openSlip,
                 icon: const Icon(Icons.receipt_long_outlined),
                 label: Text(
@@ -572,10 +576,12 @@ class _PaySlipScreenState extends State<PaySlipScreen> {
           ],
           RepaintBoundary(
             key: _boundary,
-            child: PaySlipCard(
-              slip: _slip,
-              staffName: widget.member.name,
-              storeName: app.profile?.name ?? '',
+            child: LightPicture(
+              child: PaySlipCard(
+                slip: _slip,
+                staffName: widget.member.name,
+                storeName: app.profile?.name ?? '',
+              ),
             ),
           ),
           const SizedBox(height: 12),
@@ -583,7 +589,10 @@ class _PaySlipScreenState extends State<PaySlipScreen> {
           if (!_paid)
             FilledButton.icon(
               key: const Key('slip-save'),
-              style: FilledButton.styleFrom(backgroundColor: _green),
+              style: FilledButton.styleFrom(
+                foregroundColor: Colors.white,
+                backgroundColor: _green,
+              ),
               onPressed: _busy ? null : _save,
               icon: const Icon(Icons.save_outlined),
               label: Text(app.t('pay.saveSlip')),
@@ -655,7 +664,10 @@ class _PayShareButtonState extends State<PayShareButton> {
   @override
   Widget build(BuildContext context) => FilledButton.icon(
     key: const Key('slip-share'),
-    style: FilledButton.styleFrom(backgroundColor: const Color(0xFF1F8F4E)),
+    style: FilledButton.styleFrom(
+      foregroundColor: Colors.white,
+      backgroundColor: const Color(0xFF1F8F4E),
+    ),
     onPressed: _busy ? null : _share,
     icon: const Icon(Icons.share_outlined),
     label: Text(AppScope.of(context).t('pay.share')),
@@ -700,7 +712,7 @@ class PaySlipCard extends StatelessWidget {
                 value,
                 key: key,
                 style: TextStyle(
-                  color: ink,
+                  color: context.ink(ink),
                   fontWeight: strong ? FontWeight.w800 : FontWeight.w600,
                   fontSize: strong ? 18 : null,
                 ),
@@ -710,11 +722,11 @@ class PaySlipCard extends StatelessWidget {
         );
     return Material(
       key: const Key('slip-card'),
-      color: Colors.white,
+      color: context.tint(Colors.white),
       borderRadius: BorderRadius.circular(12),
       clipBehavior: Clip.antiAlias,
       child: DefaultTextStyle(
-        style: const TextStyle(color: ink, fontSize: 14),
+        style: TextStyle(color: context.ink(ink), fontSize: 14),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -760,7 +772,7 @@ class PaySlipCard extends StatelessWidget {
                         '${app.t('pay.absent')}: ${s.absentDays}',
                       if (s.lateDays > 0) '${app.t('pay.late')}: ${s.lateDays}',
                     ].join(' · '),
-                    style: const TextStyle(color: soft, fontSize: 13),
+                    style: TextStyle(color: context.ink(soft), fontSize: 13),
                   ),
                   const Divider(),
                   row(
@@ -819,9 +831,9 @@ class PaySlipCard extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 4),
-                  const Text(
+                  Text(
                     'ElaCare · elacare.in',
-                    style: TextStyle(color: soft, fontSize: 11),
+                    style: TextStyle(color: context.ink(soft), fontSize: 11),
                   ),
                 ],
               ),
@@ -910,10 +922,12 @@ class _MySlip extends StatelessWidget {
       children: [
         RepaintBoundary(
           key: _boundary,
-          child: PaySlipCard(
-            slip: slip,
-            staffName: job.staffName,
-            storeName: job.storeName,
+          child: LightPicture(
+            child: PaySlipCard(
+              slip: slip,
+              staffName: job.staffName,
+              storeName: job.storeName,
+            ),
           ),
         ),
         const SizedBox(height: 6),

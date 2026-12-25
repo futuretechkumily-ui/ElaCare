@@ -7,6 +7,7 @@ import '../../inputs/models.dart';
 import '../../state/app_state.dart';
 import '../../util/format.dart';
 import '../market/lot_widgets.dart';
+import '../common/app_theme.dart';
 
 const _green = Color(0xFF1E5B3A);
 
@@ -218,8 +219,8 @@ class _GroupCard extends StatelessWidget {
                   Text(
                     _fill(app.t('grp.off'), {'pct': _pct(g.discountPct)}),
                     key: Key('off-${g.id}'),
-                    style: const TextStyle(
-                      color: _green,
+                    style: TextStyle(
+                      color: context.ink(_green),
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -235,7 +236,7 @@ class _GroupCard extends StatelessWidget {
               value: progress.clamp(0, 1).toDouble(),
               minHeight: 8,
               borderRadius: BorderRadius.circular(4),
-              color: _green,
+              color: context.ink(_green),
               backgroundColor: const Color(0xFFE3E7E1),
             ),
             const SizedBox(height: 4),
@@ -277,7 +278,10 @@ class _GroupCard extends StatelessWidget {
                   if (g.creatorId == me.id)
                     FilledButton(
                       key: Key('place-${g.id}'),
-                      style: FilledButton.styleFrom(backgroundColor: _green),
+                      style: FilledButton.styleFrom(
+                        foregroundColor: Colors.white,
+                        backgroundColor: _green,
+                      ),
                       onPressed: () async {
                         await app.groups.setStatus(g.id, GroupStatus.placed);
                         await onChanged();

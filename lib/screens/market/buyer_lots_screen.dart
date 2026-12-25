@@ -81,7 +81,10 @@ class _BuyerLotsScreenState extends State<BuyerLotsScreen> {
                     showOwner: true,
                     footer: FilledButton(
                       key: Key('quote-${lot.id}'),
-                      style: FilledButton.styleFrom(backgroundColor: brown),
+                      style: FilledButton.styleFrom(
+                        foregroundColor: Colors.white,
+                        backgroundColor: brown,
+                      ),
                       onPressed: () => Navigator.of(context).push(
                         MaterialPageRoute(
                           builder: (_) => QuoteFormScreen(lot: lot),

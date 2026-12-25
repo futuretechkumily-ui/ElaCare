@@ -6,6 +6,7 @@ import '../../state/app_state.dart';
 import 'lot_quotes_screen.dart';
 import 'lot_widgets.dart';
 import 'sell_lot_screen.dart';
+import '../common/app_theme.dart';
 
 /// Planter's lots, newest first. Tap a lot to see buyer quotes.
 class MyLotsScreen extends StatefulWidget {
@@ -107,7 +108,7 @@ class _MyLotsScreenState extends State<MyLotsScreen> {
           Text(
             app.t('lots.autoClosed'),
             key: Key('lot-auto-closed-${lot.id}'),
-            style: const TextStyle(color: Color(0xFF9B2C2C)),
+            style: TextStyle(color: context.ink(Color(0xFF9B2C2C))),
           ),
           const SizedBox(height: 6),
           OutlinedButton.icon(
@@ -129,7 +130,7 @@ class _MyLotsScreenState extends State<MyLotsScreen> {
         Text(
           app.t('lots.closingSoon').replaceAll('{h}', '$hours'),
           key: Key('lot-closing-${lot.id}'),
-          style: const TextStyle(color: Color(0xFF8A5A00)),
+          style: TextStyle(color: context.ink(Color(0xFF8A5A00))),
         ),
         const SizedBox(height: 6),
         FilledButton.tonalIcon(
