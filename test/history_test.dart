@@ -449,6 +449,27 @@ void main() {
     });
   });
 
+  testWidgets('report: picture card and WhatsApp text', (t) async {
+    final app = _app();
+    final h = _h();
+    await app.history.add('p', h);
+    await app.history.saveEntry('p', _set(DateTime(2026, 11, 20)));
+    await app.history.saveEntry('p', _spray(DateTime(2026, 12, 4)));
+    await app.history.saveEntry('p', _set(DateTime(2026, 12, 20)));
+    String? sent;
+    shareReportText = (text) async => sent = text;
+    await _pump(t, app, HistoryScreen(history: h, today: _today));
+    await _tap(t, 'hist-menu');
+    await _tap(t, 'hist-report');
+    expect(_text(t, 'rep-name'), 'Plot h');
+    expect(find.text('30 days apart'), findsOneWidget);
+    expect(find.textContaining('Spray: Quinalphos'), findsOneWidget);
+    await _tap(t, 'rep-send-text');
+    expect(sent, contains('*Cardamom history report: Plot h*'));
+    expect(sent, contains('• 4 December 2026 · Spray: Quinalphos'));
+    expect(sent, contains('Photo sets: 2 · Sprays: 1'));
+  });
+
   testWidgets('the plan limit is explained', (t) async {
     final app = _app(history: DemoHistoryRepository(max: 1));
     await app.history.add('p', _h());

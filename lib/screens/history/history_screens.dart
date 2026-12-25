@@ -1,8 +1,11 @@
 import 'dart:async';
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../advisory/farm.dart';
@@ -23,6 +26,7 @@ import '../common/load_error.dart';
 import '../common/load_guard.dart';
 import '../common/photo_viewer.dart';
 import '../common/voice_widgets.dart';
+import '../dryer/receipt_card.dart' show capturePng;
 import '../market/lot_widgets.dart';
 import '../trust/trust_widgets.dart';
 import '../../trust/trust.dart' show TrustContext;
@@ -31,6 +35,7 @@ import 'treatment_fields.dart';
 part 'history_forms.dart';
 part 'history_compare.dart';
 part 'history_ai_compare.dart';
+part 'history_report.dart';
 part 'history_share_screens.dart';
 part 'my_advisor_screens.dart';
 
@@ -535,6 +540,13 @@ class _HistoryScreenState extends State<HistoryScreen>
     }
   }
 
+  void _report() => Navigator.of(context).push<void>(
+    MaterialPageRoute(
+      builder: (_) =>
+          HistoryReportScreen(history: _h, entries: _entries!, today: _today),
+    ),
+  );
+
   void _compare() => Navigator.of(context).push<void>(
     MaterialPageRoute(builder: (_) => CompareScreen(entries: _entries!)),
   );
@@ -559,8 +571,18 @@ class _HistoryScreenState extends State<HistoryScreen>
           ),
           PopupMenuButton<String>(
             key: const Key('hist-menu'),
-            onSelected: (v) => v == 'edit' ? _edit() : _delete(),
+            onSelected: (v) => switch (v) {
+              'edit' => _edit(),
+              'report' => _report(),
+              _ => _delete(),
+            },
             itemBuilder: (_) => [
+              PopupMenuItem(
+                key: const Key('hist-report'),
+                value: 'report',
+                enabled: _entries != null,
+                child: Text(app.t('rep.menu')),
+              ),
               PopupMenuItem(
                 key: const Key('hist-edit'),
                 value: 'edit',
