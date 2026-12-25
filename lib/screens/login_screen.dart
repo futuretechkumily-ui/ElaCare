@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../l10n/strings.dart';
 import '../services/auth_service.dart';
+import '../services/sms_code.dart';
 import '../state/app_state.dart';
 import '../state/user_role.dart';
 import 'common/brand.dart';
@@ -44,7 +45,22 @@ class _LoginScreenState extends State<LoginScreen> {
     });
   }
 
+  /// Fills in the code from the SMS and signs in, once the phone has read
+  /// it (Android asks the user first).
+  void _listenForSms(AppState app) {
+    final reader = smsCodeReader;
+    unawaited(() async {
+      await reader.cancel();
+      final code = await reader.waitForCode();
+      if (!mounted || code == null || _step != _Step.otp || _busy) return;
+      if (_otp.text.trim().isNotEmpty) return;
+      _otp.text = code;
+      await _verify(app);
+    }());
+  }
+
   void _backToPhone() {
+    unawaited(smsCodeReader.cancel());
     _timer?.cancel();
     setState(() {
       _step = _Step.phone;
@@ -56,6 +72,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   void dispose() {
+    unawaited(smsCodeReader.cancel());
     _timer?.cancel();
     _phone.dispose();
     _otp.dispose();
@@ -89,6 +106,7 @@ class _LoginScreenState extends State<LoginScreen> {
     _otp.clear();
     setState(() => _step = _Step.otp);
     _startTimer();
+    _listenForSms(app);
   });
 
   Future<void> _verify(AppState app) => _run(() async {
