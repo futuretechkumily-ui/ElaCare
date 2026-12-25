@@ -643,163 +643,179 @@ class _SuggestionScreenState extends State<SuggestionScreen>
           ? loadError != null
                 ? LoadError(error: loadError!, onRetry: _load)
                 : const Center(child: CircularProgressIndicator())
-          : ListView(
-              padding: const EdgeInsets.all(16),
+          : Column(
               children: [
-                if (_busy) const LinearProgressIndicator(),
-                Card(
-                  color: context.tint(Color(0xFFE8F1EA)),
-                  child: Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Icon(
-                              _suggestionIcon(s.kind),
-                              color: context.ink(_green),
-                            ),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: Text(
-                                s.title,
-                                style: Theme.of(context).textTheme.titleMedium,
+                Expanded(
+                  child: ChatView<SuggestionMessage>(
+                    items: messages,
+                    at: (m) => m.at,
+                    mine: (m) => m.fromAdvisor == widget.asAdvisor,
+                    content: (context, m) => Text(m.text),
+                    padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
+                    header: Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (_busy) const LinearProgressIndicator(),
+                          Card(
+                            color: context.tint(Color(0xFFE8F1EA)),
+                            child: Padding(
+                              padding: const EdgeInsets.all(12),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  Row(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Icon(
+                                        _suggestionIcon(s.kind),
+                                        color: context.ink(_green),
+                                      ),
+                                      const SizedBox(width: 8),
+                                      Expanded(
+                                        child: Text(
+                                          s.title,
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .titleMedium,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  if (s.dose.isNotEmpty)
+                                    _line(app.t(_doseKey(s.kind)), s.dose),
+                                  if (s.waterL != null)
+                                    _line(
+                                      app.t('hist.waterTotal'),
+                                      shortNumber(s.waterL!),
+                                    ),
+                                  if (s.dueOn != null)
+                                    _line(
+                                      app.t('myadv.when'),
+                                      historyDate(app, s.dueOn!),
+                                    ),
+                                  if (widget.place.isNotEmpty)
+                                    _line(app.t('hist.farm'), widget.place),
+                                  if (s.reason.isNotEmpty)
+                                    _line(app.t('myadv.reason'), s.reason),
+                                  if (s.kind == SuggestionKind.spray) ...[
+                                    const SizedBox(height: 8),
+                                    _MedicineNotes(title: s.title),
+                                  ],
+                                  const Divider(height: 24),
+                                  Text(
+                                    '${s.advisorName} · ${historyDate(app, s.createdAt)}',
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .bodySmall,
+                                  ),
+                                  Text(
+                                    [
+                                      app.t('myadv.status.${s.status.name}'),
+                                      if (s.outcome != null)
+                                        app.t(
+                                          'hist.outcome.${s.outcome!.name}',
+                                        ),
+                                    ].join(' · '),
+                                    key: const Key('suggestion-status'),
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
+                          ),
+                          if (s.open && !widget.asAdvisor) ...[
+                            const SizedBox(height: 12),
+                            FilledButton.icon(
+                              key: const Key('suggestion-done'),
+                              style: FilledButton.styleFrom(
+                                foregroundColor: Colors.white,
+                                backgroundColor: _green,
+                              ),
+                              onPressed: _busy ? null : _done,
+                              icon: const Icon(Icons.check),
+                              label: Text(app.t('myadv.done')),
+                            ),
+                            const SizedBox(height: 8),
+                            OutlinedButton(
+                              key: const Key('suggestion-decline'),
+                              style: OutlinedButton.styleFrom(
+                                minimumSize: const Size.fromHeight(48),
+                              ),
+                              onPressed: _busy ? null : _decline,
+                              child: Text(app.t('myadv.decline')),
+                            ),
                           ],
-                        ),
-                        if (s.dose.isNotEmpty)
-                          _line(app.t(_doseKey(s.kind)), s.dose),
-                        if (s.waterL != null)
-                          _line(
-                            app.t('hist.waterTotal'),
-                            shortNumber(s.waterL!),
-                          ),
-                        if (s.dueOn != null)
-                          _line(
-                            app.t('myadv.when'),
-                            historyDate(app, s.dueOn!),
-                          ),
-                        if (widget.place.isNotEmpty)
-                          _line(app.t('hist.farm'), widget.place),
-                        if (s.reason.isNotEmpty)
-                          _line(app.t('myadv.reason'), s.reason),
-                        if (s.kind == SuggestionKind.spray) ...[
-                          const SizedBox(height: 8),
-                          _MedicineNotes(title: s.title),
+                          if (s.open && widget.asAdvisor) ...[
+                            const SizedBox(height: 8),
+                            OutlinedButton(
+                              key: const Key('suggestion-withdraw'),
+                              style: OutlinedButton.styleFrom(
+                                minimumSize: const Size.fromHeight(48),
+                              ),
+                              onPressed: _busy
+                                  ? null
+                                  : () => _run(
+                                      (app) => app.myAdvisor.withdraw(s),
+                                    ),
+                              child: Text(app.t('myadv.withdraw')),
+                            ),
+                          ],
                         ],
-                        const Divider(height: 24),
-                        Text(
-                          '${s.advisorName} · ${historyDate(app, s.createdAt)}',
-                          style: Theme.of(context).textTheme.bodySmall,
-                        ),
-                        Text(
-                          [
-                            app.t('myadv.status.${s.status.name}'),
-                            if (s.outcome != null)
-                              app.t('hist.outcome.${s.outcome!.name}'),
-                          ].join(' · '),
-                          key: const Key('suggestion-status'),
-                          style: const TextStyle(fontWeight: FontWeight.w700),
-                        ),
-                      ],
+                      ),
                     ),
                   ),
                 ),
-                if (s.open && !widget.asAdvisor) ...[
-                  const SizedBox(height: 12),
-                  FilledButton.icon(
-                    key: const Key('suggestion-done'),
-                    style: FilledButton.styleFrom(
-                      foregroundColor: Colors.white,
-                      backgroundColor: _green,
-                    ),
-                    onPressed: _busy ? null : _done,
-                    icon: const Icon(Icons.check),
-                    label: Text(app.t('myadv.done')),
-                  ),
-                  const SizedBox(height: 8),
-                  OutlinedButton(
-                    key: const Key('suggestion-decline'),
-                    style: OutlinedButton.styleFrom(
-                      minimumSize: const Size.fromHeight(48),
-                    ),
-                    onPressed: _busy ? null : _decline,
-                    child: Text(app.t('myadv.decline')),
-                  ),
-                ],
-                if (s.open && widget.asAdvisor) ...[
-                  const SizedBox(height: 8),
-                  OutlinedButton(
-                    key: const Key('suggestion-withdraw'),
-                    style: OutlinedButton.styleFrom(
-                      minimumSize: const Size.fromHeight(48),
-                    ),
-                    onPressed: _busy
-                        ? null
-                        : () => _run((app) => app.myAdvisor.withdraw(s)),
-                    child: Text(app.t('myadv.withdraw')),
-                  ),
-                ],
-                const SizedBox(height: 16),
-                for (final m in messages)
-                  Align(
-                    alignment: m.fromAdvisor == widget.asAdvisor
-                        ? Alignment.centerRight
-                        : Alignment.centerLeft,
-                    child: Card(
-                      color: m.fromAdvisor == widget.asAdvisor
-                          ? context.tint(Color(0xFFE8F1EA))
-                          : null,
-                      child: Padding(
-                        padding: const EdgeInsets.all(10),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(m.text),
-                            Text(
-                              historyDate(app, m.at),
-                              style: Theme.of(context).textTheme.bodySmall,
+                if (widget.linked)
+                  SafeArea(
+                    top: false,
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(12, 4, 12, 8),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const SizedBox(height: 8),
+                          TextField(
+                            key: const Key('suggestion-text'),
+                            controller: _text,
+                            minLines: 1,
+                            maxLines: 5,
+                            maxLength: 2000,
+                            onChanged: (_) => setState(() {}),
+                            decoration: InputDecoration(
+                              labelText: app.t(
+                                widget.asAdvisor ? 'adv.reply' : 'myadv.doubt',
+                              ),
+                              counterText: '',
+                              suffixIcon: MicButton(
+                                key: const Key('mic-suggestion'),
+                                controller: _text,
+                                onDone: () => setState(() {}),
+                              ),
                             ),
-                          ],
-                        ),
+                          ),
+                          const SizedBox(height: 8),
+                          OutlinedButton.icon(
+                            key: const Key('suggestion-say'),
+                            style: OutlinedButton.styleFrom(
+                              minimumSize: const Size.fromHeight(48),
+                            ),
+                            onPressed: _busy || _text.text.trim().isEmpty
+                                ? null
+                                : _say,
+                            icon: const Icon(Icons.send),
+                            label: Text(app.t('myadv.sendText')),
+                          ),
+                        ],
                       ),
                     ),
                   ),
-                if (widget.linked) ...[
-                  const SizedBox(height: 8),
-                  TextField(
-                    key: const Key('suggestion-text'),
-                    controller: _text,
-                    minLines: 1,
-                    maxLines: 5,
-                    maxLength: 2000,
-                    onChanged: (_) => setState(() {}),
-                    decoration: InputDecoration(
-                      labelText: app.t(
-                        widget.asAdvisor ? 'adv.reply' : 'myadv.doubt',
-                      ),
-                      counterText: '',
-                      suffixIcon: MicButton(
-                        key: const Key('mic-suggestion'),
-                        controller: _text,
-                        onDone: () => setState(() {}),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  OutlinedButton.icon(
-                    key: const Key('suggestion-say'),
-                    style: OutlinedButton.styleFrom(
-                      minimumSize: const Size.fromHeight(48),
-                    ),
-                    onPressed: _busy || _text.text.trim().isEmpty ? null : _say,
-                    icon: const Icon(Icons.send),
-                    label: Text(app.t('myadv.sendText')),
-                  ),
-                ],
               ],
             ),
     );

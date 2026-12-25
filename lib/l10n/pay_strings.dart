@@ -323,4 +323,10 @@ const Map<String, Map<AppLang, String>> payStrings = {
     AppLang.hi: 'फ़ोन की सेटिंग जैसा',
     AppLang.en: 'Same as the phone',
   },
+  'chat.yesterday': {
+    AppLang.ml: 'ഇന്നലെ',
+    AppLang.ta: 'நேற்று',
+    AppLang.hi: 'कल',
+    AppLang.en: 'Yesterday',
+  },
 };

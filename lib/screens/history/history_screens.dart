@@ -32,6 +32,7 @@ import '../trust/trust_widgets.dart';
 import '../../trust/trust.dart' show TrustContext;
 import 'treatment_fields.dart';
 import '../common/app_theme.dart';
+import '../common/chat_view.dart';
 
 part 'history_forms.dart';
 part 'history_compare.dart';

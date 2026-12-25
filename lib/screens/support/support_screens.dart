@@ -11,6 +11,7 @@ import '../../support/support.dart';
 import '../common/call_buttons.dart';
 import '../common/future_load.dart';
 import '../common/app_theme.dart';
+import '../common/chat_view.dart';
 
 void _toast(BuildContext context, String text) => ScaffoldMessenger.of(context)
   ..hideCurrentSnackBar()
@@ -46,7 +47,6 @@ class SupportChatScreen extends StatefulWidget {
 
 class _SupportChatScreenState extends State<SupportChatScreen> {
   final _text = TextEditingController();
-  final _scroll = ScrollController();
   late Future<List<SupportMessage>> _load;
   Uint8List? _file;
   String? _fileName;
@@ -77,7 +77,6 @@ class _SupportChatScreenState extends State<SupportChatScreen> {
   void dispose() {
     _poll?.cancel();
     _text.dispose();
-    _scroll.dispose();
     super.dispose();
   }
 
@@ -201,75 +200,42 @@ class _SupportChatScreenState extends State<SupportChatScreen> {
                     ),
                   );
                 }
-                WidgetsBinding.instance.addPostFrameCallback((_) {
-                  if (_scroll.hasClients) {
-                    _scroll.jumpTo(_scroll.position.maxScrollExtent);
-                  }
-                });
-                return ListView.builder(
-                  controller: _scroll,
-                  padding: const EdgeInsets.all(12),
-                  itemCount: list.length,
-                  itemBuilder: (context, i) {
-                    final m = list[i];
-                    // My own messages on the right.
-                    final mine = m.fromStaff == staffView;
-                    return Align(
-                      alignment: mine
-                          ? Alignment.centerRight
-                          : Alignment.centerLeft,
-                      child: Container(
-                        key: Key('sup-msg-${m.id}'),
-                        margin: const EdgeInsets.symmetric(vertical: 4),
-                        padding: const EdgeInsets.all(10),
-                        constraints: BoxConstraints(
-                          maxWidth: MediaQuery.of(context).size.width * 0.78,
+                return ChatView<SupportMessage>(
+                  items: list,
+                  at: (m) => m.at,
+                  // My own messages on the right.
+                  mine: (m) => m.fromStaff == staffView,
+                  keyOf: (m) => Key('sup-msg-${m.id}'),
+                  content: (context, m) => Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (m.fromStaff && !staffView)
+                        Text(
+                          app.t('sup.team'),
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            color: context.ink(const Color(0xFF1E5B3A)),
+                          ),
                         ),
-                        decoration: BoxDecoration(
-                          color: mine
-                              ? context.tint(Color(0xFFDCF3E4))
-                              : context.tint(Colors.grey.shade200),
-                          borderRadius: BorderRadius.circular(12),
+                      if (m.hasFile)
+                        TextButton.icon(
+                          key: Key('sup-file-${m.id}'),
+                          onPressed: () => _open(m),
+                          icon: Icon(
+                            m.isImage
+                                ? Icons.image_outlined
+                                : Icons.attach_file,
+                          ),
+                          label: Text(
+                            m.fileName ?? app.t('sup.file'),
+                            overflow: TextOverflow.ellipsis,
+                          ),
                         ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            if (m.fromStaff && !staffView)
-                              Text(
-                                app.t('sup.team'),
-                                style: const TextStyle(
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                            if (m.hasFile)
-                              TextButton.icon(
-                                key: Key('sup-file-${m.id}'),
-                                onPressed: () => _open(m),
-                                icon: Icon(
-                                  m.isImage
-                                      ? Icons.image_outlined
-                                      : Icons.attach_file,
-                                ),
-                                label: Text(
-                                  m.fileName ?? app.t('sup.file'),
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                              ),
-                            if (m.body.isNotEmpty) Text(m.body),
-                            const SizedBox(height: 2),
-                            Text(
-                              _time(m.at),
-                              style: TextStyle(
-                                fontSize: 10,
-                                color: context.ink(Colors.black54),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    );
-                  },
+                      if (m.body.isNotEmpty) Text(m.body),
+                    ],
+                  ),
                 );
               },
             ),

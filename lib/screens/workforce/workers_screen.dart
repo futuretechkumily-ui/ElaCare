@@ -8,8 +8,8 @@ import '../../l10n/strings.dart';
 import '../../state/app_state.dart';
 import '../../workforce/phrasebook.dart';
 import '../../workforce/workforce.dart';
-import '../market/lot_widgets.dart';
 import '../common/app_theme.dart';
+import '../common/chat_view.dart';
 
 const _green = Color(0xFF1E5B3A);
 const _purple = Color(0xFF5A2F6E);
@@ -204,7 +204,12 @@ class _WorkersScreenState extends State<WorkersScreen>
                     ],
                   ),
                   const SizedBox(height: 12),
-                  for (final m in _messages) _Bubble(message: m),
+                  for (final (i, m) in _messages.indexed) ...[
+                    if (i == 0 ||
+                        !_sameDay(_messages[i - 1].createdAt, m.createdAt))
+                      ChatDayLine(day: m.createdAt),
+                    _Bubble(message: m),
+                  ],
                   const Divider(height: 32),
                   Text(
                     app.t('wf.newInstruction'),
@@ -397,80 +402,58 @@ class _Bubble extends StatelessWidget {
     final app = AppScope.of(context);
     final m = message;
     final mine = !m.fromWorker;
-    return Align(
-      alignment: mine ? Alignment.centerRight : Alignment.centerLeft,
-      child: Container(
-        constraints: const BoxConstraints(maxWidth: 300),
-        margin: const EdgeInsets.symmetric(vertical: 4),
-        padding: const EdgeInsets.all(10),
-        decoration: BoxDecoration(
-          color: mine ? _green : context.tint(Colors.white),
-          borderRadius: BorderRadius.circular(14),
-          border: mine ? null : Border.all(color: const Color(0xFFE3E7E1)),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            if (!mine)
-              Text(
-                m.senderName,
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
+    final soft = Theme.of(context).brightness == Brightness.dark
+        ? const Color(0xFF9DB0A8)
+        : const Color(0xFF667781);
+    return ChatBubble(
+      mine: mine,
+      time: m.createdAt,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (!mine)
+            Text(
+              m.senderName,
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w700,
+                color: context.ink(_purple),
+              ),
+            ),
+          Text(m.textIn(app.lang)),
+          if (mine && app.lang != AppLang.hi)
+            Text(
+              m.textIn(AppLang.hi),
+              style: TextStyle(color: soft, fontSize: 13),
+            ),
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (m.doneAt != null)
+                Icon(Icons.done_all, size: 16, color: context.ink(_green)),
+              PopupMenuButton<AppLang>(
+                key: Key('bubble-play-${m.id}'),
+                tooltip: app.t('wf.playAloud'),
+                padding: EdgeInsets.zero,
+                icon: Icon(
+                  Icons.volume_up_outlined,
+                  size: 18,
                   color: context.ink(_purple),
                 ),
-              ),
-            Text(
-              m.textIn(app.lang),
-              style: TextStyle(color: mine ? Colors.white : null, fontSize: 15),
-            ),
-            if (mine && app.lang != AppLang.hi)
-              Text(
-                m.textIn(AppLang.hi),
-                style: const TextStyle(color: Color(0xFFCFE3D3), fontSize: 13),
-              ),
-            const SizedBox(height: 4),
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Flexible(
-                  child: Text(
-                    formatDateTime(m.createdAt),
-                    style: TextStyle(
-                      fontSize: 11,
-                      color: mine ? const Color(0xFFCFE3D3) : Colors.grey,
-                    ),
-                  ),
-                ),
-                if (m.doneAt != null) ...[
-                  const SizedBox(width: 6),
-                  Icon(
-                    Icons.done_all,
-                    size: 14,
-                    color: mine ? Colors.white : context.ink(_green),
-                  ),
+                onSelected: (l) => app.speaker.speak(m.textIn(l), l),
+                itemBuilder: (_) => [
+                  for (final l in _playOrder)
+                    PopupMenuItem(value: l, child: Text(l.nativeName)),
                 ],
-                const SizedBox(width: 4),
-                PopupMenuButton<AppLang>(
-                  key: Key('bubble-play-${m.id}'),
-                  tooltip: app.t('wf.playAloud'),
-                  padding: EdgeInsets.zero,
-                  icon: Icon(
-                    Icons.volume_up_outlined,
-                    size: 18,
-                    color: mine ? Colors.white : context.ink(_purple),
-                  ),
-                  onSelected: (l) => app.speaker.speak(m.textIn(l), l),
-                  itemBuilder: (_) => [
-                    for (final l in _playOrder)
-                      PopupMenuItem(value: l, child: Text(l.nativeName)),
-                  ],
-                ),
-              ],
-            ),
-          ],
-        ),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }
 }
+
+bool _sameDay(DateTime a, DateTime b) =>
+    a.year == b.year && a.month == b.month && a.day == b.day;

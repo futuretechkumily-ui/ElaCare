@@ -208,9 +208,10 @@ class SupabaseSupportRepository implements SupportRepository {
         .from('support_messages')
         .select()
         .eq('user_id', userId ?? _uid(me))
-        .order('created_at')
+        .order('created_at', ascending: false)
         .limit(300);
-    return [for (final r in rows) _msg(r)];
+    // The newest 300, shown oldest first.
+    return [for (final r in rows.reversed) _msg(r)];
   }
 
   @override

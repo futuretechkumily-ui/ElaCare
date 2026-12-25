@@ -107,6 +107,9 @@ void main() {
     );
     final hi = tester.widget<Text>(find.byKey(const Key('preview-hi'))).data!;
     expect(hi, isNotEmpty);
+    // Twice: the first jump builds the rows below and the list grows.
+    await tester.ensureVisible(find.byKey(const Key('send-instruction')));
+    await tester.pumpAndSettle();
     await tester.ensureVisible(find.byKey(const Key('send-instruction')));
     await tester.tap(find.byKey(const Key('send-instruction')));
     await tester.pumpAndSettle();

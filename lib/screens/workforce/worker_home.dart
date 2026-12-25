@@ -95,11 +95,8 @@ class _WorkerHomeState extends State<WorkerHome> with LoadGuard<WorkerHome> {
   @override
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
-    final tasks = _messages
-        .where((m) => !m.fromWorker)
-        .toList()
-        .reversed
-        .toList();
+    // Oldest first, as in WhatsApp: the newest task is at the bottom.
+    final tasks = _messages.where((m) => !m.fromWorker).toList();
     final open = tasks.where((m) => m.doneAt == null).toList();
     final done = tasks.where((m) => m.doneAt != null).toList();
     return Scaffold(

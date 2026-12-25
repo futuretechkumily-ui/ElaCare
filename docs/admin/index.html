@@ -332,11 +332,13 @@ async function loadMessages(scroll) {
   const t = current;
   $('closeBtn').textContent = t.status === 'closed' ? 'Reopen' : 'Mark closed';
   const { data, error } = await db.from('support_messages').select('*')
-    .eq('user_id', t.user_id).order('created_at').limit(300);
+    .eq('user_id', t.user_id).order('created_at', { ascending: false }).limit(300);
   if (error) throw error;
   if (!current || current.user_id !== t.user_id) return;
-  if (data.length === lastCount) return;
-  lastCount = data.length;
+  data.reverse(); // newest 300, oldest first: the newest stays at the bottom
+  const lastId = data.length ? data[data.length - 1].id : '';
+  if (lastId === lastCount) return;
+  lastCount = lastId;
   const box = $('msgs');
   box.innerHTML = '';
   for (const m of data) {
