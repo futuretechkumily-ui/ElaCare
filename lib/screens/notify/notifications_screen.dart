@@ -40,6 +40,7 @@ IconData _icon(String kind) => switch (kind) {
   'staff_leave_ok' ||
   'staff_leave_no' => Icons.event_busy_outlined,
   'staff_notice' => Icons.campaign_outlined,
+  'staff_payslip' || 'staff_paid' => Icons.payments_outlined,
   _ => Icons.notifications_outlined,
 };
 

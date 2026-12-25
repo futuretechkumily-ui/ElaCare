@@ -37,6 +37,7 @@ import 'soil/soil.dart';
 import 'workforce/workforce.dart';
 import 'admin/test_mode.dart';
 import 'history/ai_compare.dart';
+import 'staff/pay.dart';
 import 'history/crop_history.dart';
 import 'history/history_offline.dart';
 import 'history/history_share.dart';
@@ -71,6 +72,7 @@ Future<void> main() async {
   HistoryRepository? history;
   AiCompareService? aiCompare;
   TestModeRepository? testMode;
+  PayRepository? pay;
   HistoryShareRepository? historyShare;
   MyAdvisorRepository? myAdvisor;
   GroupOrderRepository? groups;
@@ -135,6 +137,7 @@ Future<void> main() async {
     myAdvisor = SupabaseMyAdvisorRepository(Supabase.instance.client);
     aiCompare = SupabaseAiCompareService(Supabase.instance.client);
     testMode = SupabaseTestModeRepository(Supabase.instance.client);
+    pay = SupabasePayRepository(Supabase.instance.client);
     history = OfflineHistoryRepository(
       SupabaseHistoryRepository(Supabase.instance.client),
       store,
@@ -189,6 +192,7 @@ Future<void> main() async {
     history: history,
     aiCompare: aiCompare,
     testMode: testMode,
+    pay: pay,
     historyShare: historyShare,
     myAdvisor: myAdvisor,
     groups: groups,

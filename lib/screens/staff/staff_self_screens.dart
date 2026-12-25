@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../staff/staff.dart';
 import '../../state/app_state.dart';
 import '../common/future_load.dart';
+import 'pay_screens.dart';
 import 'staff_widgets.dart';
 
 const _blue = Color(0xFF1F5FAD);
@@ -341,6 +342,14 @@ class _StaffPunchScreenState extends State<StaffPunchScreen> {
               const SizedBox(height: 6),
               const StatusLegend(),
               const SizedBox(height: 12),
+              OutlinedButton.icon(
+                key: const Key('my-slips'),
+                onPressed: () => Navigator.of(context).push<void>(
+                  MaterialPageRoute(builder: (_) => MySlipsScreen(job: j)),
+                ),
+                icon: const Icon(Icons.receipt_long_outlined),
+                label: Text(app.t('pay.mySlips')),
+              ),
               OutlinedButton.icon(
                 key: const Key('leave-ask'),
                 onPressed: _leave,

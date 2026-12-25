@@ -83,7 +83,8 @@ const _kinds = [
   'suggestion_msg', 'suggestion_off', 'suggestion_result',
   'price_alert', 'weather_alert', 'report_new',
   'staff_in', 'staff_late', 'staff_out', 'staff_leave_new',
-  'staff_leave_ok', 'staff_leave_no', 'staff_notice',
+  'staff_leave_ok', 'staff_leave_no', 'staff_notice', 'staff_payslip',
+  'staff_paid',
 ];
 
 /// Kinds that are only a message: nothing to open.

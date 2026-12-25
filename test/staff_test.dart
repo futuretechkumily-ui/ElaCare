@@ -3,10 +3,12 @@ import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:highrange_agri/l10n/strings.dart';
 import 'package:highrange_agri/market/market_repository.dart';
+import 'package:highrange_agri/screens/staff/pay_screens.dart';
 import 'package:highrange_agri/screens/staff/staff_owner_screens.dart';
 import 'package:highrange_agri/screens/staff/staff_self_screens.dart';
 import 'package:highrange_agri/screens/staff/staff_widgets.dart';
 import 'package:highrange_agri/services/auth_service.dart';
+import 'package:highrange_agri/staff/pay.dart';
 import 'package:highrange_agri/staff/staff.dart';
 import 'package:highrange_agri/state/app_state.dart';
 import 'package:highrange_agri/state/user_role.dart';
@@ -58,12 +60,13 @@ void _phone(WidgetTester t) {
   addTearDown(t.view.reset);
 }
 
-AppState _state(Profile p, StaffRepository staff) =>
+AppState _state(Profile p, StaffRepository staff, {PayRepository? pay}) =>
     AppState(
         auth: DemoAuthService(),
         market: DemoMarketRepository(),
         isDemo: true,
         staff: staff,
+        pay: pay,
         clock: () => _now,
       )
       ..setLanguage(AppLang.en)
@@ -494,6 +497,117 @@ void main() {
       final csv = staffReportCsv(s, [(staff, sum)]);
       expect(csv.split('\n').first, startsWith('"Name","Phone number"'));
       expect(csv, contains('"Ravi","9000000202",1,0,1.0'));
+    });
+  });
+
+  group('pay', () {
+    test('monthly pay counts paid days; advances come off', () {
+      final slip = PaySlip(
+        staffId: 's',
+        month: DateTime(2026, 12),
+        type: PayType.month,
+        rate: 15500,
+        daysInMonth: 31,
+        paidDays: 29,
+        gross: grossPay(PayType.month, 15500, 29, 31),
+        present: 27,
+        advances: 2000,
+        extra: 500,
+      );
+      expect(slip.gross, 14500);
+      expect(slip.net, 13000);
+      expect(slip.copyWith(paidDays: 31).net, 14000);
+      expect(grossPay(PayType.day, 700, 20.5, 31), 14350);
+    });
+
+    testWidgets('owner sets pay, adds an advance, makes and pays a slip', (
+      t,
+    ) async {
+      _phone(t);
+      final (repo, s) = await _setUp();
+      final pay = DemoPayRepository();
+      await _open(
+        t,
+        _state(_owner, repo, pay: pay),
+        StaffMonthScreen(member: s),
+      );
+      await t.scrollUntilVisible(
+        find.byKey(const Key('pay-slip')),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
+      // No salary yet: the slip button waits.
+      expect(
+        t.widget<FilledButton>(find.byKey(const Key('pay-slip'))).onPressed,
+        isNull,
+      );
+      await t.tap(find.byKey(const Key('pay-rate-tile')));
+      await t.pumpAndSettle();
+      await t.enterText(find.byKey(const Key('pay-rate')), '15500');
+      await t.tap(find.byKey(const Key('pay-rate-save')));
+      await t.pumpAndSettle();
+      expect((await pay.pays(_owner.id))[s.id]!.rate, 15500);
+
+      await t.tap(find.byKey(const Key('adv-add')));
+      await t.pumpAndSettle();
+      await t.enterText(find.byKey(const Key('adv-amount')), '1000');
+      await t.tap(find.byKey(const Key('adv-save')));
+      await t.pumpAndSettle();
+      expect(
+        (await pay.advances(_owner.id, DateTime(2026, 12))).single.amount,
+        1000,
+      );
+
+      await t.ensureVisible(find.byKey(const Key('pay-slip')));
+      await t.tap(find.byKey(const Key('pay-slip')));
+      await t.pumpAndSettle();
+      expect(find.byType(PaySlipScreen), findsOneWidget);
+      await t.enterText(find.byKey(const Key('slip-days')), '31');
+      await t.pumpAndSettle();
+      expect(find.text('₹14,500'), findsOneWidget);
+      await t.ensureVisible(find.byKey(const Key('slip-save')));
+      await t.tap(find.byKey(const Key('slip-save')));
+      await t.pumpAndSettle();
+      final saved = (await pay.slips(_owner.id, DateTime(2026, 12))).single;
+      expect(saved.net, 14500);
+      expect(saved.paidOn, isNull);
+
+      await t.ensureVisible(find.byKey(const Key('slip-paid')));
+      await t.tap(find.byKey(const Key('slip-paid')));
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(const Key('paid-upi')));
+      await t.pumpAndSettle();
+      final paid = (await pay.slips(_owner.id, DateTime(2026, 12))).single;
+      expect(paid.paidBy, PaidBy.upi);
+      expect(paid.paidOn, DateTime(2026, 12, 21));
+      expect(find.byKey(const Key('slip-share')), findsOneWidget);
+      expect(find.byKey(const Key('slip-save')), findsNothing);
+    });
+
+    testWidgets('staff sees their own pay slips', (t) async {
+      _phone(t);
+      final (repo, s) = await _setUp();
+      final pay = DemoPayRepository();
+      final job = (await repo.myJobs(_worker)).single;
+      await _open(t, _state(_worker, repo, pay: pay), MySlipsScreen(job: job));
+      expect(find.byKey(const Key('my-slips-empty')), findsOneWidget);
+      await pay.saveSlip(
+        _owner.id,
+        PaySlip(
+          staffId: s.id,
+          month: DateTime(2026, 11),
+          type: PayType.day,
+          rate: 700,
+          daysInMonth: 30,
+          paidDays: 22,
+          gross: grossPay(PayType.day, 700, 22, 30),
+          present: 22,
+        ),
+      );
+      await _open(t, _state(_worker, repo, pay: pay), MySlipsScreen(job: job));
+      expect(find.byKey(const Key('slip-card')), findsOneWidget);
+      expect(find.text('₹15,400'), findsWidgets);
+      expect(find.text('Not paid yet'), findsOneWidget);
     });
   });
 }

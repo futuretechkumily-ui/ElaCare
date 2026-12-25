@@ -503,6 +503,22 @@
     "or": "{store}: {text}",
     "bn": "{store}: {text}"
   },
+  "staff_payslip": {
+    "ml": "{store}: {month} മാസത്തെ പേ സ്ലിപ്പ് തയ്യാർ, ₹{net}",
+    "ta": "{store}: {month} சம்பளச் சீட்டு தயார், ₹{net}",
+    "hi": "{store}: {month} की वेतन पर्ची तैयार, ₹{net}",
+    "en": "{store}: pay slip for {month} is ready, ₹{net}",
+    "or": "{store}: {month} की वेतन पर्ची तैयार, ₹{net}",
+    "bn": "{store}: {month} की वेतन पर्ची तैयार, ₹{net}"
+  },
+  "staff_paid": {
+    "ml": "{store}: {month} മാസത്തെ ശമ്പളം ₹{net} കൊടുത്തു",
+    "ta": "{store}: {month} சம்பளம் ₹{net} கொடுக்கப்பட்டது",
+    "hi": "{store}: {month} का वेतन ₹{net} दिया गया",
+    "en": "{store}: salary for {month}, ₹{net}, is paid",
+    "or": "{store}: {month} का वेतन ₹{net} दिया गया",
+    "bn": "{store}: {month} का वेतन ₹{net} दिया गया"
+  },
   "work": {
     "harvest": {
       "ml": "ഏലക്ക എടുക്കൽ",

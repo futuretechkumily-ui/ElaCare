@@ -22,6 +22,7 @@ import '../market/my_quotes_screen.dart';
 import '../posts/posts_screens.dart';
 import '../staff/staff_owner_screens.dart';
 import '../staff/staff_self_screens.dart';
+import '../staff/pay_screens.dart';
 import '../support/support_screens.dart';
 import '../todo/todo_screens.dart';
 import '../trust/admin_reports_screen.dart';
@@ -157,6 +158,16 @@ Future<NotificationTarget?> notificationTarget(
       return go(const StaffAttendanceScreen());
     case 'staff_leave_new':
       return go(const LeavesAdminScreen());
+    case 'staff_payslip' || 'staff_paid':
+      try {
+        final jobs = await app.staff.myJobs(me);
+        final store = data['store'];
+        final job = jobs.length == 1
+            ? jobs.single
+            : jobs.where((j) => j.storeName == store).firstOrNull;
+        if (job != null) return go(MySlipsScreen(job: job));
+      } catch (_) {}
+      return home;
     case 'staff_leave_ok' || 'staff_leave_no' || 'staff_notice':
       try {
         final jobs = await app.staff.myJobs(me);

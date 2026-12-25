@@ -7,6 +7,7 @@ import '../../state/app_state.dart';
 import '../common/future_load.dart';
 import '../dryer/dryer_widgets.dart' show ShareRow;
 import '../planter/map_pick_screen.dart';
+import 'pay_screens.dart';
 import 'staff_widgets.dart';
 
 const _blue = Color(0xFF1F5FAD);
@@ -964,6 +965,8 @@ class _StaffMonthScreenState extends State<StaffMonthScreen> {
                 app.t('stf.tapDay'),
                 style: Theme.of(context).textTheme.bodySmall,
               ),
+              const SizedBox(height: 8),
+              PayCard(member: widget.member, month: _month, summary: sum),
             ],
           );
         },

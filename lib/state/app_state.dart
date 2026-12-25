@@ -24,6 +24,7 @@ import '../workforce/speaker.dart';
 import '../workforce/workforce.dart';
 import '../admin/test_mode.dart';
 import '../history/ai_compare.dart';
+import '../staff/pay.dart';
 import '../history/crop_history.dart';
 import '../history/history_share.dart';
 import '../history/my_advisor.dart';
@@ -70,6 +71,7 @@ class AppState extends ChangeNotifier {
     HistoryRepository? history,
     AiCompareService? aiCompare,
     TestModeRepository? testMode,
+    PayRepository? pay,
     this._historyShare,
     this._myAdvisor,
     AdminRepository? admin,
@@ -108,6 +110,7 @@ class AppState extends ChangeNotifier {
        history = history ?? DemoHistoryRepository(),
        aiCompare = aiCompare ?? DemoAiCompareService(),
        testAccounts = testMode ?? DemoTestModeRepository(),
+       pay = pay ?? DemoPayRepository(),
        contacts = contacts ?? DemoContactRepository(),
        guide = guide ?? DemoGuideRepository(),
        push = push ?? NoPushService(),
@@ -159,6 +162,9 @@ class AppState extends ChangeNotifier {
 
   /// Admin test mode: test accounts of each role (migration 0052).
   final TestModeRepository testAccounts;
+
+  /// Store staff salary, advances and pay slips (migration 0053).
+  final PayRepository pay;
 
   /// Sharing a history with an advisor.
   late final HistoryShareRepository historyShare =

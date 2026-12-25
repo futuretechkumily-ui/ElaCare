@@ -73,6 +73,8 @@ const _kinds = [
   'staff_leave_ok',
   'staff_leave_no',
   'staff_notice',
+  'staff_payslip',
+  'staff_paid',
 ];
 
 /// The texts the send-push Edge Function uses, taken from the app.
