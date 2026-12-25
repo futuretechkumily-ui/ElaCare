@@ -396,8 +396,11 @@ class _StoreSetupScreenState extends State<_StoreSetupScreen> {
               initialValue: _place,
               decoration: InputDecoration(labelText: app.t('farm.place')),
               items: [
-                for (final p in idukkiPlaces)
-                  DropdownMenuItem(value: p.name, child: Text(p.name)),
+                for (final p in placesSorted(app.lang.name))
+                  DropdownMenuItem(
+                    value: p.name,
+                    child: Text(placeLabel(p.name, app.lang.name)),
+                  ),
               ],
               onChanged: (v) => setState(() {
                 _place = v!;

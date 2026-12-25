@@ -287,7 +287,7 @@ class _JobFormScreenState extends State<JobFormScreen> {
           const SizedBox(height: 10),
           PlacePicker(
             value: _place,
-            places: [for (final p in idukkiPlaces) p.name],
+            places: [for (final p in placesSorted(app.lang.name)) p.name],
             label: app.t('lab.place'),
             onChanged: (v) => setState(() => _place = v),
           ),

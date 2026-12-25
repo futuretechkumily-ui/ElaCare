@@ -96,6 +96,12 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('map-town')));
     await tester.pumpAndSettle();
+    // The town list is long (every panchayat): scroll to Munnar.
+    await tester.scrollUntilVisible(
+      find.text('Munnar'),
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
     await tester.tap(find.text('Munnar').last);
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('farm-map')), warnIfMissed: false);

@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../advisory/places.dart';
 import '../../posts/posts.dart';
 import '../../state/app_state.dart';
 import '../../state/user_role.dart';
@@ -504,6 +505,19 @@ class _PostEditorScreenState extends State<PostEditorScreen> {
               labelText: app.t('post.areaField'),
               helperText: app.t('post.areaHelp'),
               border: const OutlineInputBorder(),
+              // Pick a panchayat or town instead of typing it.
+              suffixIcon: PopupMenuButton<String>(
+                key: const Key('post-area-pick'),
+                icon: const Icon(Icons.arrow_drop_down),
+                onSelected: (v) => setState(() => _area.text = v),
+                itemBuilder: (_) => [
+                  for (final p in placesSorted(app.lang.name))
+                    PopupMenuItem(
+                      value: placeLabel(p.name, app.lang.name),
+                      child: Text(placeLabel(p.name, app.lang.name)),
+                    ),
+                ],
+              ),
             ),
           ),
           gap,

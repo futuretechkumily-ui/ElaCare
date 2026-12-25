@@ -171,8 +171,11 @@ class _FarmSetupScreenState extends State<FarmSetupScreen> {
                     _pickedOnMap = false;
                   }),
                   itemBuilder: (_) => [
-                    for (final p in idukkiPlaces)
-                      PopupMenuItem(value: p.name, child: Text(p.name)),
+                    for (final p in placesSorted(app.lang.name))
+                      PopupMenuItem(
+                        value: p.name,
+                        child: Text(placeLabel(p.name, app.lang.name)),
+                      ),
                   ],
                 ),
               ),

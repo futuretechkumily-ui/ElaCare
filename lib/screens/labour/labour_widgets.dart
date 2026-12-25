@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../advisory/places.dart';
 import '../../labour/labour.dart';
 import '../../state/app_state.dart';
 import '../../util/format.dart';
@@ -446,7 +447,13 @@ class PlacePicker extends StatelessWidget {
     key: const Key('place'),
     initialValue: value,
     decoration: InputDecoration(labelText: label),
-    items: [for (final p in places) DropdownMenuItem(value: p, child: Text(p))],
+    items: [
+      for (final p in places)
+        DropdownMenuItem(
+          value: p,
+          child: Text(placeLabel(p, AppScope.of(context).lang.name)),
+        ),
+    ],
     onChanged: (v) => v == null ? null : onChanged(v),
   );
 }
