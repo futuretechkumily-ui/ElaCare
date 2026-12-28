@@ -9,7 +9,7 @@ on:
     - cron: "45 14 * * *"  # 8:15 PM
   workflow_dispatch:
   push:
-    branches: [main, site-prices-and-seo]
+    branches: [main]
     paths: ["tool/site/**", ".github/workflows/site-prices.yml"]
 
 permissions:
