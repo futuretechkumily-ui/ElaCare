@@ -75,7 +75,7 @@ const Map<String, Map<AppLang, String>> auctionStrings = {
     AppLang.en: 'Auction {n}',
   },
   'auction.dayAvg': {
-    AppLang.ml: 'ഇന്നത്തെ ശരാശരി (വിറ്റ കിലോ അനുസരിച്ച്)',
+    AppLang.ml: 'ദിവസ ശരാശരി (വിറ്റ കിലോ അനുസരിച്ച്)',
     AppLang.ta: 'நாள் சராசரி (விற்ற கிலோ படி)',
     AppLang.hi: 'दिन का औसत (बिके किलो के अनुसार)',
     AppLang.en: 'Day average (weighted by kg sold)',

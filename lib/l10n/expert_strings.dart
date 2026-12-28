@@ -51,11 +51,11 @@ const Map<String, Map<AppLang, String>> expertStrings = {
     AppLang.en: 'Not now',
   },
   'cal.weatherDraft': {
-    AppLang.ml: 'DRAFT: മഴയുടെയും താപനിലയുടെയും അളവുകൾ വിദഗ്ധൻ ഇനിയും ഉറപ്പാക്കാനുണ്ട്.',
+    AppLang.ml: 'മഴയുടെയും താപനിലയുടെയും അളവുകൾ ഏകദേശമാണ്; വിദഗ്ധൻ ഇനിയും ഉറപ്പാക്കാനുണ്ട്.',
     AppLang.ta:
-        'DRAFT: மழை, வெப்பநிலை அளவுகளை நிபுணர் இன்னும் உறுதிசெய்ய வேண்டும்.',
-    AppLang.hi: 'DRAFT: बारिश और तापमान की सीमाएँ विशेषज्ञ को अभी तय करनी हैं।',
-    AppLang.en: 'DRAFT: the rain and temperature limits are still to be confirmed by the expert.',
+        'மழை, வெப்பநிலை அளவுகளை நிபுணர் இன்னும் உறுதிசெய்ய வேண்டும்.',
+    AppLang.hi: 'बारिश और तापमान की सीमाएँ विशेषज्ञ को अभी तय करनी हैं।',
+    AppLang.en: 'The rain and temperature limits are still to be confirmed by the expert.',
   },
   'season.preMonsoon': {
     AppLang.ml: 'മൺസൂണിന് മുമ്പുള്ള പ്രതിരോധ ഡോസ്',

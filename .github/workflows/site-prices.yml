@@ -1,0 +1,46 @@
+# Reads the newest Spices Board auctions, rebuilds the website's price pages
+# and publishes them. Runs after the morning and afternoon auctions (IST).
+name: Website prices
+
+on:
+  schedule:
+    - cron: "15 8 * * *"   # 1:45 PM
+    - cron: "45 11 * * *"  # 5:15 PM
+    - cron: "45 14 * * *"  # 8:15 PM
+  workflow_dispatch:
+  push:
+    branches: [main, site-prices-and-seo]
+    paths: ["tool/site/**", ".github/workflows/site-prices.yml"]
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: site-prices
+
+jobs:
+  prices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --experimental-strip-types tool/site/fetch_prices.mjs
+      - run: node tool/site/build.mjs
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add docs tool/site/prices.json
+          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "Website: auction prices"
+          git pull -q --rebase origin "$GITHUB_REF_NAME"
+          git push -q origin "HEAD:$GITHUB_REF_NAME"
+          # A push with this token does not start a Pages build by itself.
+          if [ "$GITHUB_REF_NAME" = main ]; then
+            gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          fi

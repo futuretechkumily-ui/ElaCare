@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:highrange_agri/app.dart';
 import 'package:highrange_agri/billing/billing.dart';
@@ -43,8 +45,19 @@ void main() {
     expect(playProductId(UserRole.planter), 'elacare_planter_yearly');
     expect(playProductId(UserRole.storeOwner), 'elacare_store_yearly');
     expect(playProductId(UserRole.buyer), 'elacare_buyer_yearly');
+    expect(playProductId(UserRole.dryer), 'elacare_dryer_yearly');
+    expect(playProductId(UserRole.b2b), 'elacare_b2b_yearly');
     for (final r in [UserRole.worker, UserRole.advisor, UserRole.admin]) {
       expect(playProductId(r), isNull);
+    }
+  });
+
+  test('the Play Store bundle is always built without the UPI form', () {
+    final yml = File('.github/workflows/build-release.yml').readAsStringSync();
+    final bundles = RegExp(r'flutter build appbundle.*').allMatches(yml);
+    expect(bundles, isNotEmpty);
+    for (final m in bundles) {
+      expect(m[0], contains('--dart-define=PLAY_BILLING=true'));
     }
   });
 

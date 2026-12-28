@@ -9,10 +9,10 @@ const Map<String, Map<AppLang, String>> batch6Strings = {
     AppLang.en: 'More features',
   },
   'home.bigPrice': {
-    AppLang.ml: 'ഇന്നത്തെ വില',
-    AppLang.ta: 'இன்றைய விலை',
-    AppLang.hi: 'आज का भाव',
-    AppLang.en: "Today's price",
+    AppLang.ml: 'ലേല വില',
+    AppLang.ta: 'ஏல விலை',
+    AppLang.hi: 'नीलामी भाव',
+    AppLang.en: 'Auction price',
   },
   'home.bigDoctor': {
     AppLang.ml: 'രോഗം / കീടം',

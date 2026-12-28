@@ -3,7 +3,7 @@
 /// shared (disease library 01–13). Generated from tool/gen; edit there or here.
 ///
 /// Jinu (2026-12-16): use the Code until the advisor gives updates, then change
-/// entry by entry. Shown as DRAFT in the app.
+/// entry by entry. Awaiting expert review.
 part of 'diseases.dart';
 
 const cardamomDiseases = <Disease>[

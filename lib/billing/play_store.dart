@@ -143,6 +143,8 @@ class FakePlayStore implements PlayStore {
     'elacare_planter_yearly': '₹399.00',
     'elacare_store_yearly': '₹1,999.00',
     'elacare_buyer_yearly': '₹2,999.00',
+    'elacare_dryer_yearly': '₹1,000.00',
+    'elacare_b2b_yearly': '₹2,999.00',
   };
 
   /// When false, the next buy is canceled by the user.

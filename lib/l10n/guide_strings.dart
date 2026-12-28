@@ -235,9 +235,9 @@ const Map<String, Map<AppLang, String>> guideStrings = {
     AppLang.en: 'Tap a name to compare prices in nearby stores.',
   },
   'guide.draftNote': {
-    AppLang.ml: 'DRAFT: ഒരു കൃഷി വിദഗ്ധന്റെ കുറിപ്പിൽ നിന്ന്. ഇതിൽ പല കൂട്ടുകൾക്കും ഏലത്തിന് ഔദ്യോഗിക ലേബൽ അനുമതി ഇല്ലാതിരിക്കാം. തളിക്കും മുമ്പ് കൃഷി ഓഫീസറോട് ചോദിക്കുക.',
-    AppLang.ta: 'DRAFT: ஒரு வேளாண் நிபுணரின் குறிப்பிலிருந்து. இவற்றில் பல கலவைகளுக்கு ஏலக்காய்க்கான அதிகாரப்பூர்வ லேபிள் அனுமதி இல்லாமல் இருக்கலாம். தெளிக்கும் முன் வேளாண் அலுவலரிடம் கேளுங்கள்.',
-    AppLang.hi: 'DRAFT: एक कृषि विशेषज्ञ के नोट्स से। इनमें से कई मिश्रणों के लिए इलायची पर आधिकारिक लेबल अनुमति न हो सकती है। छिड़काव से पहले कृषि अधिकारी से पूछें।',
-    AppLang.en: 'DRAFT from an agri expert\'s notes. Many of these mixes may not have an official label claim for cardamom. Check with an agriculture officer before spraying.',
+    AppLang.ml: 'ഒരു കൃഷി വിദഗ്ധന്റെ കുറിപ്പിൽ നിന്ന്. ഇതിൽ പല കൂട്ടുകൾക്കും ഏലത്തിന് ഔദ്യോഗിക ലേബൽ അനുമതി ഇല്ലാതിരിക്കാം. തളിക്കും മുമ്പ് കൃഷി ഓഫീസറോട് ചോദിക്കുക.',
+    AppLang.ta: 'ஒரு வேளாண் நிபுணரின் குறிப்பிலிருந்து. இவற்றில் பல கலவைகளுக்கு ஏலக்காய்க்கான அதிகாரப்பூர்வ லேபிள் அனுமதி இல்லாமல் இருக்கலாம். தெளிக்கும் முன் வேளாண் அலுவலரிடம் கேளுங்கள்.',
+    AppLang.hi: 'एक कृषि विशेषज्ञ के नोट्स से। इनमें से कई मिश्रणों के लिए इलायची पर आधिकारिक लेबल अनुमति न हो सकती है। छिड़काव से पहले कृषि अधिकारी से पूछें।',
+    AppLang.en: 'From an agri expert\'s notes. Many of these mixes may not have an official label claim for cardamom. Check with an agriculture officer before spraying.',
   },
 };

@@ -1,6 +1,6 @@
 import 'strings.dart';
 
-/// Strings for soil test reading. Advice is a DRAFT for agronomist review.
+/// Strings for soil test reading. Advice is general until an agronomist reviews it.
 const Map<String, Map<AppLang, String>> soilStrings = {
   'soil.title': {
     AppLang.ml: 'മണ്ണ് പരിശോധന',
@@ -70,11 +70,11 @@ const Map<String, Map<AppLang, String>> soilStrings = {
     AppLang.en: 'What to do',
   },
   'soil.draft': {
-    AppLang.ml: 'ഈ നിർദ്ദേശം കരട് ആണ്. അളവിനായി മണ്ണ് പരിശോധനാ ലാബിന്റെയോ കൃഷി ഓഫീസറുടെയോ ഉപദേശം തേടുക.',
-    AppLang.ta: 'இந்த ஆலோசனை வரைவு. அளவுக்கு மண் ஆய்வகம் அல்லது வேளாண் அலுவலரிடம் கேட்கவும்.',
+    AppLang.ml: 'ഇത് പൊതുവായ നിർദ്ദേശം മാത്രം. കൃത്യമായ അളവിന് മണ്ണ് പരിശോധനാ ലാബിന്റെയോ കൃഷി ഓഫീസറുടെയോ ഉപദേശം തേടുക.',
+    AppLang.ta: 'இது பொது ஆலோசனை மட்டுமே. அளவுக்கு மண் ஆய்வகம் அல்லது வேளாண் அலுவலரிடம் கேட்கவும்.',
     AppLang.hi:
-        'यह सलाह मसौदा है। मात्रा के लिए मिट्टी लैब या कृषि अधिकारी से पूछें।',
-    AppLang.en: 'This advice is a draft. Ask the soil lab or agriculture officer for exact quantities.',
+        'यह केवल सामान्य सलाह है। मात्रा के लिए मिट्टी लैब या कृषि अधिकारी से पूछें।',
+    AppLang.en: 'This is general advice only. Ask the soil lab or agriculture officer for exact quantities.',
   },
   'soil.empty': {
     AppLang.ml: 'ഇതുവരെ റിപ്പോർട്ട് ഇല്ല',

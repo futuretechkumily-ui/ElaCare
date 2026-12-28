@@ -11,6 +11,7 @@ name: Build demo APK
 on:
   push:
     branches: [main]
+    paths-ignore: ['docs/**', 'tool/site/**', '.github/workflows/site-prices.yml']
   workflow_dispatch:
 
 permissions:

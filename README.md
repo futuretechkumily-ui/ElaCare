@@ -31,17 +31,17 @@ In demo mode the market starts with two sample lots, and each new lot gets three
 - [x] Planter: farm profile, 12-month fertilizer/spray calendar (cardamom, pepper), live weather (Open-Meteo) with spray-now / postpone advice and fungal-risk alert
 - [x] Planter: search by active chemical (names and aliases), compare nearby stores by price or distance, book for pickup/delivery; calendar tasks link straight to the search
 - [x] Agri store owner: store profile, product catalog by active chemical, bookings, mark sale closed with bill amount, 3% platform fee summary
-- [x] Crop doctor: symptom checker (crop, plant part, symptoms), disease guide for cardamom (24, from the Plant Protection Code) and pepper problems with links to medicine prices, and ask-an-advisor with photos (advisors answer in the app, see below). Disease content is a DRAFT for expert review
+- [x] Crop doctor: symptom checker (crop, plant part, symptoms), disease guide for cardamom (24, from the Plant Protection Code) and pepper problems with links to medicine prices, and ask-an-advisor with photos (advisors answer in the app, see below). Disease content is a awaiting expert review
 - [x] AI photo check: 1–3 photos go to the `diagnose` Supabase Edge Function (Claude vision, `claude-opus-5-5`), which picks likely problems only from the app's own disease guide and answers in the farmer's language. Setup: `supabase secrets set ANTHROPIC_API_KEY=...` then `supabase functions deploy diagnose`. When the AI is not sure, it asks for up to 3 specific extra photos (leaf underside, tiller base, split tiller, roots, cut capsule, whole clump, and so on) chosen to tell the likely problems apart, then checks again with all photos (`lib/doctor/photo_views.dart`). Redeploy `diagnose` after updating. Demo mode shows a clearly labelled sample result that also asks for extra photos
 - [x] Worker translator: planter picks an instruction + block + deadline, workers read and hear it in Hindi (or their language), check in, mark done and reply (phrase-book based, no internet translation needed; migration 0005)
 - [x] In-app notifications: bell with unread badge on every home (new quote, quote accepted, new booking, purchase closed, worker task and reply, advisor answer). Database triggers create them (migration 0006); text is shown in the reader's language. Phone push notifications: see "Push notifications" below
 - [x] Offline mode: weather, auction prices and the worker task list are saved on the phone and shown with a "no internet" strip when there is no signal. Workers can check in, mark tasks done and reply offline; these are queued and sent when signal returns. The disease guide, crop calendar and phrase book are built into the app and always work offline
 - [x] Expense diary: planter records expenses (fertilizer, pesticide, labour, irrigation, transport, drying) and income (cardamom, pepper sales) and sees month totals, balance and where the money went (migration 0007)
-- [x] Soil test reader: planter types pH, organic carbon, P and K from the soil test card; the app rates each (low/medium/high, crop-specific pH range) and gives plain advice in their language, with a link to lime/dolomite prices when soil is too acidic. Ratings and advice are a DRAFT for agronomist review (migration 0008)
-- [x] Pest, disease & nutrient guide (Farm Manager): opened from the crop doctor ("Know the problem? Pick it"), asks past treatments first (what was applied, last spray, drums per round), then shows remedy options from an agri expert's notes with store price links. Doses are per litre / per 100 L only, never per acre. Many blanks pending the expert's audio transcripts. DRAFT (migration 0010)
+- [x] Soil test reader: planter types pH, organic carbon, P and K from the soil test card; the app rates each (low/medium/high, crop-specific pH range) and gives plain advice in their language, with a link to lime/dolomite prices when soil is too acidic. Ratings and advice are awaiting agronomist review (migration 0008)
+- [x] Pest, disease & nutrient guide (Farm Manager): opened from the crop doctor ("Know the problem? Pick it"), asks past treatments first (what was applied, last spray, drums per round), then shows remedy options from an agri expert's notes with store price links. Doses are per litre / per 100 L only, never per acre. Many blanks pending the expert's audio transcripts. Awaiting expert review (migration 0010)
 - [x] Lime calculator: farm setup asks the number of plants (else 400 an acre); soil test result shows grams per plant and total kg (expert rule: pH 5 → 150 g a plant). Lime reminder moved to May 1 ("before May 15") (migration 0011)
 - [x] Daily work sheet: attendance, days and wages per worker each week, picking total + dry kg + average per worker, spraying with medicines bought in the app filled in, reminder 20 days from the spray date, soil-work reminder; private to the owner (migration 0012)
-- [x] Crop calendar by month and by weather: weather-based Fusarium rounds (pre-monsoon, sun after heavy rain, cold mist, rain after heat) and lime timing, from 7 past + 7 coming days of Open-Meteo. Alerts also show on the planter home. Thresholds are DRAFT
+- [x] Crop calendar by month and by weather: weather-based Fusarium rounds (pre-monsoon, sun after heavy rain, cold mist, rain after heat) and lime timing, from 7 past + 7 coming days of Open-Meteo. Alerts also show on the planter home. Thresholds await expert review
 - [x] Advisor and admin (migration 0013): two extra logins that nobody can pick at sign-up. The admin adds a phone as advisor/admin; the role applies when that phone logs in. Advisor: inbox of planters' questions with photos, reply (planter is notified), pest guide. Admin control panel on the phone: numbers, users (search, filter, block/unblock), advisors & admins, store approval (planters only see approved stores), auction price entry/correction, announcements to everyone or chosen roles, and the advisor inbox. Demo: 9000000001 = advisor, 9000000002 = admin
 - [x] Spices Board Plant Protection Code for Small Cardamom (2020) as the base for the disease guide until the advisor corrects it: 24 cardamom problems (`lib/doctor/cardamom_diseases.dart`, generated) with expert library photos, peak months ("watch this month" list), dose per litre and per 200 L drum, waiting days before picking, and approved / not-on-label / banned-in-Kerala badges (`lib/doctor/plant_protection_code.dart`). A "Plant Protection Code" page lists products, the Code's rules and the expert's general advice. The daily sheet shows "do not pick yet, safe from <date>" after a spray (migration 0014 adds the Code's chemicals)
 - [x] Call / WhatsApp buttons (migration 0015, url_launcher). Numbers are shown only where there is a relationship (Jinu's choice): advisors' phones to signed-in users (crop doctor, Ask tab), the shop's business phone on approved stores (search results and bookings; owner enters it in store setup), and planter <-> buyer only after the planter accepts that buyer's quote (`deal_contact` RPC)
@@ -71,6 +71,14 @@ user and ends their sessions (an already-open app stops working within about an
 hour, when its token expires); their data is kept and unblocking restores access.
 Content the admin changes (users, prices, announcements, approvals) reaches every
 phone at once; only new screens or features need a new app version.
+
+## Website (elacare.in)
+GitHub Pages serves `docs/`. Edit the two-language pages in `docs/*.html`, then run
+`node tool/site/build.mjs`: it writes the Malayalam copies (`docs/ml/`), the cardamom price
+pages, `sitemap.xml` and `robots.txt`. Never edit the generated pages by hand.
+The `Website prices` workflow (`site-prices.yml`) reads the Spices Board auctions into
+`tool/site/prices.json` three times a day, rebuilds and publishes. Phone, WhatsApp, social
+links and the Google Analytics id go in `CONFIG` at the top of `docs/assets/site.js`.
 
 ## Automatic auction prices
 
@@ -172,7 +180,7 @@ Code: `lib/billing/play_store.dart` (in_app_purchase plugin), migration
 `0021_play_billing.sql`, Edge Function `verify-play-purchase`.
 
 1. Play Console → the app → **Monetize → Products → Subscriptions** → create
-   three subscriptions, each with one **auto-renewing, yearly** base plan
+   five subscriptions, each with one **auto-renewing, yearly** base plan
    and **no free-trial offer** (the app gives the trial itself):
 
    | Product ID | Role | Price |
@@ -180,6 +188,8 @@ Code: `lib/billing/play_store.dart` (in_app_purchase plugin), migration
    | `elacare_planter_yearly` | Planter | ₹399 |
    | `elacare_store_yearly` | Agri store owner | ₹1,999 |
    | `elacare_buyer_yearly` | Cardamom buyer | ₹2,999 |
+   | `elacare_dryer_yearly` | Cardamom dryer | ₹1,000 |
+   | `elacare_b2b_yearly` | B2B buyer | ₹2,999 |
 
    Subscriptions can only be created after an app bundle that includes
    billing has been uploaded (internal testing is enough).
