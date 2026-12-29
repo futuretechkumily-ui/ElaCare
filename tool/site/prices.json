@@ -1,6 +1,26 @@
 {
  "cardamom": [
   {
+   "day": "2026-12-29",
+   "crop": "cardamom",
+   "avg_price": 2870.34,
+   "max_price": 3377,
+   "lots_sold": 113,
+   "quantity_kg": 19086.5,
+   "source": "Spices Board e-auction",
+   "sessions": [
+    {
+     "auctioneer": "CARDAMOM GROWERSFOREVER PRIVATE LIMITED",
+     "lots": 113,
+     "arrived_kg": 20040.6,
+     "sold_kg": 19086.5,
+     "max_price": 3377,
+     "min_price": 2432,
+     "avg_price": 2870.34
+    }
+   ]
+  },
+  {
    "day": "2026-12-28",
    "crop": "cardamom",
    "avg_price": 2947.45,
