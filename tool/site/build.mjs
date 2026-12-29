@@ -99,10 +99,10 @@ const MONTHS = {
 };
 const T = {
   ml: {
-    title: 'ഏലം വില ഇന്ന്: സ്പൈസസ് ബോർഡ് ലേല വില, ചാർട്ട് | Ela-Care',
+    title: 'ഏലം വില ഇന്ന്, ഏലക്ക വില: സ്പൈസസ് ബോർഡ് ലേല വില, ചാർട്ട് | Ela-Care',
     desc: 'സ്പൈസസ് ബോർഡ് ഏലം ഇ-ലേലത്തിലെ ഏറ്റവും പുതിയ ഏലക്ക വില: ഓരോ ലേലക്കാരന്റെയും ശരാശരി, കൂടിയ, കുറഞ്ഞ വില, വിറ്റ അളവ്, പഴയ വിലയുടെ ചാർട്ട്.',
-    h1: 'ഏലം ലേല വില',
-    lead: 'സ്പൈസസ് ബോർഡിന്റെ ഏലം ഇ-ലേലത്തിലെ ഏലക്ക വില, കിലോയ്ക്ക് രൂപയിൽ. ലോഗിൻ വേണ്ട, സൗജന്യം.',
+    h1: 'ഏലക്ക വില: ഏറ്റവും പുതിയ ലേലം',
+    lead: 'സ്പൈസസ് ബോർഡിന്റെ ഏലം ഇ-ലേലത്തിലെ ഏലക്ക (ഏലക്കായ) വില, കിലോയ്ക്ക് രൂപയിൽ. ലോഗിൻ വേണ്ട, സൗജന്യം.',
     last: 'അവസാനം നടന്ന ലേലം', today: 'ഇന്നത്തെ ലേലം',
     wait: 'ഇന്നത്തെ ലേല ഫലം സ്പൈസസ് ബോർഡ് സൈറ്റിൽ വന്നിട്ടില്ല, അല്ലെങ്കിൽ ഇന്ന് ലേലമില്ല. താഴെയുള്ളത് അവസാനം നടന്ന ലേലത്തിലെ വിലയാണ്, ഇന്നത്തേതല്ല.',
     avg: 'ശരാശരി', avgNote: 'വിറ്റ കിലോ അനുസരിച്ചുള്ള ദിവസ ശരാശരി', max: 'കൂടിയ വില', min: 'കുറഞ്ഞ വില',
@@ -117,10 +117,10 @@ const T = {
     mLead: (n, a, h) => `${n} ലേല ദിവസം. വിറ്റ കിലോ അനുസരിച്ചുള്ള മാസ ശരാശരി ₹${a}, ഏറ്റവും കൂടിയ വില ₹${h}.`, back: 'ഏറ്റവും പുതിയ വില',
   },
   en: {
-    title: 'Cardamom price today: Spices Board auction price and chart | Ela-Care',
+    title: 'Cardamom price today (elakka vila): Spices Board auction rate and chart | Ela-Care',
     desc: 'Latest small cardamom price from the Spices Board e-auctions: average, highest and lowest price and quantity sold for every auctioneer, with a price history chart.',
-    h1: 'Cardamom auction price',
-    lead: 'Small cardamom prices from the Spices Board e-auctions, in rupees a kilo. Free, no login.',
+    h1: 'Cardamom price: latest auction',
+    lead: 'Small cardamom (elakka, ഏലക്ക) rates from the Spices Board e-auctions, in rupees a kilo. Free, no login.',
     last: 'Latest auction', today: "Today's auction",
     wait: "Today's result is not on the Spices Board site yet, or there is no auction today. The price below is from the latest auction, not today's.",
     avg: 'Average', avgNote: 'Day average weighted by kilos sold', max: 'Highest', min: 'Lowest',
