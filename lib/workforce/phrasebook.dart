@@ -34,7 +34,7 @@ const instructions = <Phrase>[
     AppLang.bn: '{block}-এ সার দিন।',
   }),
   Phrase('spray', {
-    AppLang.ml: '{block}-ൽ മരുന്ന് തളിക്കുക. മാസ്കും കയ്യുറയും ധരിക്കുക.',
+    AppLang.ml: '{block}-ൽ മരുന്നടിക്കുക. മാസ്കും കയ്യുറയും ധരിക്കുക.',
     AppLang.ta: '{block}-இல் மருந்து தெளிக்கவும். முகக்கவசம், கையுறை அணியவும்.',
     AppLang.hi: '{block} में दवा छिड़कें। मास्क और दस्ताने पहनें।',
     AppLang.en: 'Spray the medicine in {block}. Wear a mask and gloves.',

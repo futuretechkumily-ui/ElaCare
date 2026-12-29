@@ -103,7 +103,7 @@ void main() {
     await t.pumpAndSettle();
     await t.enterText(
       find.byKey(const Key('reply-text')),
-      'ഇല കരിച്ചിൽ ആകാം. Mancozeb 3 ഗ്രാം / ലിറ്റർ, ഇലയുടെ ഇരുവശവും തളിക്കുക. 15 ദിവസം കഴിഞ്ഞ് വീണ്ടും.',
+      'ഇല കരിച്ചിൽ ആകാം. Mancozeb 3 ഗ്രാം / ലിറ്റർ, ഇലയുടെ ഇരുവശവും മരുന്നടിക്കുക. 15 ദിവസം കഴിഞ്ഞ് വീണ്ടും.',
     );
     await t.pumpAndSettle();
     await shot(t, '5-advisor-reply');

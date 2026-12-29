@@ -135,12 +135,12 @@ const _thripsOptions = <RemedyOption>[
 ];
 
 const _rotNotes = {
-  AppLang.ml: 'ഫൈറ്റോഫ്തോറ, പിത്തിയം, റൈസോക്ടോണിയ: ഒരേ മരുന്നുകൾ. ആദ്യം കുമ്മായം/ഡോളമൈറ്റ്. മഴ കാരണം തളിക്കാൻ പറ്റാത്തപ്പോൾ: നീറ്റിയ കുമ്മായം 10 കിലോ + COC 1 കിലോ + മെറ്റാലാക്സിൽ 100–200 ഗ്രാം നന്നായി തിരുമ്മി യോജിപ്പിച്ച് ചെടിക്കുള്ളിലും ചുറ്റിനും തൂളുക. കൊത്തഴുകലിന് തളിക്കുകയും ചുവട്ടിൽ ഒഴിക്കുകയും വേണം. കുമിൾ മരുന്നിനൊപ്പം ഇടവിട്ട് ബാക്ടീരിയ മരുന്നും നൽകുക: ബാക്ടീരിയകൾ കുമിളിനെ പരത്തും.',
+  AppLang.ml: 'ഫൈറ്റോഫ്തോറ, പിത്തിയം, റൈസോക്ടോണിയ: ഒരേ മരുന്നുകൾ. ആദ്യം കുമ്മായം/ഡോളമൈറ്റ്. മഴ കാരണം മരുന്നടിക്കാൻ പറ്റാത്തപ്പോൾ: നീറ്റിയ കുമ്മായം 10 കിലോ + COC 1 കിലോ + മെറ്റാലാക്സിൽ 100–200 ഗ്രാം നന്നായി തിരുമ്മി യോജിപ്പിച്ച് ചെടിക്കുള്ളിലും ചുറ്റിനും തൂളുക. കൊത്തഴുകലിന് മരുന്നടിക്കുകയും ചുവട്ടിൽ ഒഴിക്കുകയും വേണം. കുമിൾ മരുന്നിനൊപ്പം ഇടവിട്ട് ബാക്ടീരിയ മരുന്നും നൽകുക: ബാക്ടീരിയകൾ കുമിളിനെ പരത്തും.',
   AppLang.en: 'Phytophthora, Pythium and Rhizoctonia take the same products. Lime or dolomite first. When rain stops spraying: rub 10 kg slaked lime + 1 kg COC + 100–200 g metalaxyl together well and dust it inside and around each clump. Clump rot needs both spraying and drenching. Alternate a bactericide with the fungicide rounds: bacteria carry the fungus.',
 };
 
 const _semiDrench = {
-  AppLang.ml: 'തളിക്കുകയും ചുവട്ടിൽ ഒഴിക്കുകയും (സെമി ഡ്രഞ്ച്) ചെയ്യുക. ഒരു പശ (sticker) ചേർക്കുക.',
+  AppLang.ml: 'മരുന്നടിക്കുകയും ചുവട്ടിൽ ഒഴിക്കുകയും (സെമി ഡ്രഞ്ച്) ചെയ്യുക. ഒരു പശ (sticker) ചേർക്കുക.',
   AppLang.en: 'Spray and pour at the base (semi-drench). Add a sticker.',
 };
 
@@ -212,7 +212,7 @@ const _rotOptions = <RemedyOption>[
       'Metalaxyl': Dose.per200L(100, 'g'),
     },
     note: {
-      AppLang.ml: 'ചുവട് ഉൾപ്പെടെ നന്നായി തളിക്കുക. Kocide 2000, 5000 എന്ന് രണ്ട് ഗ്രേഡ് ഉണ്ട്.',
+      AppLang.ml: 'ചുവട് ഉൾപ്പെടെ നന്നായി മരുന്നടിക്കുക. Kocide 2000, 5000 എന്ന് രണ്ട് ഗ്രേഡ് ഉണ്ട്.',
       AppLang.en: 'Spray well, including the base. Kocide comes in two grades, 2000 and 5000.',
     },
   ),

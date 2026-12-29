@@ -63,7 +63,7 @@ const Map<String, Map<AppLang, String>> guideStrings = {
     AppLang.en: 'Lime',
   },
   'hist.lastSpray': {
-    AppLang.ml: 'അവസാനം മരുന്ന് തളിച്ചത് എപ്പോൾ?',
+    AppLang.ml: 'അവസാനം മരുന്നടിച്ചത് എപ്പോൾ?',
     AppLang.ta: 'கடைசியாக மருந்து தெளித்தது எப்போது?',
     AppLang.hi: 'आखिरी छिड़काव कब किया?',
     AppLang.en: 'When did you last spray?',
@@ -99,7 +99,7 @@ const Map<String, Map<AppLang, String>> guideStrings = {
     AppLang.en: 'See advice',
   },
   'hist.recent': {
-    AppLang.ml: 'അടുത്തിടെ മരുന്ന് തളിച്ചിട്ടുണ്ട്. അവസാന സ്പ്രേ കഴിഞ്ഞ് 20 ദിവസമാകും മുമ്പ് വീണ്ടും തളിക്കണോ എന്ന് advisor-നോട് ചോദിക്കുക.',
+    AppLang.ml: 'അടുത്തിടെ മരുന്നടിച്ചിട്ടുണ്ട്. അവസാന സ്പ്രേ കഴിഞ്ഞ് 20 ദിവസമാകും മുമ്പ് വീണ്ടും മരുന്നടിക്കണോ എന്ന് advisor-നോട് ചോദിക്കുക.',
     AppLang.ta: 'சமீபத்தில் தெளித்துள்ளீர்கள். 20 நாட்களுக்கு முன் மீண்டும் தெளிக்கலாமா என ஆலோசகரிடம் கேளுங்கள்.',
     AppLang.hi: 'हाल ही में छिड़काव हुआ है। 20 दिन से पहले दोबारा छिड़कें या नहीं, सलाहकार से पूछें।',
     AppLang.en: 'You sprayed recently. Ask the advisor before spraying again within 20 days of the last round.',
@@ -235,7 +235,7 @@ const Map<String, Map<AppLang, String>> guideStrings = {
     AppLang.en: 'Tap a name to compare prices in nearby stores.',
   },
   'guide.draftNote': {
-    AppLang.ml: 'ഒരു കൃഷി വിദഗ്ധന്റെ കുറിപ്പിൽ നിന്ന്. ഇതിൽ പല കൂട്ടുകൾക്കും ഏലത്തിന് ഔദ്യോഗിക ലേബൽ അനുമതി ഇല്ലാതിരിക്കാം. തളിക്കും മുമ്പ് കൃഷി ഓഫീസറോട് ചോദിക്കുക.',
+    AppLang.ml: 'ഒരു കൃഷി വിദഗ്ധന്റെ കുറിപ്പിൽ നിന്ന്. ഇതിൽ പല കൂട്ടുകൾക്കും ഏലത്തിന് ഔദ്യോഗിക ലേബൽ അനുമതി ഇല്ലാതിരിക്കാം. മരുന്നടിക്കും മുമ്പ് കൃഷി ഓഫീസറോട് ചോദിക്കുക.',
     AppLang.ta: 'ஒரு வேளாண் நிபுணரின் குறிப்பிலிருந்து. இவற்றில் பல கலவைகளுக்கு ஏலக்காய்க்கான அதிகாரப்பூர்வ லேபிள் அனுமதி இல்லாமல் இருக்கலாம். தெளிக்கும் முன் வேளாண் அலுவலரிடம் கேளுங்கள்.',
     AppLang.hi: 'एक कृषि विशेषज्ञ के नोट्स से। इनमें से कई मिश्रणों के लिए इलायची पर आधिकारिक लेबल अनुमति न हो सकती है। छिड़काव से पहले कृषि अधिकारी से पूछें।',
     AppLang.en: 'From an agri expert\'s notes. Many of these mixes may not have an official label claim for cardamom. Check with an agriculture officer before spraying.',

@@ -63,7 +63,7 @@ const Map<String, Map<AppLang, String>> notifyStrings = {
     AppLang.en: 'An advisor answered your question',
   },
   'n.spray_alert': {
-    AppLang.ml: 'ഇന്ന് ഉച്ചയ്ക്ക് ശേഷം മഴ സാധ്യത. തളിക്കൽ രാവിലെ തീർക്കുക.',
+    AppLang.ml: 'ഇന്ന് ഉച്ചയ്ക്ക് ശേഷം മഴ സാധ്യത. മരുന്നടി രാവിലെ തീർക്കുക.',
     AppLang.ta:
         'இன்று மதியத்திற்குப் பிறகு மழை வாய்ப்பு. காலையிலேயே தெளிக்கவும்.',
     AppLang.hi: 'आज दोपहर बाद बारिश की संभावना। छिड़काव सुबह ही कर लें।',

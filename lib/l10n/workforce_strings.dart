@@ -154,7 +154,7 @@ const Map<String, Map<AppLang, String>> workforceStrings = {
     AppLang.en: 'Apply fertilizer',
   },
   'phrase.spray': {
-    AppLang.ml: 'മരുന്ന് തളിക്കൽ',
+    AppLang.ml: 'മരുന്നടി',
     AppLang.ta: 'மருந்து தெளித்தல்',
     AppLang.hi: 'दवा छिड़कना',
     AppLang.en: 'Spray medicine',

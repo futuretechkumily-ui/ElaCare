@@ -313,7 +313,7 @@ const Map<String, Map<AppLang, String>> worksheetStrings = {
     AppLang.en: 'Remind after how many days',
   },
   'sheet.remindNote': {
-    AppLang.ml: 'തളിച്ച തീയതി മുതൽ എണ്ണും, വാങ്ങിയ തീയതി മുതലല്ല.',
+    AppLang.ml: 'മരുന്നടിച്ച തീയതി മുതൽ എണ്ണും, വാങ്ങിയ തീയതി മുതലല്ല.',
     AppLang.ta:
         'தெளித்த தேதியிலிருந்து எண்ணப்படும், வாங்கிய தேதியிலிருந்து அல்ல.',
     AppLang.hi: 'छिड़काव की तारीख़ से गिना जाता है, खरीद की तारीख़ से नहीं।',

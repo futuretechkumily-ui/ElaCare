@@ -39,7 +39,7 @@ const Map<String, Map<AppLang, String>> ppcStrings = {
     AppLang.en: 'Banned in Kerala, do not use',
   },
   'ppc.wait': {
-    AppLang.ml: 'അവസാന തളി കഴിഞ്ഞ് {n} ദിവസം കഴിഞ്ഞേ പറിക്കാവൂ',
+    AppLang.ml: 'അവസാന മരുന്നടി കഴിഞ്ഞ് {n} ദിവസം കഴിഞ്ഞേ പറിക്കാവൂ',
     AppLang.ta: 'கடைசி தெளிப்புக்குப் பின் {n} நாள் கழித்தே அறுவடை',
     AppLang.hi: 'आख़िरी छिड़काव के {n} दिन बाद ही तुड़ाई',
     AppLang.en: 'Pick only {n} days after the last spray',

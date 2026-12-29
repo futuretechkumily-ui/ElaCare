@@ -219,7 +219,7 @@ const builtInDiseases = <Disease>[
       AppLang.en: 'Brown spots on berries that turn black and crack.',
     },
     action: {
-      AppLang.ml: 'രോഗം ബാധിച്ച തിരികൾ നീക്കുക. ബോർഡോ മിശ്രിതം തളിക്കുക.',
+      AppLang.ml: 'രോഗം ബാധിച്ച തിരികൾ നീക്കുക. ബോർഡോ മിശ്രിതം അടിക്കുക.',
       AppLang.ta: 'பாதித்த கதிர்களை அகற்றவும். போர்டோ கலவை தெளிக்கவும்.',
       AppLang.hi: 'संक्रमित बालियाँ हटाएँ। बोर्डो मिश्रण छिड़कें।',
       AppLang.en: 'Remove infected spikes and spray Bordeaux mixture.',

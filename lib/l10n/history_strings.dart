@@ -771,7 +771,7 @@ const Map<String, Map<AppLang, String>> historyStrings = {
     AppLang.en: 'Given to the soil',
   },
   'hist.method.leaf': {
-    AppLang.ml: 'ഇലയിൽ തളിച്ചു',
+    AppLang.ml: 'ഇലയിൽ അടിച്ചു',
     AppLang.ta: 'இலையில் தெளித்தது',
     AppLang.hi: 'पत्तों पर छिड़का',
     AppLang.en: 'Sprayed on the leaves',

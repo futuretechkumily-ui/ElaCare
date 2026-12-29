@@ -77,7 +77,7 @@ const Map<String, Map<AppLang, String>> adminStrings = {
     AppLang.en: 'Your reply',
   },
   'adv.replyHint': {
-    AppLang.ml: 'രോഗം, മരുന്ന്, ലിറ്ററിന് ഡോസ്, എപ്പോൾ തളിക്കണം',
+    AppLang.ml: 'രോഗം, മരുന്ന്, ലിറ്ററിന് ഡോസ്, എപ്പോൾ മരുന്നടിക്കണം',
     AppLang.ta: 'நோய், மருந்து, லிட்டருக்கு அளவு, எப்போது தெளிக்க',
     AppLang.hi: 'रोग, दवा, प्रति लीटर मात्रा, कब छिड़कें',
     AppLang.en: 'Problem, product, dose per litre, when to spray',

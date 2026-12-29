@@ -99,7 +99,7 @@
       '<li><a href="' + root + 'delete-account.html">' + t('അക്കൗണ്ട് ഡിലീറ്റ് ചെയ്യാൻ', 'Delete your account') + '</a></li>' +
       '<li><a href="mailto:fpgcipvtltd@gmail.com">fpgcipvtltd@gmail.com</a></li>' + contacts() + '</ul></div>' +
       '</div><div class="legal">© 2026 FPGCI Pvt Ltd · ' +
-      t('ആപ്പിലെ മരുന്ന് ഉപദേശം ഒരു സഹായം മാത്രമാണ്; ലേബലും കൃഷി ഓഫീസറുടെ ഉപദേശവും നോക്കി മാത്രം തളിക്കുക.',
+      t('ആപ്പിലെ മരുന്ന് ഉപദേശം ഒരു സഹായം മാത്രമാണ്; ലേബലും കൃഷി ഓഫീസറുടെ ഉപദേശവും നോക്കി മാത്രം മരുന്നടിക്കുക.',
         'Spray advice in the app is a guide only; always follow the product label and your agriculture officer.') +
       '</div></div>';
   }

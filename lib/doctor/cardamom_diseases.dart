@@ -35,7 +35,7 @@ const cardamomDiseases = <Disease>[
       AppLang.en: 'Water-soaked, discoloured patches on capsules and young leaves that turn brown, rot and drop. Spreads in 1–2 days when the soil is wet. Capsules on panicles lying on wet soil rot first.',
     },
     action: {
-      AppLang.ml: 'മൺസൂണിന് മുമ്പ് (മെയ്–ജൂൺ) ബോർഡോ മിശ്രിതം 1% തളിക്കുക, ചുവട്ടിൽ കോപ്പർ ഓക്സിക്ലോറൈഡ് 0.2% (2 ഗ്രാം/ലിറ്റർ) ഒഴിക്കുക. രോഗം വന്നാൽ അഴുകിയ ഭാഗങ്ങൾ നീക്കി ബോർഡോ 1% അല്ലെങ്കിൽ ഫോസെറ്റൈൽ-അലുമിനിയം 0.2% (2 ഗ്രാം/ലിറ്റർ) 2–3 റൗണ്ട്. ട്രൈക്കോഡെർമ കമ്പോസ്റ്റിനൊപ്പം ചുവട്ടിൽ.',
+      AppLang.ml: 'മൺസൂണിന് മുമ്പ് (മെയ്–ജൂൺ) ബോർഡോ മിശ്രിതം 1% അടിക്കുക, ചുവട്ടിൽ കോപ്പർ ഓക്സിക്ലോറൈഡ് 0.2% (2 ഗ്രാം/ലിറ്റർ) ഒഴിക്കുക. രോഗം വന്നാൽ അഴുകിയ ഭാഗങ്ങൾ നീക്കി ബോർഡോ 1% അല്ലെങ്കിൽ ഫോസെറ്റൈൽ-അലുമിനിയം 0.2% (2 ഗ്രാം/ലിറ്റർ) 2–3 റൗണ്ട്. ട്രൈക്കോഡെർമ കമ്പോസ്റ്റിനൊപ്പം ചുവട്ടിൽ.',
       AppLang.ta: 'பருவமழைக்கு முன் (மே–ஜூன்) போர்டோ கலவை 1% தெளித்து, அடியில் காப்பர் ஆக்சிகுளோரைடு 0.2% (2 கி/லி) ஊற்றவும். நோய் வந்தால் அழுகிய பகுதிகளை அகற்றி போர்டோ 1% அல்லது ஃபோசெட்டில்-அலுமினியம் 0.2% (2 கி/லி) 2–3 முறை. டிரைக்கோடெர்மா உரத்துடன் அடியில்.',
       AppLang.hi: 'मानसून से पहले (मई–जून) बोर्डो मिश्रण 1% छिड़कें और जड़ में कॉपर ऑक्सीक्लोराइड 0.2% (2 ग्रा/ली) डालें। रोग दिखे तो सड़े हिस्से हटाकर बोर्डो 1% या फ़ोसेटिल-एल्युमिनियम 0.2% (2 ग्रा/ली) 2–3 बार। ट्राइकोडर्मा खाद के साथ जड़ में।',
       AppLang.en: 'Before the monsoon (May–June) spray Bordeaux mixture 1% and drench the base with copper oxychloride 0.2% (2 g/L). Once seen, remove rotten parts and give 2–3 rounds of Bordeaux 1% or Fosetyl-Al 0.2% (2 g/L). Apply Trichoderma with compost at the base.',
@@ -126,7 +126,7 @@ const cardamomDiseases = <Disease>[
       AppLang.en: 'Long yellow to orange-red streaks along the veins that dry in the middle. Spreads fast in the sunny season in plantations with little shade.',
     },
     action: {
-      AppLang.ml: 'ബോർഡോ മിശ്രിതം 1% മാസത്തിൽ ഒരിക്കൽ, മൂന്ന് തവണ തളിക്കുക. എക്സ്പെർട്ട്: ഏകദേശം 50% തണൽ നിലനിർത്തുക.',
+      AppLang.ml: 'ബോർഡോ മിശ്രിതം 1% മാസത്തിൽ ഒരിക്കൽ, മൂന്ന് തവണ മരുന്നടിക്കുക. എക്സ്പെർട്ട്: ഏകദേശം 50% തണൽ നിലനിർത്തുക.',
       AppLang.ta: 'போர்டோ கலவை 1% மாதம் ஒருமுறை, மூன்று முறை தெளிக்கவும். நிபுணர்: சுமார் 50% நிழல் வைக்கவும்.',
       AppLang.hi: 'बोर्डो मिश्रण 1% महीने में एक बार, तीन बार छिड़कें। विशेषज्ञ: लगभग 50% छाया रखें।',
       AppLang.en: 'Spray Bordeaux mixture 1% three times at monthly intervals. Expert: keep about 50% shade.',
@@ -181,7 +181,7 @@ const cardamomDiseases = <Disease>[
       AppLang.en: 'Water-soaked patches near leaf tips or the midrib that turn dark brown, with grey mould underneath in wet weather. June–August, under thick shade.',
     },
     action: {
-      AppLang.ml: 'ബോർഡോ മിശ്രിതം 1% തളിക്കുക. കട്ടിയുള്ള തണൽ കുറയ്ക്കുക.',
+      AppLang.ml: 'ബോർഡോ മിശ്രിതം 1% അടിക്കുക. കട്ടിയുള്ള തണൽ കുറയ്ക്കുക.',
       AppLang.ta: 'போர்டோ கலவை 1% தெளிக்கவும். அடர் நிழலைக் குறைக்கவும்.',
       AppLang.hi: 'बोर्डो मिश्रण 1% छिड़कें। घनी छाया कम करें।',
       AppLang.en: 'Spray Bordeaux mixture 1% and thin thick shade.',
@@ -208,7 +208,7 @@ const cardamomDiseases = <Disease>[
       AppLang.en: 'Clusters of small yellow-rust pustules, mostly under the leaf, that later dry. After the monsoon, Oct–May.',
     },
     action: {
-      AppLang.ml: 'മൺസൂണിന് ശേഷമുള്ള മഴ കഴിഞ്ഞ ഉടൻ ബോർഡോ 1% തളിക്കുക.',
+      AppLang.ml: 'മൺസൂണിന് ശേഷമുള്ള മഴ കഴിഞ്ഞ ഉടൻ ബോർഡോ 1% അടിക്കുക.',
       AppLang.ta: 'பருவமழைக்குப் பின் மழை முடிந்ததும் போர்டோ 1% தெளிக்கவும்.',
       AppLang.hi: 'मानसून के बाद की बारिश के तुरंत बाद बोर्डो 1% छिड़कें।',
       AppLang.en: 'Spray Bordeaux 1% right after the post-monsoon showers.',
@@ -317,7 +317,7 @@ const cardamomDiseases = <Disease>[
       AppLang.en: 'Green and pale-green stripes (mosaic) on young leaves and stunted plants. Kokke kandu and chlorotic streak (near banana) are also viruses. Spread by aphids.',
     },
     action: {
-      AppLang.ml: 'മരുന്ന് ഫലിക്കില്ല, കുമിൾനാശിനി തളിക്കരുത്. രോഗമുള്ള ചെടി പിഴുത് കഷണമാക്കി കുഴിയിൽ മൂടുക. മാസം തോറും പരിശോധിക്കുക. വൈറസില്ലാത്ത തൈ മാത്രം; നഴ്സറി 500 മീറ്റർ അകലെ. ഏഫിഡിൻ്റെ കളകൾ (കൊളക്കേഷ്യ, ആൽപിനിയ) നീക്കുക. IISR വിജേത ഇനം.',
+      AppLang.ml: 'മരുന്ന് ഫലിക്കില്ല, കുമിൾനാശിനി അടിക്കരുത്. രോഗമുള്ള ചെടി പിഴുത് കഷണമാക്കി കുഴിയിൽ മൂടുക. മാസം തോറും പരിശോധിക്കുക. വൈറസില്ലാത്ത തൈ മാത്രം; നഴ്സറി 500 മീറ്റർ അകലെ. ഏഫിഡിൻ്റെ കളകൾ (കൊളക്കേഷ്യ, ആൽപിനിയ) നീക്കുക. IISR വിജേത ഇനം.',
       AppLang.ta: 'மருந்து பயனில்லை, பூஞ்சைக்கொல்லி தெளிக்க வேண்டாம். நோயுள்ள செடியைப் பிடுங்கி துண்டாக்கி குழியில் புதைக்கவும். மாதந்தோறும் பார்க்கவும். வைரஸ் இல்லாத நாற்று மட்டும்; நாற்றங்கால் 500 மீ தூரத்தில். அசுவினி களைகளை அகற்றவும். IISR விஜேதா ரகம்.',
       AppLang.hi: 'दवा काम नहीं करती, फफूंदनाशी न छिड़कें। रोगी पौधा उखाड़कर टुकड़े करके गड्ढे में दबाएँ। हर महीने जाँचें। केवल वायरस-मुक्त पौध; नर्सरी 500 मी दूर। एफ़िड वाले खरपतवार हटाएँ। IISR विजेता किस्म।',
       AppLang.en: 'No spray cures it and fungicides do not help. Uproot, chop and bury infected plants. Check every month. Plant only virus-free suckers; keep the nursery 500 m away. Remove aphid host weeds (Colocasia, Alpinia). Variety IISR Vijetha resists mosaic.',
@@ -344,7 +344,7 @@ const cardamomDiseases = <Disease>[
       AppLang.en: 'Panicles and capsules blight and dry; tiller sheaths turn brown and wilt. Widespread in Idukki for 2 years; the cause is not fully identified.',
     },
     action: {
-      AppLang.ml: 'ഇത് Spices Board കോഡിൽ ഇല്ല. ഊഹിച്ച് മരുന്ന് തളിക്കരുത്. കരിഞ്ഞ ശരങ്ങളും ചിമ്പുകളും നീക്കി നശിപ്പിക്കുക, ഫോട്ടോ സഹിതം അഡ്വൈസറെ അറിയിക്കുക.',
+      AppLang.ml: 'ഇത് Spices Board കോഡിൽ ഇല്ല. ഊഹിച്ച് മരുന്നടിക്കരുത്. കരിഞ്ഞ ശരങ്ങളും ചിമ്പുകളും നീക്കി നശിപ്പിക്കുക, ഫോട്ടോ സഹിതം അഡ്വൈസറെ അറിയിക്കുക.',
       AppLang.ta: 'இது Spices Board குறியீட்டில் இல்லை. ஊகித்து மருந்து தெளிக்க வேண்டாம். கருகிய பூங்கொத்துகள், தண்டுகளை அகற்றி அழித்து, புகைப்படத்துடன் ஆலோசகருக்கு அனுப்பவும்.',
       AppLang.hi: 'यह Spices Board कोड में नहीं है। अंदाज़े से दवा न छिड़कें। झुलसी डंडियाँ और तने हटाकर नष्ट करें, फ़ोटो के साथ सलाहकार को बताएँ।',
       AppLang.en: 'Not covered by the Spices Board code. Do not spray by guesswork. Remove and destroy blighted panicles and tillers and report it with photos to the advisor.',
@@ -482,7 +482,7 @@ const cardamomDiseases = <Disease>[
       AppLang.en: 'Both leaf edges turn yellow, then brown and scorched, while the middle stays green. Easier to recognise than other nutrient shortages.',
     },
     action: {
-      AppLang.ml: 'മണ്ണിൽ പൊട്ടാഷ് വളം (MOP) ശുപാർശ ചെയ്ത അളവിൽ ചുവട്ടിൽ നൽകുക. ദ്രാവക പൊട്ടാഷ് (ഉദാ. 13:0:45) ഉണ്ടെങ്കിൽ ലേബലിലെ ലിറ്റർ ഡോസിൽ ഇലയിൽ തളിക്കുക. ഡോസ് അഡ്വൈസറോട് ഉറപ്പാക്കുക; സാധിക്കുമെങ്കിൽ മണ്ണ് പരിശോധന.',
+      AppLang.ml: 'മണ്ണിൽ പൊട്ടാഷ് വളം (MOP) ശുപാർശ ചെയ്ത അളവിൽ ചുവട്ടിൽ നൽകുക. ദ്രാവക പൊട്ടാഷ് (ഉദാ. 13:0:45) ഉണ്ടെങ്കിൽ ലേബലിലെ ലിറ്റർ ഡോസിൽ ഇലയിൽ അടിക്കുക. ഡോസ് അഡ്വൈസറോട് ഉറപ്പാക്കുക; സാധിക്കുമെങ്കിൽ മണ്ണ് പരിശോധന.',
       AppLang.ta: 'மண்ணில் பொட்டாஷ் உரம் (MOP) பரிந்துரைத்த அளவில் அடியில் இடவும். திரவ பொட்டாஷ் (எ.கா. 13:0:45) இருந்தால் லேபிள் லிட்டர் அளவில் இலையில் தெளிக்கவும். அளவை ஆலோசகரிடம் உறுதி செய்யவும்; முடிந்தால் மண் பரிசோதனை.',
       AppLang.hi: 'मिट्टी में पोटाश खाद (MOP) अनुशंसित मात्रा में जड़ में दें। तरल पोटाश (जैसे 13:0:45) हो तो लेबल की प्रति लीटर मात्रा में पत्तों पर छिड़कें। मात्रा सलाहकार से पक्की करें; हो सके तो मिट्टी जाँच।',
       AppLang.en: 'Give potash fertiliser (MOP) at the base at the recommended rate. If you have liquid potash (e.g. 13:0:45), spray it on the leaves at the label dose per litre. Confirm the dose with the advisor; test the soil if you can.',
@@ -509,7 +509,7 @@ const cardamomDiseases = <Disease>[
       AppLang.en: 'Fine webbing and pale specks under the leaf; leaves turn reddish-brown or bronze and dry. In the Nov–Jan dry spell.',
     },
     action: {
-      AppLang.ml: 'കോഡിൽ ഏലത്തിന് അംഗീകരിച്ച മൈറ്റ് മരുന്ന് ഇല്ല. തണലും വേനൽ നനയും നിലനിർത്തുക, ഇലയുടെ അടിവശം പരിശോധിക്കുക. തളിക്കും മുമ്പ് അഡ്വൈസറോട് ചോദിക്കുക.',
+      AppLang.ml: 'കോഡിൽ ഏലത്തിന് അംഗീകരിച്ച മൈറ്റ് മരുന്ന് ഇല്ല. തണലും വേനൽ നനയും നിലനിർത്തുക, ഇലയുടെ അടിവശം പരിശോധിക്കുക. മരുന്നടിക്കും മുമ്പ് അഡ്വൈസറോട് ചോദിക്കുക.',
       AppLang.ta: 'குறியீட்டில் ஏலத்துக்கு அங்கீகரிக்கப்பட்ட மைட் மருந்து இல்லை. நிழலும் கோடை நீரும் வைக்கவும், இலையின் அடிப்பக்கம் பார்க்கவும். தெளிக்கும் முன் ஆலோசகரிடம் கேளுங்கள்.',
       AppLang.hi: 'कोड में इलायची के लिए कोई मंज़ूर माइटनाशी नहीं। छाया और गर्मी की सिंचाई रखें, पत्ती के नीचे देखें। छिड़काव से पहले सलाहकार से पूछें।',
       AppLang.en: 'The Code lists no approved miticide for cardamom. Keep shade and summer irrigation and check leaf undersides. Ask the advisor before spraying.',
@@ -536,7 +536,7 @@ const cardamomDiseases = <Disease>[
       AppLang.en: 'A white crust on tiller bases, panicles and capsules; capsules shrivel. It is an insect, not a fungus. In summer.',
     },
     action: {
-      AppLang.ml: 'കുമിൾനാശിനി തളിക്കരുത്. പഴയ ചിമ്പും ഉണങ്ങിയ പോളയും നീക്കി വൃത്തിയാക്കുക (ട്രാഷിംഗ്). കോഡിൽ മരുന്ന് ഇല്ല; അഡ്വൈസറോട് ചോദിക്കുക.',
+      AppLang.ml: 'കുമിൾനാശിനി അടിക്കരുത്. പഴയ ചിമ്പും ഉണങ്ങിയ പോളയും നീക്കി വൃത്തിയാക്കുക (ട്രാഷിംഗ്). കോഡിൽ മരുന്ന് ഇല്ല; അഡ്വൈസറോട് ചോദിക്കുക.',
       AppLang.ta: 'பூஞ்சைக்கொல்லி தெளிக்க வேண்டாம். பழைய தண்டு, காய்ந்த உறைகளை அகற்றி சுத்தம் செய்யவும். குறியீட்டில் மருந்து இல்லை; ஆலோசகரிடம் கேளுங்கள்.',
       AppLang.hi: 'फफूंदनाशी न छिड़कें। पुराने तने और सूखे छिलके हटाकर सफ़ाई करें। कोड में दवा नहीं; सलाहकार से पूछें।',
       AppLang.en: 'Do not spray a fungicide. Remove old tillers and dry sheaths (trashing). The Code gives no chemical; ask the advisor.',
