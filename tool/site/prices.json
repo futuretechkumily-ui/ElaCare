@@ -9019,6 +9019,16 @@
  ],
  "pepper": [
   {
+   "day": "2026-12-30",
+   "crop": "pepper",
+   "avg_price": 740,
+   "max_price": null,
+   "lots_sold": null,
+   "quantity_kg": null,
+   "source": "Spices Board market price, Kochi ungarbled (IPSTA)",
+   "sessions": null
+  },
+  {
    "day": "2026-12-24",
    "crop": "pepper",
    "avg_price": 740,
