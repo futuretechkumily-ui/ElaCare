@@ -1,6 +1,26 @@
 {
  "cardamom": [
   {
+   "day": "2026-12-31",
+   "crop": "cardamom",
+   "avg_price": 2842.74,
+   "max_price": 3474,
+   "lots_sold": 265,
+   "quantity_kg": 88030,
+   "source": "Spices Board e-auction",
+   "sessions": [
+    {
+     "auctioneer": "THE CARDAMOM PLANTERS MARKETING CO-OPERATIVE SOCIETY LIMITED",
+     "lots": 265,
+     "arrived_kg": 89607,
+     "sold_kg": 88030,
+     "max_price": 3474,
+     "min_price": 2527,
+     "avg_price": 2842.74
+    }
+   ]
+  },
+  {
    "day": "2026-12-30",
    "crop": "cardamom",
    "avg_price": 2855.38,
@@ -9027,6 +9047,16 @@
   }
  ],
  "pepper": [
+  {
+   "day": "2026-12-31",
+   "crop": "pepper",
+   "avg_price": 740,
+   "max_price": null,
+   "lots_sold": null,
+   "quantity_kg": null,
+   "source": "Spices Board market price, Kochi ungarbled (IPSTA)",
+   "sessions": null
+  },
   {
    "day": "2026-12-30",
    "crop": "pepper",
