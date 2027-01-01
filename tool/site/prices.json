@@ -1,6 +1,26 @@
 {
  "cardamom": [
   {
+   "day": "2027-01-01",
+   "crop": "cardamom",
+   "avg_price": 2839.78,
+   "max_price": 3213,
+   "lots_sold": 267,
+   "quantity_kg": 107183.3,
+   "source": "Spices Board e-auction",
+   "sessions": [
+    {
+     "auctioneer": "Spice More Trading Company, Kumily",
+     "lots": 267,
+     "arrived_kg": 109301.9,
+     "sold_kg": 107183.3,
+     "max_price": 3213,
+     "min_price": 2518,
+     "avg_price": 2839.78
+    }
+   ]
+  },
+  {
    "day": "2026-12-31",
    "crop": "cardamom",
    "avg_price": 2856.31,
