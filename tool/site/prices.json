@@ -1,6 +1,26 @@
 {
  "cardamom": [
   {
+   "day": "2027-01-02",
+   "crop": "cardamom",
+   "avg_price": 2763.46,
+   "max_price": 3509,
+   "lots_sold": 282,
+   "quantity_kg": 94645.7,
+   "source": "Spices Board e-auction",
+   "sessions": [
+    {
+     "auctioneer": "Mas Enterprises, Vandanmettu",
+     "lots": 282,
+     "arrived_kg": 96440,
+     "sold_kg": 94645.7,
+     "max_price": 3509,
+     "min_price": 2422,
+     "avg_price": 2763.46
+    }
+   ]
+  },
+  {
    "day": "2027-01-01",
    "crop": "cardamom",
    "avg_price": 2828.73,
