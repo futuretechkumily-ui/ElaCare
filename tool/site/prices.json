@@ -3,10 +3,10 @@
   {
    "day": "2027-01-01",
    "crop": "cardamom",
-   "avg_price": 2839.78,
-   "max_price": 3213,
-   "lots_sold": 267,
-   "quantity_kg": 107183.3,
+   "avg_price": 2828.73,
+   "max_price": 3632,
+   "lots_sold": 517,
+   "quantity_kg": 170041.4,
    "source": "Spices Board e-auction",
    "sessions": [
     {
@@ -17,6 +17,15 @@
      "max_price": 3213,
      "min_price": 2518,
      "avg_price": 2839.78
+    },
+    {
+     "auctioneer": "IDUKKI Dist.TRADITIONAL CARDAMOM PRODUCER COMPANY Ltd",
+     "lots": 250,
+     "arrived_kg": 63731.3,
+     "sold_kg": 62858.1,
+     "max_price": 3632,
+     "min_price": 2326,
+     "avg_price": 2809.89
     }
    ]
   },
